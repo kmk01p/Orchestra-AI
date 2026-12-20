@@ -1,0 +1,100 @@
+# DB는 Supabase(무료 Postgres), 일 처리 서버는 내 컴퓨터(맥)나 Oracle 무료 서버에서 돌리기
+#   1) Supabase에서 프로젝트를 만들고 'Connect' › 'Session pooler' 주소를 복사 (docs/06-free-deploy.md)
+#   2) .env.supabase 에 값 채우기 (아래 변수들)
+#   3) docker compose -f docker-compose.supabase.yml --env-file .env.supabase up -d --build
+#      → http://localhost:3000 (서버라면 --profile https 를 붙이고 DOMAIN 을 정하면 https)
+#
+# 왜 Supabase만으로는 안 되나요? 팀원들이 일하는 '엔진'은 몇 분씩 쉬지 않고 돌아야 해서
+# 늘 켜져 있는 컴퓨터가 하나 필요해요. Supabase는 '서류 보관함(DB)'만 맡아요.
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      # postgres 관리자 주소 (테이블 만들기용): Session pooler 주소의 사용자 postgres.<프로젝트> 그대로
+      DATABASE_ADMIN_URL: "${SUPABASE_ADMIN_URL:?SUPABASE_ADMIN_URL 을 정해 주세요 (Session pooler 주소)}"
+      # 앱 전용 계정 주소: 사용자 이름만 orchestra_app.<프로젝트> 로, 비밀번호는 APP_DB_PASSWORD
+      DATABASE_URL: "${SUPABASE_APP_URL:?SUPABASE_APP_URL 을 정해 주세요}"
+      APP_DB_PASSWORD: "${APP_DB_PASSWORD:?APP_DB_PASSWORD 를 정해 주세요}"
+      DATABASE_SSL: ${DATABASE_SSL:-require}
+      DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-5}
+      APP_SECRET: "${APP_SECRET:?APP_SECRET 를 정해 주세요 (openssl rand -hex 32)}"
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      SEARXNG_URL: ${SEARXNG_URL:-http://searxng:8080}
+      ENGINE_INLINE: "true"
+      ENGINE_CONCURRENCY: ${ENGINE_CONCURRENCY:-3}
+      SIGNUPS_PER_HOUR: ${SIGNUPS_PER_HOUR:-10}
+      INSECURE_COOKIES: ${INSECURE_COOKIES:-}
+      SANDBOX_URL: ${SANDBOX_TOKEN:+http://sandbox:4600}
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+
+  caddy:
+    profiles: ["https"]
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      DOMAIN: "${DOMAIN:-localhost}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  sandbox-image:
+    build:
+      context: deploy/sandbox
+      dockerfile: Dockerfile
+    image: orchestra-sandbox:latest
+    command: ["true"]
+    restart: "no"
+    network_mode: none
+
+  sandbox:
+    build:
+      context: .
+      dockerfile: deploy/sandbox/runner.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      sandbox-image:
+        condition: service_completed_successfully
+    environment:
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN:-}
+      SANDBOX_IMAGE: orchestra-sandbox:latest
+      SANDBOX_MAX: ${SANDBOX_MAX:-2}
+      SANDBOX_RUNTIME: ${SANDBOX_RUNTIME:-}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    expose:
+      - "4600"
+
+  # 팀원용 무료 웹 검색기 (바깥에 열지 않음, web 서버만 씀)
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-orchestra-internal-search-only}
+      GRANIAN_HOST: 0.0.0.0
+    volumes:
+      - ./deploy/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID, DAC_OVERRIDE]
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "1" }
+
+volumes:
+  caddy-data:
+  caddy-config:

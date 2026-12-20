@@ -1,0 +1,53 @@
+{
+  "name": "orchestra",
+  "version": "1.5.0",
+  "private": true,
+  "description": "오케스트라 — 채팅으로 만드는 AI 조직 (3D 가상 오피스 프로토타입)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose up -d db",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:reset": "node scripts/migrate.mjs --reset",
+    "test:rls": "node scripts/test-rls.mjs",
+    "worker": "node --env-file-if-exists=.env --import tsx scripts/worker.ts",
+    "test:e2e": "node scripts/e2e-api.mjs http://localhost:3000",
+    "test:security": "node scripts/e2e-security.mjs http://localhost:3000",
+    "sandbox": "node scripts/sandbox-runner.mjs",
+    "sandbox:image": "docker build -t orchestra-sandbox:latest deploy/sandbox",
+    "test:sandbox": "node scripts/e2e-sandbox.mjs http://localhost:4600",
+    "test:v11": "node scripts/e2e-v11.mjs http://localhost:3000 http://localhost:4555/v1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@types/nodemailer": "^8.0.2",
+    "docx": "^9.18.0",
+    "fflate": "^0.8.4",
+    "hwp-convert": "^1.13.0",
+    "marked": "^18.4.2",
+    "next": "^16.5.1",
+    "nodemailer": "^10.6.8",
+    "pg": "^8.23.1",
+    "pptxgenjs": "^4.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "three": "^0.180.0",
+    "tsx": "^4.23.16",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.180.0",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "image-size": "^2.4.0"
+  }
+}

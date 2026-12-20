@@ -1,0 +1,119 @@
+# 서버 한 대에 DB + 웹(일 처리 엔진 포함) + HTTPS(Caddy)를 한 번에 띄우기
+#   1) cp .env.prod.example .env.prod  → 값 채우기 (docs/05-deploy.md 참고)
+#   2) 도메인의 DNS(A 레코드)를 이 서버 IP로 연결
+#   3) docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
+#   → https://내도메인 으로 접속. 인증서는 Caddy가 자동으로 받고 갱신해요.
+#
+# 코드 실행 샌드박스(v1.1): 개발 팀원이 만든 코드를 1회용 컨테이너에서 돌려 보고 결과를 검수에 씀
+#   - sandbox-image: 1회용 컨테이너의 바탕 이미지를 만들고 바로 끝나요 (Node 22 + Python 3)
+#   - sandbox: Docker에 접근하는 유일한 서비스. 웹 서버는 Docker에 손대지 않아요.
+#   - 끄려면 .env.prod 에서 SANDBOX_TOKEN 을 비우세요 (그러면 코드는 실행 없이 글로만 검수해요).
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD 를 정해 주세요}"
+      POSTGRES_DB: orchestra
+    volumes:
+      - orchestra-prod-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d orchestra"]
+      interval: 5s
+      retries: 20
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_ADMIN_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/orchestra
+      APP_DB_PASSWORD: "${APP_DB_PASSWORD:?APP_DB_PASSWORD 를 정해 주세요}"
+      DATABASE_URL: postgres://orchestra_app:${APP_DB_PASSWORD}@db:5432/orchestra
+      APP_SECRET: "${APP_SECRET:?APP_SECRET 를 정해 주세요 (openssl rand -hex 32)}"
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ENGINE_INLINE: "true"
+      ENGINE_CONCURRENCY: ${ENGINE_CONCURRENCY:-4}
+      APP_URL: https://${DOMAIN}
+      SEARXNG_URL: ${SEARXNG_URL:-http://searxng:8080}
+      SIGNUPS_PER_HOUR: ${SIGNUPS_PER_HOUR:-10}
+      SANDBOX_URL: ${SANDBOX_TOKEN:+http://sandbox:4600}
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN:-}
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      DOMAIN: "${DOMAIN:?DOMAIN 을 정해 주세요 (예: orchestra.example.org)}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  # 1회용 컨테이너의 바탕 이미지 (만들기만 하고 끝남)
+  sandbox-image:
+    build:
+      context: deploy/sandbox
+      dockerfile: Dockerfile
+    image: orchestra-sandbox:latest
+    command: ["true"]
+    restart: "no"
+    network_mode: none
+
+  # 샌드박스 실행기: 요청마다 인터넷 없는 1회용 컨테이너를 만들고, 끝나면 지움
+  sandbox:
+    build:
+      context: .
+      dockerfile: deploy/sandbox/runner.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      sandbox-image:
+        condition: service_completed_successfully
+    environment:
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN:-}
+      SANDBOX_IMAGE: orchestra-sandbox:latest
+      SANDBOX_MAX: ${SANDBOX_MAX:-2}
+      SANDBOX_RUNTIME: ${SANDBOX_RUNTIME:-}
+    volumes:
+      # 주의: Docker 소켓은 서버 전체 권한과 같아요. 이 서비스만 갖고, 밖으로 포트를 열지 않아요.
+      - /var/run/docker.sock:/var/run/docker.sock
+    expose:
+      - "4600"
+
+  # 팀원용 무료 웹 검색기 (바깥에 열지 않음, web 서버만 씀)
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-orchestra-internal-search-only}
+      GRANIAN_HOST: 0.0.0.0
+    volumes:
+      - ./deploy/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID, DAC_OVERRIDE]
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "1" }
+
+volumes:
+  orchestra-prod-db:
+  caddy-data:
+  caddy-config:

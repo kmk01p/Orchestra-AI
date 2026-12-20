@@ -1,0 +1,18 @@
+# 오케스트라 팀원용 무료 검색기 (SearXNG). 바깥에 열지 않고 web 서버만 씀.
+use_default_settings: true
+general:
+  instance_name: "orchestra-search"
+server:
+  # 바깥에 열리지 않는 내부 검색기라 이 값은 아무 글자나 괜찮아요 (SEARXNG_SECRET 로 바꿀 수 있어요)
+  secret_key: "orchestra-internal-search-only"
+  limiter: false
+  image_proxy: false
+  public_instance: false
+search:
+  safe_search: 1
+  autocomplete: ""
+  formats:
+    - html
+    - json
+ui:
+  default_locale: "ko"

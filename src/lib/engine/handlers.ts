@@ -1,0 +1,760 @@
+import { tx } from "@/lib/i18n";
+import { josa, quoted } from "@/lib/ko";
+import type { PoolClient } from "pg";
+import { z } from "zod";
+import { callJSON, callText, chooseModel, isMock } from "../llm";
+import { enqueue } from "./queue";
+import { REVIEWER_RE } from "../org/types";
+import { wakeIfAway } from "./hr";
+import { getBot, getLead, log, say, setActivity, sleep, teamMembers, tell, type BotRow } from "./office";
+import { mockCode, mockDeliverable, mockFromTemplate, mockHandoff, mockMeetingLine, mockMeetingSummary, mockReview, mockTriage } from "./mock";
+import { firstLine, guessKind, memoryBlock, remember, rememberRequest } from "../memory";
+import { fileBlock, fileBudget, fileList, templateOf } from "../files";
+import { deliver, notifyOwner, type SendChoice } from "../integrations";
+import { parseSchedule, whenText } from "../calendar";
+import { isCodeField, parseCode, resultMd, runInSandbox, sandboxEnabled, type SandboxResult } from "../sandbox";
+import { research } from "./research";
+import { ensureSources } from "../web-text";
+
+type Ctx = { db: PoolClient; tenantId: string };
+const clean = (s: string) => s.replace(/[\[\]]/g, "").trim() || "작업";
+type Tier = "reasoning" | "coding" | "light";
+
+const APPROVAL_KINDS = ["none", "code_merge", "production_deploy", "external_email", "payment", "certificate_issue"] as const;
+export const APPROVAL_LABEL: Record<string, string> = {
+  code_merge: "코드 반영(머지)", production_deploy: "서비스 배포", external_email: "외부 발송",
+  payment: "결제", certificate_issue: "수료증 발급", bot_termination: "팀원 내보내기", org_change: "조직 변경",
+};
+
+// ─────────────────────────────────────────────────────────────
+// 1) 팀장이 대표의 말을 받는다 → 바로 답하거나, 알맞은 팀원에게 일을 나눠 준다(1~3단계)
+//    판단은 가벼운 모델로: 팀장은 '정리·분배'만 하고 긴 실무는 하지 않는다.
+// ─────────────────────────────────────────────────────────────
+const StepSchema = z.object({
+  member: z.string().describe("맡을 팀원 이름 (내 팀원 목록 중에서)"),
+  title: z.string().describe("작업 제목 15자 이내"),
+  brief: z.string().describe("팀원에게 줄 작업 지시서: 목표, 범위, 완료 기준, 하지 말 것"),
+  tier: z.enum(["reasoning", "coding", "light"]).describe("작업 난이도에 맞는 모델 등급"),
+  approval_kind: z.enum(APPROVAL_KINDS).describe("이 단계가 끝난 뒤 실행에 사람 결재가 필요한 되돌릴 수 없는 일, 필요 없으면 none"),
+  approval_summary: z.string().describe("결재 요청 문장(무엇을 실행할지), 필요 없으면 빈 문자열"),
+  together: z.boolean().default(false).describe("true면 바로 앞 단계와 '동시에' 한다 (같은 분야 팀원 여러 명이 한 일을 나눠 맡을 때). false면 앞 단계가 끝난 뒤 시작"),
+});
+export const TriageSchema = z.object({
+  reply: z.string().describe("대표에게 보낼 짧은 답변(2~3문장, 쉬운 존댓말). 누구에게 맡겼는지 말한다"),
+  action: z.enum(["answer", "delegate"]).describe("answer=인사·간단한 질문에 바로 답, delegate=팀원에게 일을 맡김"),
+  project: z.string().describe("프로젝트 이름(10자 이내). 모르면 '일반'"),
+  steps: z.array(StepSchema).describe("delegate일 때 할 단계 1~4개. together=false인 단계는 앞 단계 결과를 받아 이어서 하고, together=true인 단계는 앞 단계와 동시에 한다. answer면 빈 배열"),
+  remember: z.array(z.string()).describe("대표가 기억해 달라고 했거나 앞으로도 지켜야 할 선호·사실(브랜드, 고객, 말투, 금지할 것)이 있으면 한 문장씩. 없으면 빈 배열"),
+});
+export type Triage = z.infer<typeof TriageSchema>;
+
+async function history(db: PoolClient, botId: string) {
+  const { rows } = await db.query<{ author: string; content: string }>(
+    `SELECT author, content FROM (SELECT * FROM bot_messages WHERE bot_id = $1 AND author <> 'system' ORDER BY id DESC LIMIT 12) t ORDER BY id`,
+    [botId]);
+  // 역할이 번갈아 나오도록 합치고, 반드시 user로 시작하게 정리
+  const out: { role: "user" | "assistant"; content: string }[] = [];
+  for (const r of rows) {
+    const role = r.author === "user" ? "user" : "assistant";
+    if (out.length && out[out.length - 1].role === role) out[out.length - 1].content += "\n" + r.content;
+    else out.push({ role, content: r.content });
+  }
+  while (out.length && out[0].role !== "user") out.shift();
+  return out;
+}
+
+/** 대표(사용자) 소개 — 팀장·팀원이 '누구를 위해 일하는지' 알게 하는 맥락 */
+async function ownerContext(db: PoolClient) {
+  const p = (await db.query<{ owner_profile: { name?: string; role?: string; about?: string } }>(`SELECT owner_profile FROM tenants`)).rows[0]?.owner_profile ?? {};
+  const parts = [p.name && `이름: ${p.name}`, p.role && `직함: ${p.role}`, p.about && `소개: ${p.about}`].filter(Boolean);
+  return parts.length ? `\n\n## 대표(사용자) 정보\n${parts.join("\n")}` : "";
+}
+async function activeRules(db: PoolClient) {
+  return (await db.query<{ max_round_trips: number; approval_kinds: string[] }>(
+    `SELECT max_round_trips, approval_kinds FROM org_rules WHERE is_active`)).rows[0] ?? { max_round_trips: 3, approval_kinds: [...APPROVAL_KINDS].slice(1) };
+}
+
+/** 이름이 틀려도 알맞은 팀원 찾기: 이름 → 분야 단어 → 모델 등급 → 첫 팀원.
+ *  같은 분야 팀원이 여러 명이면 이번에 아직 안 맡은 사람 → 덜 바쁜 사람 순으로 (busy: 팀원 id → 하고 있는 일 수) */
+export function findMember(team: BotRow[], name: string, hint = "", tier?: string, used: Set<string> = new Set(), busy: Map<string, number> = new Map()) {
+  const n = name.trim();
+  const exact = team.find((m) => m.name === n);
+  if (exact) return exact;
+  const best = (list: BotRow[]) => list.length ? [...list].sort((a, b) =>
+    (used.has(a.id) ? 1 : 0) - (used.has(b.id) ? 1 : 0) || (busy.get(a.id) ?? 0) - (busy.get(b.id) ?? 0))[0] : undefined;
+  return team.find((m) => n && n.includes(m.name)) ?? best(team.filter((m) => n && m.field && n.includes(m.field)))
+    ?? best(team.filter((m) => m.field && hint.includes(m.field))) ?? best(team.filter((m) => m.model_tier === tier)) ?? best(team) ?? null;
+}
+
+export async function managerHandle({ db, tenantId }: Ctx, p: { botId: string; text: string; source?: string; fileIds?: string[] }) {
+  const fileIds = p.fileIds ?? [];
+  const lead = await getBot(db, p.botId);
+  if (!lead || lead.role !== "lead") return;
+  const team = await teamMembers(db);
+  // 팀원별로 지금 맡고 있는 일 수 (같은 분야 여러 명일 때 덜 바쁜 사람에게)
+  const busy = new Map((await db.query<{ id: string; n: number }>(
+    `SELECT owner_bot_id AS id, count(*)::int AS n FROM tasks WHERE status IN ('queued','in_progress','in_review') AND dispatched GROUP BY 1`)).rows.map((r) => [r.id, r.n] as const));
+  await setActivity(db, lead.id, "working", tx("요청 정리 중"));
+
+  // "기억해 줘: ~" → 회사 기억에 저장하고 끝 (AI 호출 없음, 비용 0)
+  const asked = rememberRequest(p.text);
+  if (asked) {
+    await remember(db, tenantId, { content: asked, kind: guessKind(asked), source: "user" });
+    await say(db, tenantId, lead.id, tx("기억해 둘게요. 앞으로 팀원들이 일할 때 참고해요: \"{0}\"", [asked.slice(0, 80)]));
+    await log(db, tenantId, lead.id, tx("회사 기억에 저장: {0}", [asked.slice(0, 40)]));
+    await setActivity(db, lead.id, "idle");
+    return;
+  }
+
+  // "12월 24일 3시 미팅 일정 잡아줘" → 팀 캘린더에 넣고 끝 (AI 호출 없음)
+  const ev = parseSchedule(p.text);
+  if (ev) {
+    await db.query(`INSERT INTO calendar_events (tenant_id, title, starts_at, minutes, created_by) VALUES ($1,$2,$3,$4,'team')`, [tenantId, ev.title, ev.starts_at, ev.minutes]);
+    await say(db, tenantId, lead.id, tx("{0}에 \"{1}\" 일정을 넣었어요. 더 보기 › 바깥 연결 › 캘린더에서 구독하면 휴대폰 캘린더에도 보여요.", [whenText(ev), ev.title]));
+    await log(db, tenantId, lead.id, tx("일정 추가: {0}", [ev.title]));
+    await setActivity(db, lead.id, "idle");
+    return;
+  }
+
+  let t: Triage;
+  if ((await isMock(db))) {
+    await sleep(1200);
+    t = mockTriage(lead, team, p.text, busy);
+  } else {
+    const system = `${lead.soul_md}
+
+## 지금 할 일
+대표의 말을 읽고 어떻게 처리할지 정한다.
+- 인사나 짧은 질문은 answer로 바로 답한다.
+- 실무가 필요하면 delegate: 알맞은 팀원에게 작업 지시서(brief)를 써서 맡긴다. 나는 직접 실무를 하지 않는다.
+- 여러 분야가 필요한 일은 steps를 2~3개로 나눈다. 예: 리서치가 조사 → 마케팅이 글쓰기. 앞 단계 결과가 다음 단계로 넘어간다.
+- 같은 분야 팀원이 여러 명이고 일을 나눌 수 있으면, 나눠서 together=true로 동시에 맡긴다. 예: 개발 2명이면 화면(프론트엔드)과 서버(백엔드). 한 명이 다 해도 되는 작은 일은 나누지 않는다.
+- 맡길 팀원은 이름으로 정확히 쓴다. 같은 분야 여러 명 중에는 지금 덜 바쁜 사람에게 맡긴다.
+- 결과물은 만든 팀원과 다른 사람이 확인한다(자동). 검수 담당에게 '만들기'를 맡기지 않는다.
+- 끝난 뒤 되돌릴 수 없는 실행(머지, 배포, 외부 발송, 결제, 수료증)이 필요한 단계만 approval_kind를 정한다. 초안·조사는 none.
+- tier: 어려운 조사·설계는 reasoning, 코드·긴 글 만들기는 coding, 정리·요약·짧은 글은 light.
+- 팀원은 일하기 전에 인터넷에서 검색하고 사이트를 직접 읽을 수 있다(웹 검색). 조사·최신 정보·특정 사이트 확인이 필요한 일도 "인터넷을 못 본다"고 하지 말고 팀원에게 맡기며, 지시서에 찾아볼 것과 주소를 적는다.
+- 대표가 워드·엑셀·PPT·한글·PDF 파일을 원하면 팀원에게 '그 파일에 들어갈 완성된 내용'을 맡긴다 (엑셀이면 표로). 파일은 결과물 화면의 [내려받기]로 대표가 바로 받으니 "생성 중", "나중에 전달"이라고 답하지 않는다.
+
+내 팀원: ${team.map((m) => `${m.name}(${m.field}: ${m.mission}, ${m.model_tier}${busy.get(m.id) ? `, 하는 일 ${busy.get(m.id)}개` : ""})`).join(", ") || "없음"}${await ownerContext(db)}${(await memoryBlock(db, p.text, lead.id)).text}${await fileList(db, fileIds)}`;
+    const msgs = await history(db, lead.id);
+    if (!msgs.length) msgs.push({ role: "user", content: p.text });
+    t = (await callJSON({ db, tier: "light", source: "manager", system, messages: msgs, schema: TriageSchema, maxTokens: 2048 })).data;
+  }
+
+  for (const r of (t.remember ?? []).slice(0, 3)) await remember(db, tenantId, { content: r, kind: "preference", source: "lead" });
+  const steps = t.steps.filter((s) => s.title || s.brief).slice(0, 4);
+  if (t.action === "answer" || !steps.length || !team.length) {
+    await say(db, tenantId, lead.id, t.reply || tx("네, 말씀해 주세요."));
+    await setActivity(db, lead.id, "idle");
+    return;
+  }
+
+  // 안전 설정: 대표가 '결재 없이 해도 됨'으로 바꾼 종류는 결재를 건너뛴다
+  const allowed = (await activeRules(db)).approval_kinds;
+  const project = (t.project || "일반").slice(0, 30);
+  const pr = await db.query<{ id: string }>(
+    `INSERT INTO projects (tenant_id, name) VALUES ($1, $2) ON CONFLICT (tenant_id, name) DO UPDATE SET name = EXCLUDED.name RETURNING id`,
+    [tenantId, project]);
+
+  // 단계 묶기: together=true면 앞 단계와 같은 stage(동시에), 아니면 다음 stage(앞 stage가 모두 끝난 뒤)
+  let first: string | null = null;
+  let stage = -1;
+  let prevStage: string[] = [];   // 바로 앞 stage의 작업들
+  let curStage: string[] = [];
+  const starters: string[] = [];  // 바로 시작할 작업 (첫 stage)
+  const who: BotRow[] = [];
+  const used = new Set<string>();
+  const makers = team.filter((m) => !isReviewer(m));
+  for (const st of steps) {
+    if (!(st.together && stage >= 0)) { stage++; if (curStage.length) prevStage = curStage; curStage = []; }
+    const owner = findMember(makers.length ? makers : team, st.member, `${st.title} ${st.brief}`, st.tier, used, busy)!;
+    used.add(owner.id);
+    const approval = st.approval_kind !== "none" && allowed.includes(st.approval_kind) ? st.approval_kind : null;
+    const title = (st.title || p.text).slice(0, 40);
+    const after = stage === 0 ? [] : prevStage;
+    const id: string = (await db.query<{ id: string }>(
+      `INSERT INTO tasks (tenant_id, project_id, owner_bot_id, title, brief, model_tier, approval_kind, approval_summary, status, dispatched, depends_on, source, file_ids, group_id, stage, after_ids)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'queued',true,$9,$10,$11,$12,$13,$14) RETURNING id`,
+      [tenantId, pr.rows[0].id, owner.id, title, st.brief || p.text, st.tier, approval, approval ? (st.approval_summary || `${title} 실행`) : null,
+       after[0] ?? null, p.source === "routine" ? "routine" : "chat", fileIds, first, stage, after])).rows[0].id;
+    if (!first) { first = id; await db.query(`UPDATE tasks SET group_id = id WHERE id = $1`, [id]); }
+    curStage.push(id);
+    if (stage === 0) starters.push(id);
+    who.push(owner);
+  }
+  // 누구에게 어떻게 맡겼는지: 같은 stage는 '·'(동시에), 다음 stage는 '→'(이어서)
+  const order: string[] = [];
+  { let k = 0; for (const st of steps) { const w = who[k++]; if (st.together && order.length) order[order.length - 1] += ` · ${w.name}`; else order.push(w.name); } }
+  await say(db, tenantId, lead.id, t.reply || tx("{0}에게 맡길게요.", [order.join(" → ")]), first);
+  await log(db, tenantId, lead.id, tx("{0} 팀장이 {1}에게 일을 나눠 줬어요", [lead.name, order.join(" → ")]));
+  // 팀장이 첫 담당 팀원 자리로 걸어가 지시서를 건넨다
+  await setActivity(db, lead.id, "visiting", tx("{0}에게 지시서 전달", [who[0].name]), who[0].id);
+  await enqueue(db, tenantId, "bot.settle", { botId: lead.id, expect: "visiting" }, 5);
+  for (const [i, id] of starters.entries()) await enqueue(db, tenantId, "worker.run", { taskId: id }, 2.5 + i * 0.5);
+}
+
+const isReviewer = (m: BotRow) => REVIEWER_RE.test(`${m.field ?? ""} ${m.title}`);
+
+// ─────────────────────────────────────────────────────────────
+// 2) 워커 세션: 팀원이 격리된 세션에서 실제 산출물을 만든다
+// ─────────────────────────────────────────────────────────────
+// 파일 만들기: 팀원은 '내용'을 완성하고, 파일(워드·엑셀·PPT·한글·PDF)은 대표가 화면의 [내려받기]로 바로 만든다
+export const FILE_RULE = `## 파일 요청 (워드·엑셀·PPT·한글·PDF)
+- 파일은 대표가 결과물 화면의 [내려받기] 버튼으로 바로 받습니다. 당신이 할 일은 그 파일에 들어갈 내용을 지금 이 답 안에 끝까지 완성해 쓰는 것입니다.
+- 엑셀이 필요하면 데이터를 마크다운 표로 씁니다 (표 하나 = 시트 하나, 첫 줄은 머리글, 숫자 칸은 숫자만). PPT가 필요하면 '## 제목' 하나가 슬라이드 한 장이 되게 씁니다.
+- "파일을 생성 중", "준비되면 전달", "검토 후 배포" 같은 말로 미루지 않습니다. 미완성 자리표시 없이 완성본을 씁니다.`;
+
+const WORKER_SYSTEM = `당신은 실무 워커입니다. 페르소나 없이, 주어진 작업 지시서만 정확히 수행합니다.
+- 결과물만 마크다운으로 작성합니다. 인사말이나 군더더기 없이 바로 본문.
+- 제목(# ...) 한 줄로 시작하고, 핵심을 먼저 쓰고, 표·목록·코드 블록을 적절히 씁니다.
+- 길이는 꼭 필요한 만큼만 (대략 400~900단어).
+- 실제로 실행하지 않은 일(배포, 발송, 결제 등)을 했다고 쓰지 않습니다. 필요한 경우 "실행 전 확인 필요"라고 표시합니다.
+- 리뷰 피드백이 주어지면 그 항목을 모두 반영합니다.
+${FILE_RULE}`;
+
+type TaskRow = {
+  id: string; title: string; brief: string; status: string; owner_bot_id: string; model_tier: Tier; round_trips: number;
+  approval_kind: string | null; approval_summary: string | null; feedback: string | null; project: string;
+  depends_on: string | null; reviewer_bot_id: string | null; dispatched: boolean; file_ids: string[]; after_ids: string[]; group_id: string | null;
+};
+async function getTask(db: PoolClient, id: string) {
+  const { rows } = await db.query<TaskRow>(
+    `SELECT t.*, p.name AS project FROM tasks t JOIN projects p ON p.id = t.project_id WHERE t.id = $1`, [id]);
+  return rows[0] ?? null;
+}
+
+export async function workerRun({ db, tenantId }: Ctx, p: { taskId: string }) {
+  const task = await getTask(db, p.taskId);
+  if (!task || ["done", "failed"].includes(task.status)) return;
+  const owner = await getBot(db, task.owner_bot_id);
+  if (!owner) return;
+  // 퇴근한 팀원이면 인사팀이 바로 출근시키고, 자리에 앉은 뒤 시작한다
+  const wait = await wakeIfAway(db, tenantId, owner);
+  if (wait) { await enqueue(db, tenantId, "worker.run", p, wait); return "waking"; }
+
+  // 동시 실행 워커 수 제한(요금제) — 넘으면 5초 뒤 다시 시도
+  const lim = await db.query<{ max: number; running: number }>(
+    `SELECT p.max_concurrent_workers AS max,
+            (SELECT count(*)::int FROM worker_sessions WHERE status = 'running') AS running
+       FROM tenants t JOIN plans p ON p.code = t.plan_code`);
+  if (lim.rows[0].running >= lim.rows[0].max) {
+    await enqueue(db, tenantId, "worker.run", p, 5);
+    return "deferred";
+  }
+
+  const rules = await db.query<{ session_token_budget: number }>(`SELECT session_token_budget FROM org_rules WHERE is_active`);
+  const budget = rules.rows[0]?.session_token_budget ?? 60000;
+  const { model, tier, downgraded } = (await isMock(db)) ? { model: "mock", tier: task.model_tier, downgraded: false } : await chooseModel(db, task.model_tier);
+  const prev = await db.query<{ content: string; version: number }>(
+    `SELECT content, version FROM deliverables WHERE task_id = $1 ORDER BY version DESC LIMIT 1`, [task.id]);
+  const version = (prev.rows[0]?.version ?? 0) + 1;
+  // 앞 작업(레시피·보드에서 연결된 일)의 결과물을 참고 자료로 넘긴다
+  // 앞 단계가 여러 개(동시에 한 일)면 모두 모아서 넘긴다
+  const beforeIds = task.after_ids?.length ? task.after_ids : task.depends_on ? [task.depends_on] : [];
+  const befores = beforeIds.length ? (await db.query<{ title: string; content: string }>(
+    `SELECT DISTINCT ON (task_id) title, content FROM deliverables WHERE task_id = ANY($1::uuid[]) ORDER BY task_id, version DESC`, [beforeIds])).rows : [];
+  const before = befores.length ? { title: befores.map((b) => b.title).join(", "),
+    content: befores.map((b) => (befores.length > 1 ? `### ${b.title}\n` : "") + b.content.slice(0, Math.floor(12000 / befores.length))).join("\n\n") } : undefined;
+  const label = `[${clean(owner.name)} - ${clean(task.project)} - ${clean(task.title)}${version > 1 ? ` v${version}` : ""}]`;
+
+  const session = (await db.query<{ id: string }>(
+    `INSERT INTO worker_sessions (tenant_id, task_id, manager_bot_id, member_id, label, purpose, model, token_budget, status, started_at)
+     VALUES ($1,$2,$3,NULL,$4,'author',$5,$6,'running',now()) RETURNING id`,
+    [tenantId, task.id, owner.id, label, model, budget])).rows[0].id;
+  await db.query(`UPDATE tasks SET status = 'in_progress', updated_at = now() WHERE id = $1`, [task.id]);
+  await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'start',$3)`,
+    [tenantId, session, { text: tx("작업 시작 ({0}{1})", [model, downgraded ? tx(", 코인이 부족해 한 단계 저렴한 모델로 변경") : ""]) }]);
+  if (before) await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`,
+    [tenantId, session, { text: tx("앞 작업 결과 {0} 참고 자료로 받음", [quoted(before.title, "을/를")]) }]);
+  await setActivity(db, owner.id, "working", label);
+  await log(db, tenantId, owner.id, tx("{0} 워커 세션 시작", [label]));
+
+  const team = await teamMembers(db);
+  const handoffs = Number((await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM handoffs WHERE task_id = $1`, [task.id])).rows[0].n);
+  const others = team.filter((m) => m.id !== owner.id);
+  const code = isCodeField(owner.field);
+  const mem = await memoryBlock(db, `${task.title} ${task.brief.split("\n")[0].replace(/^목표:\s*/, "")}`, owner.id);
+  if (mem.memories.length) await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`,
+    [tenantId, session, { text: tx("회사 기억 {0}개를 참고함", [mem.memories.length]) }]);
+  // 참고 파일: 올린 파일은 모두 참고한다 (고른 파일은 더 많이, 나머지는 이 일과 관련 있는 부분 위주로)
+  const files = await fileBlock(db, `${task.title} ${task.brief}`, task.file_ids ?? [], fileBudget());
+  if (files.files) await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`,
+    [tenantId, session, { text: tx("참고 파일 {0}개를 읽음", [files.files]) }]);
+
+  // 문서 양식: 정해 두었으면 결과물을 그 순서·항목·표 모양대로 쓴다
+  const tpl = code ? null : await templateOf(db, owner);
+  if (tpl) await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`,
+    [tenantId, session, { text: tpl.name ? tx("문서 양식 {0} 따라 씀", [quoted(tpl.name, "을/를")]) : tx("정해 둔 문서 양식을 따라 씀") }]);
+
+  // 웹 검색: 바깥 자료가 필요한 일이면 먼저 인터넷에서 찾아 읽는다
+  let web: Awaited<ReturnType<typeof research>> = null;
+  if (!(await isMock(db))) {
+    await setActivity(db, owner.id, "working", tx("인터넷에서 찾아보는 중"));
+    web = await research(db, tenantId, task, session).catch(() => null);
+    await setActivity(db, owner.id, "working", label);
+  }
+
+  let text: string, tokens = 0, truncated = false;
+  let handoff: { to: string; reason: string } | null = null;
+  try {
+    if ((await isMock(db))) {
+      await sleep(code ? 4500 : 6000);
+      handoff = handoffs < 2 ? mockHandoff(owner, task, team) : null;
+      const notes = mem.memories.map((m) => m.content);
+      const names = files.files ? (await db.query<{ name: string }>(`SELECT name FROM tenant_files ORDER BY created_at, id`)).rows.map((r) => r.name) : [];
+      text = handoff ? `HANDOFF: ${handoff.to} | ${handoff.reason}` : code ? mockCode(task, version, notes, names) : tpl ? mockFromTemplate(task, version, tpl.text) : mockDeliverable(task, version, notes, names);
+      tokens = 2400;
+    } else {
+      const canHand = handoffs < 2 && others.length > 0;
+      const user = `# 작업 지시서
+프로젝트: ${task.project}
+작업: ${task.title}
+내 분야: ${owner.field ?? "일반"}
+
+${task.brief}
+${before ? `\n## 앞 작업 결과 (참고 자료): ${before.title}\n${before.content.slice(0, 12000)}\n` : ""}${task.feedback ? `\n## 이전 버전에 대한 리뷰/반려 피드백 (모두 반영할 것)\n${task.feedback}\n` : ""}${prev.rows[0] ? `\n## 이전 버전\n${prev.rows[0].content.slice(0, 12000)}` : ""}`;
+      const extra = [
+        code ? (sandboxEnabled() ? CODE_RULES : CODE_RULES_NO_RUN) : "",
+        tpl ? `\n## 문서 양식 (꼭 따를 것)\n결과물은 아래 양식의 제목 순서, 항목, 표 모양을 그대로 따른다. 괄호 안 안내 글과 예시는 이번 일의 실제 내용으로 바꿔 채운다. 양식에 없는 내용이 꼭 필요하면 맨 끝에 '덧붙임'으로 짧게 쓴다.\n<양식>\n${tpl.text}\n</양식>\n` : "",
+        canHand ? `\n## 넘기기\n이 작업이 내 분야와 맞지 않고 아래 팀원이 훨씬 잘 맞으면, 결과물 대신 첫 줄에 "HANDOFF: 팀원이름 | 이유" 한 줄만 쓴다. 애매하면 직접 한다.\n팀원: ${others.map((m) => `${m.name}(${m.field})`).join(", ")}` : "",
+      ].join("");
+      const r = await callText({
+        db, tier, source: "worker", system: WORKER_SYSTEM + extra + (await ownerContext(db)) + mem.text + files.text + (web?.text ?? ""), messages: [{ role: "user", content: user }],
+        maxTokens: Math.min(8000, budget), effort: tier === "reasoning" ? "medium" : "low", workerSessionId: session,
+      });
+      text = r.text; tokens = r.tokens; truncated = r.truncated;
+      const ho = canHand ? text.trim().match(/^HANDOFF:\s*([^|\n]+?)\s*(?:\|\s*([^\n]*))?$/m) : null;
+      if (ho && text.trim().startsWith("HANDOFF")) handoff = { to: ho[1].trim(), reason: (ho[2] ?? "").trim() || tx("더 알맞은 팀원이 있어요") };
+      if (!handoff && web) text = ensureSources(text, web.sources, tx("출처"));
+    }
+  } catch (e) {
+    await db.query(`UPDATE worker_sessions SET status = 'failed', ended_at = now() WHERE id = $1`, [session]);
+    await db.query(`UPDATE tasks SET status = 'failed', updated_at = now() WHERE id = $1`, [task.id]);
+    await setActivity(db, owner.id, "idle");
+    await tell(db, tenantId, tx("{0}의 \"{1}\" 작업이 문제가 생겨 멈췄어요: {2}", [owner.name, task.title, (e as Error).message]), task.id, "system");
+    return;
+  }
+
+  // 넘기기: 내 분야가 아니면 알맞은 팀원에게 (한 작업에 최대 2번, DB가 막는다)
+  if (handoff) {
+    const to = findMember(others, handoff.to, handoff.to);
+    let moved = false;
+    if (to) {
+      try {
+        await db.query(`INSERT INTO handoffs (tenant_id, task_id, from_bot_id, to_bot_id, reason) VALUES ($1,$2,$3,$4,$5)`,
+          [tenantId, task.id, owner.id, to.id, handoff.reason.slice(0, 200)]);
+        moved = true;
+      } catch { moved = false; /* HANDOFF_LIMIT 등: DB가 막으면 직접 한다 */ }
+    }
+    await db.query(`UPDATE worker_sessions SET status = 'completed', ended_at = now(), tokens_used = GREATEST(tokens_used, $2) WHERE id = $1`, [session, tokens]);
+    await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'handoff',$3)`,
+      [tenantId, session, { text: moved && to ? tx("{0}에게 넘김: {1}", [to.name, handoff.reason]) : tx("넘기지 못해 직접 하기로 함") }]);
+    if (moved && to) {
+      await db.query(`UPDATE tasks SET owner_bot_id = $2, status = 'queued', updated_at = now() WHERE id = $1`, [task.id, to.id]);
+      await setActivity(db, owner.id, "visiting", tx("{0}에게 일 넘기는 중", [to.name]), to.id);
+      await enqueue(db, tenantId, "bot.settle", { botId: owner.id, expect: "visiting" }, 5);
+      await tell(db, tenantId, tx("{0} {1} {2}에게 넘겼어요. {3}", [josa(owner.name, "이/가"), quoted(task.title, "을/를"), to.name, handoff.reason]), task.id);
+      await log(db, tenantId, owner.id, tx("{0} → {1} 넘기기: \"{2}\"", [owner.name, to.name, task.title]));
+    } else {
+      await db.query(`UPDATE tasks SET status = 'queued', feedback = concat_ws(E'\n', feedback, '- 더 넘길 수 없어요. 직접 끝까지 해 주세요.'), updated_at = now() WHERE id = $1`, [task.id]);
+      await setActivity(db, owner.id, "idle");
+    }
+    await enqueue(db, tenantId, "worker.run", { taskId: task.id }, 2.5);
+    return;
+  }
+
+  // 예산을 넘긴 세션은 DB가 '예산 초과'로 바꾼다 → 검수로 넘기지 않고 멈춘다
+  const st = (await db.query<{ status: string }>(
+    `UPDATE worker_sessions SET status = 'completed', ended_at = now(), tokens_used = GREATEST(tokens_used, $2) WHERE id = $1 RETURNING status`,
+    [session, tokens])).rows[0].status;
+  if (st === "killed_budget") {
+    await db.query(`UPDATE tasks SET status = 'failed', updated_at = now() WHERE id = $1`, [task.id]);
+    await setActivity(db, owner.id, "idle");
+    await tell(db, tenantId, tx("{0} 작업 하나에 정한 AI 사용량({1} 토큰)을 넘어서 멈췄어요. 일을 더 작게 나눠서 말씀해 주세요.", [quoted(task.title, "은/는"), budget.toLocaleString()]), task.id, "system");
+    return;
+  }
+
+  // 코드 작업: 1회용 Docker 샌드박스에서 실제로 실행해 본다 (인터넷 없음, 끝나면 컨테이너 삭제)
+  const parsed = code ? parseCode(text) : { files: [], command: null };
+  let run: SandboxResult | null = null;
+  if (parsed.command && sandboxEnabled()) {
+    await setActivity(db, owner.id, "working", tx("샌드박스에서 코드 실행 중"));
+    try { run = await runInSandbox(parsed.files, parsed.command, 20); }
+    catch (e) { run = { exit_code: null, timed_out: false, duration_ms: 0, stdout: "", stderr: "", files: [], error: (e as Error).message.slice(0, 200) }; }
+    text += resultMd(parsed.command, run);
+  } else if (parsed.command) {
+    text += `\n\n> ${tx("코드 실행 샌드박스가 꺼져 있어 실행하지 않았어요. (운영자가 SANDBOX_URL 을 정하면 실제로 실행해 확인해요)")}\n`;
+  }
+
+  const d = await db.query<{ id: string }>(
+    `INSERT INTO deliverables (tenant_id, task_id, worker_session_id, title, content, version) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`,
+    [tenantId, task.id, session, `${task.title} v${version}`, text, version]);
+  if (run && parsed.command) {
+    await db.query(
+      `INSERT INTO sandbox_runs (tenant_id, task_id, worker_session_id, deliverable_id, command, exit_code, timed_out, duration_ms, stdout, stderr, files, error)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+      [tenantId, task.id, session, d.rows[0].id, parsed.command, run.exit_code, run.timed_out, run.duration_ms,
+       run.stdout.slice(0, 20000), run.stderr.slice(0, 20000), JSON.stringify(run.files.slice(0, 20)), run.error ?? null]);
+    if (run.container) await db.query(`UPDATE worker_sessions SET sandbox_id = $2 WHERE id = $1`, [session, run.container]);
+    await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'sandbox',$3)`,
+      [tenantId, session, { text: run.error ? tx("샌드박스 실행 못 함: {0}", [run.error]) : tx("샌드박스 실행: {0} · {1}초", [run.timed_out ? tx("시간 초과") : run.exit_code === 0 ? tx("통과") : tx("실패({0})", [run.exit_code]), (run.duration_ms / 1000).toFixed(1)]), exit: run.exit_code }]);
+  }
+  await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'artifact',$3)`,
+    [tenantId, session, { text: tx("산출물 v{0} 완성 ({1} 토큰{2})", [version, tokens.toLocaleString(), truncated ? tx(", 길이 제한으로 잘림") : ""]), deliverableId: d.rows[0].id }]);
+  await db.query(`UPDATE tasks SET status = 'in_review', updated_at = now() WHERE id = $1`, [task.id]);
+  await setActivity(db, owner.id, "idle");
+  await enqueue(db, tenantId, "review.run", { taskId: task.id, deliverableId: d.rows[0].id, authorSessionId: session }, 1);
+}
+
+const CODE_RULES = `
+## 코드 작업 형식 (실제로 실행해서 확인해요)
+- 파일은 \`\`\`file:경로 블록으로 쓴다. 예: \`\`\`file:src/app.js
+- 확인용 테스트를 함께 만들고, 실행 명령을 \`\`\`run 블록 하나에 쓴다. 예: node test.js 또는 python3 test.py
+- 실행 환경: 인터넷 없음, 외부 패키지 설치 불가(표준 라이브러리만), 20초 안에 끝나야 함, 만든 파일을 돌려받으려면 out/ 폴더에 저장.
+`;
+const CODE_RULES_NO_RUN = `
+## 코드 작업 형식
+- 파일은 \`\`\`file:경로 블록으로, 확인 방법은 \`\`\`run 블록으로 쓴다.
+`;
+
+// ─────────────────────────────────────────────────────────────
+// 3) 독립 리뷰: 작성 세션과 분리된 새 세션에서 '다른' 팀장이 검수
+// ─────────────────────────────────────────────────────────────
+const ReviewSchema = z.object({
+  verdict: z.enum(["pass", "revise"]).describe("pass=통과, revise=수정 필요"),
+  summary: z.string().describe("검수 결과 한두 문장"),
+  issues: z.array(z.string()).describe("수정이 필요한 구체적 항목들 (pass면 빈 배열 가능)"),
+});
+
+/** 확인할 사람: 만든 팀원이 아닌 검수 담당 → 다른 팀원(깊이 생각) → 다른 팀원 → 팀장 */
+export function pickReviewer(team: BotRow[], lead: BotRow | null, ownerId: string) {
+  const others = team.filter((b) => b.id !== ownerId);
+  return others.find(isReviewer) ?? others.find((b) => b.model_tier === "reasoning") ?? others[0] ?? (lead && lead.id !== ownerId ? lead : null);
+}
+
+export async function reviewRun({ db, tenantId }: Ctx, p: { taskId: string; deliverableId: string; authorSessionId: string }) {
+  const task = await getTask(db, p.taskId);
+  if (!task) return;
+  const owner = (await getBot(db, task.owner_bot_id))!;
+  const team = await teamMembers(db);
+  const lead = await getLead(db);
+  const forced = task.reviewer_bot_id ? [...team, ...(lead ? [lead] : [])].find((b) => b.id === task.reviewer_bot_id && b.id !== owner.id) : undefined;
+  const reviewer = forced ?? pickReviewer(team, lead, owner.id);
+  const deliverable = (await db.query<{ content: string; version: number }>(`SELECT content, version FROM deliverables WHERE id = $1`, [p.deliverableId])).rows[0];
+
+  let verdict: z.infer<typeof ReviewSchema>;
+  if (!reviewer) {
+    // 만든 사람 ≠ 확인한 사람 규칙: 확인할 사람이 없으면 끝낼 수 없다 (DB도 막는다)
+    await db.query(`UPDATE tasks SET status = 'failed', updated_at = now() WHERE id = $1`, [task.id]);
+    await tell(db, tenantId, tx("{0} 확인할 다른 팀원이 없어서 멈췄어요. 팀원을 한 명 더 채용해 주세요.", [quoted(task.title, "을/를")]), task.id, "system");
+    return;
+  }
+  // 코드 작업이면 샌드박스 실행 결과를 함께 본다
+  const run = (await db.query<{ exit_code: number | null; timed_out: boolean; stderr: string; stdout: string; error: string | null }>(
+    `SELECT exit_code, timed_out, stderr, stdout, error FROM sandbox_runs WHERE deliverable_id = $1 ORDER BY created_at DESC LIMIT 1`, [p.deliverableId])).rows[0];
+  const runFailed = !!run && !run.error && (run.timed_out || run.exit_code !== 0);
+  {
+    const wait = await wakeIfAway(db, tenantId, reviewer);
+    if (wait) await sleep(wait * 1000);
+    // 리뷰어가 작성 팀장 자리로 걸어가 산출물을 받아 온다
+    await setActivity(db, reviewer.id, "visiting", tx("{0}에게 결과물 받으러 가는 중", [owner.name]), owner.id);
+    await sleep(3500);
+    const label = `[${clean(reviewer.name)} - ${clean(task.project)} - ${clean(task.title)} ${tx("검수")}]`;
+    const { model } = (await isMock(db)) ? { model: "mock" } : await chooseModel(db, reviewer.model_tier === "light" ? "coding" : reviewer.model_tier);
+    const session = (await db.query<{ id: string }>(
+      `INSERT INTO worker_sessions (tenant_id, task_id, manager_bot_id, label, purpose, reviews_session_id, model, token_budget, status, started_at)
+       VALUES ($1,$2,$3,$4,'review',$5,$6,30000,'running',now()) RETURNING id`,
+      [tenantId, task.id, reviewer.id, label, p.authorSessionId, model])).rows[0].id;
+    await setActivity(db, reviewer.id, "working", label);
+    await log(db, tenantId, reviewer.id, tx("{0} 독립 리뷰 세션 시작", [label]));
+    try {
+      if ((await isMock(db))) {
+        await sleep(4500);
+        verdict = mockReview(task, deliverable.version);
+      } else {
+        const r = await callJSON({
+          db, tier: reviewer.model_tier === "light" ? "coding" : reviewer.model_tier, source: "worker", workerSessionId: session,
+          system: `당신은 독립 검수자입니다. 작성자와 분리된 세션에서 산출물이 작업 지시서를 충족하는지 엄격하지만 공정하게 확인합니다.
+사소한 문체 취향은 문제로 삼지 않고, 지시서의 목표·완료 기준을 못 채웠거나 사실 오류·위험이 있을 때만 revise로 판정합니다.
+'실행 결과 (샌드박스)'가 있으면 실제로 돌려 본 결과이니 꼭 확인합니다. 회사 기억(대표의 선호)과 어긋나면 고치게 합니다. 참고 파일이 있으면 산출물이 파일 내용과 맞는지도 확인합니다.
+산출물이 내용을 쓰지 않고 "파일 생성 중", "준비되면 전달"처럼 미루기만 하면 revise로 판정합니다 (파일은 대표가 [내려받기]로 만듭니다).${(await memoryBlock(db, `${task.title} ${task.brief.split("\n")[0].replace(/^목표:\s*/, "")}`)).text}${(await fileBlock(db, `${task.title} ${task.brief}`, task.file_ids ?? [], Math.floor(fileBudget() / 2))).text}`,
+          messages: [{ role: "user", content: tx("# 작업 지시서\n{0}\n\n# 산출물 v{1}\n{2}", [task.brief, deliverable.version, deliverable.content.slice(0, 30000)]) }],
+          schema: ReviewSchema, maxTokens: 2048, effort: "low",
+        });
+        verdict = r.data;
+      }
+    } catch (e) {
+      verdict = { verdict: "pass", summary: tx("확인 중 오류가 나서 실행 결과와 형식만 확인했어요 ({0})", [(e as Error).message.slice(0, 80)]), issues: [] };
+    }
+    // 규칙: 실행해서 실패한 코드는 통과시킬 수 없다 (검수자 판단과 관계없이)
+    if (runFailed) {
+      const why = (run!.timed_out ? "시간 안에 끝나지 않았어요" : (run!.stderr || run!.stdout).split("\n").filter((l) => l.trim()).slice(0, 3).join(" / ")).slice(0, 240);
+      verdict = { verdict: "revise", summary: tx("코드를 실행해 보니 테스트가 실패했어요. {0}", [verdict.verdict === "revise" ? verdict.summary : ""]).trim(),
+        issues: [tx("실행 테스트 실패: {0}", [why || tx("종료 코드 {0}", [run!.exit_code])]), ...(verdict.verdict === "revise" ? verdict.issues : [])] };
+    } else if (run && !run.error && verdict.verdict === "pass") {
+      verdict = { ...verdict, summary: tx("{0} 코드도 샌드박스에서 실행해 통과했어요.", [verdict.summary]) };
+    }
+    await db.query(`UPDATE worker_sessions SET status = 'completed', ended_at = now() WHERE id = $1`, [session]);
+    await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'review',$3)`, [tenantId, session, verdict]);
+    await setActivity(db, reviewer.id, "idle");
+    await db.query(`UPDATE tasks SET reviewer_bot_id = $2 WHERE id = $1`, [task.id, reviewer.id]);
+  }
+  await db.query(`UPDATE tasks SET review_note = $2 WHERE id = $1`, [task.id, verdict.summary]);
+
+  if (verdict.verdict === "revise") {
+    const max = (await db.query<{ m: number }>(`SELECT max_round_trips m FROM org_rules WHERE is_active`)).rows[0]?.m ?? 3;
+    if (task.round_trips + 1 > max) {
+      await db.query(`UPDATE tasks SET status = 'failed', updated_at = now() WHERE id = $1`, [task.id]);
+      await tell(db, tenantId, tx("{0} 고치기 {1}번을 넘어 멈췄어요. 끝없이 반복하지 않도록 정한 규칙이에요. 지시를 조금 바꿔서 다시 말씀해 주세요.", [quoted(task.title, "이/가"), max]), task.id);
+      await log(db, tenantId, owner.id, tx("\"{0}\" 왕복 상한 도달로 중단", [task.title]));
+      return;
+    }
+    await db.query(`UPDATE tasks SET round_trips = round_trips + 1, feedback = $2, status = 'queued', updated_at = now() WHERE id = $1`,
+      [task.id, verdict.issues.map((i) => `- ${i}`).join("\n") || verdict.summary]);
+    await log(db, tenantId, owner.id, tx("{0} 의견 반영해서 {1} 다시 만들어요 (고치기 {2}/{3})", [reviewer?.name ?? tx("확인"), josa(owner.name, "이/가"), task.round_trips + 1, max]));
+    await enqueue(db, tenantId, "worker.run", { taskId: task.id }, 2);
+    return;
+  }
+
+  const checker = reviewer ? tx("{0} 확인했어요", [josa(reviewer.name, "이/가")]) : tx("확인을 마쳤어요");
+  if (task.approval_kind) {
+    const asker = lead ?? owner;
+    await db.query(
+      `INSERT INTO approval_requests (tenant_id, task_id, requested_by, kind, summary, payload) VALUES ($1,$2,$3,$4,$5,$6)`,
+      [tenantId, task.id, asker.id, task.approval_kind, task.approval_summary ?? task.title,
+       { deliverableId: p.deliverableId, review: verdict.summary, reviewer: reviewer?.name ?? null, maker: owner.name }]);
+    await db.query(`UPDATE tasks SET status = 'awaiting_approval', updated_at = now() WHERE id = $1`, [task.id]);
+    await setActivity(db, asker.id, "awaiting_approval", task.approval_summary ?? task.title);
+    await tell(db, tenantId, tx("{0} 만들고 {1}. {2} 되돌릴 수 없는 일이라 결재를 부탁드려요.", [josa(owner.name, "이/가"), checker, quoted(task.approval_summary ?? task.title, "은/는")]), task.id);
+    await log(db, tenantId, asker.id, tx("결재 요청: {0}", [APPROVAL_LABEL[task.approval_kind] ?? task.approval_kind]));
+    await notifyOwner(db, "approval", task.approval_summary ?? task.title);
+  } else {
+    await db.query(`UPDATE tasks SET status = 'done', updated_at = now() WHERE id = $1`, [task.id]);
+    await tell(db, tenantId, tx("\"{0}\" 끝났어요. {1} 만들고 {2}.", [task.title, josa(owner.name, "이/가"), checker]), task.id);
+    await log(db, tenantId, owner.id, tx("\"{0}\" 완료", [task.title]));
+    await finishTask({ db, tenantId }, task.id, owner.id, task.title);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// 4) 결재 이후: 승인 → 실행, 반려 → 피드백 반영해 다시 작성(왕복 제한 내)
+// ─────────────────────────────────────────────────────────────
+export async function approvalAfter({ db, tenantId }: Ctx, p: { approvalId: string }) {
+  const { rows } = await db.query<{ id: string; task_id: string | null; kind: string; status: string; summary: string; decision_note: string | null; requested_by: string; payload: { botId?: string; deliverableId?: string; send?: SendChoice & { subject?: string } } }>(
+    `SELECT * FROM approval_requests WHERE id = $1`, [p.approvalId]);
+  const a = rows[0];
+  if (!a) return;
+  const requester = await getBot(db, a.requested_by);
+
+  if (a.kind === "bot_termination" && a.payload.botId) {
+    const target = await getBot(db, a.payload.botId);
+    if (requester) await setActivity(db, requester.id, "idle");
+    if (!target) return;
+    if (a.status === "approved") {
+      await setActivity(db, target.id, "leaving", tx("그동안 고마웠어요"));
+      await log(db, tenantId, target.id, tx("{0} 팀을 떠나요", [josa(target.name, "이/가")]));
+      await tell(db, tenantId, tx("인사팀: {0} 님을 팀에서 내보냈어요.", [target.name]), null, "system");
+      await enqueue(db, tenantId, "bot.retire", { botId: target.id }, 5);
+    } else {
+      await tell(db, tenantId, tx("인사팀: {0} 님은 계속 함께 일해요.", [target.name]), null, "system");
+    }
+    return;
+  }
+
+  if (!a.task_id || !requester) return;
+  const task = (await getTask(db, a.task_id))!;
+  await remember(db, tenantId, {
+    content: tx("결재 {0}: {1}{2}", [a.status === "approved" ? tx("승인") : tx("반려"), a.summary, a.decision_note ? tx(" (대표 의견: {0})", [a.decision_note]) : ""]),
+    kind: "decision", source: "system", taskId: task.id,
+  });
+  if (a.status === "approved") {
+    // 결재가 나면 만든 팀원이 마지막 실행까지 하고, 팀장이 대표에게 보고한다
+    const doer = (task.owner_bot_id && (await getBot(db, task.owner_bot_id))) || requester;
+    await setActivity(db, requester.id, "idle");
+    await setActivity(db, doer.id, "working", tx("{0} 중", [APPROVAL_LABEL[a.kind] ?? tx("실행")]));
+    await sleep(2500);
+    // 외부 발송: 대표가 결재하면서 고른 곳(슬랙·메일·카톡)으로 실제로 보낸다
+    const send = a.payload.send;
+    let sent: { ok: string[]; fail: string[] } | null = null;
+    if (send && (send.slack || send.kakao || send.email?.length)) {
+      const d = (await db.query<{ title: string; content: string }>(
+        `SELECT title, content FROM deliverables WHERE ${a.payload.deliverableId ? "id = $1" : "task_id = $1 ORDER BY version DESC LIMIT 1"}`, [a.payload.deliverableId ?? task.id])).rows[0];
+      if (d) sent = await deliver(db, send, send.subject?.trim() || task.title, d.content);
+    }
+    await db.query(`UPDATE tasks SET status = 'done', updated_at = now() WHERE id = $1`, [task.id]);
+    await setActivity(db, doer.id, "idle");
+    await tell(db, tenantId, sent
+      ? tx("\"{0}\" 끝났어요. {1}{2}", [task.title, sent.ok.length ? tx("{0}(으)로 보냈어요.", [sent.ok.join(", ")]) : "", sent.fail.length ? tx(" 보내지 못한 곳: {0}", [sent.fail.join(" / ")]) : ""])
+      : tx("\"{0}\" 끝났어요. 결재해 주신 \"{1}\"까지 {2} 마쳤어요. (지금은 실제 배포·발송 대신 기록만 남겨요)", [task.title, a.summary, josa(doer.name, "이/가")]), task.id);
+    await log(db, tenantId, doer.id, tx("결재 승인 → \"{0}\" 완료", [task.title]));
+    await finishTask({ db, tenantId }, task.id, doer.id, task.title);
+    return;
+  }
+  // 반려
+  await setActivity(db, requester.id, "idle");
+  const max = (await db.query<{ m: number }>(`SELECT max_round_trips m FROM org_rules WHERE is_active`)).rows[0]?.m ?? 3;
+  if (!a.decision_note || task.round_trips + 1 > max) {
+    await db.query(`UPDATE tasks SET status = 'failed', updated_at = now() WHERE id = $1`, [task.id]);
+    await tell(db, tenantId, tx("반려 알겠습니다. {0} 여기서 멈출게요.", [quoted(task.title, "은/는")]), task.id);
+    return;
+  }
+  await db.query(`UPDATE tasks SET round_trips = round_trips + 1, feedback = $2, status = 'queued', updated_at = now() WHERE id = $1`,
+    [task.id, `- ${a.decision_note}`]);
+  await tell(db, tenantId, tx("말씀하신 대로 고쳐서 다시 올릴게요: \"{0}\"", [a.decision_note]), task.id);
+  await enqueue(db, tenantId, "worker.run", { taskId: task.id }, 2);
+}
+
+// ─────────────────────────────────────────────────────────────
+// 5) 완료 보고 + 다음 작업 자동 시작
+// ─────────────────────────────────────────────────────────────
+export async function finishTask({ db, tenantId }: Ctx, taskId: string, ownerId: string, title: string) {
+  // 끝난 일은 한 줄로 회사 기억에 남긴다 → 다음에 비슷한 일을 할 때 참고
+  const last = (await db.query<{ content: string }>(`SELECT content FROM deliverables WHERE task_id = $1 ORDER BY version DESC LIMIT 1`, [taskId])).rows[0];
+  const who = await getBot(db, ownerId);
+  const line = last ? firstLine(last.content).replace(/^요청:.*$/, "") : "";
+  await notifyOwner(db, "done", title, last?.content.slice(0, 1500));
+  await remember(db, tenantId, { content: tx("{0} ({1} 완료){2}", [title, who?.name ?? tx("팀원"), line ? `: ${line}` : ""]), kind: "result", source: "system", taskId });
+  // 만든 팀원이 대표실로 와서 보고 (몇 초 뒤 자리로)
+  await setActivity(db, ownerId, "visiting", tx("📣 \"{0}\" 보고드려요", [title.slice(0, 18)]));
+  await enqueue(db, tenantId, "bot.settle", { botId: ownerId, expect: "visiting" }, 7);
+  // 이 작업을 기다리던 다음 작업 시작
+  // (동시에 한 일이 여럿이면 모두 끝나야 다음 단계가 시작된다)
+  const next = await db.query<{ id: string; title: string }>(
+    `SELECT t.id, t.title FROM tasks t WHERE (t.depends_on = $1 OR $1 = ANY(t.after_ids)) AND t.dispatched AND t.status = 'queued'
+       AND NOT EXISTS (SELECT 1 FROM tasks d WHERE d.id = ANY(t.after_ids) AND d.status <> 'done')`, [taskId]);
+  for (const n of next.rows) {
+    await log(db, tenantId, null, tx("앞 작업이 끝나서 {0} 이어서 시작해요", [quoted(n.title, "을/를")]));
+    await enqueue(db, tenantId, "worker.run", { taskId: n.id }, 3);
+  }
+}
+
+/** 보드의 [▶ 시작] / 레시피 첫 단계: 앞 작업이 끝났으면 바로, 아니면 끝날 때 자동으로 */
+export async function startTask(db: PoolClient, tenantId: string, taskId: string) {
+  const t = (await db.query<{ depends_on: string | null; dep_status: string | null; waiting: boolean }>(
+    `SELECT t.depends_on, d.status AS dep_status,
+            EXISTS (SELECT 1 FROM tasks a WHERE a.id = ANY(t.after_ids) AND a.status <> 'done') AS waiting
+       FROM tasks t LEFT JOIN tasks d ON d.id = t.depends_on WHERE t.id = $1`, [taskId])).rows[0];
+  if (!t) return "missing";
+  await db.query(`UPDATE tasks SET dispatched = true, updated_at = now() WHERE id = $1`, [taskId]);
+  if ((t.depends_on && t.dep_status !== "done") || t.waiting) return "waiting";
+  await enqueue(db, tenantId, "worker.run", { taskId }, 0);
+  return "started";
+}
+
+// ─────────────────────────────────────────────────────────────
+// 6) 회의: 한 번에 한 사람씩 발언(쪽지 1장 = 발언 1번) → 일시정지·끼어들기 가능
+//    발언 수 = 참가자 × 라운드 로 고정해서 비용이 끝없이 늘지 않게 한다.
+// ─────────────────────────────────────────────────────────────
+type Line = { who: "bot" | "user" | "system"; name: string; text: string; at: string };
+type MeetingRow = { id: string; topic: string; goal: string; bot_ids: string[]; critic_id: string | null; rounds: number; turn: number; status: string; transcript: Line[] };
+const SummarySchema = z.object({
+  summary: z.string().describe("회의 요약 2~3문장"),
+  decisions: z.array(z.string()).describe("결정사항 2~4개"),
+  followups: z.array(z.object({ owner: z.string().describe("맡을 팀원 이름(참가자 중)"), title: z.string().describe("후속 작업 제목 20자 이내"), brief: z.string().describe("작업 지시서: 목표와 완료 기준") }))
+    .describe("후속 작업 카드 1~4개"),
+});
+
+export async function meetingRun({ db, tenantId }: Ctx, p: { meetingId: string }) {
+  const m = (await db.query<MeetingRow>(`SELECT * FROM meetings WHERE id = $1`, [p.meetingId])).rows[0];
+  if (!m || m.status !== "running") return; // 일시정지·취소면 여기서 멈춤 (다시 시작하면 새 쪽지가 들어온다)
+  const bots = (await Promise.all(m.bot_ids.map((id) => getBot(db, id)))).filter(Boolean) as BotRow[];
+  if (bots.length < 2) { await db.query(`UPDATE meetings SET status = 'cancelled' WHERE id = $1`, [m.id]); return; }
+  const total = bots.length * m.rounds;
+  const add = (line: Omit<Line, "at">) => db.query(`UPDATE meetings SET transcript = transcript || $2::jsonb WHERE id = $1`, [m.id, JSON.stringify([{ ...line, at: new Date().toISOString() }])]);
+
+  if (m.turn === 0 && !m.transcript.some((l) => l.who === "system")) {
+    for (const b of bots) await setActivity(db, b.id, "meeting", tx("회의: {0}", [m.topic.slice(0, 20)]));
+    await log(db, tenantId, null, tx("회의 시작: \"{0}\" ({1})", [m.topic, bots.map((b) => b.name).join(", ")]));
+    await add({ who: "system", name: tx("진행"), text: tx("회의를 시작해요. 주제: {0}{1} / 한 사람당 {2}번 말해요.", [m.topic, m.goal ? tx(" / 목표: {0}", [m.goal]) : "", m.rounds]) });
+    await enqueue(db, tenantId, "meeting.run", { meetingId: m.id }, 3.5); // 회의실로 걸어오는 시간
+    return;
+  }
+
+  const lastLine = m.transcript[m.transcript.length - 1];
+  const owedReply = lastLine?.who === "user"; // 대표가 마지막에 끼어들었으면 한 번 더 답한다
+  if (m.turn < total || owedReply) {
+    const speaker = bots[m.turn % bots.length];
+    const round = Math.floor(m.turn / bots.length);
+    const last = m.transcript[m.transcript.length - 1];
+    const userSaid = last?.who === "user" ? last.text : null;
+    const critic = speaker.id === m.critic_id;
+    let text: string;
+    if ((await isMock(db))) {
+      await sleep(1300);
+      text = mockMeetingLine(speaker, m.topic, round, critic, userSaid);
+    } else {
+      text = (await callText({
+        db, tier: "light", source: "manager", system: speaker.soul_md + (await ownerContext(db)) + (await memoryBlock(db, m.topic, speaker.id)).text, maxTokens: 400, effort: "low",
+        messages: [{ role: "user", content: tx("회의 주제: {0}\n회의 목표: {1}\n지금까지 대화:\n{2}\n\n{3}{4}당신({5}, {6}) 차례입니다. 2문장으로 말하세요.", [m.topic, m.goal || "(없음)", m.transcript.map((l) => `${l.name}: ${l.text}`).join("\n"), critic ? "당신은 이번 회의의 '비판자'입니다. 놓친 위험과 반대 의견을 분명히 말하세요. " : "", userSaid ? "방금 대표가 한 말을 꼭 반영하세요. " : "", speaker.name, speaker.title]) }],
+      })).text;
+    }
+    // 말하는 동안 대표가 끼어들었으면, 이 발언은 버리고 다시 생각해서 말한다
+    const now = (await db.query<{ n: number; st: string }>(`SELECT jsonb_array_length(transcript) AS n, status AS st FROM meetings WHERE id = $1`, [m.id])).rows[0];
+    if (!now || now.st !== "running") return;
+    if (now.n !== m.transcript.length) { await enqueue(db, tenantId, "meeting.run", { meetingId: m.id }, 0.2); return; }
+    await add({ who: "bot", name: speaker.name, text });
+    await db.query(`UPDATE meetings SET turn = turn + 1 WHERE id = $1 AND status = 'running'`, [m.id]);
+    await enqueue(db, tenantId, "meeting.run", { meetingId: m.id }, 0.5);
+    return;
+  }
+
+  // 마무리: 회의록 + 후속 카드
+  await db.query(`UPDATE meetings SET status = 'summarizing' WHERE id = $1`, [m.id]);
+  const critic = bots.find((b) => b.id === m.critic_id)?.name ?? null;
+  let sum: z.infer<typeof SummarySchema>;
+  if ((await isMock(db))) { await sleep(1500); sum = mockMeetingSummary(m.topic, m.goal, bots, critic); }
+  else {
+    sum = (await callJSON({
+      db, tier: "light", source: "manager", schema: SummarySchema, maxTokens: 2048,
+      system: "당신은 회의 서기입니다. 대화를 요약하고, 결정사항과 참가자별 후속 작업을 정리합니다. 후속 작업 담당은 반드시 참가자 이름 중에서 고릅니다.",
+      messages: [{ role: "user", content: tx("참가자: {0}\n주제: {1}\n목표: {2}\n\n{3}", [bots.map((b) => `${b.name}(${b.title})`).join(", "), m.topic, m.goal, m.transcript.map((l) => `${l.name}: ${l.text}`).join("\n")]) }],
+    })).data;
+  }
+  const pr = await db.query<{ id: string }>(
+    `INSERT INTO projects (tenant_id, name) VALUES ($1, '회의') ON CONFLICT (tenant_id, name) DO UPDATE SET name = EXCLUDED.name RETURNING id`, [tenantId]);
+  const md = `# ${tx("회의록")} — ${m.topic}\n\n> ${sum.summary}\n\n## ${tx("결정사항")}\n${sum.decisions.map((d) => `- ${d}`).join("\n")}\n\n## ${tx("할 일 (작업 탭 '시작 대기')")}\n${sum.followups.map((f) => `- **${f.owner}**: ${f.title}`).join("\n")}\n\n## ${tx("대화 기록")}\n${m.transcript.map((l) => `- **${l.name}**: ${l.text}`).join("\n")}\n`;
+  const minutes = (await db.query<{ id: string }>(
+    `INSERT INTO tasks (tenant_id, project_id, owner_bot_id, title, status, source) VALUES ($1,$2,$3,$4,'done','meeting') RETURNING id`,
+    [tenantId, pr.rows[0].id, bots[0].id, tx("회의록: {0}", [m.topic]).slice(0, 40)])).rows[0].id;
+  await db.query(`INSERT INTO deliverables (tenant_id, task_id, title, content) VALUES ($1,$2,$3,$4)`, [tenantId, minutes, tx("회의록: {0}", [m.topic]).slice(0, 60), md]);
+  let made = 0;
+  for (const f of sum.followups.slice(0, 4)) {
+    const owner = bots.find((b) => b.name === f.owner.trim()) ?? bots[made % bots.length];
+    await db.query(
+      `INSERT INTO tasks (tenant_id, project_id, owner_bot_id, title, brief, model_tier, status, dispatched, source)
+       VALUES ($1,$2,$3,$4,$5,$6,'queued',false,'meeting')`, [tenantId, pr.rows[0].id, owner.id, f.title.slice(0, 40), f.brief, owner.model_tier]);
+    made++;
+  }
+  await db.query(`UPDATE meetings SET status = 'done', summary = $2, task_id = $3 WHERE id = $1`, [m.id, sum, minutes]);
+  await remember(db, tenantId, { content: tx("회의 \"{0}\" 결정: {1}", [m.topic, sum.decisions.join(" / ")]), kind: "decision", source: "system", taskId: minutes });
+  for (const b of bots) await setActivity(db, b.id, "idle");
+  await tell(db, tenantId, tx("회의 {0} 끝났어요. {1}\n결정: {2}{3}", [quoted(m.topic, "이/가"), sum.summary, sum.decisions.join(" / "), made ? tx("\n할 일 {0}개를 '시작 대기'에 올려 뒀어요. 작업 탭에서 시작할 수 있어요.", [made]) : ""]), minutes);
+  await log(db, tenantId, null, tx("회의 끝: \"{0}\" — 할 일 {1}개", [m.topic, made]));
+}
+
+// ─────────────────────────────────────────────────────────────
+// 7) 반복 업무: 예약 시각이 되면 담당 팀장에게 대표가 말한 것처럼 전달
+// ─────────────────────────────────────────────────────────────
+export async function routineRun(ctx: Ctx, p: { routineId: string; botId: string; text: string }) {
+  const bot = await getBot(ctx.db, p.botId);
+  if (!bot) return;
+  const lead = bot.role === "lead" ? bot : await getLead(ctx.db);
+  if (!lead) return;
+  await say(ctx.db, ctx.tenantId, lead.id, tx("반복 업무: {0}", [p.text]), null, "system");
+  await log(ctx.db, ctx.tenantId, lead.id, tx("반복 업무 시작: \"{0}\"", [p.text]));
+  await managerHandle(ctx, { botId: lead.id, text: p.text, source: "routine" });
+}
+
+export async function botSettle({ db }: Ctx, p: { botId: string; expect?: string }) {
+  const bot = await getBot(db, p.botId);
+  if (!bot) return;
+  if (p.expect && bot.activity !== p.expect) return; // 그사이 다른 일을 시작했으면 건드리지 않음
+  if (bot.activity === "arriving" || bot.activity === "visiting") await setActivity(db, bot.id, "idle");
+  if (bot.activity === "leaving") await setActivity(db, bot.id, "offline");
+}
+
+export async function botRetire({ db, tenantId }: Ctx, p: { botId: string }) {
+  await db.query(`UPDATE manager_bots SET status = 'retired', activity = 'offline', retired_at = now() WHERE id = $1`, [p.botId]);
+  await log(db, tenantId, null, tx("내보내기 처리가 끝났어요"));
+}

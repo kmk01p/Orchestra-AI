@@ -1,0 +1,67 @@
+# 내 컴퓨터에서만 켜기 (Docker Desktop 하나면 돼요, 무료)
+#   1) .env.local 만들기: 아래 세 값을 각각 긴 무작위 글자로 (예: openssl rand -hex 32)
+#        POSTGRES_PASSWORD=...
+#        APP_DB_PASSWORD=...
+#        APP_SECRET=...        ← 사용자 AI 키를 잠그는 열쇠. 한 번 정하면 바꾸지 마세요.
+#   2) docker compose -f docker-compose.local.yml --env-file .env.local up -d --build
+#   3) 브라우저에서 http://localhost:3000
+# 끄기:  docker compose -f docker-compose.local.yml --env-file .env.local stop
+# 이 컴퓨터에서만 열려요(127.0.0.1). 같은 와이파이의 다른 기기나 인터넷에서는 안 보여요.
+# 코드 실행 샌드박스는 꺼져 있어요 (코드는 글로만 검수).
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?POSTGRES_PASSWORD 를 .env.local 에 정해 주세요}"
+      POSTGRES_DB: orchestra
+    volumes:
+      - orchestra-local-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d orchestra"]
+      interval: 5s
+      retries: 20
+
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_ADMIN_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/orchestra
+      APP_DB_PASSWORD: "${APP_DB_PASSWORD:?APP_DB_PASSWORD 를 .env.local 에 정해 주세요}"
+      DATABASE_URL: postgres://orchestra_app:${APP_DB_PASSWORD}@db:5432/orchestra
+      APP_SECRET: "${APP_SECRET:?APP_SECRET 를 .env.local 에 정해 주세요}"
+      ENGINE_INLINE: "true"
+      ENGINE_CONCURRENCY: "4"
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      SEARXNG_URL: ${SEARXNG_URL:-http://searxng:8080}
+      INSECURE_COOKIES: "true"
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+
+  # 팀원용 무료 웹 검색기 (바깥에 열지 않음, web 서버만 씀)
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-orchestra-internal-search-only}
+      GRANIAN_HOST: 0.0.0.0
+    volumes:
+      - ./deploy/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID, DAC_OVERRIDE]
+    logging:
+      driver: json-file
+      options: { max-size: "1m", max-file: "1" }
+
+volumes:
+  orchestra-local-db:

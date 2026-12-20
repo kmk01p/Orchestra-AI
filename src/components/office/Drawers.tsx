@@ -1,0 +1,452 @@
+"use client";
+import { tx } from "@/lib/i18n";
+import { useEffect, useState } from "react";
+import { Avatar } from "../Avatar";
+import { Icon } from "../Icon";
+import { api, Drawer, go, Markdown, Modal } from "../ui";
+import { planRecipe, recipesFor } from "@/lib/org/recipes";
+import type { ExportKind } from "@/lib/export-doc";
+import {
+  APPROVAL_KIND_LIST, APPROVAL_LABEL, DAY_NAMES, timeAgo, type Approval, type OfficeState,
+} from "./types";
+
+// ───────── 결과물 보기 (복사 · 내려받기) ─────────
+export function DocViewer({ id, onClose }: { id: string; onClose: () => void }) {
+  const [doc, setDoc] = useState<{ title: string; content: string; version: number } | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [dl, setDl] = useState(false);
+  const [busy, setBusy] = useState<ExportKind | "pdf" | "">("");
+  const [err, setErr] = useState("");
+  const EXPORTS: [ExportKind | "pdf", string][] = [["docx", tx("워드")], ["hwpx", tx("한글")], ["pptx", tx("PPT")], ["xlsx", tx("엑셀")], ["pdf", "PDF"], ["md", tx("글 그대로")]];
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { api<{ title: string; content: string; version: number }>(`/api/deliverables/${id}`).then(setDoc).catch(() => onClose()); }, [id]);
+  return (
+    <Modal wide onClose={onClose}>
+      {!doc ? <p className="muted">{tx("불러오는 중…")}</p> : (
+        <>
+          <div className="row">
+            <span className="pill">v{doc.version}</span><span className="spacer" />
+            <button className="btn ghost small" onClick={async () => { try { await navigator.clipboard.writeText(doc.content); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* 복사가 막힌 환경 */ } }}><Icon name={copied ? "check" : "copy"} size={15} />{copied ? tx("복사됨") : tx("복사")}</button>
+            <button className={`btn small ${dl ? "" : "ghost"}`} aria-expanded={dl} onClick={() => setDl(!dl)}><Icon name="download" size={15} />{tx("내려받기")}</button>
+            <button className="btn ghost small" onClick={onClose}>{tx("닫기")}</button>
+          </div>
+          {dl && (
+            <div className="exportbar">
+              <span className="muted">{tx("어떤 파일로 받을까요?")}</span>
+              <div className="chips">
+                {EXPORTS.map(([k, label]) => (
+                  <button key={k} className="chip" disabled={!!busy} onClick={async () => {
+                    setBusy(k); setErr("");
+                    try {
+                      const { exportDoc, saveFile, printPdf } = await import("@/lib/export-doc");
+                      if (k === "pdf") { await printPdf(doc.title, doc.content); setBusy(""); return; }
+                      const f = await exportDoc(k, doc.title, doc.content, { sheet: tx("본문"), sub: tx("오케스트라 팀 결과물 · v{0}", [doc.version]) });
+                      await saveFile(f.filename, f.blob);
+                    } catch (e) { setErr((e as Error).message || tx("파일을 만들지 못했어요. 잠시 뒤 다시 해 보세요.")); }
+                    setBusy("");
+                  }}><b>{label}</b><small>{k === "pdf" ? tx("인쇄 창에서 저장") : `.${k}`}</small>{busy === k && <span className="spin" aria-hidden />}</button>
+                ))}
+              </div>
+              {err && <p className="error" style={{ margin: 0 }}>{err}</p>}
+            </div>
+          )}
+          <Markdown text={doc.content} />
+        </>
+      )}
+    </Modal>
+  );
+}
+
+/** 외부 발송 결재: 연결해 둔 곳(슬랙·카톡·메일) 중 어디로 보낼지 고르는 칸 */
+export function useSendPicker(a: Approval) {
+  const ext = a.kind === "external_email";
+  const [links, setLinks] = useState<{ kind: string; ready: boolean }[]>([]);
+  const [send, setSend] = useState<{ slack: boolean; kakao: boolean; to: string; subject: string }>({ slack: false, kakao: false, to: "", subject: a.summary });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ext) api<{ integrations: { kind: string; ready: boolean }[] }>("/api/integrations").then((r) => setLinks(r.integrations.filter((x) => x.ready))).catch(() => {}); }, []);
+  const has = (k: string) => links.some((x) => x.kind === k);
+  const toList = send.to.split(/[,\s;]+/).map((x) => x.trim()).filter(Boolean);
+  const blocked = ext && toList.some((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+  const sending = ext && (send.slack || send.kakao || toList.length > 0);
+  const body = sending ? { send: { slack: send.slack || undefined, kakao: send.kakao || undefined, email: toList.length ? toList : undefined, subject: send.subject.trim() || undefined } } : {};
+  const ui = !ext ? null : (
+    <div className="sendto">
+      <b style={{ fontSize: 14 }}>{tx("승인하면 어디로 보낼까요?")}</b>
+      {links.length === 0 ? <small className="muted">{tx("연결된 곳이 없어서 기록만 남겨요. 더 보기 › 바깥 연결에서 메일·슬랙·카톡을 연결할 수 있어요.")}</small> : (
+        <>
+          <div className="chips">
+            {has("slack") && <button type="button" className={`chip ${send.slack ? "on" : ""}`} onClick={() => setSend({ ...send, slack: !send.slack })}>{tx("슬랙")}</button>}
+            {has("kakao") && <button type="button" className={`chip ${send.kakao ? "on" : ""}`} onClick={() => setSend({ ...send, kakao: !send.kakao })}>{tx("카카오톡(나에게)")}</button>}
+          </div>
+          {has("email") && (
+            <>
+              <input className="input" value={send.to} onChange={(e) => setSend({ ...send, to: e.target.value })} placeholder={tx("메일 받을 사람 (쉼표로 여러 명)")} inputMode="email" />
+              {toList.length > 0 && <input className="input" value={send.subject} maxLength={200} onChange={(e) => setSend({ ...send, subject: e.target.value })} placeholder={tx("메일 제목")} />}
+              {blocked && <small className="error">{tx("메일 주소를 확인해 주세요.")}</small>}
+            </>
+          )}
+          <small className="muted">{tx("결과물 내용을 그대로 보내요. 먼저 결과물을 열어 확인해 주세요.")}</small>
+        </>
+      )}
+    </div>
+  );
+  return { ext, ui, body, blocked, sending };
+}
+
+// ✋ 결재함: 되돌릴 수 없는 일만 여기로 온다
+export function ApprovalsDrawer({ st, boss, onClose, onDone }: { st: OfficeState; boss: string; onClose: () => void; onDone: (m: string) => void }) {
+  return (
+    <Drawer title={tx("{0}님 결재함", [boss])} onClose={onClose}>
+      <p className="muted" style={{ margin: 0 }}>{tx("배포·결제·외부 발송·퇴사처럼")}{" "}<b>{tx("되돌릴 수 없는 일")}</b>{tx("만 여기로 와요. 어떤 일을 결재받을지는")}{" "}<b>{tx("더 보기 › 비용·안전")}</b>{tx("에서 바꿀 수 있어요.")}</p>
+      {st.approvals.length === 0 && <div className="card" style={{ textAlign: "center", padding: 32 }}><div className="cempty-ic"><Icon name="check" size={22} /></div><b>{tx("결재할 일이 없어요")}</b></div>}
+      {st.approvals.map((a) => <ApprovalCard key={a.id} a={a} onDone={onDone} />)}
+    </Drawer>
+  );
+}
+
+export function ApprovalCard({ a, onDone }: { a: Approval; onDone: (m: string) => void }) {
+  const [note, setNote] = useState("");
+  const [rejecting, setRejecting] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [doc, setDoc] = useState<string | null>(null);
+  const sp = useSendPicker(a);
+  async function decide(approve: boolean) {
+    setBusy(true);
+    try {
+      await api(`/api/approvals/${a.id}`, "POST", { approve, note: note.trim() || undefined, ...(approve ? sp.body : {}) });
+      onDone(approve ? tx("승인했어요. 팀이 마무리할게요.") : note.trim() ? tx("반려했어요. 의견을 반영해서 다시 해 올게요.") : tx("반려했어요. 이 일은 여기서 멈춰요."));
+    } catch (e) { onDone((e as Error).message); setBusy(false); }
+  }
+  return (
+    <div className="approval">
+      <div className="row"><span className="pill yellow">{APPROVAL_LABEL[a.kind] ?? a.kind}</span><span className="muted" style={{ fontSize: 14 }}>{tx("{0} 요청 · {1}", [a.requester, timeAgo(a.created_at)])}</span></div>
+      <b style={{ fontSize: 18 }}>{a.summary}</b>
+      {a.payload?.review && <div className="notice">{a.payload.reviewer ? tx("{0}의 검수: ", [a.payload.reviewer]) : tx("검수: ")}{String(a.payload.review)}</div>}
+      {a.payload?.deliverableId && <button className="btn ghost small" style={{ justifySelf: "start" }} onClick={() => setDoc(String(a.payload.deliverableId))}><Icon name="book" size={15} />{tx("결과물 먼저 보기")}</button>}
+      {!rejecting && sp.ui}
+      {rejecting && <input className="input" autoFocus placeholder={tx("무엇을 고치면 될까요? (비우면 여기서 멈춰요)")} value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />}
+      <div className="row">
+        <button className="btn yellow big" style={{ flex: 1 }} disabled={busy || sp.blocked} onClick={() => decide(true)}><Icon name="check" size={17} />{sp.sending ? tx("승인하고 보내기") : tx("승인")}</button>
+        {rejecting
+          ? <button className="btn danger big" disabled={busy} onClick={() => decide(false)}>{tx("반려 보내기")}</button>
+          : <button className="btn ghost big" disabled={busy} onClick={() => setRejecting(true)}>{tx("반려")}</button>}
+      </div>
+      {doc && <DocViewer id={doc} onClose={() => setDoc(null)} />}
+    </div>
+  );
+}
+
+// 업무 레시피: 여러 팀원이 이어서 하는 일
+export function RecipesModal({ st, onClose, onDone }: { st: OfficeState; onClose: () => void; onDone: (m: string) => void }) {
+  const list = recipesFor(st.tenant.kind);
+  const [pick, setPick] = useState(list[0]?.id ?? "");
+  const [topic, setTopic] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const r = list.find((x) => x.id === pick);
+  const plan = r ? planRecipe(r, st.bots) : [];
+  return (
+    <Modal wide onClose={onClose}>
+      <h2>{tx("업무 레시피")}</h2>
+      <p className="muted" style={{ margin: 0 }}>{tx("여러 팀원이 순서대로 이어서 하는 일을 한 번에 맡겨요. 앞 팀원의 결과물이 다음 팀원에게 자동으로 넘어가요.")}</p>
+      <div className="recipes">
+        {list.map((x) => (
+          <button key={x.id} className={`recipe ${pick === x.id ? "on" : ""}`} onClick={() => setPick(x.id)}>
+            <span className="fic"><Icon name="layers" /></span><b>{x.name}</b><small>{x.desc}</small>
+          </button>
+        ))}
+      </div>
+      {r && (
+        <div className="chainview">
+          {plan.map((p, i) => (
+            <div key={i} className="step">
+              <span className="n">{i + 1}</span>
+              <div><b>{p.bot?.name ?? tx("담당 없음")}</b><small>{p.title}</small>{p.approval && <span className="pill warn" style={{ marginTop: 4 }}>{tx("결재 후 실행")}</span>}</div>
+              {i < plan.length - 1 && <span className="arrow">→</span>}
+            </div>
+          ))}
+          <div className="step"><span className="n"><Icon name="check" size={14} /></span><div><b>{tx("각 단계 검수")}</b><small>{tx("만든 팀원과 다른 팀원이 확인")}</small></div></div>
+        </div>
+      )}
+      <label className="field">{tx("주제")}{" "}<small>{tx("선택 · 예: 겨울 신메뉴")}</small><input className="input" value={topic} maxLength={100} onChange={(e) => setTopic(e.target.value)} /></label>
+      {err && <p className="error">{err}</p>}
+      <button className="btn yellow big" disabled={busy || !r} onClick={async () => {
+        setBusy(true); setErr("");
+        try { await api("/api/recipes", "POST", { recipeId: pick, topic: topic.trim() }); onDone(tx("\"{0}\" 레시피를 시작했어요. {1}부터 일해요 ▶", [r!.name, plan[0]?.bot?.name ?? ""])); }
+        catch (e) { setErr((e as Error).message); setBusy(false); }
+      }}>{tx("이 레시피로 맡기기")}</button>
+    </Modal>
+  );
+}
+
+// 💬 회의 열기 (참가자 · 주제 · 목표 · 턴 수 · 비판 역할)
+export function MeetingModal({ st, onClose, onStarted }: { st: OfficeState; onClose: () => void; onStarted: (id: string) => void }) {
+  const staff = st.bots.filter((b) => b.role === "member" && b.status === "active");
+  const [pick, setPick] = useState<string[]>([]);
+  const [topic, setTopic] = useState("");
+  const [goal, setGoal] = useState("");
+  const [rounds, setRounds] = useState(2);
+  const [critic, setCritic] = useState<string | null>(null);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const uni = st.tenant.kind === "university";
+  const topics = uni ? [tx("다음 학기 커리큘럼"), tx("학생 만족도 올리기"), tx("신입생 모집 계획")] : [tx("다음 달 신제품 출시"), tx("고객 불만 줄이기"), tx("비용 아끼는 방법")];
+  const toggle = (id: string) => { setPick((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length < 4 ? [...p, id] : p)); if (critic === id) setCritic(null); };
+  return (
+    <Modal onClose={onClose}>
+      <h2>{tx("{0} 열기", [uni ? tx("세미나") : tx("회의")])}</h2>
+      <p className="muted" style={{ margin: 0 }}>{tx("팀원들이 회의실에 모여 이야기하고, 팀장이 회의록과 후속 할 일을 정리해 대화방으로 보고해요.")}</p>
+      <div className="field">{tx("누가 참석하나요?")}{" "}<small>{tx("2~4명 · 퇴근한 팀원은 불러와요")}</small>
+        <div className="chips">{staff.map((b) => <button key={b.id} className={`chip ${pick.includes(b.id) ? "on" : ""}`} disabled={!["idle", "offline", "arriving"].includes(b.activity)} onClick={() => toggle(b.id)}>{b.name} · {b.field}</button>)}</div>
+      </div>
+      <div className="field">{tx("무엇에 대해?")}
+        <div className="chips">{topics.map((t) => <button key={t} className={`chip ${topic === t ? "on" : ""}`} onClick={() => setTopic(t)}>{t}</button>)}</div>
+        <input className="input" value={topic} maxLength={200} onChange={(e) => setTopic(e.target.value)} placeholder={tx("직접 써도 돼요")} />
+      </div>
+      <label className="field">{tx("회의 목표")}{" "}<small>{tx("선택 · 예: 할 일 3개 정하기")}</small><input className="input" value={goal} maxLength={300} onChange={(e) => setGoal(e.target.value)} /></label>
+      <div className="field">{tx("한 사람당 몇 번 말할까요?")}{" "}<small>{tx("많을수록 깊지만 AI를 더 써요")}</small>
+        <div className="chips">{[1, 2, 3].map((n) => <button key={n} className={`chip ${rounds === n ? "on" : ""}`} onClick={() => setRounds(n)}>{tx("{0}번", [n])}</button>)}</div>
+      </div>
+      {pick.length >= 2 && (
+        <div className="field">{tx("반대 의견 담당")}{" "}<small>{tx("일부러 약점을 짚어 줘요 (선택)")}</small>
+          <div className="chips">
+            <button className={`chip ${!critic ? "on" : ""}`} onClick={() => setCritic(null)}>{tx("없음")}</button>
+            {pick.map((id) => <button key={id} className={`chip ${critic === id ? "on" : ""}`} onClick={() => setCritic(id)}>{staff.find((b) => b.id === id)?.name}</button>)}
+          </div>
+        </div>
+      )}
+      {err && <p className="error">{err}</p>}
+      <button className="btn yellow big" disabled={busy || pick.length < 2 || topic.trim().length < 2} onClick={async () => {
+        setBusy(true); setErr("");
+        try { const r = await api<{ id: string }>("/api/office/meeting", "POST", { botIds: pick, topic: topic.trim(), goal: goal.trim(), rounds, criticId: critic }); onStarted(r.id); }
+        catch (e) { setErr((e as Error).message); setBusy(false); }
+      }}>{pick.length < 2 ? tx("팀원을 {0}명 더 골라 주세요", [2 - pick.length]) : topic.trim().length < 2 ? tx("주제를 골라 주세요") : tx("회의 시작")}</button>
+    </Modal>
+  );
+}
+
+type MeetingView = {
+  id: string; topic: string; goal: string; status: string; rounds: number; turn: number; critic_id: string | null;
+  transcript: { who: string; name: string; text: string; at: string }[];
+  summary: { summary: string; decisions: string[]; followups: { owner: string; title: string }[] } | null;
+  bots: { id: string; name: string; title: string; avatar: number }[]; task_id: string | null; doc_id: string | null;
+};
+
+// 회의실 창: 실시간 대화 · 일시정지 · 끼어들기 · 지금 마무리
+export function MeetingRoom({ id, onClose, onBoard }: { id: string; onClose: () => void; onBoard: () => void }) {
+  const [m, setM] = useState<MeetingView | null>(null);
+  const [text, setText] = useState("");
+  const [doc, setDoc] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    const load = () => api<MeetingView>(`/api/meetings/${id}`).then((x) => live && setM(x)).catch(() => {});
+    load(); const t = setInterval(load, 1200);
+    return () => { live = false; clearInterval(t); };
+  }, [id]);
+  const ctl = (action: string, t?: string) => api(`/api/meetings/${id}`, "POST", { action, text: t }).catch(() => {});
+  if (!m) return <Modal onClose={onClose}><p className="muted">{tx("회의실 여는 중…")}</p></Modal>;
+  const total = m.bots.length * m.rounds;
+  const live = m.status === "running" || m.status === "paused";
+  return (
+    <Modal wide onClose={onClose}>
+      <div className="row">
+        <h2 style={{ fontSize: 22 }}>{m.topic}</h2><span className="spacer" />
+        <span className={`pill ${m.status === "running" ? "dark" : m.status === "paused" ? "warn" : m.status === "done" ? "ok" : ""}`}>
+          {{ running: tx("진행 중"), paused: tx("일시정지"), summarizing: tx("회의록 쓰는 중"), done: tx("끝"), cancelled: tx("취소됨") }[m.status] ?? m.status}
+        </span>
+        <button className="btn ghost small" onClick={onClose}>{tx("닫기")}</button>
+      </div>
+      {m.goal && <p className="muted" style={{ margin: 0 }}>{tx("목표: {0}", [m.goal])}</p>}
+      <div className="progress"><i style={{ width: `${Math.min(100, (m.turn / Math.max(1, total)) * 100)}%` }} /></div>
+      <div className="transcript">
+        {m.transcript.map((l, i) => {
+          const b = m.bots.find((x) => x.name === l.name);
+          return (
+            <div key={i} className={`tline ${l.who}`}>
+              {l.who === "bot" && <span className="face"><Avatar n={b?.avatar ?? 0} /></span>}
+              <div><b>{l.name}{b && b.id === m.critic_id ? <span className="pill" style={{ marginLeft: 6 }}>{tx("반대 의견")}</span> : null}</b><span>{l.text}</span></div>
+            </div>
+          );
+        })}
+        {m.status === "running" && m.turn < total && <div className="muted" style={{ fontSize: 14 }}>{tx("… {0} 차례", [m.bots[m.turn % m.bots.length]?.name])}</div>}
+      </div>
+      {live && (
+        <>
+          <form className="row" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { ctl("say", text.trim()); setText(""); } }}>
+            <input className="input" style={{ flex: 1 }} value={text} maxLength={300} onChange={(e) => setText(e.target.value)} placeholder={tx("끼어들기: 대표님 의견을 말하면 다음 사람이 반영해요")} />
+            <button className="btn" disabled={!text.trim()}>{tx("말하기")}</button>
+          </form>
+          <div className="row">
+            {m.status === "running" ? <button className="btn ghost" onClick={() => ctl("pause")}><Icon name="pause" size={15} />{tx("잠깐 멈추기")}</button> : <button className="btn yellow" onClick={() => ctl("resume")}><Icon name="play" size={15} />{tx("다시 시작")}</button>}
+            <button className="btn ghost" onClick={() => ctl("finish")}><Icon name="check" size={15} />{tx("지금 마무리하기")}</button>
+            <span className="spacer" />
+            <button className="btn plain" onClick={() => { ctl("cancel"); onClose(); }}>{tx("회의 취소")}</button>
+          </div>
+        </>
+      )}
+      {m.summary && (
+        <div className="card" style={{ display: "grid", gap: 8, background: "var(--soft)", border: 0 }}>
+          <b>{tx("회의록")}</b>
+          <span>{m.summary.summary}</span>
+          <b style={{ fontSize: 14 }}>{tx("결정사항")}</b>
+          <ul style={{ margin: 0, paddingLeft: 18 }}>{m.summary.decisions.map((d, i) => <li key={i}>{d}</li>)}</ul>
+          <b style={{ fontSize: 14 }}>{tx("후속 할 일 → 작업 탭 ‘시작 대기’")}</b>
+          <div className="chips">{m.summary.followups.map((f, i) => <span key={i} className="pill">{f.owner}: {f.title}</span>)}</div>
+          <div className="row">
+            <button className="btn yellow" onClick={onBoard}><Icon name="board" size={15} />{tx("작업 탭에서 시작하기")}</button>
+            {m.doc_id && <button className="btn ghost" onClick={() => setDoc(m.doc_id)}><Icon name="book" size={15} />{tx("회의록 전체 보기")}</button>}
+          </div>
+        </div>
+      )}
+      {doc && <DocViewer id={doc} onClose={() => setDoc(null)} />}
+    </Modal>
+  );
+}
+
+// ⏰ 반복 업무
+type Routine = { id: string; bot_id: string; bot: string; text: string; at_time: string; days: number[]; enabled: boolean; last_run_at: string | null };
+export function RoutinesModal({ st, onClose, toast }: { st: OfficeState; onClose: () => void; toast: (m: string) => void }) {
+  const lead = st.bots.find((b) => b.role === "lead" && b.status === "active");
+  const [list, setList] = useState<Routine[]>([]);
+  const [f, setF] = useState({ botId: lead?.id ?? "", text: "", at: "09:00", days: [1, 2, 3, 4, 5] });
+  const load = () => api<{ routines: Routine[] }>("/api/routines").then((r) => setList(r.routines)).catch(() => {});
+  useEffect(() => { load(); }, []);
+  const PRESET = st.tenant.kind === "university"
+    ? [tx("오늘 수업 준비물 정리해줘"), tx("어제 학생 질문 모아서 답변 초안 써줘"), tx("이번 주 출석 현황 정리해줘")]
+    : [tx("오늘 할 일 브리핑해줘"), tx("어제 업무 정리 보고서 써줘"), tx("이번 주 경쟁사 소식 조사해줘")];
+  const DAYSETS: [string, number[]][] = [[tx("평일"), [1, 2, 3, 4, 5]], [tx("매일"), [0, 1, 2, 3, 4, 5, 6]], [tx("월요일만"), [1]], [tx("금요일만"), [5]]];
+  const act = async (fn: () => Promise<unknown>, ok: string) => { try { await fn(); toast(ok); load(); } catch (e) { toast((e as Error).message); } };
+  return (
+    <Modal wide onClose={onClose}>
+      <h2>{tx("매일 하는 일")}</h2>
+      <p className="muted" style={{ margin: 0 }}>{tx("정해진 시간마다 팀장에게 자동으로 일을 맡겨요. 팀장이 알맞은 팀원에게 나눠 줘요. (서울 시간 기준)")}</p>
+      {list.map((r) => (
+        <div key={r.id} className="routine">
+          <div><b>{r.at_time} · {r.days.length === 7 ? tx("매일") : r.days.map((d) => DAY_NAMES[d]).join("")}</b><span>“{r.text}”</span>
+            <small className="muted">{r.last_run_at ? tx("마지막 실행 {0}", [timeAgo(r.last_run_at)]) : tx("아직 실행 전")}</small></div>
+          <div className="row" style={{ gap: 6 }}>
+            <button className="btn ghost small" onClick={() => act(() => api(`/api/routines/${r.id}/run`, "POST"), tx("지금 한 번 실행했어요 ▶"))}>{tx("지금 해 보기")}</button>
+            <button className={`btn small ${r.enabled ? "" : "ghost"}`} onClick={() => act(() => api(`/api/routines/${r.id}`, "PATCH", { enabled: !r.enabled }), r.enabled ? tx("잠시 껐어요") : tx("다시 켰어요"))}>{r.enabled ? tx("켜짐") : tx("꺼짐")}</button>
+            <button className="btn plain small" aria-label={tx("지우기")} onClick={() => act(() => api(`/api/routines/${r.id}`, "DELETE"), tx("지웠어요"))}><Icon name="trash" size={15} /></button>
+          </div>
+        </div>
+      ))}
+      <form className="card" style={{ display: "grid", gap: 12 }} onSubmit={(e) => {
+        e.preventDefault();
+        if (f.text.trim().length < 2) return;
+        act(() => api("/api/routines", "POST", { ...f, text: f.text.trim() }), tx("예약했어요")).then(() => setF({ ...f, text: "" }));
+      }}>
+        <b>{tx("새로 예약하기")}</b>
+        <div className="field">{tx("무엇을")}
+          <div className="chips">{PRESET.map((p) => <button type="button" key={p} className={`chip ${f.text === p ? "on" : ""}`} onClick={() => setF({ ...f, text: p })}>{p}</button>)}</div>
+          <input className="input" value={f.text} maxLength={500} onChange={(e) => setF({ ...f, text: e.target.value })} placeholder={tx("직접 써도 돼요")} />
+        </div>
+        <div className="field">{tx("언제")}
+          <div className="chips">
+            {["09:00", "13:00", "18:00"].map((t) => <button type="button" key={t} className={`chip ${f.at === t ? "on" : ""}`} onClick={() => setF({ ...f, at: t })}>{t}</button>)}
+            <input className="input" type="time" value={f.at} onChange={(e) => setF({ ...f, at: e.target.value })} style={{ width: 140 }} aria-label={tx("시간 직접 고르기")} />
+          </div>
+          <div className="chips">{DAYSETS.map(([n, d]) => <button type="button" key={n} className={`chip ${f.days.join() === d.join() ? "on" : ""}`} onClick={() => setF({ ...f, days: d })}>{n}</button>)}</div>
+        </div>
+        <button className="btn yellow" disabled={f.text.trim().length < 2 || !f.botId}>{tx("만들기")}</button>
+      </form>
+    </Modal>
+  );
+}
+
+// ⚙️ 내 정보 + 안전 설정 (4가지 경계선)
+type Settings = { owner_profile: { name?: string; role?: string; about?: string }; daily_credit_cap: number | null; approval_kinds: string[]; max_round_trips: number; used_today: number;
+  auto_offduty_minutes: number | null; daily_call_cap: number | null; saver_at_pct: number; calls_today: number };
+export function SettingsModal({ onClose, toast, start = "me" }: { onClose: () => void; toast: (m: string) => void; start?: "me" | "safety" }) {
+  const [tab, setTab] = useState(start);
+  const [s, setS] = useState<Settings | null>(null);
+  const [me, setMe] = useState({ name: "", role: "", about: "" });
+  useEffect(() => { api<Settings>("/api/settings").then((x) => { setS(x); setMe({ name: x.owner_profile.name ?? "", role: x.owner_profile.role ?? "", about: x.owner_profile.about ?? "" }); }).catch(() => {}); }, []);
+  const save = async (patch: object, ok: string) => { try { await api("/api/settings", "PATCH", patch); toast(ok); setS((o) => (o ? { ...o, ...patch } : o)); } catch (e) { toast((e as Error).message); } };
+  if (!s) return <Modal onClose={onClose}><p className="muted">{tx("불러오는 중…")}</p></Modal>;
+  return (
+    <Modal onClose={onClose}>
+      <div className="tabs" style={{ padding: 0 }}>
+        <button className={tab === "me" ? "on" : ""} onClick={() => setTab("me")}>{tx("내 정보")}</button>
+        <button className={tab === "safety" ? "on" : ""} onClick={() => setTab("safety")}>{tx("비용·안전")}</button>
+        <span className="spacer" /><button className="btn ghost small" onClick={onClose}>{tx("닫기")}</button>
+      </div>
+      {tab === "me" ? (
+        <form style={{ display: "grid", gap: 12 }} onSubmit={(e) => { e.preventDefault(); save({ owner_profile: me }, tx("저장했어요. 이제 팀이 대표님을 알고 일해요")); }}>
+          <p className="muted" style={{ margin: 0 }}>{tx("나를 소개해 주면 팀이 맥락을 알고 더 알맞게 일해요. (예: 말투, 고객, 하는 일)")}</p>
+          <label className="field">{tx("이름")}<input className="input" value={me.name} maxLength={30} onChange={(e) => setMe({ ...me, name: e.target.value })} placeholder={tx("예: 데이비드")} /></label>
+          <label className="field">{tx("직함")}<input className="input" value={me.role} maxLength={40} onChange={(e) => setMe({ ...me, role: e.target.value })} placeholder={tx("예: 1인 창업가")} /></label>
+          <label className="field">{tx("나에 대해")}{" "}<small>{tx("500자까지")}</small><textarea className="textarea" value={me.about} maxLength={500} onChange={(e) => setMe({ ...me, about: e.target.value })} placeholder={tx("예: 회의실 예약 앱을 만들고 있어요. 개발은 잘 모르니 쉬운 말로 설명해 주세요.")} /></label>
+          <button className="btn yellow">{tx("저장")}</button>
+          <DeleteAccount toast={toast} />
+        </form>
+      ) : (
+        <div style={{ display: "grid", gap: 16 }}>
+          <div className="hrbox">
+            <div className="row"><b>{tx("인사팀 비용 관리")}</b><span className="spacer" /><span className="pill">{tx("오늘 AI {0}번{1}", [s.calls_today, s.daily_call_cap ? ` / ${s.daily_call_cap}` : ""])}</span></div>
+            {s.daily_call_cap ? <div className="progress"><i style={{ width: `${Math.min(100, (s.calls_today / s.daily_call_cap) * 100)}%` }} /></div> : null}
+            <div className="field">{tx("일이 없으면 자동 퇴근")}{" "}<small>{tx("퇴근한 팀원은 AI를 쓰지 않아요. 일이 생기면 바로 다시 출근해요")}</small>
+              <div className="chips">{[null, 10, 20, 60].map((v) => (
+                <button key={String(v)} className={`chip ${s.auto_offduty_minutes === v ? "on" : ""}`} onClick={() => save({ auto_offduty_minutes: v }, v ? tx("일이 없으면 {0}분 뒤 퇴근해요", [v]) : tx("자동 퇴근을 껐어요"))}>{v ? tx("{0}분 뒤", [v]) : tx("끄기")}</button>
+              ))}</div>
+            </div>
+            <div className="field">{tx("하루 AI 사용 한도")}{" "}<small>{tx("무료 한도를 아끼고, 일이 끝없이 반복되는 것을 막아요")}</small>
+              <div className="chips">{[100, 300, 1000, null].map((v) => (
+                <button key={String(v)} className={`chip ${s.daily_call_cap === v ? "on" : ""}`} onClick={() => save({ daily_call_cap: v }, v ? tx("하루 {0}번까지 써요", [v]) : tx("하루 한도를 없앴어요"))}>{v ? tx("{0}번", [v]) : tx("제한 없음")}</button>
+              ))}</div>
+            </div>
+            <div className="field">{tx("알뜰 모드로 바꾸는 시점")}{" "}<small>{tx("한도의 이 비율을 넘으면 가벼운 모델로 일해요")}</small>
+              <div className="chips">{[60, 80, 100].map((v) => (
+                <button key={v} className={`chip ${s.saver_at_pct === v ? "on" : ""}`} onClick={() => save({ saver_at_pct: v }, v === 100 ? tx("알뜰 모드를 쓰지 않아요") : tx("한도의 {0}%부터 알뜰 모드", [v]))}>{v === 100 ? tx("안 씀") : `${v}%`}</button>
+              ))}</div>
+            </div>
+          </div>
+          <div className="field">{tx("하루에 쓸 수 있는 코인")}{" "}<small>{tx("서버 키(유료)를 쓸 때만 해당 · 오늘 {0} 코인", [s.used_today.toLocaleString()])}</small>
+            <div className="chips">{[null, 300, 1000, 3000].map((v) => (
+              <button key={String(v)} className={`chip ${s.daily_credit_cap === v ? "on" : ""}`} onClick={() => save({ daily_credit_cap: v }, v ? tx("하루 {0} 코인까지만 쓸게요", [v.toLocaleString()]) : tx("하루 한도를 없앴어요"))}>{v ? `${v.toLocaleString()}` : tx("제한 없음")}</button>
+            ))}</div>
+          </div>
+          <div className="field">{tx("꼭 결재받을 일")}{" "}<small>{tx("끄면 검수만 받고 바로 실행해요")}</small>
+            <div className="chips">{APPROVAL_KIND_LIST.map((k) => {
+              const on = s.approval_kinds.includes(k);
+              return <button key={k} className={`chip ${on ? "on" : ""}`} onClick={() => save({ approval_kinds: on ? s.approval_kinds.filter((x) => x !== k) : [...s.approval_kinds, k] }, on ? tx("{0}: 결재 없이 진행", [APPROVAL_LABEL[k]]) : tx("{0}: 결재받기", [APPROVAL_LABEL[k]]))}>{APPROVAL_LABEL[k]}</button>;
+            })}</div>
+            <small className="muted">{tx("팀원 내보내기는 항상 결재를 받아요.")}</small>
+          </div>
+          <div className="field">{tx("고치기 최대 횟수")}{" "}<small>{tx("검수에서 계속 떨어지면 여기서 멈춰요")}</small>
+            <div className="chips">{[1, 2, 3].map((n) => <button key={n} className={`chip ${s.max_round_trips === n ? "on" : ""}`} onClick={() => save({ max_round_trips: n }, tx("고치기는 {0}번까지", [n]))}>{tx("{0}번", [n])}</button>)}</div>
+          </div>
+          <details className="card">
+            <summary style={{ cursor: "pointer", fontWeight: 700 }}>{tx("항상 지키는 규칙")}</summary>
+            <ul className="muted" style={{ marginBottom: 0 }}>
+              <li>{tx("만든 팀원과 확인하는 팀원은 항상 달라요. 확인하는 쪽은 만든 과정을 모르는 새 세션에서 결과만 봐요.")}</li>
+              <li>{tx("팀장은 직접 실무를 하지 않고 일을 나눠 줘요. 한 가지 결과물은 한 팀원이 맡아 충돌을 막아요.")}</li>
+              <li>{tx("작업 하나에 쓸 수 있는 토큰이 정해져 있고, 회의는 발언 수가 정해져 있어요.")}</li>
+              <li>{tx("다른 회사의 데이터는 볼 수도, 건드릴 수도 없어요 (DB 칸막이).")}</li>
+            </ul>
+          </details>
+        </div>
+      )}
+    </Modal>
+  );
+}
+
+/** 계정 지우기: 되돌릴 수 없어서 비밀번호를 한 번 더 받는다 */
+function DeleteAccount({ toast }: { toast: (m: string) => void }) {
+  const [pw, setPw] = useState("");
+  const [busy, setBusy] = useState(false);
+  return (
+    <details className="card danger-zone">
+      <summary>{tx("계정 지우기")}</summary>
+      <p className="muted" style={{ margin: "8px 0" }}>{tx("회사, 팀, 대화, 결과물, 연결한 AI 키가 모두 지워지고 되돌릴 수 없어요. 필요한 결과물은 먼저 내려받아 주세요.")}</p>
+      <div className="row">
+        <input className="input" style={{ flex: 1 }} type="password" autoComplete="current-password" placeholder={tx("비밀번호 확인")} value={pw} onChange={(e) => setPw(e.target.value)} />
+        <button type="button" className="btn danger" disabled={busy || !pw} onClick={async () => {
+          setBusy(true);
+          try { await api("/api/me", "DELETE", { password: pw }); go("/"); }
+          catch (e) { toast((e as Error).message); setBusy(false); }
+        }}>{tx("영구 삭제")}</button>
+      </div>
+    </details>
+  );
+}

@@ -1,0 +1,11 @@
+node_modules
+.next
+.env
+*.zip
+tsconfig.tsbuildinfo
+.env.prod
+demo/dist
+.env.local
+.env.*
+!.env.example
+!.env.prod.example

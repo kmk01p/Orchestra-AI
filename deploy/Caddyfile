@@ -1,0 +1,9 @@
+# HTTPS 자동 (Let's Encrypt). DOMAIN 은 .env.prod 에서 정해요.
+{$DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	reverse_proxy web:3000
+}

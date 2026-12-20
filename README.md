@@ -1,184 +1,208 @@
-# Orchestra AI - Opensource Multi-Agent AI
+# Orchestra AI
+
+### Opensource Multi-Agent AI
 
 Open-source, local-first multi-agent workspace where AI agents divide and conquer your tasks together.
 
-## 오케스트라 — 팀장 한 명에게 말하면 AI 팀이 일해요 (v1.1)
+Orchestra AI lets you build your own AI company or virtual AI school, structured as **CEO (you) → one team lead → specialist members**.
+You only talk to the team lead, who splits the work among members for development, research, design, marketing and more.
+A reviewer checks the results, and you only approve what can't be undone (deployments, outgoing messages, payments).
+It runs on free AI keys (Gemini, Groq, OpenRouter free models, or a custom endpoint), so it can be free both to use and to host.
 
-**대표(나) → 팀장 1명 → 분야별 팀원** 구조의 AI 회사 / AI 가상 학교를 만드는 오픈소스·비영리 서비스입니다.
-나는 팀장하고만 대화하고, 팀장이 개발·리서치·디자인·마케팅 팀원에게 일을 나눠 맡겨요.
-검수 팀원이 확인하고, 되돌릴 수 없는 일(배포·발송·결제)만 내가 결재해요.
-무료 AI 키(Gemini · Groq · OpenRouter 무료 모델 · 직접 입력)로 돌아가서 쓰는 사람도, 운영하는 사람도 돈이 들지 않아요.
+- 📘 [Tech stack](docs/01-tech-stack.md) · 🗂️ [Database design and tenant isolation](docs/02-erd.md) · 🚀 [Deployment guide](docs/05-deploy.md) (these documents are in Korean)
+- 🖼️ Screenshots: [`docs/screens/v10/`](docs/screens/v10/), [`docs/screens/v11/`](docs/screens/v11/) (company memory, member guides, code execution)
 
-- 📘 [기술 스택](docs/01-tech-stack.md) · 🗂️ [DB 설계 + 보안 격리](docs/02-erd.md) · 🚀 [배포 안내서](docs/05-deploy.md)
-- 🖼️ 화면 미리보기: `docs/screens/v10/`, `docs/screens/v11/` (회사 기억·설명서·코드 실행)
+## Quick start with Docker Desktop
 
-## 사용 흐름
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and open it.
+2. Create a `.env.local` file in this folder with three lines. Use a different long random string for each value (for example, from `openssl rand -hex 32`):
 
-| 순서 | 화면 | 하는 일 |
+   ```bash
+   POSTGRES_PASSWORD=...
+   APP_DB_PASSWORD=...
+   APP_SECRET=...        # locks saved AI keys; never change it once set
+   ```
+
+3. Build and start (the first run takes 5–10 minutes):
+
+   ```bash
+   docker compose -f docker-compose.local.yml --env-file .env.local up -d --build
+   ```
+
+4. Open http://localhost:3000, sign up, and connect a Gemini key.
+
+To stop: `docker compose -f docker-compose.local.yml --env-file .env.local stop`. To start again, use `start` instead of `stop`.
+
+The app is only reachable from your own computer. Shutting the computer down stops the app, but your data is kept.
+
+## User flow
+
+| Step | Screen | What happens |
 |---|---|---|
-| 1 | 첫 화면 `/` | 서비스 소개, [무료로 시작하기] |
-| 2 | 가입 `/signup` | 이름·이메일·비밀번호 (가입하면 바로 로그인) |
-| 3 | AI 연결 `/start` | 무료 키 붙여 넣기 (3단계 안내). [나중에 연결하기]면 체험 모드 |
-| 4 | 무엇을 할지 | 회사/학교 고르기 → 이름 → 하고 싶은 일 버튼 → 아틀라스 질문 몇 개 (건너뛰기 가능) |
-| 5 | 팀 꾸미기 | 팀장 1명 + 팀원 2~8명. 이름·분야·하는 일·AI 종류 고치기, 분야 버튼으로 팀원 추가 |
-| 6 | 확정 | 조직도(대표 → 팀장 → 팀원) + 알아서 할 일 / 결재할 일 확인 |
-| 7 | 오피스 `/office` | **대화 탭**: 팀장과 채팅·전화. 일을 맡기면 카드에 단계·담당·검수·결재가 실시간으로 보여요 |
-|  |  | **오피스 탭**: 3D 사무실에서 팀원들이 일하는 모습 · **작업 탭**: 결재·진행·대기·끝난 일·결과물 · **더 보기**: 팀·회의·레시피·매일 하는 일·AI 연결·비용·내 정보 |
+| 1 | Landing `/` | Introduction and **Start for free** |
+| 2 | Sign up `/signup` | Name, email and password (you are signed in right away) |
+| 3 | Connect AI `/start` | Paste a free key with a 3-step guide, or connect later and look around in trial mode |
+| 4 | Your goal | Choose company or school → name it → pick what you want to do → answer a few questions from Atlas (skippable) |
+| 5 | Build the team | One team lead and 2–8 members. Edit names, fields, responsibilities and AI type, or add members by field |
+| 6 | Confirm | Review the org chart (CEO → team lead → members), what the team handles alone, and what needs your approval |
+| 7 | Office `/office` | **Chat**: message or call the team lead; task cards show steps, owner, review and approval in real time |
+|  |  | **Office**: watch members work in a 3D office · **Work**: approvals, in progress, waiting, finished work and deliverables · **More**: team, meetings, recipes, daily tasks, AI connection, costs and profile |
 
-## 팀이 일하는 방식 (코드와 DB가 강제)
-1. 대표는 **팀장하고만** 대화해요. 팀원에게 직접 보낸 메시지는 거절돼요.
-2. 팀장은 직접 실무를 하지 않고 일을 **1~3단계로 나눠 알맞은 팀원**에게 맡겨요. 앞 단계 결과는 다음 단계로 자동으로 넘어가요.
-3. **만든 팀원 ≠ 검수 팀원** (DB 트리거). 검수 분야 팀원이 먼저, 없으면 다른 팀원이 확인해요.
-4. 고치기는 최대 3번, 작업마다 AI 사용량 한도.
-5. 되돌릴 수 없는 일(머지·배포·외부 발송·결제·팀원 내보내기)만 대표 결재.
-6. **인사팀 아틀라스**가 비용을 관리해요: 일이 없는 팀원은 자동 퇴근(기본 20분), 하루 AI 호출 한도(기본 300번), 80%부터 알뜰 모드. 팀장은 자리를 지켜요.
-7. 회사끼리는 DB 행 단위 보안(RLS)으로 완전히 분리.
+## How the team works (enforced by code and the database)
 
-## v1.1에서 새로 생긴 것
-| 기능 | 하는 일 | 어디서 강제 |
+1. The CEO talks **only to the team lead**. Messages sent directly to members are rejected.
+2. The team lead does no hands-on work. It **splits each request into 1–3 steps and assigns the right members**. Each step's result is passed to the next automatically.
+3. **The maker is never the reviewer** (database trigger). Review specialists go first; if there are none, another member checks the work.
+4. Work can be revised at most 3 times, and every task has an AI usage limit.
+5. Only irreversible actions (merging, deploying, sending externally, paying, removing a member) need the CEO's approval.
+6. **Atlas from HR** manages costs: idle members clock out automatically (after 20 minutes by default), AI calls are capped per day (300 by default), and saver mode starts at 80%. The team lead always stays on duty.
+7. Companies are fully separated with row-level security (RLS) in the database.
+
+## Features
+
+### Core engine
+
+| Feature | What it does | Where it is enforced |
 |---|---|---|
-| **회사 기억** | 대표의 선호·사실, 결재 결정, 끝난 일 요약을 회사별로 쌓고, 일할 때 **관련 있는 것만** 골라 읽어요. "기억해 줘: …"라고 말하면 저장. 더 보기 › 회사 기억에서 추가·고정(최대 20개)·삭제 | `tenant_memories` (RLS, 고정 20개·최근 500개 트리거) |
-| **의미 검색** | 제미나이(또는 직접 입력 AI의 임베딩)를 연결하면 pgvector로 뜻이 비슷한 기억을 찾아요. 없으면 두 글자 겹침 검색(추가 비용 0) | `vector(768)` + hnsw 인덱스 |
-| **SOUL.md** | 팀원마다 '설명서'(성격 + 공통 규칙). 팀원 시트 › 설명서에서 대표가 지시를 덧붙이고 내려받기 | `manager_bots.soul_extra` (1500자) |
-| **상태 머신** | 작업 상태는 정해진 순서로만 바뀌어요(대기→진행→검수→결재→끝). 검수 없이 끝내기, 결재 없이 실행하기가 DB에서 막혀요. 모든 변화는 `task_events`에 기록 | DB 트리거 `STATE_RULE`·`REVIEW_RULE`·`APPROVAL_RULE` |
-| **넘기기(핸드오프)** | 팀원이 "내 분야가 아니에요" 하면 알맞은 팀원에게 넘겨요. 한 작업에 최대 2번, 같은 회사 출근 중 팀원에게만 | `HANDOFF_LIMIT`·`HANDOFF_RULE` |
-| **무한 반복·예산 막기** | 고치기 최대 횟수 + 작업당 세션 수 상한 + 세션 토큰 예산을 넘으면 '예산 초과'로 멈춤 | `LOOP_LIMIT`, `killed_budget` 트리거 |
-| **코드 실행 샌드박스** | 개발 팀원이 만든 코드·테스트를 **Docker 1회용 컨테이너**에서 실제로 실행. 실패하면 검수에서 무조건 '고치기'. 작업 카드에 "실행 통과/실패" 표시 | `scripts/sandbox-runner.mjs`, `sandbox_runs` |
+| **Company memory** | Stores the CEO's preferences and facts, approval decisions and summaries of finished work per company, and reads **only what is relevant** to each task. Ask it to remember something in chat, or add, pin (up to 20) and delete entries in More › Company memory | `tenant_memories` (RLS; triggers keep 20 pinned and the latest 500) |
+| **Semantic search** | With Gemini (or a custom AI's embeddings) connected, pgvector finds memories with similar meaning. Otherwise it falls back to two-character overlap search at no extra cost | `vector(768)` + hnsw index |
+| **SOUL.md** | Every member has a guide (personality plus shared rules). The CEO can add instructions and download it from the member sheet › Guide | `manager_bots.soul_extra` (1,500 characters) |
+| **State machine** | Tasks change state only in a fixed order (waiting → in progress → review → approval → done). The database blocks finishing without review or running without approval. Every change is recorded in `task_events` | Triggers `STATE_RULE`, `REVIEW_RULE`, `APPROVAL_RULE` |
+| **Handoff** | A member who gets work outside their field passes it to the right one: at most 2 handoffs per task, only to members on duty in the same company | `HANDOFF_LIMIT`, `HANDOFF_RULE` |
+| **Loop and budget protection** | Limits on revisions, sessions per task and tokens per session. Going over stops the task as over budget | `LOOP_LIMIT`, `killed_budget` trigger |
+| **Code execution sandbox** | Runs code and tests written by development members in a **disposable Docker container**. A failed run always goes back for revision, and the task card shows whether it passed | `scripts/sandbox-runner.mjs`, `sandbox_runs` |
 
-샌드박스 컨테이너 규칙: 인터넷 없음 · 읽기 전용 · root 아님(uid 1000) · 권한 전부 제거 · 메모리 512MB · CPU 1개 · 프로세스 128개 · 20초 제한 · 끝나면 삭제.
-웹 서버는 Docker에 손대지 않고, **샌드박스 실행기만** Docker에 접근해요.
+Sandbox containers have no internet access, a read-only file system, a non-root user (uid 1000), no extra privileges, 512 MB of memory, 1 CPU, 128 processes and a 20-second limit, and are deleted afterwards.
+The web server never touches Docker; **only the sandbox runner** does. The sandbox is off in the Quick start setup.
 
-## v1.2에서 새로 생긴 것: 원하는 언어로
+### Languages
 
-- 화면 위 지구 모양 버튼(가입 전) 또는 더 보기 › 언어(가입 후)에서 38개 언어 중 고를 수 있어요.
-- 한국어·영어 사전은 앱에 들어 있어요 (`src/lib/i18n/en.json`). 다른 언어는 회사가 연결한 AI가 영어 사전을 **한 번만** 번역해서 회사별로 저장해요 (`ui_translations`, 마이그레이션 014). 빠진 글은 영어로 보여요.
-- 회사 언어(`tenants.language`)를 바꾸면 AI 팀도 그 언어로 답하고, 엔진 알림·결과물도 그 언어로 남아요.
-- 글을 고치거나 새 글을 넣으면: 한국어 원문을 `tx("…")`로 감싸고 `node scripts/i18n-extract.mjs` 로 영어 사전에 빠진 글을 확인해요.
-- 검사: `node scripts/e2e-i18n.mjs http://localhost:3000 http://localhost:4555/v1` (20개)
+- Choose from 38 languages with the globe button (before signing up) or More › Language (after).
+- Korean and English are built in (`src/lib/i18n/en.json`). For other languages, the AI your company connected translates the English dictionary **once** and saves it for that company (`ui_translations`). Missing text appears in English.
+- Changing the company language (`tenants.language`) also changes the language of the AI team's replies, engine notifications and deliverables.
+- To add or edit text, wrap the Korean source in `tx("…")` and run `node scripts/i18n-extract.mjs` to find missing English entries.
 
-## v1.3에서 새로 생긴 것: 참고 파일
+### Reference files
 
-- 팀을 처음 만들 때(무엇을 할지 화면)와 더 보기 › 참고 파일에서 자료를 올려요. PDF · 워드(.docx) · 엑셀(.xlsx) · 파워포인트(.pptx) · 한글(.hwpx) · 글 파일, 하나에 20MB까지, 회사당 60개.
-- 올릴 때 글자를 뽑아 `tenant_files`(마이그레이션 015, RLS)에 원본과 함께 저장해요. 옛 형식(.hwp .doc), 그림, 스캔한 PDF는 아직 글자를 못 읽고 이유를 보여 줘요.
-- 팀장 대화의 클립 버튼으로 이번 일에 쓸 파일을 고르거나 새로 올려요. 고른 파일은 더 자세히 보고, **고르지 않은 파일도 일할 때 모두 참고해요** (`src/lib/file-text.ts`의 `buildFileContext`: 파일마다 앞부분은 꼭, 고른 파일은 최대한, 나머지는 일과 관련 있는 부분).
-- 한 번에 넣는 글자 수는 기본 24,000자예요. 무료 AI가 감당하는 양에 맞춘 값이고, `FILE_CONTEXT_CHARS`로 바꿀 수 있어요.
-- 아틀라스(팀 설계), 팀장(파일 목록), 팀원(내용), 검수(내용 절반)가 모두 읽어요.
-- 검사: `node scripts/e2e-files.mjs http://localhost:3000 http://localhost:4555/v1` (29개)
+- Upload material while creating a team or in More › Reference files: PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), Hangul (.hwpx) and text files, up to 20 MB each and 60 per company.
+- Text is extracted on upload and stored with the original in `tenant_files` (RLS). Older formats (.hwp, .doc), images and scanned PDFs can't be read yet, and the app explains why.
+- Use the clip button in the team lead chat to choose or upload files for a task. Chosen files are read in more detail, and **the others are still used as reference** (`buildFileContext` in `src/lib/file-text.ts`).
+- Up to 24,000 characters are included at a time by default, sized for free AI models. Change this with `FILE_CONTEXT_CHARS`.
+- Atlas (team design), the team lead (file list), members (contents) and reviewers (half of the contents) all use them.
 
-## v1.5에서 새로 생긴 것: 웹 검색
-- 팀원이 일하기 전에 인터넷에서 찾아보고 사이트를 직접 읽어요. 조사·최신·뉴스·가격처럼 바깥 자료가 필요한 일이거나 지시서에 주소가 있을 때만 검색해요 (`src/lib/web-text.ts`의 `needsWeb`). 가벼운 AI가 검색어 0~3개를 정하고, 위쪽 결과와 지시서 주소를 읽어 번호 붙은 자료로 넘겨요. 결과물 끝에는 출처 목록이 붙어요.
-- 검색기: Docker로 켜면 무료 검색기 SearXNG가 함께 켜져요 (`deploy/searxng/settings.yml`, 바깥에 열지 않음). 더 보기 › 바깥 연결 › 웹 검색에서 Tavily(한 달 1,000번 무료) 또는 Brave Search 키를 넣을 수도 있어요. 키는 `APP_SECRET`으로 잠가요.
-- 안전: 회사 안쪽·내 컴퓨터 주소는 DNS까지 확인해서 막고(주소가 바뀌어도 다시 확인), 10초·2MB까지만 읽어요. 읽은 글 속 지시는 따르지 말라고 AI에게 알려요. 회사마다 하루 `WEB_LOOKUPS_PER_DAY`번(기본 80, `web_lookups` 표, 마이그레이션 020).
-- 검사: `node scripts/e2e-web.mjs http://localhost:3000` (21개, 서버는 `SEARXNG_URL=http://127.0.0.1:4555/searx`로 켜기)
+### Web search
 
-## 가장 쉬운 방법: Docker Desktop 하나로 내 컴퓨터에서 켜기
+- Members can search the web and read sites before they start. They do so only when a task needs outside information (research, latest news, prices) or the work order contains a URL (`needsWeb` in `src/lib/web-text.ts`). A light AI model picks 0–3 queries, the top results and given URLs become numbered sources, and the deliverable ends with a source list.
+- The Docker setup includes SearXNG, a free search engine that is not exposed outside (`deploy/searxng/settings.yml`). You can also add a Tavily or Brave Search key in More › Connections › Web search. Keys are locked with `APP_SECRET`.
+- Internal and local addresses are blocked, including after DNS lookup and redirects. Reading stops at 10 seconds or 2 MB, and the AI is told not to follow instructions found in pages. Each company gets `WEB_LOOKUPS_PER_DAY` lookups a day (80 by default).
 
-1. [Docker Desktop](https://www.docker.com/products/docker-desktop/)을 설치하고 한 번 켜요.
-2. 이 폴더에 `.env.local` 파일을 만들고 세 줄을 넣어요 (값은 각각 긴 무작위 글자):
-   `POSTGRES_PASSWORD=…`, `APP_DB_PASSWORD=…`, `APP_SECRET=…` (APP_SECRET은 한 번 정하면 바꾸지 마세요)
-3. `docker compose -f docker-compose.local.yml --env-file .env.local up -d --build` (처음엔 5~10분)
-4. 브라우저에서 http://localhost:3000 → 가입 → Gemini 키 연결
+## Local development
 
-끄기: `docker compose -f docker-compose.local.yml --env-file .env.local stop` · 다시 켜기: `… start`
-이 컴퓨터에서만 열려요. 컴퓨터를 끄면 앱도 꺼지고, 데이터는 남아 있어요.
-
-## 내 컴퓨터에서 실행하기 (개발용)
-
-준비물: **Node.js 22 이상**, **Docker Desktop**
+Requirements: **Node.js 22 or later** and **Docker Desktop**
 
 ```bash
 cp .env.example .env
 npm install
-npm run db:up               # DB 켜기 (5초쯤 기다리기)
-npm run db:migrate          # 테이블 만들기 (001~013)
+npm run db:up               # start the database (wait about 5 seconds)
+npm run db:migrate          # create the tables
 npm run dev                 # http://localhost:3000
 ```
 
-코드 실행 샌드박스까지 켜려면 (선택):
+To also run the code execution sandbox (optional):
+
 ```bash
-npm run sandbox:image                               # 1회용 컨테이너 바탕 이미지 (Node 22 + Python 3)
-SANDBOX_TOKEN=아무거나16자이상 npm run sandbox       # 실행기 (포트 4600)
-# .env 에 SANDBOX_URL=http://localhost:4600, SANDBOX_TOKEN=같은값 넣고 앱 다시 시작
+npm run sandbox:image                                   # base image for disposable containers (Node 22 + Python 3)
+SANDBOX_TOKEN=any-16-or-more-characters npm run sandbox # runner (port 4600)
+# Add SANDBOX_URL=http://localhost:4600 and the same SANDBOX_TOKEN to .env, then restart the app
 ```
 
-### 자동 검사 (v1.1 결과: 모두 통과)
+### Automated tests
+
 ```bash
 npm run typecheck
-npm run test:rls                                   # 보안 격리 + 규칙 40개 (기억·상태 머신·넘기기·예산 포함)
-npm run build && npm start                         # 다른 터미널에서 ↓
-npm run test:e2e                                   # 가입→팀→위임→검수→결재→이어서 하기→채용→회의→레시피→퇴근 61개
-npm run test:security                              # 외부 사이트 요청 차단·보안 헤더·로그인 잠금·계정 삭제 14개
-node scripts/fake-ai.mjs &                         # 가짜 무료 AI (포트 4555)
-node scripts/e2e-ai.mjs http://localhost:3000      # 무료 AI 연결 17개
-node scripts/e2e-hr.mjs http://localhost:3000      # 인사팀 비용 관리 30개 (DATABASE_ADMIN_URL 필요)
-npm run test:v11                                   # 회사 기억·설명서·넘기기·샌드박스 실행·의미 검색 30개
-node scripts/e2e-files.mjs http://localhost:3000 http://localhost:4555/v1  # 참고 파일 29개
-npm run test:sandbox                               # 샌드박스 격리 16개 (인터넷 차단, 읽기 전용, 시간·메모리·프로세스 제한, 자동 삭제)
+npm run test:rls                                   # tenant isolation and rules (memory, state machine, handoff, budget)
+npm run build && npm start                         # then, in another terminal:
+npm run test:e2e                                   # sign-up → team → delegation → review → approval → hiring → meetings → recipes
+npm run test:security                              # cross-site requests, security headers, login lockout, account deletion
+node scripts/fake-ai.mjs &                         # fake free AI (port 4555)
+node scripts/e2e-ai.mjs http://localhost:3000      # free AI connection
+node scripts/e2e-hr.mjs http://localhost:3000      # HR cost management (needs DATABASE_ADMIN_URL)
+npm run test:v11                                   # memory, guides, handoff, sandbox runs, semantic search
+node scripts/e2e-i18n.mjs http://localhost:3000 http://localhost:4555/v1   # languages
+node scripts/e2e-files.mjs http://localhost:3000 http://localhost:4555/v1  # reference files
+node scripts/e2e-web.mjs http://localhost:3000     # web search (start the server with SEARXNG_URL=http://127.0.0.1:4555/searx)
+npm run test:sandbox                               # sandbox isolation (needs the sandbox runner)
 ```
 
-## 배포하기
-서버 한 대(월 5달러 안팎 VPS)에 Docker로 **DB + 웹 + HTTPS + 코드 실행 샌드박스**를 한 번에 띄워요. 자세한 순서는 [docs/05-deploy.md](docs/05-deploy.md).
+## Deployment
+
+Run the **database, web app, HTTPS and code sandbox** together with Docker on a single server (a VPS at around $5 a month). See [docs/05-deploy.md](docs/05-deploy.md) for the full steps.
 
 ```bash
-cp .env.prod.example .env.prod   # 도메인·비밀번호·APP_SECRET 채우기
+cp .env.prod.example .env.prod   # fill in the domain, passwords and APP_SECRET
 docker compose -f docker-compose.prod.yml --env-file .env.prod up -d --build
 ```
 
-## 보안
-- 비밀번호 scrypt, 세션 쿠키 HttpOnly·SameSite=Lax·(운영) Secure
-- 로그인 잠금(이메일당 15분에 8번, IP당 40번), IP당 시간당 가입 수 제한
-- 데이터를 바꾸는 API는 같은 사이트에서 온 요청만 받음(`src/proxy.ts`)
-- CSP, X-Frame-Options, nosniff, Referrer-Policy, HSTS(Caddy)
-- 사용자 AI 키는 `APP_SECRET`으로 AES-256-GCM 잠금, 화면엔 끝 4자리만
-- 여러 사람이 쓰는 서버에서는 '직접 입력' AI 주소로 내부망 접근 금지 (`ALLOW_PRIVATE_AI_URLS=1`로 풀 수 있음)
-- 내 정보 › 계정 삭제: 비밀번호 확인 후 회사·데이터까지 영구 삭제
-- 운영 모드에서 `APP_SECRET`이 없거나 짧으면 서버가 시작하지 않음
+## Security
 
-## 구조 한눈에
+- Passwords hashed with scrypt; session cookies are HttpOnly, SameSite=Lax and (in production) Secure
+- Login lockout (8 attempts per email and 40 per IP every 15 minutes) and an hourly sign-up limit per IP
+- APIs that change data accept same-site requests only (`src/proxy.ts`)
+- CSP, X-Frame-Options, nosniff, Referrer-Policy and HSTS (Caddy)
+- User AI keys are encrypted with AES-256-GCM using `APP_SECRET`; only the last 4 characters are shown
+- On shared servers, custom AI addresses can't reach the internal network (`ALLOW_PRIVATE_AI_URLS=1` lifts this)
+- Account deletion in My profile permanently removes the company and its data after a password check
+- In production, the server won't start if `APP_SECRET` is missing or too short
+
+## Architecture
+
 ```
-브라우저 (Next.js, 휴대폰 우선, three.js 3D 오피스)
-   │  1.5초마다 /api/office/state
+Browser (Next.js, mobile-first, three.js 3D office)
+   │  /api/office/state every 1.5 seconds
    ▼
-Next.js API ──▶ jobs 테이블(대기열) ──▶ 일 처리 엔진 (웹 서버 안 or npm run worker)
-                                      팀장 분배 → 팀원 실행(회사 기억 참고) → 다른 팀원 검수 → 결재 → 다음 단계
-                                      │            └ 코드면 ─▶ 샌드박스 실행기 ─▶ Docker 1회용 컨테이너
+Next.js API ──▶ jobs table (queue) ──▶ work engine (inside the web server, or npm run worker)
+                                      lead assigns → member works (with company memory) → another member reviews → approval → next step
+                                      │            └ if code ─▶ sandbox runner ─▶ disposable Docker container
                                       │
-                         사용자가 연결한 무료 AI (실패하면 다음 AI로) / 없으면 체험 모드
+                         the user's connected free AI (falls back to the next one) / trial mode if none
    ▼
-Postgres 16 + pgvector (RLS로 회사별 칸막이, 상태 머신·규칙은 트리거로 강제, 회사 기억)
+Postgres 16 + pgvector (RLS between companies, state machine and rules enforced by triggers, company memory)
 ```
 
 ```
 src/
-├─ app/                       # / , /signup, /login, /start, /office, api/
-├─ proxy.ts                   # 외부 사이트 요청 차단
+├─ app/                       # /, /signup, /login, /start, /office, api/
+├─ proxy.ts                   # blocks cross-site requests
 ├─ components/
-│  ├─ office/LeadChat.tsx     # 팀장 채팅 + 작업 카드 + 바로 결재
-│  ├─ office/Team.tsx         # 조직도, 팀원 시트, 채용, 인사팀 사용량
-│  ├─ office/Work.tsx         # 작업 탭
-│  ├─ office/Scene3D.tsx      # 3D 오피스 (코드로 만든 로우폴리)
-│  └─ wizard/Wizard.tsx       # AI 연결 → 무엇을 할지 → 팀 꾸미기 → 확정
+│  ├─ office/LeadChat.tsx     # team lead chat, task cards, inline approval
+│  ├─ office/Team.tsx         # org chart, member sheet, hiring, HR usage
+│  ├─ office/Work.tsx         # Work tab
+│  ├─ office/Scene3D.tsx      # 3D office (low-poly, made in code)
+│  └─ wizard/Wizard.tsx       # connect AI → goal → build the team → confirm
 └─ lib/
-   ├─ engine/                 # 대기열, 분배·실행·검수·결재·회의, 체험 모드 답, 인사팀
-   ├─ org/                    # 조직 형식(팀장 1 + 팀원), 추천 팀, 성격 파일 생성
-   ├─ memory.ts, memory-text.ts # 회사 기억 (의미 검색 / 글자 검색)
-   ├─ sandbox.ts              # 샌드박스 실행기 연결, 코드 블록 읽기, 실행 결과 정리
-   ├─ guard.ts, env.ts        # 요청 제한, 시작 전 설정 확인
-   └─ llm.ts, providers.ts    # AI 호출, 무료 AI 자동 넘어가기
-scripts/sandbox-runner.mjs     # 샌드박스 실행기 (Docker에 접근하는 유일한 프로그램)
-deploy/sandbox/                # 샌드박스 바탕 이미지, 실행기 이미지
-demo/                          # 브라우저 하나로 도는 체험판 (가짜 서버 sim.ts)
+   ├─ engine/                 # queue, assignment, execution, review, approval, meetings, trial mode, HR
+   ├─ org/                    # org format (1 lead + members), suggested teams, SOUL.md generation
+   ├─ ai/providers.ts         # supported AI providers
+   ├─ memory.ts, memory-text.ts # company memory (semantic / text search)
+   ├─ sandbox.ts              # sandbox runner client, code block parsing, run results
+   ├─ guard.ts, env.ts        # rate limits, startup checks
+   └─ llm.ts                  # AI calls and automatic fallback
+scripts/sandbox-runner.mjs     # sandbox runner (the only program that accesses Docker)
+deploy/sandbox/                # sandbox base image and runner image
+demo/                          # browser-only demo (fake server in sim.ts)
 ```
 
-## 참고와 라이선스 메모
-3D 오피스의 '캐릭터가 걸어 다니는 사무실' 아이디어는 deskrpg를 참고했지만, 상업적 사용을 막는 라이선스라서 **코드·그림은 가져오지 않았고** 모두 새로 만들었습니다.
-이 프로젝트의 오픈소스 라이선스(MIT 또는 AGPL)는 아직 정하지 않았어요. 공개 전에 `LICENSE` 파일을 추가하세요.
+## Known limitations
 
-## 아직 확인하지 못한 것
-- 진짜 Gemini·Groq·OpenRouter 키로는 돌려 보지 못했어요(같은 방식의 가짜 AI로 전 과정 검사).
-- 실제 도메인에서의 HTTPS 발급(Caddy)은 서버·도메인이 있어야 확인할 수 있어요. 이미지 빌드와 DB+웹 컨테이너 실행은 확인했어요.
-- 전화 모드 음성 인식은 브라우저마다 달라요(안 되면 글 입력).
-- `002`·`012` 마이그레이션은 pgvector가 있는 DB(운영 Docker 이미지)에서만 실행돼요. 없으면 글자 검색으로 동작해요.
-- 진짜 제미나이 임베딩으로 의미 검색은 아직 못 돌려 봤어요(같은 모양의 가짜 임베딩으로 검사).
-- 샌드박스 바탕 이미지의 Python 설치(apk)는 여기 네트워크에서 막혀 확인 못 했어요. Python 없는 같은 이미지 + 컨테이너로 띄운 실행기로 16개 검사는 통과했어요.
-- Docker 소켓을 가진 실행기는 서버 전체 권한과 같아요. 공개 서버라면 gVisor(`SANDBOX_RUNTIME=runsc`)를 권장해요.
+- The automated tests use a fake AI that mimics the real providers, not real Gemini, Groq or OpenRouter keys. Semantic search has likewise only been tested with fake embeddings.
+- HTTPS certificates through Caddy on a real domain have not been tested.
+- Speech recognition in call mode depends on the browser; text input is the fallback.
+- Migrations `002` and `012` only run on a database with pgvector (included in the Docker images). Without it, memory uses text search.
+- Installing Python in the sandbox base image has not been verified. The isolation tests passed on the same image without Python.
+- The sandbox runner has access to the Docker socket, which is equivalent to full control of the server. On a public server, gVisor is recommended (`SANDBOX_RUNTIME=runsc`).
+
+## Credits and license
+
+The idea of characters walking around a 3D office was inspired by deskrpg. Because its license restricts commercial use, **no code or artwork was taken from it**; everything here was made from scratch.
+
+No open-source license has been chosen yet (MIT or AGPL). A `LICENSE` file will be added before the public release.

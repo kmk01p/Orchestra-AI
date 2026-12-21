@@ -1,7 +1,8 @@
 import { tx } from "@/lib/i18n";
 import type { PoolClient } from "pg";
 import { enqueue } from "../engine/queue";
-import { ATLAS, MAX_ROUND_TRIPS, SESSION_TOKEN_BUDGET, leadSoul, memberSoul, rulesMd, withExtra } from "./soul";
+import { ATLAS, leadSoul, memberSoul, rulesMd, withExtra } from "./soul";
+import { DEFAULT_RULES, type Rules } from "./rules";
 import type { Org } from "./types";
 
 const AVATARS = [0, 2, 4, 6, 7, 8, 9, 10, 1, 3, 5];
@@ -10,19 +11,19 @@ const AVATARS = [0, 2, 4, 6, 7, 8, 9, 10, 1, 3, 5];
  * 팀 확정: 공통 규칙 + 인사팀 아틀라스 + 팀장 1명 + 분야별 팀원을 DB에 만들고,
  * 모두 '출근' 상태로 바꿔 오피스에 걸어 들어오게 한다.
  */
-export async function applyOrg(db: PoolClient, tenantId: string, org: Org) {
+export async function applyOrg(db: PoolClient, tenantId: string, plan: Org, rules?: Rules) {
   const v = await db.query<{ v: number }>("SELECT COALESCE(MAX(version), 0) + 1 AS v FROM org_rules");
-  const prev = (await db.query("SELECT approval_kinds, daily_credit_cap, auto_offduty_minutes, daily_call_cap, saver_at_pct FROM org_rules WHERE is_active")).rows[0];
+  const prev = (await db.query("SELECT max_round_trips, session_token_budget, approval_kinds, daily_credit_cap, auto_offduty_minutes, daily_call_cap, saver_at_pct, custom_rules FROM org_rules WHERE is_active")).rows[0];
+  // 이번에 고른 규칙 → 없으면 전에 쓰던 규칙 → 기본값
+  const R: Rules = { ...DEFAULT_RULES, ...(prev ?? {}), ...(rules ?? {}) };
+  const org = { ...plan, rounds: R.max_round_trips, budget: R.session_token_budget };
   await db.query("UPDATE org_rules SET is_active = false WHERE is_active");
   await db.query(
     `INSERT INTO org_rules (tenant_id, version, rules_md, max_round_trips, session_token_budget, mission, self_approve, escalate)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
-    [tenantId, v.rows[0].v, rulesMd(org), MAX_ROUND_TRIPS, SESSION_TOKEN_BUDGET, org.mission, org.self_approve, org.escalate_to_human]);
-  if (prev) {
-    // 다시 만들 때도 대표가 정한 안전·비용 설정은 그대로 둔다
-    await db.query(`UPDATE org_rules SET approval_kinds = $1, daily_credit_cap = $2, auto_offduty_minutes = $3, daily_call_cap = $4, saver_at_pct = $5 WHERE is_active`,
-      [prev.approval_kinds, prev.daily_credit_cap, prev.auto_offduty_minutes, prev.daily_call_cap, prev.saver_at_pct]);
-  }
+    [tenantId, v.rows[0].v, rulesMd(org), R.max_round_trips, R.session_token_budget, org.mission, org.self_approve, org.escalate_to_human]);
+  await db.query(`UPDATE org_rules SET approval_kinds = $1, auto_offduty_minutes = $2, daily_call_cap = $3, custom_rules = $4, daily_credit_cap = $5, saver_at_pct = $6 WHERE is_active`,
+    [R.approval_kinds, R.auto_offduty_minutes, R.daily_call_cap, R.custom_rules, prev?.daily_credit_cap ?? null, prev?.saver_at_pct ?? 80]);
   await db.query("UPDATE tenants SET name = $1", [org.org_name]);
 
   // 기존 봇은 모두 정리 후 새로 채용 (팀 다시 만들기 대비)
@@ -62,8 +63,8 @@ export async function applyOrg(db: PoolClient, tenantId: string, org: Org) {
 /** 팀이 바뀌면(채용·내보내기·프로필 수정) 팀장과 팀원의 SOUL.md를 다시 만든다 */
 export async function refreshSouls(db: PoolClient) {
   const t = (await db.query<{ name: string; kind: "company" | "university" }>(`SELECT name, kind FROM tenants`)).rows[0];
-  const r = (await db.query(`SELECT mission, escalate FROM org_rules WHERE is_active`)).rows[0] ?? { mission: "", escalate: [] };
-  const org = { org_name: t.name, kind: t.kind, mission: r.mission ?? "", escalate_to_human: r.escalate ?? [] };
+  const r = (await db.query(`SELECT mission, escalate, max_round_trips, session_token_budget FROM org_rules WHERE is_active`)).rows[0] ?? { mission: "", escalate: [] };
+  const org = { org_name: t.name, kind: t.kind, mission: r.mission ?? "", escalate_to_human: r.escalate ?? [], rounds: r.max_round_trips as number | undefined, budget: r.session_token_budget as number | undefined };
   const bots = (await db.query<{ id: string; name: string; title: string; mission: string; model_tier: "reasoning" | "coding" | "light"; role: string; field: string | null; soul_extra: string }>(
     `SELECT id, name, title, mission, model_tier, role, field, soul_extra FROM manager_bots WHERE status = 'active' AND role <> 'hr' ORDER BY desk`)).rows;
   const lead = bots.find((b) => b.role === "lead");

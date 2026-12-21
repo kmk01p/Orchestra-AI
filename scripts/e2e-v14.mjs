@@ -1,4 +1,4 @@
-// v1.4 새 기능 점검: 팀원 모습·사진, 문서 양식, 터미널 기록, 바깥 연결(슬랙·메일), 결재 후 실제 발송, 캘린더 구독
+// v1.4 새 기능 점검: 팀원 모습·사진, 문서 양식, 터미널 기록, 외부 앱 연동(슬랙·메일), 결재 후 실제 발송, 캘린더 구독
 // 사용법: fake-ai(4555, /hooks 포함) + 서버(ORCH_TEST_WEBHOOK_BASE=http://127.0.0.1:4555/, 샌드박스 켜면 터미널까지)
 //   node scripts/e2e-v14.mjs http://localhost:3100
 const BASE = process.argv[2] ?? "http://localhost:3000";
@@ -99,7 +99,7 @@ if (dev) {
   } else console.log("   (샌드박스 꺼짐: 터미널 실행 기록은 건너뜀)");
 }
 
-// ───── 4) 바깥 연결: 슬랙 ─────
+// ───── 4) 외부 앱 연동: 슬랙 ─────
 check("처음엔 연결 없음", (await A.api("/api/integrations")).integrations.length === 0);
 check("슬랙이 아닌 주소는 거절", (await errOf(A.api("/api/integrations", "POST", { kind: "slack", url: "https://evil.example.com/services/x" })))?.status === 400);
 check("슬랙이 거절하면 저장 안 함", (await errOf(A.api("/api/integrations", "POST", { kind: "slack", url: HOOK + "bad" })))?.status === 400);

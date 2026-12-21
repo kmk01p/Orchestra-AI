@@ -47,7 +47,7 @@ const SPLITS: [RegExp, string[]][] = trDeep([
 export function mockTriage(lead: BotRow, team: BotRow[], text: string, busy: Map<string, number> = new Map()): Triage {
   const t = text.trim();
   if (t.length < 14 && /안녕|하이|hello|\bhi\b|\bhey\b|thank|뭐해|고마워|감사|수고/i.test(t)) {
-    return { reply: tx("안녕하세요! {0} {1}이에요. 할 일을 편하게 말씀해 주세요. 알맞은 팀원에게 나눠서 처리할게요.", [lead.name, lead.title]), action: "answer", project: tx("일반"), steps: [], remember: [] };
+    return { reply: tx("안녕하세요! {0} {1}이에요. 할 일을 편하게 말씀해 주세요. 알맞은 팀원에게 나눠서 처리할게요.", [lead.name, lead.title]), action: "answer", project: tx("일반"), steps: [], remember: [], due: "", start: "", repeat: null, based_on: [] };
   }
   const raw = t.replace(/(해\s?줘|해주세요|부탁해|부탁드려요|요$|\.|!)/g, "").replace(/\s+/g, " ").trim();
   const short = (x: string) => (x.length <= 18 ? x : x.slice(0, 18).replace(/\s+\S*$/, "") || x.slice(0, 18)).trim() || tx("새 작업");
@@ -71,7 +71,7 @@ export function mockTriage(lead: BotRow, team: BotRow[], text: string, busy: Map
       used.add(w.id);
       const piece = crew.length > 1 ? split[k] : "";
       steps.push({
-        member: w.name, title: short(piece ? `${part} - ${piece}` : part), tier: w.model_tier, together: k > 0,
+        member: w.name, title: short(piece ? `${part} - ${piece}` : part), tier: w.model_tier, together: k > 0, pages: 0,
         brief: tx("목표: {0}\n전체 요청: {1}\n완료 기준: 바로 검토할 수 있는 결과물 1부\n하지 말 것: 결재 없이 외부 실행(배포·발송·결제){2}", [part, t,
           (named && w.id === named.id ? tx("\n담당 지정: 대표가 {0}에게 맡김", [w.name]) : "") +
           (piece ? tx("\n나눠 맡기: {0} 담당 {1}명이 동시에 나눠서 해요. 이 작업은 '{2}' 부분만", [w.field ?? "", crew.length, piece]) : "")]),
@@ -84,7 +84,7 @@ export function mockTriage(lead: BotRow, team: BotRow[], text: string, busy: Map
   const needsOk = steps.some((x) => x.approval_kind !== "none");
   return {
     action: "delegate",
-    remember: [],
+    remember: [], due: "", start: "", repeat: null, based_on: [],
     project: /버그|오류|에러/.test(t) ? tx("버그수정") : /강의|수업|커리큘럼|퀴즈/.test(t) ? tx("수업준비") : tx("일반"),
     steps,
     reply: tx("알겠어요! {0}에게 맡길게요. 다 되면 다른 팀원이 확인한 뒤 알려 드릴게요.{1}", [names.join(tx("에게 먼저, 이어서 ")), needsOk ? tx(" 마지막 실행은 결재를 받고 진행해요.") : ""]),

@@ -40,6 +40,13 @@ export function AIConnectPanel({ toast, onChanged, compact }: { toast: (m: strin
   const load = () => api<{ connections: Conn[]; server_key: boolean }>("/api/ai").then((r) => { setList(r.connections); setServerKey(r.server_key); onChanged(r.connections.filter((c) => c.enabled).length); }).catch(() => setList([]));
   useEffect(() => { load(); }, []);
   const g = GUIDE.find((x) => x.id === pick);
+  const [testing, setTesting] = useState<string | null>(null);
+  async function test(c: Conn) {
+    setTesting(c.id);
+    try { const r = await api<{ model: string }>(`/api/ai/${c.id}`, "POST"); toast(tx("{0} 잘 돼요. ({1})", [c.name, r.model])); }
+    catch (e) { toast((e as Error).message); }
+    finally { setTesting(null); load(); }
+  }
 
   async function connect() {
     if (!g) return;
@@ -61,6 +68,7 @@ export function AIConnectPanel({ toast, onChanged, compact }: { toast: (m: strin
         <p><Icon name="spark" size={18} /><span><b>{tx("무료로 쓰는 AI.")}</b>{" "}{tx("AI 회사들이 개발자에게 무료로 주는 API 키를 붙여 넣으면 팀이 그 AI로 일해요. 오케스트라도, 여러분도 돈을 내지 않아요.")}</span></p>
         <ul>
           <li><Icon name="layers" size={16} />{tx("두 곳 이상 연결하면 한 곳이 무료 한도에 걸려도 다른 곳이 이어서 일해요.")}</li>
+          <li><Icon name="bolt" size={16} />{tx("일이 너무 크면 작은 조각으로 나눠, 무료 AI들이 번갈아 이어서 해요. 그래서 계속 0원이에요.")}</li>
           <li><Icon name="key" size={16} />{tx("키는 암호화해서 보관하고, 끝 4자리만 보여요.")}</li>
         </ul>
       </div>}
@@ -76,6 +84,7 @@ export function AIConnectPanel({ toast, onChanged, compact }: { toast: (m: strin
                 {c.last_error && <small className="warn-t">{tx("최근 문제: {0}", [c.last_error.slice(0, 120)])}</small>}
               </div>
               <div className="row" style={{ gap: 6 }}>
+                <button className="btn small ghost" disabled={!!testing} onClick={() => test(c)}>{testing === c.id ? tx("확인하는 중…") : tx("되는지 확인")}</button>
                 {i > 0 && <button className="btn ghost small" onClick={() => act(() => api(`/api/ai/${c.id}`, "PATCH", { first: true }), tx("맨 먼저 쓰도록 바꿨어요"))}>{tx("먼저 쓰기")}</button>}
                 <button className="btn ghost small" onClick={() => act(() => api(`/api/ai/${c.id}`, "PATCH", { enabled: !c.enabled }), c.enabled ? tx("잠시 껐어요") : tx("다시 켰어요"))}>{c.enabled ? tx("끄기") : tx("켜기")}</button>
                 <button className="btn plain small" onClick={() => act(() => api(`/api/ai/${c.id}`, "DELETE"), tx("연결을 끊고 키를 지웠어요"))}>{tx("끊기")}</button>

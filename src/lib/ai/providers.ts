@@ -5,7 +5,7 @@ import type { ModelTier } from "../models";
 /**
  * 무료 AI 연결 — 사용자가 직접 받은 '무료 API 키'로 일하기 (비영리·무료 구조)
  *
- * 제미나이 / Groq / OpenRouter 는 모두 'OpenAI 호환' 주소를 제공해서 같은 방식으로 부를 수 있다.
+ * Groq / OpenRouter / 직접 입력은 'OpenAI 호환' 주소로, 제미나이는 구글 기본 주소로 부른다.
  * 모델 이름은 자주 바뀌므로 하드코딩하지 않고, 연결할 때 그 회사의 모델 목록을 받아
  * '좋아하는 이름 순서'로 골라 둔다. (없으면 목록의 첫 모델)
  */
@@ -13,7 +13,7 @@ export type Provider = "gemini" | "groq" | "openrouter" | "anthropic" | "custom"
 export type TierModels = Record<ModelTier, string[]>;
 
 export const PROVIDERS: Record<Provider, { name: string; base: string; free: boolean; keyUrl: string; keyLooksLike?: RegExp }> = trDeep({
-  gemini: { name: "제미나이 (Google)", base: "https://generativelanguage.googleapis.com/v1beta/openai", free: true, keyUrl: "https://aistudio.google.com/apikey", keyLooksLike: /^(AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z_.-]{20,})$/ },
+  gemini: { name: "제미나이 (Google)", base: "https://generativelanguage.googleapis.com/v1beta", free: true, keyUrl: "https://aistudio.google.com/apikey", keyLooksLike: /^(AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z_.-]{20,})$/ },
   groq: { name: "Groq", base: "https://api.groq.com/openai/v1", free: true, keyUrl: "https://console.groq.com/keys", keyLooksLike: /^gsk_[0-9A-Za-z]{20,}$/ },
   openrouter: { name: "OpenRouter (무료 모델)", base: "https://openrouter.ai/api/v1", free: true, keyUrl: "https://openrouter.ai/keys", keyLooksLike: /^sk-or-[0-9A-Za-z_-]{20,}$/ },
   anthropic: { name: "클로드 (유료 키)", base: "https://api.anthropic.com", free: false, keyUrl: "https://console.anthropic.com/settings/keys", keyLooksLike: /^sk-ant-[0-9A-Za-z_-]{20,}$/ },
@@ -81,40 +81,45 @@ export function openKey(sealed: string) {
 }
 export const hint = (key: string) => `••••${key.slice(-4)}`;
 
-// ───────── OpenAI 호환 호출 ─────────
+// ───────── 호출 ─────────
+/** tooLarge: 한 번에 보낸 글이 그 모델의 한도보다 큼 · limit: 알려 준 한도(토큰) · retryAfter: 다시 써도 되는 때까지(초) */
 export class ProviderError extends Error {
-  constructor(public status: number, msg: string, public retryable: boolean) { super(msg); }
+  tooLarge: boolean; limit: number | null; retryAfter: number | null;
+  constructor(public status: number, msg: string, public retryable: boolean, info: { tooLarge?: boolean; limit?: number | null; retryAfter?: number | null } = {}) {
+    super(msg);
+    this.tooLarge = !!info.tooLarge; this.limit = info.limit ?? null; this.retryAfter = info.retryAfter ?? null;
+  }
 }
-const baseOf = (p: Provider, custom?: string | null) => (p === "custom" ? (custom ?? "").replace(/\/+$/, "") : PROVIDERS[p].base);
-/**
- * 키를 보내는 머리글.
- * 구글은 2026년부터 새 키('AQ.'로 시작)를 줘요. 이 키는 OpenAI 호환 주소에서 Bearer로 보내면 거절되는 경우가 있어서,
- * 제미나이는 Bearer와 구글 전용 머리글(x-goog-api-key) 중 통하는 쪽을 찾아 기억해 둬요. 한 번에 하나만 보내요 (둘 다 보내면 400).
- */
-type GAuth = "bearer" | "goog";
-const gAuth = new Map<string, GAuth>(); // 키 끝 12자 → 통한 방식 (키 전체는 기억하지 않아요)
-const gTag = (key: string) => key.slice(-12);
-const gFirst = (key: string): GAuth => gAuth.get(gTag(key)) ?? (key.startsWith("AQ.") ? "goog" : "bearer");
-const authOf = (mode: GAuth, key: string): Record<string, string> => (mode === "goog" ? { "x-goog-api-key": key } : { authorization: `Bearer ${key}` });
-export const authHeader = (p: Provider, key: string): Record<string, string> =>
-  !key ? {} : p === "gemini" ? authOf(gFirst(key), key) : { authorization: `Bearer ${key}` };
-
-/** 머리글을 붙여 부르기. 제미나이가 인증 문제(400·401·403·404)로 거절하면 다른 방식으로 한 번 더 */
-export async function providerFetch(p: Provider, key: string, url: string, init: RequestInit & { headers?: Record<string, string> }): Promise<Response> {
-  const go = (auth: Record<string, string>) => fetch(url, { ...init, headers: { ...(init.headers ?? {}), ...auth } });
-  if (p !== "gemini" || !key) return go(authHeader(p, key));
-  const first = gFirst(key);
-  const r = await go(authOf(first, key));
-  if (r.ok || ![400, 401, 403, 404].includes(r.status)) { if (r.ok) gAuth.set(gTag(key), first); return r; }
-  const other: GAuth = first === "goog" ? "bearer" : "goog";
-  const r2 = await go(authOf(other, key));
-  if (r2.ok) { gAuth.set(gTag(key), other); return r2; }
-  return r.status === 404 ? r2 : r; // 404는 '키를 못 알아봄'일 때도 나와서, 더 알려 주는 쪽 답을 돌려줘요
-}
-const headers = (p: Provider) => ({
+// 검사할 때 가짜 주소로 바꿀 수 있게 (평소에는 비워 둔다)
+const baseOf = (p: Provider, custom?: string | null) => (p === "custom" ? (custom ?? "").replace(/\/+$/, "")
+  : (p === "gemini" && process.env.GEMINI_BASE_URL) || (p === "groq" && process.env.GROQ_BASE_URL) || PROVIDERS[p].base);
+const headers = (p: Provider, key: string): Record<string, string> => ({
   "content-type": "application/json",
+  // 제미나이는 구글 기본 주소 + 구글 전용 머리글. 새 키('AQ.')와 옛 키('AIza') 모두 이 방식이 공식이다.
+  // (OpenAI 호환 주소는 Authorization만 받는데, 새 키를 거절하는 일이 있어 쓰지 않는다)
+  ...(!key ? {} : p === "gemini" ? { "x-goog-api-key": key } : { authorization: `Bearer ${key}` }),
   ...(p === "openrouter" ? { "HTTP-Referer": "https://github.com/orchestra-ai-office", "X-Title": "Orchestra" } : {}),
 });
+
+const TOO_LARGE = /too large|context.?length|maximum context|reduce the length|prompt is too long|exceeds the (maximum|limit)|input token count/i;
+function secondsIn(s: string): number | null {
+  const a = s.match(/try again in (?:(\d+)h)?(?:(\d+)m(?!s))?(?:([\d.]+)s)?/i);
+  if (a && (a[1] || a[2] || a[3])) return Number(a[1] ?? 0) * 3600 + Number(a[2] ?? 0) * 60 + Number(a[3] ?? 0);
+  const b = s.match(/"retryDelay":\s*"([\d.]+)s"/);
+  return b ? Number(b[1]) : null;
+}
+/** AI 회사가 돌려준 오류를 읽어 '너무 큼 · 잠깐 한도 · 키 문제'를 구분한다 */
+export function readError(p: Provider, model: string, status: number, body: string, retryHeader: string | null = null): ProviderError {
+  const tooLarge = status === 413 || (status === 400 && TOO_LARGE.test(body));
+  const lim = tooLarge ? body.match(/Limit[:\s]+(\d{3,})/i)?.[1] ?? body.match(/(?:maximum context length (?:is|of)|limit (?:is|of))\s*(\d{3,})/i)?.[1] : null;
+  const wait = status === 429 ? (Number(retryHeader) || secondsIn(body)) : null;
+  // 하루 한도를 다 썼거나 이 키로는 무료로 못 쓰는 모델이면 한 시간 쉬게 한다
+  const daily = status === 429 && /per day|PerDay|\(TPD\)|\(RPD\)|limit: 0\b/i.test(body);
+  return new ProviderError(status, `${PROVIDERS[p].name} ${model}: ${status} ${body.replace(/\s+/g, " ").slice(0, 200)}`,
+    status === 429 || status >= 500 || status === 404 || status === 400,
+    { tooLarge, limit: lim ? Number(lim) : null, retryAfter: status === 429 ? (daily ? Math.max(3600, wait ?? 0) : wait ?? 60) : null });
+}
+const badKey = (status: number, body: string) => [401, 403].includes(status) || (status === 400 && /api.?key|auth/i.test(body));
 
 /** 키가 맞는지 확인하고 모델 목록을 받아 온다 (연결 확인 버튼) */
 export async function listModels(p: Provider, key: string, customBase?: string | null): Promise<string[]> {
@@ -123,31 +128,85 @@ export async function listModels(p: Provider, key: string, customBase?: string |
     if (!r.ok) throw new ProviderError(r.status, tx("키를 확인하지 못했어요 ({0})", [r.status]), false);
     return ((await r.json()).data ?? []).map((m: { id: string }) => m.id);
   }
-  const r = await providerFetch(p, key, `${baseOf(p, customBase)}/models`, { headers: headers(p), signal: AbortSignal.timeout(15000) });
-  if (!r.ok) throw new ProviderError(r.status, [400, 401, 403].includes(r.status) ? tx("키가 맞지 않아요. 다시 복사해 붙여 넣어 주세요.") : tx("연결하지 못했어요 ({0})", [r.status]), false);
+  const r = await fetch(`${baseOf(p, customBase)}/models${p === "gemini" ? "?pageSize=1000" : ""}`, { headers: headers(p, key), signal: AbortSignal.timeout(15000) });
+  if (!r.ok) {
+    const b = await r.text().catch(() => "");
+    throw new ProviderError(r.status, badKey(r.status, b) ? tx("키가 맞지 않아요. 다시 복사해 붙여 넣어 주세요.") : tx("연결하지 못했어요 ({0})", [r.status]), false);
+  }
   const j = await r.json();
-  return (j.data ?? j.models ?? []).map((m: { id?: string; name?: string }) => m.id ?? m.name ?? "").filter(Boolean);
+  return ((j.data ?? j.models ?? []) as { id?: string; name?: string; supportedGenerationMethods?: string[] }[])
+    .filter((m) => !m.supportedGenerationMethods || m.supportedGenerationMethods.includes("generateContent"))
+    .map((m) => (m.id ?? m.name ?? "").replace(/^models\//, "")).filter(Boolean);
 }
 
 export type Chat = { role: "system" | "user" | "assistant"; content: string };
-/** 한 번 부르기. 한도 초과(429)·서버 오류(5xx)는 retryable=true → 다음 AI로 넘어간다 */
-export async function chat(p: Provider, key: string, model: string, messages: Chat[], maxTokens: number, opts: { json?: boolean; customBase?: string | null } = {}) {
-  const send = (json: boolean) => providerFetch(p, key, `${baseOf(p, opts.customBase)}/chat/completions`, {
-    method: "POST", headers: headers(p), signal: AbortSignal.timeout(120000),
-    body: JSON.stringify({ model, messages, max_tokens: maxTokens, ...(json ? { response_format: { type: "json_object" } } : {}) }),
+type Answer = { text: string; finish: string | undefined; usage: { input_tokens: number; output_tokens: number } };
+
+/** 제미나이: 구글 기본 주소(generateContent)로 부른다 */
+async function geminiChat(key: string, model: string, messages: Chat[], maxTokens: number, json: boolean): Promise<Answer> {
+  const contents: { role: "user" | "model"; parts: { text: string }[] }[] = [];
+  for (const m of messages) {
+    if (m.role === "system") continue;
+    const role = m.role === "assistant" ? "model" as const : "user" as const;
+    const last = contents[contents.length - 1];
+    if (last?.role === role) last.parts.push({ text: m.content }); else contents.push({ role, parts: [{ text: m.content }] });
+  }
+  if (contents[0]?.role !== "user") contents.unshift({ role: "user", parts: [{ text: "시작" }] });
+  const system = messages.filter((m) => m.role === "system").map((m) => m.content).join("\n\n");
+  const r = await fetch(`${baseOf("gemini")}/models/${encodeURIComponent(model)}:generateContent`, {
+    method: "POST", headers: headers("gemini", key), signal: AbortSignal.timeout(120000),
+    body: JSON.stringify({
+      contents, ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+      // 생각하는 데 쓰는 토큰도 이 한도에 들어가서 넉넉히 준다
+      generationConfig: { maxOutputTokens: maxTokens + 4096, ...(json ? { responseMimeType: "application/json" } : {}) },
+    }),
+  });
+  if (!r.ok) throw readError("gemini", model, r.status, await r.text(), r.headers.get("retry-after"));
+  const j = await r.json();
+  const c = j.candidates?.[0];
+  const text = ((c?.content?.parts ?? []) as { text?: string; thought?: boolean }[]).filter((x) => !x.thought).map((x) => x.text ?? "").join("");
+  if (!text && (j.promptFeedback?.blockReason || /SAFETY|PROHIBITED|RECITATION/.test(c?.finishReason ?? "")))
+    throw new ProviderError(400, tx("제미나이가 이 내용에는 답하지 않았어요 ({0})", [j.promptFeedback?.blockReason ?? c.finishReason]), true);
+  const u = j.usageMetadata ?? {};
+  return { text, finish: c?.finishReason === "MAX_TOKENS" ? "length" : "stop",
+    usage: { input_tokens: u.promptTokenCount ?? 0, output_tokens: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0) } };
+}
+
+/** 한 번 부르기. 오류는 ProviderError (너무 큼·한도·키 문제 구분) */
+export async function chat(p: Provider, key: string, model: string, messages: Chat[], maxTokens: number, opts: { json?: boolean; customBase?: string | null } = {}): Promise<Answer> {
+  if (p === "gemini") return geminiChat(key, model, messages, maxTokens, !!opts.json);
+  const send = (json: boolean) => fetch(`${baseOf(p, opts.customBase)}/chat/completions`, {
+    method: "POST", headers: headers(p, key), signal: AbortSignal.timeout(120000),
+    body: JSON.stringify({ model, messages, max_tokens: maxTokens,
+      // gpt-oss는 생각에 토큰을 다 써 버려 빈 답을 줄 때가 있어서 생각을 짧게
+      ...(p === "groq" && /gpt-oss/.test(model) ? { reasoning_effort: "low" } : {}),
+      ...(json ? { response_format: { type: "json_object" } } : {}) }),
   });
   let r = await send(!!opts.json && p !== "custom");
-  if (r.status === 400 && opts.json && p !== "custom") r = await send(false); // JSON 모드를 모르는 모델이면 그냥 부르고 글에서 꺼낸다
-  if (!r.ok) {
-    const body = (await r.text()).slice(0, 200);
-    throw new ProviderError(r.status, `${PROVIDERS[p].name} ${model}: ${r.status} ${body}`, r.status === 429 || r.status >= 500 || r.status === 404 || r.status === 400);
+  let body = r.ok ? "" : await r.text();
+  if (r.status === 400 && opts.json && p !== "custom" && !TOO_LARGE.test(body)) { // JSON 모드를 모르는 모델이면 그냥 부르고 글에서 꺼낸다
+    r = await send(false);
+    body = r.ok ? "" : await r.text();
   }
+  if (!r.ok) throw readError(p, model, r.status, body, r.headers.get("retry-after"));
   const j = await r.json();
   const text: string = j.choices?.[0]?.message?.content ?? "";
   return {
     text, finish: j.choices?.[0]?.finish_reason as string | undefined,
     usage: { input_tokens: j.usage?.prompt_tokens ?? 0, output_tokens: j.usage?.completion_tokens ?? 0 },
   };
+}
+
+/** 글 → 숫자 묶음 (회사 기억의 의미 검색) */
+export async function embedding(p: Provider, key: string, customBase: string | null, model: string, text: string, dim: number): Promise<number[]> {
+  const g = p === "gemini";
+  const r = await fetch(g ? `${baseOf(p)}/models/${model}:embedContent` : `${baseOf(p, customBase)}/embeddings`, {
+    method: "POST", signal: AbortSignal.timeout(15000), headers: headers(p, key),
+    body: JSON.stringify(g ? { content: { parts: [{ text }] }, outputDimensionality: dim } : { model, input: text, dimensions: dim }),
+  });
+  if (!r.ok) throw new Error(String(r.status));
+  const j = await r.json();
+  return (g ? j.embedding?.values : j.data?.[0]?.embedding) ?? [];
 }
 
 /** AI가 준 글에서 JSON 덩어리만 꺼낸다 (```json 감싸기, 앞뒤 설명 등 제거) */

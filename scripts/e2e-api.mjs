@@ -70,7 +70,7 @@ check("결재 요청자 = 팀장", appr.requester_id === lead.id);
 check("작업 카드 상태 = 결재 기다림", (await state()).tasks.find((t) => t.id === t1.id).status === "awaiting_approval");
 await api(`/api/approvals/${appr.id}`, "POST", { approve: true });
 await until("승인 후 작업 완료", async () => (await state()).tasks.find((t) => t.id === t1.id)?.status === "done");
-await until("팀장이 '끝났어요' 보고", async () => (await api(`/api/bots/${lead.id}/messages`)).messages.some((m) => m.task_id === t1.id && /끝났어요/.test(m.content)));
+await until("팀장이 '완료했어요' 보고", async () => (await api(`/api/bots/${lead.id}/messages`)).messages.some((m) => m.task_id === t1.id && /완료했어요/.test(m.content)));
 check("결과물이 작업에 연결됨", !!(await state()).tasks.find((t) => t.id === t1.id).deliverable_id);
 
 // ───── 2) 두 가지 일 → 두 팀원이 차례로 (앞 결과물 전달) ─────

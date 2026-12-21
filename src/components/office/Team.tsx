@@ -6,6 +6,7 @@ import { Avatar } from "../Avatar";
 import { Icon } from "../Icon";
 import { api, Drawer, Modal } from "../ui";
 import { DocViewer } from "./Drawers";
+import { TierPicker } from "../Tier";
 import { LookEditor } from "./LookEditor";
 import { TemplateTab } from "./TemplateTab";
 import { Terminal } from "./Terminal";
@@ -20,7 +21,7 @@ function nowDoing(st: OfficeState, b: StateBot): string {
   const t = st.tasks.find((x) => x.owner_id === b.id && ["in_progress", "in_review", "awaiting_approval"].includes(x.status));
   if (t) return `${t.title} · ${stepState(t).label}`;
   const r = st.tasks.find((x) => x.status === "in_review" && x.reviewer === b.name);
-  if (r) return tx("{0}의 \"{1}\" 확인 중", [r.owner, r.title]);
+  if (r) return tx("{0}의 \"{1}\" 검수 중", [r.owner, r.title]);
   if (b.activity === "offline") return tx("퇴근 · 일을 맡기면 바로 출근해요");
   if (b.activity === "meeting") return tx("회의 중");
   return b.mission || tx("대기 중");
@@ -89,7 +90,7 @@ export function MemberSheet({ id, st, onClose, toast, onChat }: { id: string; st
         <span style={{ width: 44, flex: "none" }}><Avatar n={d.bot.avatar} /></span>
         <span style={{ display: "grid", gap: 2 }}>
           <span>{d.bot.name} <small className="muted" style={{ fontSize: 14, fontWeight: 500 }}>{isLead ? LEAD_WORD(st) : tx("{0} 팀원", [d.bot.field ? tx(d.bot.field) : ""])}</small></span>
-          <span><span className={`pill ${s.cls}`}>{s.t}</span> <small className="muted" style={{ fontSize: 13, fontWeight: 500 }}>{tx("끝낸 일 {0} · 진행 {1}", [d.stats.done, d.stats.open])}</small></span>
+          <span><span className={`pill ${s.cls}`}>{s.t}</span> <small className="muted" style={{ fontSize: 13, fontWeight: 500 }}>{tx("완료 {0} · 작업 중 {1}", [d.stats.done, d.stats.open])}</small></span>
         </span>
       </span>}>
       {isLead
@@ -107,7 +108,7 @@ export function MemberSheet({ id, st, onClose, toast, onChat }: { id: string; st
               <div className="sess" key={x.id}>
                 <div className="row" style={{ justifyContent: "space-between" }}>
                   <span className={`pill ${x.status === "running" ? "acc" : x.status === "completed" ? "ok" : ""}`}>
-                    {x.status === "running" ? (x.purpose === "review" ? tx("확인하는 중") : tx("만드는 중")) : x.status === "completed" ? (x.purpose === "review" ? tx("확인 끝") : tx("만들기 끝")) : tx("멈춤")}
+                    {x.status === "running" ? (x.purpose === "review" ? tx("작업 중 · 검수") : tx("작업 중")) : x.status === "completed" ? (x.purpose === "review" ? tx("검수 완료") : tx("완료")) : tx("멈춤")}
                   </span>
                   <small className="muted">{timeAgo(x.created_at)}</small>
                 </div>
@@ -178,7 +179,7 @@ function Soul({ d, toast }: { d: Detail; toast: (m: string) => void }) {
 }
 
 function LeadWork({ st }: { st: OfficeState }) {
-  const open = st.tasks.filter((t) => !["done", "failed"].includes(t.status));
+  const open = st.tasks.filter((t) => !["done", "failed", "cancelled"].includes(t.status));
   return (
     <div className="stack">
       {open.length === 0 && <div className="card muted">{tx("지금 나눠 준 일이 없어요.")}</div>}
@@ -219,9 +220,9 @@ function Profile({ d, toast, onGone, members }: { d: Detail; toast: (m: string) 
             <span className="chips">{[...FIELDS, ...UNI_FIELDS].slice(0, 8).map((x) => <button type="button" key={x} className={`chip small ${f.field === x ? "on" : ""}`} onClick={() => setF({ ...f, field: x })}>{x}</button>)}</span>
           </label>
         )}
-        <label className="field">{isLead ? tx("팀 목표") : tx("하는 일")}<input className="input" value={f.mission} maxLength={120} onChange={(e) => setF({ ...f, mission: e.target.value })} /></label>
+        <label className="field">{isLead ? tx("팀 목표") : tx("하는 일")}<textarea className="textarea" rows={2} value={f.mission} maxLength={200} onChange={(e) => setF({ ...f, mission: e.target.value })} /></label>
         <div className="field">{tx("AI 종류")}{" "}<small>{tx("무거울수록 똑똑하지만 무료 한도를 빨리 써요")}</small>
-          <div className="chips">{Object.entries(TIER_NAME).map(([k, v]) => <button type="button" key={k} className={`chip ${f.model_tier === k ? "on" : ""}`} onClick={() => setF({ ...f, model_tier: k })}>{v}</button>)}</div>
+          <TierPicker value={f.model_tier} field={f.field} role={f.mission} onChange={(t) => setF({ ...f, model_tier: t })} />
         </div>
         <button className="btn" disabled={busy || !changed || !f.name.trim()}>{tx("저장")}</button>
       </form>
@@ -311,8 +312,8 @@ export function HireModal({ uni, onClose, onDone }: { uni: boolean; onClose: () 
         <label className="field" style={{ flex: 1, minWidth: 120 }}>{tx("이름")}<input className="input" value={f.name} maxLength={20} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
         <label className="field" style={{ flex: 1, minWidth: 120 }}>{tx("분야")}<input className="input" value={f.field} maxLength={20} onChange={(e) => setF({ ...f, field: e.target.value })} placeholder={tx("예: 개발")} /></label>
       </div>
-      <label className="field">{tx("하는 일")}<input className="input" value={f.role} maxLength={60} onChange={(e) => setF({ ...f, role: e.target.value })} placeholder={tx("예: 앱 화면을 만들어요")} /></label>
-      <div className="field">{tx("AI 종류")}<div className="chips">{Object.entries(TIER_NAME).map(([k, v]) => <button key={k} className={`chip ${f.model_tier === k ? "on" : ""}`} onClick={() => setF({ ...f, model_tier: k })}>{v}</button>)}</div></div>
+      <label className="field">{tx("하는 일")}<textarea className="textarea" rows={2} value={f.role} maxLength={200} onChange={(e) => setF({ ...f, role: e.target.value })} placeholder={tx("예: 앱 화면을 만들어요")} /></label>
+      <div className="field">{tx("AI 종류")}<TierPicker value={f.model_tier} field={f.field} role={f.role} onChange={(t) => setF({ ...f, model_tier: t })} /></div>
       <div className="field">{tx("기간")}<div className="chips">{[null, 7, 14, 30].map((d) => <button key={String(d)} className={`chip ${f.days === d ? "on" : ""}`} onClick={() => setF({ ...f, days: d })}>{d ? tx("{0}일 계약", [d]) : tx("계속")}</button>)}</div></div>
       {err && <p className="error">{err}</p>}
       <button className="btn yellow big" disabled={busy || !f.name.trim() || !f.field.trim() || !f.role.trim()} onClick={async () => {

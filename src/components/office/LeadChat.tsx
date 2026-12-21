@@ -3,11 +3,13 @@ import { trDeep, tx } from "@/lib/i18n";
 import { josa } from "@/lib/ko";
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "../Avatar";
-import { FilePicker, useFiles, type RefFile } from "../Files";
+import { FilePreview } from "../FilePreview";
+import { DropHint, FilePicker, useDrop, useFiles, useUpload, type RefFile } from "../Files";
 import { Icon } from "../Icon";
-import { api } from "../ui";
+import { api, CopyButton } from "../ui";
 import { DocViewer, useSendPicker } from "./Drawers";
-import { ACTIVITY_LABEL, APPROVAL_LABEL, chainOf, stepState, timeAgo, type Approval, type OfficeState, type StateBot, type Task, runState } from "./types";
+import { PlanBox, TaskActions, TaskSheet } from "./TaskSheet";
+import { ACTIVITY_LABEL, APPROVAL_LABEL, chainOf, dday, isOpen, stepState, timeAgo, type Approval, type OfficeState, type StateBot, type Task, runState } from "./types";
 
 type Msg = { id: number; author: "user" | "bot" | "system"; content: string; task_id: string | null; file_ids?: string[]; created_at: string };
 
@@ -53,6 +55,24 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   const [picked, setPicked] = useState<RefFile[]>([]);
   const [picker, setPicker] = useState(false);
   const { files: allFiles, load: reloadFiles } = useFiles();
+  const [view, setView] = useState<string | null>(null);
+  const up = useUpload((f) => { setPicked((p) => [...p, f]); reloadFiles(); }, toast);
+  const drop = useDrop(up.go);
+  const box = useRef<HTMLTextAreaElement>(null);
+  // 쓰는 만큼 칸이 커진다 (표를 붙여 넣어도 줄이 그대로 보이게)
+  useEffect(() => { const el = box.current; if (!el) return; el.style.height = "auto"; el.style.height = `${Math.min(el.scrollHeight + 2, 220)}px`; }, [text]);
+  function paste(e: React.ClipboardEvent) {
+    const t = e.clipboardData.getData("text/plain");
+    // 글이 없고 파일만 있으면(탐색기에서 복사한 파일) 첨부로. 엑셀은 표와 함께 그림도 주므로 글이 있으면 글을 쓴다
+    if (!t.trim()) { const fs = Array.from(e.clipboardData.files); if (fs.length) { e.preventDefault(); up.go(fs); } return; }
+    // 아주 긴 표·글은 파일로 바꿔 붙인다 (대화가 읽기 쉽고, 팀원은 전체를 다 본다)
+    if (t.length > 6000) {
+      e.preventDefault();
+      const table = t.split("\n").slice(0, 5).some((l) => l.includes("\t"));
+      up.go([new File([t], `${table ? tx("붙여넣은 표") : tx("붙여넣은 글")} ${new Date().toTimeString().slice(0, 5).replace(":", "-")}.${table ? "tsv" : "txt"}`, { type: "text/plain" })]);
+      toast(tx("내용이 길어서 파일로 첨부했어요. 무엇을 할지 적어서 보내 주세요."));
+    }
+  }
   const fname = (id: string) => allFiles?.find((f) => f.id === id)?.name ?? picked.find((f) => f.id === id)?.name ?? tx("지운 파일");
   const last = useRef(0);
   const log = useRef<HTMLDivElement>(null);
@@ -84,7 +104,7 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
 
   async function send(t: string) {
     const v = t.trim();
-    if (!v || sending) return;
+    if (!v || sending || up.busy) return;
     setSending(true);
     try { await api(`/api/bots/${lead.id}/messages`, "POST", { text: v, file_ids: picked.map((f) => f.id) }); setText(""); setPicked([]); setWaiting(true); }
     catch (e) { toast((e as Error).message); }
@@ -100,7 +120,9 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   const busyN = team.filter((b) => b.activity === "working").length;
 
   return (
-    <section className="lchat" aria-label={tx("{0} 팀장과 대화", [lead.name])}>
+    <section className="lchat dropzone" aria-label={tx("{0} 팀장과 대화", [lead.name])} {...drop.props}>
+      {drop.over && <DropHint text={tx("여기에 놓으면 이번 일에 첨부돼요")} />}
+      {view && <FilePreview id={view} toast={toast} onClose={() => setView(null)} />}
       <header className="lhead">
         <span className="lface"><Avatar n={lead.avatar} /><i className={`dot ${lead.activity}`} /></span>
         <button className="lwho" onClick={() => onMember(lead.id)}>
@@ -138,8 +160,8 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
           if (chain.length && lastCard.get(chain[0].id) !== i) chain.length = 0;
           return (
             <div key={m.id} className="mgroup">
-              <Bubble who={m.author} lead={lead} at={m.created_at}>{m.content}</Bubble>
-              {!!m.file_ids?.length && <div className="fchips me">{m.file_ids.map((id) => <span key={id} className="fchip"><Icon name="file" size={14} /><span>{fname(id)}</span></span>)}</div>}
+              <Bubble who={m.author} lead={lead} at={m.created_at} copy={m.content}>{m.content}</Bubble>
+              {!!m.file_ids?.length && <div className="fchips me">{m.file_ids.map((id) => <button type="button" key={id} className="fchip" title={tx("{0} 미리보기", [fname(id)])} onClick={() => setView(id)}><Icon name="file" size={14} /><span>{fname(id)}</span></button>)}</div>}
               {chain.length > 0 && <TaskCard chain={chain} st={st} onMember={onMember} toast={toast} />}
             </div>
           );
@@ -151,24 +173,26 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
         {msgs.length < 6 && (
           <div className="chips scrollx">{examples(team, uni).map((e) => <button key={e} className="chip" disabled={sending} onClick={() => send(e)}>{e}</button>)}</div>
         )}
-        {picked.length > 0 && (
+        {(picked.length > 0 || up.busy) && (
           <div className="fchips">
-            {picked.map((f) => <span key={f.id} className="fchip on"><Icon name="file" size={14} /><span>{f.name}</span>
+            {picked.map((f) => <span key={f.id} className="fchip on"><button type="button" className="fname" title={tx("{0} 미리보기", [f.name])} onClick={() => setView(f.id)}><Icon name="file" size={14} /><span>{f.name}</span></button>
               <button type="button" aria-label={tx("{0} 빼기", [f.name])} onClick={() => setPicked((p) => p.filter((x) => x.id !== f.id))}><Icon name="close" size={12} /></button></span>)}
+            {up.busy && <span className="fchip"><span className="spin" aria-hidden /><span>{tx("올리는 중: {0}", [up.busy])}</span></span>}
           </div>
         )}
         <form onSubmit={(e) => { e.preventDefault(); send(text); }}>
           <button type="button" className="iconbtn" aria-label={tx("더 많은 기능")} aria-expanded={plus} onClick={() => setPlus((x) => !x)}><Icon name={plus ? "close" : "plus"} /></button>
           <button type="button" className={`iconbtn ${picked.length ? "acc" : ""}`} aria-label={tx("파일 고르기·올리기")} title={tx("파일 고르기·올리기")} onClick={() => setPicker(true)}><Icon name="clip" /></button>
-          <input className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder={tx("{0}에게 할 일 말하기", [lead.name])} maxLength={2000} enterKeyHint="send" />
-          <button className="btn yellow sendbtn" aria-label={tx("보내기")} disabled={sending || !text.trim()}><Icon name="send" size={18} /></button>
+<textarea ref={box} className="input" rows={1} value={text} onChange={(e) => setText(e.target.value)} onPaste={paste} placeholder={tx("{0}에게 할 일 말하기 · 파일은 끌어다 놓기", [lead.name])} maxLength={20000} enterKeyHint="send"
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(text); } }} />
+          <button className="btn yellow sendbtn" aria-label={tx("보내기")} disabled={sending || !!up.busy || !text.trim()}><Icon name="send" size={18} /></button>
         </form>
         {picker && <FilePicker selected={picked.map((f) => f.id)} toast={toast} onClose={() => { setPicker(false); reloadFiles(); }} onChange={(_, fs) => setPicked(fs)} />}
         {plus && (
           <div className="plusrow">
             <button onClick={() => { setPlus(false); onAction("meeting"); }}><Icon name="users" size={18} />{tx("팀 회의")}</button>
             <button onClick={() => { setPlus(false); onAction("recipes"); }}><Icon name="layers" size={18} />{tx("레시피로 맡기기")}</button>
-            <button onClick={() => { setPlus(false); onAction("routines"); }}><Icon name="clock" size={18} />{tx("매일 하는 일")}</button>
+            <button onClick={() => { setPlus(false); onAction("routines"); }}><Icon name="clock" size={18} />{tx("반복 업무")}</button>
           </div>
         )}
       </div>
@@ -176,12 +200,12 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   );
 }
 
-function Bubble({ who, lead, at, children }: { who: "user" | "bot" | "system"; lead: StateBot; at?: string; children: React.ReactNode }) {
-  if (who === "user") return <div className="bub me"><span>{children}</span>{at && <time>{timeAgo(at)}</time>}</div>;
+function Bubble({ who, lead, at, copy, children }: { who: "user" | "bot" | "system"; lead: StateBot; at?: string; copy?: string; children: React.ReactNode }) {
+  if (who === "user") return <div className="bub me"><span>{children}</span>{at && <time>{timeAgo(at)}</time>}{copy && <CopyButton bare text={copy} />}</div>;
   return (
     <div className="bub them">
       <span className="bface"><Avatar n={lead.avatar} /></span>
-      <span>{children}</span>{at && <time>{timeAgo(at)}</time>}
+      <span>{children}</span>{at && <time>{timeAgo(at)}</time>}{copy && <CopyButton bare text={copy} />}
     </div>
   );
 }
@@ -190,14 +214,22 @@ function Bubble({ who, lead, at, children }: { who: "user" | "bot" | "system"; l
 export function TaskCard({ chain, st, onMember, toast }: { chain: Task[]; st: OfficeState; onMember: (id: string) => void; toast: (m: string) => void }) {
   const [doc, setDoc] = useState<string | null>(null);
   const done = chain.filter((t) => t.status === "done").length;
+  const [sheet, setSheet] = useState(false);
   const failed = chain.some((t) => t.status === "failed");
+  const cancelled = !failed && chain.some((t) => t.status === "cancelled");
+  const open = chain.some(isOpen);
+  const due = chain[0].due_at, dd = due && open ? dday(due) : null;
+  const plan = chain.find((t) => t.plan)?.plan;
   return (
     <div className={`tcard ${failed ? "bad" : done === chain.length ? "ok" : ""}`}>
       <div className="tchead">
         <Icon name="board" size={16} /><b>{chain[0].project || tx("맡긴 일")}</b><span className="spacer" />
-        <span className="muted">{failed ? tx("멈췄어요") : done === chain.length ? tx("모두 끝") : tx("{0}/{1} 단계", [done, chain.length])}</span>
+        {dd && <span className={`pill tiny ${dd.cls}`}>{dd.label}</span>}
+        <span className="muted">{failed ? tx("멈췄어요") : cancelled ? tx("취소됨") : done === chain.length ? tx("모두 완료") : tx("{0}/{1} 단계", [done, chain.length])}</span>
+        <button className="btn plain tiny" onClick={() => setSheet(true)}>{tx("자세히")}</button>
       </div>
-      <div className="progress thin"><i style={{ width: `${(done / chain.length) * 100}%` }} /></div>
+      <div className="progress thin"><i style={{ width: `${(chain.reduce((n, t) => n + (t.status === "done" ? 1 : t.sections?.total ? (t.sections.done + t.sections.ok) / (2 * t.sections.total) : 0), 0) / chain.length) * 100}%` }} /></div>
+      {plan && open && <PlanBox plan={plan} due={due} />}
       {chain.map((t, i) => {
         const s = stepState(t);
         const owner = st.bots.find((b) => b.id === t.owner_id);
@@ -209,7 +241,7 @@ export function TaskCard({ chain, st, onMember, toast }: { chain: Task[]; st: Of
             </button>
             <div className="tsbody">
               <span className="tsline"><b>{t.title}</b></span>
-              <span className="muted">{tx("{0}단계 · {1}{2}{3}", [(t.group_id ? t.stage ?? 0 : i) + 1, t.owner, t.owner_field ? ` (${t.owner_field})` : "", t.reviewer && t.status !== "in_progress" ? tx(" → {0} 확인", [t.reviewer]) : ""])}</span>
+              <span className="muted">{tx("{0}단계 · {1}{2}{3}", [(t.group_id ? t.stage ?? 0 : i) + 1, t.owner, t.owner_field ? ` (${t.owner_field})` : "", t.reviewer && t.status !== "in_progress" ? tx(" → {0} 검수", [t.reviewer]) : ""])}</span>
               {t.review_note && t.status !== "in_progress" && <span className="tsnote">“{t.review_note}”</span>}
               <span className="row" style={{ gap: 6 }}>
                 <span className={`pill ${s.cls}`}>{s.label}</span>
@@ -223,6 +255,8 @@ export function TaskCard({ chain, st, onMember, toast }: { chain: Task[]; st: Of
           </div>
         );
       })}
+      <TaskActions tasks={chain} toast={toast} />
+      {sheet && <TaskSheet id={chain[0].id} toast={toast} onMember={onMember} onClose={() => setSheet(false)} />}
       {doc && <DocViewer id={doc} onClose={() => setDoc(null)} />}
     </div>
   );

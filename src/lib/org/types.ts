@@ -9,7 +9,7 @@ export type Tier = z.infer<typeof TierSchema>;
 export const MemberSchema = z.object({
   name: z.string().min(1).max(20).describe("팀원 이름. 부르기 쉬운 2~3글자. 예: 코다"),
   field: z.string().min(1).max(20).describe("분야 한 단어. 예: 개발, 마케팅, 디자인, 리서치, 운영, 검수"),
-  role: z.string().min(1).max(60).describe("이 팀원이 하는 일 한 줄. 예: 웹 화면과 서버 기능을 만들어요"),
+  role: z.string().min(1).max(200).describe("이 팀원이 하는 일 한 줄. 예: 웹 화면과 서버 기능을 만들어요"),
   model_tier: TierSchema.describe("이 팀원이 쓰는 모델 등급"),
 });
 

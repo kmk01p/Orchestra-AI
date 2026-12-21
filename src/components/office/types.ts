@@ -1,4 +1,5 @@
 import { lang, trDeep, tx } from "@/lib/i18n";
+import { dayKey, when, type Plan } from "@/lib/schedule";
 import type { Bot, Session } from "./Scene";
 
 export type StateBot = Bot & { mission: string; model_tier: string; role: "lead" | "member" | "hr"; field: string | null; parent_id: string | null;
@@ -8,6 +9,8 @@ export type Task = { id: string; title: string; status: string; round_trips: num
   project: string; dispatched: boolean; depends_on: string | null; depends_title: string | null; depends_status: string | null; source: string; reviewer: string | null;
   approval_kind: string | null; review_note: string | null; deliverable_id: string | null; running: "author" | "review" | null;
   group_id?: string | null; stage?: number; waiting?: boolean;
+  due_at?: string | null; start_at?: string | null; resume_at?: string | null; pages?: number; plan_state?: "proposed" | "accepted" | null; plan?: Plan | null;
+  sections?: { done: number; ok: number; total: number } | null;
   handoffs?: number; run?: { exit_code: number | null; timed_out: boolean; error: string | null; ms: number } | null };
 export type Approval = { id: string; kind: string; summary: string; payload: { deliverableId?: string; review?: string; reviewer?: string | null; maker?: string; botId?: string; [k: string]: unknown };
   created_at: string; task_id: string | null; requester: string; requester_id: string };
@@ -37,14 +40,26 @@ export const APPROVAL_KIND_LIST = ["production_deploy", "code_merge", "external_
 
 /** 작업 한 단계의 지금 상태를 쉬운 말로 */
 export function stepState(t: Task): { label: string; cls: string; n: number } {
-  if (t.status === "done") return { label: tx("끝"), cls: "ok", n: 4 };
+  const sec = t.sections?.total ? t.sections : null;
+  if (t.status === "done") return { label: tx("완료"), cls: "ok", n: 4 };
+  if (t.status === "cancelled") return { label: tx("취소됨"), cls: "", n: 4 };
   if (t.status === "failed") return { label: tx("멈춤"), cls: "bad", n: 4 };
   if (t.status === "awaiting_approval") return { label: tx("결재 기다림"), cls: "warn", n: 3 };
-  if (t.status === "in_review") return { label: t.reviewer ? tx("{0} 확인 중", [t.reviewer]) : tx("확인 중"), cls: "acc", n: 2 };
-  if (t.status === "in_progress") return { label: t.round_trips > 0 ? tx("고치는 중 ({0}번째)", [t.round_trips]) : tx("만드는 중"), cls: "acc", n: 1 };
+  if (t.resume_at && new Date(t.resume_at).getTime() > Date.now()) return { label: tx("잠시 쉬는 중 · {0}에 이어서", [when(t.resume_at)]), cls: "warn", n: 1 };
+  if (t.status === "in_review") return { label: sec ? tx("작업 중 · 검수 {0}/{1}", [sec.ok, sec.total]) : tx("작업 중 · 검수"), cls: "acc", n: 2 };
+  if (t.status === "in_progress") return { label: sec ? tx("작업 중 · {0}/{1}", [sec.done, sec.total]) : t.round_trips > 0 ? tx("작업 중 · 고치기 {0}번째", [t.round_trips]) : tx("작업 중"), cls: "acc", n: 1 };
+  if (t.plan_state === "proposed") return { label: tx("기한 확인 기다림"), cls: "warn", n: 0 };
   if (t.status === "queued" && !t.dispatched) return { label: tx("시작 대기"), cls: "", n: 0 };
+  if (t.start_at && new Date(t.start_at).getTime() > Date.now()) return { label: tx("예약 · {0}", [when(t.start_at)]), cls: "", n: 0 };
   if (t.waiting || (t.depends_on && t.depends_status !== "done")) return { label: tx("앞 단계 기다림"), cls: "", n: 0 };
   return { label: tx("곧 시작"), cls: "", n: 0 };
+}
+export const isOpen = (t: { status: string }) => ["queued", "in_progress", "in_review", "awaiting_approval"].includes(t.status);
+/** D-3, 오늘 마감, 2일 지남 */
+export function dday(due: string): { label: string; cls: string } {
+  const n = Math.round((Date.parse(`${dayKey(new Date(due))}T00:00:00Z`) - Date.parse(`${dayKey(new Date())}T00:00:00Z`)) / 86400000);
+  if (new Date(due).getTime() < Date.now()) return { label: n === 0 ? tx("오늘 기한 지남") : tx("{0}일 지남", [-n]), cls: "bad" };
+  return n === 0 ? { label: tx("오늘 마감"), cls: "warn" } : { label: `D-${n}`, cls: n <= 2 ? "warn" : "" };
 }
 /** 첫 작업부터 이어지는 단계들 (팀장이 1~4단계로 나눠 준 일). 같은 묶음(group_id)이면 동시에 하는 일까지 단계 순서대로 */
 export function chainOf(tasks: Task[], firstId: string): Task[] {

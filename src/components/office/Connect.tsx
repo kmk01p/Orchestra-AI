@@ -2,7 +2,7 @@
 import { tx } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Icon } from "../Icon";
-import { api, Drawer } from "../ui";
+import { api, CopyButton, Drawer } from "../ui";
 import { timeAgo } from "./types";
 
 export type Integ = { kind: "slack" | "email" | "kakao"; label: string; hint: string; ready: boolean; notify_approvals: boolean; notify_done: boolean; last_error: string | null; last_sent_at: string | null };
@@ -17,13 +17,13 @@ export function useIntegrations() {
 
 const ext = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer">{label}<Icon name="external" size={12} /></a>;
 
-/** 바깥 연결: 슬랙 · 메일 · 카카오톡 · 캘린더 (모두 '간단 연결' 방식) */
+/** 외부 앱 연동: 슬랙 · 메일 · 카카오톡 · 캘린더 (모두 '간단 연결' 방식) */
 export function ConnectDrawer({ onClose, toast }: { onClose: () => void; toast: (m: string) => void }) {
   const { list, load } = useIntegrations();
   const [open, setOpen] = useState<string | null>(null);
   const get = (k: Integ["kind"]) => list?.find((x) => x.kind === k);
   return (
-    <Drawer title={tx("바깥 연결")} onClose={onClose}>
+    <Drawer title={tx("외부 앱 연동")} onClose={onClose}>
       <p className="muted" style={{ margin: 0 }}>{tx("팀원이 인터넷에서 찾아보고, 결과물을 슬랙·메일·카카오톡으로 보내고, 팀 일정을 내 캘린더에서 볼 수 있어요. 바깥으로 보내는 일은 늘")}{" "}<b>{tx("대표님 결재 뒤에만")}</b>{tx(" 해요. 연결 정보는 잠가서 저장해요.")}</p>
       {list === null ? <p className="muted">{tx("불러오는 중…")}</p> : (
         <>
@@ -67,7 +67,7 @@ function Service({ kind, icon, name, desc, it, open, setOpen, reload, toast, chi
           {it.last_error && <p className="error" style={{ margin: 0 }}>{tx(it.last_error)}</p>}
           <div className="chips">
             <button className={`chip ${it.notify_approvals ? "on" : ""}`} disabled={busy} onClick={() => patch({ notify_approvals: !it.notify_approvals }, it.notify_approvals ? tx("결재 알림을 껐어요") : tx("결재할 일이 생기면 알려 드릴게요"))}>{tx("결재 요청 알림")}</button>
-            <button className={`chip ${it.notify_done ? "on" : ""}`} disabled={busy} onClick={() => patch({ notify_done: !it.notify_done }, it.notify_done ? tx("끝난 일 알림을 껐어요") : tx("일이 끝나면 알려 드릴게요"))}>{tx("일 끝남 알림")}</button>
+            <button className={`chip ${it.notify_done ? "on" : ""}`} disabled={busy} onClick={() => patch({ notify_done: !it.notify_done }, it.notify_done ? tx("완료 알림을 껐어요") : tx("일을 완료하면 알려 드릴게요"))}>{tx("완료 알림")}</button>
           </div>
           <div className="row">
             <button className="btn ghost small" disabled={busy || !it.ready} onClick={() => patch({ test: true }, tx("시험 알림을 보냈어요. 도착했는지 확인해 보세요."))}>{tx("시험 알림 보내기")}</button>
@@ -144,7 +144,6 @@ function MailForm({ done, toast }: { done: () => void; toast: (m: string) => voi
 function KakaoForm({ toast }: { toast: (m: string) => void }) {
   const [key, setKey] = useState(""), [secret, setSecret] = useState(""), [busy, setBusy] = useState(false), [err, setErr] = useState("");
   const redirect = typeof location !== "undefined" ? `${location.origin}/api/integrations/kakao/callback` : "";
-  const [copied, setCopied] = useState(false);
   return (
     <form className="stack" onSubmit={async (e) => {
       e.preventDefault(); setBusy(true); setErr("");
@@ -158,7 +157,7 @@ function KakaoForm({ toast }: { toast: (m: string) => void }) {
         <li>{tx("'카카오 로그인'을 켜고, Redirect URI에 아래 주소를 그대로 넣어요.")}
           <div className="row" style={{ flexWrap: "nowrap", marginTop: 6 }}>
             <code className="codeline">{redirect}</code>
-            <button type="button" className="btn ghost small" onClick={async () => { try { await navigator.clipboard.writeText(redirect); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* 막힘 */ } }}><Icon name={copied ? "check" : "copy"} size={14} /></button>
+            <CopyButton text={redirect} />
           </div>
         </li>
         <li>{tx("'동의항목'에서 '카카오톡 메시지 전송'을 '선택 동의'로 켜요.")}</li>
@@ -174,7 +173,7 @@ function KakaoForm({ toast }: { toast: (m: string) => void }) {
 
 function CalendarCard({ toast }: { toast: (m: string) => void }) {
   const [d, setD] = useState<{ events: Ev[]; subscribed: boolean } | null>(null);
-  const [url, setUrl] = useState(""), [copied, setCopied] = useState(false), [adding, setAdding] = useState(false);
+  const [url, setUrl] = useState(""), [adding, setAdding] = useState(false);
   const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   const [f, setF] = useState({ title: "", date: today, time: "10:00", allDay: false });
   const load = () => api<{ events: Ev[]; subscribed: boolean }>("/api/calendar").then(setD).catch(() => setD({ events: [], subscribed: false }));
@@ -187,7 +186,7 @@ function CalendarCard({ toast }: { toast: (m: string) => void }) {
     <div className="card stack conn">
       <div className="row" style={{ flexWrap: "nowrap" }}>
         <span className="fic"><Icon name="calendar" /></span>
-        <span style={{ flex: 1, display: "grid" }}><b>{tx("캘린더 (구글·아웃룩·아이폰)")}</b><small className="muted">{tx("팀 일정과 매일 하는 일을 내 캘린더에서 보기")}</small></span>
+        <span style={{ flex: 1, display: "grid" }}><b>{tx("캘린더 (구글·아웃룩·아이폰)")}</b><small className="muted">{tx("팀 일정과 작업 기한, 반복 업무를 내 캘린더에서 보기")}</small></span>
         {d?.subscribed && <span className="pill ok">{tx("구독 주소 있음")}</span>}
       </div>
       {url ? (
@@ -195,7 +194,7 @@ function CalendarCard({ toast }: { toast: (m: string) => void }) {
           <small><b>{tx("구독 주소 (지금 한 번만 보여요)")}</b></small>
           <div className="row" style={{ flexWrap: "nowrap" }}>
             <code className="codeline">{url}</code>
-            <button className="btn ghost small" onClick={async () => { try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch { /* 막힘 */ } }}><Icon name={copied ? "check" : "copy"} size={14} />{copied ? tx("복사됨") : tx("복사")}</button>
+            <CopyButton text={url} />
           </div>
           <ol className="howto">
             <li>{tx("구글 캘린더: 왼쪽 '다른 캘린더' 옆 + › 'URL로 추가'에 붙여 넣기")}</li>

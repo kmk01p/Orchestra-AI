@@ -13,7 +13,7 @@ export default function Home() {
         <section className="hero">
           <div>
             <span className="eyebrow">{tx("오픈소스 · 비영리 · 무료")}</span>
-            <h1>{tx("팀장 한 명에게 말하면")}<br /><mark>{tx("AI 팀이 일해요")}</mark></h1>
+            <h1><span className="keep">{tx("팀장 한 명에게 말하면")}</span><br /><mark className="keep">{tx("AI 팀이 일해요")}</mark></h1>
             <p>{tx("팀장이 개발·마케팅·디자인 팀원에게 일을 나눠 맡기고, 검수 팀원이 확인한 뒤 보고해요. 대표님은 대화하고 결재만 하면 돼요.")}</p>
             <div className="row">
               <a className="btn yellow big" href="/signup">{tx("무료로 시작하기")}</a>
@@ -31,8 +31,8 @@ export default function Home() {
             <div className="tcard" style={{ marginLeft: 38 }}>
               <div className="tchead"><Icon name="board" size={16} /><b>{tx("홍보 준비")}</b><span className="spacer" /><span className="muted">{tx("1/2 단계")}</span></div>
               <div className="progress thin"><i style={{ width: "50%" }} /></div>
-              <div className="tstep"><span className="tsface"><Avatar n={0} /></span><div className="tsbody"><b>{tx("경쟁사 3곳 조사")}</b><span className="muted">{tx("1단계 · 서치 (리서치) → 모아 확인")}</span><span><span className="pill ok">{tx("끝")}</span></span></div></div>
-              <div className="tstep"><span className="tsface"><Avatar n={6} /><i className="pulse" /></span><div className="tsbody"><b>{tx("홍보 문구 3개")}</b><span className="muted">{tx("2단계 · 카피 (마케팅)")}</span><span><span className="pill acc">{tx("만드는 중")}</span></span></div></div>
+              <div className="tstep"><span className="tsface"><Avatar n={0} /></span><div className="tsbody"><b>{tx("경쟁사 3곳 조사")}</b><span className="muted">{tx("1단계 · 서치 (리서치) → 모아 검수")}</span><span><span className="pill ok">{tx("완료")}</span></span></div></div>
+              <div className="tstep"><span className="tsface"><Avatar n={6} /><i className="pulse" /></span><div className="tsbody"><b>{tx("홍보 문구 3개")}</b><span className="muted">{tx("2단계 · 카피 (마케팅)")}</span><span><span className="pill acc">{tx("작업 중")}</span></span></div></div>
             </div>
           </div>
           <div className="how-org">

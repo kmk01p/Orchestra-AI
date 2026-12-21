@@ -2,7 +2,7 @@
 import { tx } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { decodeLook, defaultLook, HAIR as LOOK_HAIR, isPhoto, LOOK_BASE, SHIRTS as LOOK_SHIRTS, SKIN as LOOK_SKIN } from "@/lib/avatar-look";
+import { decodeLook, defaultLook, HAIR as LOOK_HAIR, hasTie, isPhoto, tieOf, SHIRTS as LOOK_SHIRTS, SKIN as LOOK_SKIN } from "@/lib/avatar-look";
 import {
   ATLAS_SEAT, BOSS_SEAT, DOOR, H, MEETING_SEATS, ROOMS, W, Scene2D, memberSeat, pathBetween, podCenter, targetOf,
   type Bot, type Member, type Pt, type Session,
@@ -25,14 +25,13 @@ const S = 1 / 50; // 평면도 1px → 3D 0.02m
 const wx = (x: number) => (x - W / 2) * S;
 const wz = (y: number) => (y - H / 2) * S;
 
-const SHIRTS = [0xffd43b, 0x74c0fc, 0x8ce99a, 0xffa8a8, 0xb197fc, 0xffc078, 0x63e6be, 0xf783ac, 0xa5d8ff, 0xd8f5a2, 0xe599f7, 0xffe066];
-const HAIR = [0x2b2b28, 0x7a4b2a, 0xe8590c, 0x495057, 0xc92a2a, 0x343a40, 0xf08c00, 0x5c3d2e, 0x1c1c1c, 0x845ef7, 0x2b2b28, 0x868e96];
-const SKIN = [0xffd8b5, 0xf1c27d, 0xe0ac69, 0xffdbac, 0xc68642, 0xffe0bd];
-const PANTS = [0x364fc7, 0x495057, 0x2b2b28, 0x5c940d];
+const BOOKS = [0x2f3e5c, 0x5b7fa6, 0x8a4b52, 0xb08d62, 0x3f7276, 0x6b7280, 0xc8b79c, 0x4f6f64]; // 책장 서류철
+const PANTS = [0x2a3040, 0x3a3f4b, 0x23262e, 0x4a4640];
 
+// 회사는 현대적인 사무실(콘크리트 회색 + 원목 + 남색), 학교도 같은 사무실 바탕에 초록빛만 살짝
 const THEMES = {
-  company: { ground: 0xe9e4d8, floor: 0xf6f1e7, wall: 0xfbfaf6, trim: 0x2f3b33, meeting: 0xdbeefe, hr: 0xe3f4e1, boss: 0xe6ecff, desk: 0xd9c2a0, accent: 0x1240e0 },
-  university: { ground: 0xdde7d6, floor: 0xf1f5ec, wall: 0xfbfcf8, trim: 0x2f4a3a, meeting: 0xe7e5ff, hr: 0xffe9d6, boss: 0xe6ecff, desk: 0xc9a77c, accent: 0x1240e0 },
+  company: { ground: 0xd9dde4, floor: 0xe9ebef, wall: 0xf7f8fa, trim: 0x2b3240, meeting: 0xd5deea, hr: 0xdde5e3, boss: 0xd3d9e6, desk: 0xc7a983, accent: 0x1240e0 },
+  university: { ground: 0xd8dfd9, floor: 0xebeeeb, wall: 0xf8faf8, trim: 0x2d3f38, meeting: 0xd9dfe9, hr: 0xe4e2d8, boss: 0xd5dde0, desk: 0xbf9d74, accent: 0x1240e0 },
 };
 
 const mat = (color: number | string, extra: THREE.MeshStandardMaterialParameters = {}) =>
@@ -60,92 +59,87 @@ function makeChar(n: number, opts: { system?: boolean; worker?: boolean; boss?: 
   const g = new THREE.Group();
   const body = new THREE.Group();
   g.add(body);
-  const shirt = mat(opts.system ? 0x2b2b28 : opts.boss ? 0x141414 : LOOK_SHIRTS[l.shirt]);
+  // 어른 비율(작은 머리·긴 다리)의 회사원: 재킷 + 흰 셔츠 + (짝수 옷은) 넥타이
+  const jacket = mat(opts.system ? 0x1b1f2a : opts.boss ? 0x1d2433 : LOOK_SHIRTS[l.shirt]);
+  const lapel = mat(opts.system ? 0x11141c : opts.boss ? 0x121724 : LOOK_SHIRTS[l.shirt]); lapel.color.multiplyScalar(opts.system || opts.boss ? 1 : 0.62);
+  const white = mat(0xffffff);
   const skin = mat(LOOK_SKIN[l.skin]);
-  const pants = mat(PANTS[i % PANTS.length]);
+  const pants = mat(opts.boss ? 0x1d2433 : PANTS[i % PANTS.length]);
+  const shoe = mat(0x1c1c1c);
   const hair = mat(LOOK_HAIR[l.hair]);
-  const legs = [-0.07, 0.07].map((x) => {
-    const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.14, 4, 8), pants);
-    l.geometry.translate(0, -0.09, 0);
-    l.position.set(x, 0.2, 0);
-    l.castShadow = true;
-    body.add(l);
-    return l;
+  const add = (geo: THREE.BufferGeometry, m: THREE.Material, x: number, y: number, z: number) => {
+    const mesh = new THREE.Mesh(geo, m); mesh.position.set(x, y, z); mesh.castShadow = true; body.add(mesh); return mesh;
+  };
+  const legs = [-0.062, 0.062].map((x) => {
+    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.19, 4, 10), pants);
+    leg.geometry.translate(0, -0.115, 0);
+    leg.position.set(x, 0.285, 0);
+    leg.castShadow = true;
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.045, 0.13), shoe);
+    foot.position.set(0, -0.255, 0.025);
+    leg.add(foot);
+    body.add(leg);
+    return leg;
   });
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.16, 6, 12), shirt);
-  torso.position.y = 0.38;
-  torso.castShadow = true;
-  body.add(torso);
-  if (opts.system) {
-    const tie = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.14, 4), mat(0xffe600));
-    tie.rotation.x = Math.PI;
-    tie.position.set(0, 0.42, 0.13);
-    body.add(tie);
+  // 몸통: 어깨가 넓고 허리가 좁은 재킷
+  const torso = add(new THREE.CylinderGeometry(0.155, 0.125, 0.3, 18), jacket, 0, 0.43, 0); torso.scale.z = 0.72;
+  const shoulders = add(new THREE.SphereGeometry(0.155, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), jacket, 0, 0.58, 0); shoulders.scale.set(1, 0.42, 0.72);
+  // 셔츠 앞판과 옷깃
+  add(new THREE.BoxGeometry(0.075, 0.2, 0.02), white, 0, 0.5, 0.104);
+  for (const sx of [-1, 1]) { const lp = add(new THREE.BoxGeometry(0.038, 0.22, 0.022), lapel, sx * 0.052, 0.485, 0.108); lp.rotation.z = sx * -0.2; }
+  if (opts.system || opts.boss || hasTie(l.shirt)) {
+    const t = mat(opts.system ? 0x1240e0 : opts.boss ? 0x9b2c34 : tieOf(l.shirt));
+    add(new THREE.BoxGeometry(0.03, 0.14, 0.012), t, 0, 0.485, 0.12);
+    add(new THREE.BoxGeometry(0.036, 0.026, 0.016), t, 0, 0.57, 0.116);
   }
-  const arms = [-0.18, 0.18].map((x) => {
-    const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.15, 4, 8), shirt);
-    a.geometry.translate(0, -0.08, 0);
-    a.position.set(x, 0.5, 0);
+  if (l.extra === 2 && !opts.boss && !opts.system) { // 사원증
+    const strap = mat(0x1240e0);
+    for (const sx of [-1, 1]) { const st = add(new THREE.BoxGeometry(0.012, 0.2, 0.01), strap, sx * 0.034, 0.5, 0.126); st.rotation.z = sx * 0.28; }
+    add(new THREE.BoxGeometry(0.062, 0.078, 0.01), white, 0, 0.39, 0.126);
+    add(new THREE.BoxGeometry(0.062, 0.02, 0.012), strap, 0, 0.42, 0.127);
+  }
+  const arms = [-0.178, 0.178].map((x) => {
+    const a = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.19, 4, 10), jacket);
+    a.geometry.translate(0, -0.1, 0);
+    a.position.set(x, 0.58, 0);
     a.castShadow = true;
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), skin);
-    hand.position.y = -0.19;
-    a.add(hand);
+    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.037, 0.037, 0.025, 10), white);
+    cuff.position.y = -0.222;
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), skin);
+    hand.position.y = -0.25;
+    a.add(cuff, hand);
     body.add(a);
     return a;
   });
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 16), skin);
-  head.position.y = 0.72;
-  head.castShadow = true;
-  body.add(head);
+  add(new THREE.CylinderGeometry(0.045, 0.05, 0.08, 10), skin, 0, 0.665, 0);
+  const HY = 0.79;
+  const head = add(new THREE.SphereGeometry(0.125, 22, 18), skin, 0, HY, 0); head.scale.set(0.94, 1.08, 0.96);
   if (photo || l.style < 3) {
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 12, 0, Math.PI * 2, 0, Math.PI * (l.style === 2 ? 0.62 : 0.5)), hair);
-    cap.position.y = 0.735;
-    cap.rotation.x = -0.25;
-    body.add(cap);
-    if (n >= LOOK_BASE && l.style === 1) for (const x of [-0.08, 0, 0.08]) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.09, 6), hair); sp.position.set(x, 0.9, -0.02); body.add(sp); }
+    const cap = add(new THREE.SphereGeometry(0.133, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), hair, 0, HY + 0.014, -0.008);
+    cap.rotation.x = -0.32; cap.scale.set(0.97, 1.08, 1);
+    if (!photo && l.style === 1) { const part = add(new THREE.SphereGeometry(0.07, 14, 10), hair, -0.045, HY + 0.1, 0.055); part.scale.set(1.15, 0.55, 0.8); part.rotation.z = 0.35; }
+    if (!photo && l.style === 2) { const back = add(new THREE.CapsuleGeometry(0.1, 0.12, 4, 14), hair, 0, HY - 0.07, -0.062); back.scale.set(1.12, 1, 0.55); }
   }
   if (photo) {
     // 얼굴 앞에 둥근 사진
     const tex = new THREE.TextureLoader().load(`/api/avatars/${photo}`);
     tex.colorSpace = THREE.SRGBColorSpace;
-    const face = new THREE.Mesh(new THREE.CircleGeometry(0.13, 24), new THREE.MeshBasicMaterial({ map: tex }));
-    face.position.set(0, 0.71, 0.171);
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.115, 24), new THREE.MeshBasicMaterial({ map: tex }));
+    face.position.set(0, HY, 0.126);
     body.add(face);
   } else {
     const eyeM = mat(0x1c1c1c);
-    for (const x of [-0.06, 0.06]) {
-      const e = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 6), eyeM);
-      e.position.set(x, 0.73, 0.155);
-      body.add(e);
-      if (l.extra === 1) { const gl = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.008, 6, 16), eyeM); gl.position.set(x, 0.73, 0.165); body.add(gl); }
+    for (const x of [-0.042, 0.042]) {
+      add(new THREE.SphereGeometry(0.0135, 8, 6), eyeM, x, HY + 0.01, 0.113);
+      const brow = add(new THREE.BoxGeometry(0.034, 0.007, 0.008), l.style === 3 ? eyeM : hair, x, HY + 0.042, 0.112); brow.castShadow = false;
+      if (l.extra === 1) add(new THREE.TorusGeometry(0.028, 0.005, 6, 18), eyeM, x, HY + 0.01, 0.12);
     }
-    const cheekM = mat(0xff8787, { transparent: true, opacity: 0.55 });
-    for (const x of [-0.1, 0.1]) {
-      const c = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 6), cheekM);
-      c.scale.set(1, 0.6, 0.4);
-      c.position.set(x, 0.68, 0.15);
-      body.add(c);
-    }
-  }
-  if (l.extra === 2) {
-    const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.1, 16), shirt);
-    hat.position.y = 0.88; body.add(hat);
-    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.015, 20), shirt);
-    brim.position.y = 0.835; body.add(brim);
   }
   if (opts.worker || l.extra === 3) {
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.018, 6, 20, Math.PI), mat(0x2b2b28));
-    band.position.y = 0.75;
-    body.add(band);
-    const ear = box(0.05, 0.09, 0.07, mat(0x2b2b28), -0.17, 0.72, 0);
-    body.add(ear);
+    add(new THREE.TorusGeometry(0.135, 0.011, 6, 22, Math.PI), mat(0x2b2b28), 0, HY + 0.015, 0);
+    for (const sx of [-1, 1]) add(new THREE.CylinderGeometry(0.034, 0.034, 0.03, 12), mat(0x2b2b28), sx * 0.13, HY, 0).rotation.z = Math.PI / 2;
   }
-  if (opts.boss) {
-    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.08, 5), mat(0xffe600, { metalness: 0.3, roughness: 0.4 }));
-    crown.position.y = 0.93;
-    body.add(crown);
-  }
-  g.scale.setScalar(opts.worker ? 1.1 : 1.4);
+  g.scale.setScalar(opts.worker ? 1.15 : 1.42);
   return { group: g, body, legs, arms, pos: { x: 0, y: 0 }, path: [], target: { x: 0, y: 0 }, facing: Math.PI, gone: false, worker: !!opts.worker };
 }
 
@@ -157,7 +151,7 @@ function buildOffice(root: THREE.Group, kind: Props["kind"]) {
   const floor = box(W * S + 0.4, 0.16, H * S + 0.4, mat(T.floor), 0, -0.08, 0);
   root.add(floor);
   // 바닥 타일 줄무늬
-  const lineM = mat(0xe6dfd0);
+  const lineM = mat(0xdcdfe5);
   for (let x = 1; x < 20; x++) root.add(box(0.012, 0.002, H * S, lineM, wx(x * 50), 0.001, 0));
   // 뒤쪽·왼쪽 벽 (모형처럼 앞쪽은 열어 둔다) + 창문
   const wallM = mat(T.wall);
@@ -212,10 +206,10 @@ function buildOffice(root: THREE.Group, kind: Props["kind"]) {
   root.add(desk(wx(445), wz(115), 2.0, 0.6));
   const shelf = box(0.9, 1.0, 0.3, mat(0x9c7a54), wx(520), 0.5, wz(35));
   root.add(shelf);
-  for (let k = 0; k < 3; k++) for (let j = 0; j < 4; j++) root.add(box(0.16, 0.22, 0.22, mat(SHIRTS[(k * 4 + j) % 12]), wx(498) + j * 0.19 - 0.18, 0.22 + k * 0.3, wz(38)));
+  for (let k = 0; k < 3; k++) for (let j = 0; j < 4; j++) root.add(box(0.16, 0.22, 0.22, mat(BOOKS[(k * 4 + j) % BOOKS.length]), wx(498) + j * 0.19 - 0.18, 0.22 + k * 0.3, wz(38)));
   // 대표실: 큰 책상 + 러그 + 소파
   root.add(desk(wx(900), wz(78), 2.2, 0.7));
-  const rug = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.015, 32), mat(0xf59f00, { roughness: 1 }));
+  const rug = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.015, 32), mat(0x8d99ae, { roughness: 1 }));
   rug.position.set(wx(810), 0.02, wz(150));
   rug.receiveShadow = true;
   root.add(rug);
@@ -229,7 +223,7 @@ function buildOffice(root: THREE.Group, kind: Props["kind"]) {
   // 화분
   const plant = (x: number, y: number, s = 1) => {
     const g = new THREE.Group();
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.22, 12), mat(0xd9480f));
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.22, 12), mat(0xf1f3f5));
     pot.position.y = 0.11;
     g.add(pot);
     for (const [ox, oy, oz, r] of [[0, 0.42, 0, 0.2], [0.1, 0.55, 0.05, 0.14], [-0.08, 0.5, -0.06, 0.15]]) {
@@ -339,9 +333,9 @@ export function Scene3D(props: Props) {
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
     camera.position.set(14, 15, 15);
     camera.lookAt(0, 0, 0.6);
-    const hemi = new THREE.HemisphereLight(0xfffaf0, 0xcfc8b8, 1.6);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xc9ced8, 1.6);
     scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xfff1d6, 2.2);
+    const sun = new THREE.DirectionalLight(0xfff8ec, 2.1);
     sun.position.set(7, 14, 9);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);

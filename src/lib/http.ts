@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { tx } from "./i18n";
 
 export class HttpError extends Error {
   constructor(public status: number, message: string) {
@@ -22,11 +23,28 @@ export async function handle(fn: () => Promise<unknown>) {
   }
 }
 
+/**
+ * 붙여 넣은 글에 섞인 '보이지 않는 글자' 지우기.
+ * 표를 PDF·한글·옛 프로그램에서 복사하면 DB가 저장하지 못하는 글자(널 문자, 반쪽짜리 이모지)가 따라와서 500 오류가 났다.
+ */
+export function cleanText(v: unknown): unknown {
+  if (typeof v === "string") return v.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\ufeff]/g, "")
+    .replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, "");
+  if (Array.isArray(v)) return v.map(cleanText);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, cleanText(x)]));
+  return v;
+}
+
+type Issue = { code?: string; origin?: string; maximum?: number | bigint };
 /** 요청 본문(JSON)을 zod 스키마로 검사 */
-export async function body<T>(req: Request, schema: { safeParse: (v: unknown) => { success: true; data: T } | { success: false } }) {
+export async function body<T>(req: Request, schema: { safeParse: (v: unknown) => { success: true; data: T } | { success: false; error?: { issues: Issue[] } } }) {
   let raw: unknown;
-  try { raw = await req.json(); } catch { throw new HttpError(400, "잘못된 요청이에요."); }
+  try { raw = cleanText(await req.json()); } catch { throw new HttpError(400, "잘못된 요청이에요."); }
   const r = schema.safeParse(raw);
-  if (!r.success) throw new HttpError(400, "입력한 내용을 다시 확인해 주세요.");
+  if (!r.success) {
+    const long = r.error?.issues.find((i) => i.code === "too_big" && i.origin === "string");
+    if (long) throw new HttpError(400, tx("글이 너무 길어요. {0}자까지 쓸 수 있어요. 긴 글이나 표는 파일로 올려 주세요.", [Number(long.maximum).toLocaleString()]));
+    throw new HttpError(400, "입력한 내용을 다시 확인해 주세요.");
+  }
   return r.data;
 }

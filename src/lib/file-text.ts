@@ -4,6 +4,8 @@ import { unzipSync } from "fflate";
  * 올린 파일에서 글자 뽑기 (서버와 체험판이 같이 쓰는 부분. PDF는 서버의 files.ts에서)
  * - 글 파일(txt·md·csv·json 등): 그대로 (UTF-8, 안 되면 EUC-KR)
  * - 워드 .docx · 파워포인트 .pptx · 엑셀 .xlsx · 한글 .hwpx: 속은 zip + XML이라 글자만 골라낸다
+ * - 매크로 엑셀 .xlsm 은 .xlsx와 속이 같다. 표만 읽고 매크로는 실행하지도 읽지도 않는다
+ * - 압축 .zip 은 안에 든 파일을 하나씩 읽어 한 글로 모은다 (압축 속 압축은 열지 않는다)
  * - 옛 한글 .hwp는 서버(files.ts)에서 hwp-convert로 읽는다. .doc .ppt .xls와 그림은 아직 못 읽는다 → note로 이유를 남긴다
  */
 import { TEXT_EXT } from "./file-limits";
@@ -72,20 +74,56 @@ function xlsx(b: Uint8Array) {
   const shared = z["xl/sharedStrings.xml"] ? [...str(z["xl/sharedStrings.xml"]).matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => xmlText(m[1], /$^/g, /<t(?:\s[^>]*)?>([^<]*)<\/t>/)) : [];
   const names = z["xl/workbook.xml"] ? [...str(z["xl/workbook.xml"]).matchAll(/<sheet\b[^>]*name="([^"]*)"/g)].map((m) => xmlText(m[1], /$^/g)) : [];
   return Object.keys(z).filter((n) => n.startsWith("xl/worksheets/")).sort(byNum).map((n, i) => {
-    const rows = [...str(z[n]).matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)].map((row) =>
-      [...row[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)].map((c) => {
+    const rows = [...str(z[n]).matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)].map((row) => {
+      const cells: string[] = [];
+      for (const c of row[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
         const t = c[1].match(/\bt="(\w+)"/)?.[1];
+        // 빈칸은 파일에 아예 없으므로 칸 이름(C5 → 3번째)을 보고 자리를 맞춘다
+        const col = c[1].match(/\br="([A-Z]{1,3})\d+"/)?.[1];
+        if (col) { const at = [...col].reduce((v, ch) => v * 26 + ch.charCodeAt(0) - 64, 0) - 1; while (cells.length < Math.min(at, 300)) cells.push(""); }
         const inner = c[2] ?? "";
-        if (t === "inlineStr") return xmlText(inner, /$^/g, /<t(?:\s[^>]*)?>([^<]*)<\/t>/);
         const v = inner.match(/<v>([^<]*)<\/v>/)?.[1] ?? "";
-        return t === "s" ? shared[Number(v)] ?? "" : xmlText(v, /$^/g);
-      }).join("\t").replace(/\t+$/, "")).filter((r) => r.trim());
+        cells.push((t === "inlineStr" ? xmlText(inner, /$^/g, /<t(?:\s[^>]*)?>([^<]*)<\/t>/) : t === "s" ? shared[Number(v)] ?? "" : xmlText(v, /$^/g)).replace(/\s*\n\s*/g, " "));
+      }
+      return cells.join("\t").replace(/\t+$/, "");
+    }).filter((r) => r.trim());
     return `[시트: ${names[i] ?? i + 1}]\n${rows.join("\n")}`;
   }).join("\n\n");
 }
 function hwpx(b: Uint8Array) {
   const z = unzip(b, (n) => /^Contents\/section\d+\.xml$/.test(n));
   return Object.keys(z).sort(byNum).map((n) => xmlText(str(z[n]), /<\/hp:p>/g, /<hp:t(?:\s[^>]*)?>([^<]*)<\/hp:t>/)).join("\n\n");
+}
+
+// ───────── 압축 파일 ─────────
+const ZIP_FILES = 60;
+/** 압축을 풀어 안의 파일 목록을 준다. 파일 수·푼 크기에 한도를 두고(압축 폭탄 막기), 디스크에는 아무것도 쓰지 않는다 */
+export function unpackZip(bytes: Uint8Array): { files: { name: string; bytes: Uint8Array }[]; skipped: number } {
+  let skipped = 0, n = 0;
+  const z = unzip(bytes, (name) => {
+    if (name.endsWith("/") || /(^|\/)(__MACOSX\/|\.DS_Store$|Thumbs\.db$|\._)/.test(name)) return false;
+    if (++n > ZIP_FILES) { skipped++; return false; }
+    return true;
+  });
+  // 윈도우에서 만든 압축은 한글 이름이 EUC-KR이라 깨져 보인다 → 되돌린다
+  const fix = (s: string) => {
+    if (!/[\u0080-\u00ff]/.test(s) || /[^\u0000-\u00ff]/.test(s)) return s;
+    const raw = Uint8Array.from(s, (c) => c.charCodeAt(0));
+    for (const enc of ["utf-8", "euc-kr"]) try { return new TextDecoder(enc, { fatal: true }).decode(raw); } catch { /* 다음 */ }
+    return s;
+  };
+  return { files: Object.entries(z).map(([name, b]) => ({ name: fix(name), bytes: b })), skipped };
+}
+/** 안의 파일마다 읽은 결과를 한 글로 */
+export function joinZip(list: { name: string; got: Extracted }[], skipped: number): Extracted {
+  const ok = list.filter((x) => x.got.text);
+  const bad = list.filter((x) => !x.got.text);
+  if (!ok.length) return { text: "", note: list.length ? "압축 안에 읽을 수 있는 파일이 없어요" : "압축 파일이 비어 있어요" };
+  let left = MAX_TEXT_CHARS - 2000;
+  const body = ok.map((x, i) => { const t = x.got.text.slice(0, Math.max(0, Math.floor(left / (ok.length - i)))); left -= t.length; return `[파일: ${x.name}]\n${t}`; }).join("\n\n");
+  const miss = bad.length + skipped;
+  return { text: `압축 안의 파일 ${ok.length}개: ${ok.map((x) => x.name).join(", ").slice(0, 1500)}\n\n${body}`,
+    note: miss ? "압축 안의 일부 파일은 읽지 못했어요 (그림이거나 지원하지 않는 형식)" : null };
 }
 
 /** PDF를 뺀 모든 형식. PDF는 null을 돌려주면 서버가 따로 읽는다 */
@@ -100,14 +138,19 @@ export function extractText(name: string, mime: string, bytes: Uint8Array): Extr
     if (e === "pdf" || mime === "application/pdf") return null;
     if (e === "docx") return cap(docx(bytes));
     if (e === "pptx") return cap(pptx(bytes));
-    if (e === "xlsx") return cap(xlsx(bytes));
+    if (e === "zip") {
+      const z = unpackZip(bytes);
+      return joinZip(z.files.map((f) => ({ name: f.name, got: /\.zip$/i.test(f.name) ? { text: "", note: null } : extractText(f.name, "", f.bytes) ?? { text: "", note: null } })), z.skipped);
+    }
+    if (["xlsx", "xlsm", "xltx", "xltm"].includes(e)) return cap(xlsx(bytes));
     if (e === "hwpx") return cap(hwpx(bytes));
     if (e === "hwp") return { text: "", note: "체험판에서는 옛 한글(.hwp) 파일을 읽지 못해요. .hwpx나 PDF로 올려 주세요" };
     if (["doc", "ppt", "xls"].includes(e)) return { text: "", note: "옛 형식이라 글자를 읽지 못해요. PDF나 새 형식(.docx · .hwpx · .xlsx · .pptx)으로 저장해서 올려 주세요" };
     if (/^image\//.test(mime) || /^(png|jpe?g|gif|webp|heic|bmp)$/.test(e)) return { text: "", note: "그림 속 글자는 아직 읽지 못해요. 글로 옮기거나 PDF로 올려 주세요" };
     if (TEXT_EXT.test(name) || /^text\//.test(mime) || mime === "application/json") return cap(decodeText(bytes));
-    return { text: "", note: "이 형식은 아직 읽지 못해요. PDF·워드·엑셀·한글(hwpx)·글 파일을 올려 주세요" };
-  } catch {
+    return { text: "", note: "이 형식은 아직 읽지 못해요. PDF·워드·엑셀·파워포인트·한글·압축(zip)·글 파일을 올려 주세요" };
+  } catch (err) {
+    if ((err as Error).message === "too big") return { text: "", note: "압축을 풀면 너무 커서 열지 않았어요. 필요한 파일만 따로 올려 주세요" };
     return { text: "", note: "파일을 여는 중 문제가 생겼어요. 파일이 손상됐는지 확인해 주세요" };
   }
 }

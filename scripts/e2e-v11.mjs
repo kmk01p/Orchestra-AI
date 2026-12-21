@@ -89,7 +89,7 @@ check(`마지막 실행: 종료 코드 ${fin.run?.exit_code}`, fin.run?.exit_cod
 const code = await api(`/api/deliverables/${fin.deliverable_id}`);
 check("결과물에 실행 결과(통과, 1회용 컨테이너)", /## 실행 결과 \(샌드박스\)/.test(code.content) && /결과: 통과/.test(code.content) && /1회용 컨테이너/.test(code.content));
 const det = await api(`/api/bots/${dev.id}`);
-check("개발 팀원 진행 기록에 샌드박스 실행", det.sessions.some((x) => x.events.some((e) => /샌드박스 실행/.test(e.content?.text ?? ""))));
+check("개발 팀원 진행 기록에 샌드박스 실행", det.sessions.some((x) => x.events.some((e) => /샌드박스 실행/.test(e.content?.text ?? e.content ?? ""))));
 check(`v1 실패 → v2 통과 (${v1.run.exit_code} → 0)`, v1.run.exit_code !== 0);
 
 // ───── 4) 의미 검색 (가짜 AI의 임베딩으로) ─────

@@ -1,5 +1,5 @@
 import type { PoolClient } from "pg";
-import { openKey, providerFetch, PROVIDERS, type Provider } from "./ai/providers";
+import { embedding, openKey, type Provider } from "./ai/providers";
 import { KIND_LABEL, textScore, type MemoryKind, type MemorySource } from "./memory-text";
 export * from "./memory-text";
 
@@ -42,16 +42,8 @@ export async function embed(db: PoolClient, text: string): Promise<number[] | nu
   for (const c of conns) {
     if ((failedUntil.get(c.id) ?? 0) > Date.now()) continue;
     const model = c.provider === "custom" ? process.env.EMBED_MODEL || "nomic-embed-text" : EMBED_MODEL[c.provider]!;
-    const base = c.provider === "custom" ? (c.base_url ?? "").replace(/\/+$/, "") : PROVIDERS[c.provider].base;
     try {
-      const key = openKey(c.key_enc);
-      const r = await providerFetch(c.provider, key, `${base}/embeddings`, {
-        method: "POST", signal: AbortSignal.timeout(15000),
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ model, input: text.slice(0, 2000), dimensions: EMBED_DIM }),
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      const v = fit((await r.json()).data?.[0]?.embedding ?? []);
+      const v = fit(await embedding(c.provider, openKey(c.key_enc), c.base_url, model, text.slice(0, 2000), EMBED_DIM));
       if (v) return v;
       throw new Error("차원이 맞지 않음");
     } catch {

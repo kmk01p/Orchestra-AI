@@ -1,3 +1,4 @@
+import { mockSummary } from "@/lib/engine/mock-summary";
 import { tx } from "@/lib/i18n";
 /**
  * 체험판용 '가짜 서버' (v1.1) — 브라우저 안에서 진짜 서버(API + 일 처리 엔진)와 같은 순서로 움직인다.
@@ -17,6 +18,7 @@ import { ATLAS, leadSoul, memberSoul, withExtra } from "@/lib/org/soul";
 import { REVIEWER_RE, type Kind, type Org } from "@/lib/org/types";
 import { josa, quoted } from "@/lib/ko";
 import { parseSchedule, whenText } from "@/lib/calendar";
+import { findDeadline, fromKst, makePlan, occurrences, parseDue, parsePages, parseRepeat, parseStart, planWords, PROPOSE_PAGES, repeatText, when, type Plan } from "@/lib/schedule";
 
 type Tier = "reasoning" | "coding" | "light";
 type Act = "offline" | "arriving" | "idle" | "working" | "visiting" | "meeting" | "awaiting_approval" | "leaving";
@@ -32,11 +34,11 @@ type Sess = { id: string; task_id: string; manager_bot_id: string; member_id: nu
 type Task = { id: string; title: string; status: string; round_trips: number; created_at: string; updated_at: string; owner_bot_id: string; project: string;
   brief: string; model_tier: Tier; approval_kind: string | null; approval_summary: string | null; feedback: string | null;
   dispatched: boolean; depends_on: string | null; reviewer_bot_id: string | null; review_note: string | null; source: string;
-  group_id?: string | null; stage?: number; after_ids?: string[] };
+  group_id?: string | null; stage?: number; after_ids?: string[]; due_at?: string | null; start_at?: string | null; pages?: number; plan_state?: "proposed" | "accepted" | null; plan?: Plan | null; };
 type Line = { who: "bot" | "user" | "system"; name: string; text: string; at: string };
 type Meeting = { id: string; topic: string; goal: string; bot_ids: string[]; critic_id: string | null; rounds: number; turn: number; status: string;
   transcript: Line[]; summary: ReturnType<typeof mockMeetingSummary> | null; task_id: string | null; created_at: string };
-type Routine = { id: string; bot_id: string; text: string; at_time: string; days: number[]; enabled: boolean; last_run_at: string | null };
+type Routine = { id: string; bot_id: string; text: string; at_time: string; days: number[]; month_day: number | null; enabled: boolean; last_run_at: string | null };
 type Deliv = { id: string; task_id: string; title: string; content: string; version: number; created_at: string };
 type Appr = { id: string; kind: string; summary: string; payload: Record<string, unknown>; created_at: string; task_id: string | null;
   requested_by: string; status: string; decision_note: string | null };
@@ -44,7 +46,7 @@ type Mem = { id: number; content: string; kind: MemoryKind; source: MemorySource
 type Run = { task_id: string; deliv_id: string; exit_code: number | null; timed_out: boolean; error: string | null; ms: number; stderr: string; stdout: string;
   id?: string; command?: string; files?: { path: string }[]; at?: string; version?: number };
 type Msg = { id: number; bot_id: string; author: string; content: string; task_id: string | null; file_ids?: string[]; created_at: string };
-type RefF = { id: string; name: string; mime: string; size: number; chars: number; note: string | null; created_at: string; blob: Blob; text?: string };
+type RefF = { id: string; name: string; mime: string; size: number; chars: number; note: string | null; created_at: string; blob: Blob; text?: string; summary?: string | null; summary_state?: string | null };
 
 const MODEL: Record<Tier, string> = { reasoning: "gemini-2.5-pro", coding: "gemini-2.5-flash", light: "gemini-2.5-flash-lite" };
 const LABEL: Record<string, string> = { code_merge: "코드 반영(머지)", production_deploy: "서비스 배포", external_email: "외부 발송", payment: "결제", certificate_issue: "수료증 발급" };
@@ -67,7 +69,7 @@ const fresh = () => ({
   files: [] as RefF[],
   ai: [] as { id: string; provider: string; name: string; key_hint: string; models: Record<string, string[]>; enabled: boolean; free: boolean; last_error: string | null; last_ok_at: string | null; base_url: string | null }[],
   rules: { auto_offduty_minutes: 20 as number | null, daily_call_cap: 300 as number | null, saver_at_pct: 80,
-    daily_credit_cap: null as number | null, approval_kinds: ["code_merge", "production_deploy", "external_email", "payment", "certificate_issue"], max_round_trips: 3 },
+    daily_credit_cap: null as number | null, approval_kinds: ["code_merge", "production_deploy", "external_email", "payment", "certificate_issue"], max_round_trips: 3, session_token_budget: 60000, custom_rules: [] as string[] },
 });
 let S = fresh();
 
@@ -189,7 +191,7 @@ function overCalls() {
 }
 setInterval(() => {
   const min = S.rules.auto_offduty_minutes; if (!min) return;
-  const busy = new Set(S.tasks.filter((t) => !["done", "failed"].includes(t.status)).map((t) => t.owner_bot_id));
+  const busy = new Set(S.tasks.filter((t) => !["done", "failed", "cancelled"].includes(t.status)).map((t) => t.owner_bot_id));
   const gone = members().filter((x) => x.activity === "idle" && !busy.has(x.id) && Date.now() - (S.busyAt[x.id] ?? Date.now()) > min * 60000);
   gone.forEach((x, i) => {
     setAct(x.id, "leaving"); later(3.5 + i * 0.4, () => settle(x.id, "leaving"));
@@ -208,10 +210,19 @@ async function managerHandle(p: { text: string; source?: string }) {
     log(tx("회사 기억에 저장: {0}", [asked.slice(0, 40)]));
     return;
   }
-  const ev = parseSchedule(p.text);
+  const routine = p.source === "routine";
+  const rep = routine ? null : parseRepeat(p.text);
+  if (rep) {
+    S.routines.push({ id: uid(), bot_id: l.id, text: p.text, at_time: rep.at, days: rep.days, month_day: rep.monthDay, enabled: true, last_run_at: now() });
+    const next = occurrences(rep, new Date(), new Date(Date.now() + 70 * 86400000), 1)[0];
+    say(l.id, tx("{0}마다 알아서 할게요. 이제 따로 말씀하지 않으셔도 돼요.\n다음 실행: {1}\n고치거나 끄려면 더 보기 › 반복 업무를 눌러 주세요.", [repeatText(rep), next ? when(next) : ""]));
+    log(tx("반복 업무 예약: {0}", [repeatText(rep)]));
+    return;
+  }
+  const ev = routine ? null : parseSchedule(p.text);
   if (ev) {
     S.events.push({ id: uid(), ...ev, note: "", created_by: "team" });
-    say(l.id, tx("{0}에 \"{1}\" 일정을 넣었어요. 더 보기 › 바깥 연결 › 캘린더에서 구독하면 휴대폰 캘린더에도 보여요.", [whenText(ev), ev.title]));
+    say(l.id, tx("{0}에 \"{1}\" 일정을 넣었어요. 아래 캘린더 탭에서 볼 수 있어요.", [whenText(ev), ev.title]));
     log(tx("일정 추가: {0}", [ev.title]));
     return;
   }
@@ -242,16 +253,44 @@ async function managerHandle(p: { text: string; source?: string }) {
     curStage.push(task.id); if (stage === 0) starters.push(task.id);
     who.push(owner);
   }
-  say(l.id, t.reply, "bot", first);
+  const due = parseDue(p.text), startAt = routine ? null : parseStart(p.text), pages = parsePages(p.text) ?? 0;
+  const group = S.tasks.filter((x) => x.group_id === first);
+  for (const x of group) x.due_at = due;
+  if (pages >= PROPOSE_PAGES && !routine) {
+    const text = S.files.map((f) => f.text ?? "").join("\n"), dl = findDeadline(text);
+    const plan = makePlan({ pages, steps: steps.length, cap: S.rules.daily_call_cap, used: S.callsToday, pct: S.rules.saver_at_pct, now: new Date(), askedDue: due, deadline: dl ? { at: dl.at, from: dl.line } : null, free: true });
+    for (const x of group) { x.due_at = plan.due_at; x.plan_state = "proposed"; x.pages = pages; }
+    S.tasks.find((x) => x.id === first)!.plan = plan;
+    say(l.id, planWords(plan), "bot", first); setAct(l.id, "idle");
+    later(30 * 60, () => acceptGroup(first!));
+    return;
+  }
+  say(l.id, t.reply + (startAt ? tx("\n{0}에 시작하도록 예약했어요. 잊고 계셔도 그때 알아서 해요.", [when(startAt)]) : due ? tx("\n{0}까지 끝낼게요. 캘린더에도 넣어 뒀어요.", [when(due)]) : ""), "bot", first);
+  if (startAt) { for (const id of starters) { S.tasks.find((x) => x.id === id)!.start_at = startAt; startLater(id); } setAct(l.id, "idle"); return; }
   log(tx("{0} 팀장이 {1}에게 일을 나눠 줬어요", [l.name, who.map((w) => `${w.name}(${w.field})`).join(" → ")]));
   setAct(l.id, "visiting", tx("{0}에게 지시서 전달", [who[0].name]), who[0].id);
   later(5, () => settle(l.id, "visiting"));
   starters.forEach((id, i) => later(2.5 + i * 0.5, () => workerRun(id)));
 }
 
+const groupOf = (id: string) => { const t = S.tasks.find((x) => x.id === id); return t ? S.tasks.filter((x) => x.id === id || (t.group_id && x.group_id === t.group_id)).sort((a, b) => (a.stage ?? 0) - (b.stage ?? 0)) : []; };
+function startLater(id: string) {
+  const t = S.tasks.find((x) => x.id === id); if (!t || t.status !== "queued") return;
+  const ms = t.start_at ? new Date(t.start_at).getTime() - Date.now() : 0;
+  if (ms > 0) later(Math.min(ms / 1000, 3600), () => startLater(id)); else { t.start_at = null; workerRun(id); }
+}
+const isReady = (x: Task) => !(x.after_ids ?? []).some((a) => S.tasks.find((y) => y.id === a)?.status !== "done");
+function acceptGroup(id: string) {
+  const g = groupOf(id).filter((x) => x.plan_state === "proposed" && x.status === "queued"); if (!g.length) return false;
+  for (const x of g) x.plan_state = "accepted";
+  tell(tx("네, 바로 시작할게요. {0}까지 끝내고 알려 드릴게요. 캘린더에서 진행 상황을 볼 수 있어요.", [when(g[0].due_at!)]), g[0].id);
+  for (const x of g.filter(isReady)) later(1, () => workerRun(x.id));
+  return true;
+}
+
 async function workerRun(taskId: string) {
   const task = S.tasks.find((x) => x.id === taskId);
-  if (!task || ["done", "failed", "awaiting_approval"].includes(task.status)) return;
+  if (!task || ["done", "failed", "cancelled", "awaiting_approval"].includes(task.status) || task.plan_state === "proposed" || (task.start_at && new Date(task.start_at).getTime() > Date.now())) return;
   const owner = S.bots.find((x) => x.id === task.owner_bot_id)!;
   const w = wakeIfAway(owner);
   if (w) { later(w, () => workerRun(taskId)); return; }
@@ -275,7 +314,7 @@ async function workerRun(taskId: string) {
   if (mems.length) ev(tx("회사 기억 {0}개를 참고함", [mems.length]));
   const code = isCodeField(owner.field);
   for (const [ms, msg, tok] of [[1400, "작업 지시서 읽는 중", 300], [1800, code ? "코드와 테스트 쓰는 중" : "자료 정리하고 초안 쓰는 중", 1200], [2200, code ? "실행 명령 정리 중" : "표와 다음 단계 정리 중", 2400]] as const) {
-    await wait(ms); ev(msg); s.tokens_used = tok;
+    await wait(ms); if (s.status !== "running") return; ev(msg); s.tokens_used = tok;
   }
   spend(owner);
   // 넘기기: 내 분야가 아니면 알맞은 팀원에게 (한 작업에 최대 2번 — 진짜 앱은 DB가 막는다)
@@ -309,6 +348,7 @@ async function workerRun(taskId: string) {
     body += resultMd(parsed.command, run) + `\n> ${tx("체험판이라 실제 컨테이너 대신 같은 코드의 실행 결과를 예시로 보여 줘요. 진짜 앱은 Docker 1회용 컨테이너에서 실제로 돌려요.")}\n`;
     ev(tx("샌드박스 실행: {0} · {1}초", [run.exit_code === 0 ? tx("통과") : tx("실패({0})", [run.exit_code]), (run.duration_ms / 1000).toFixed(1)]), "sandbox");
   }
+  if (s.status !== "running") return; // 그사이 취소함
   const d: Deliv = { id: uid(), task_id: task.id, title: `${task.title} v${version}`, content: body, version, created_at: now() };
   S.delivs.unshift(d);
   if (run) S.runs.unshift({ task_id: task.id, deliv_id: d.id, exit_code: run.exit_code, timed_out: run.timed_out, error: run.error ?? null, ms: run.duration_ms, stderr: run.stderr, stdout: run.stdout,
@@ -326,7 +366,7 @@ function pickReviewer(team: Bot[], l: Bot | null, ownerId: string) {
 }
 
 async function reviewRun(taskId: string, delivId: string, authorSession: string) {
-  const task = S.tasks.find((x) => x.id === taskId); if (!task) return;
+  const task = S.tasks.find((x) => x.id === taskId); if (!task || task.status !== "in_review") return;
   const owner = S.bots.find((x) => x.id === task.owner_bot_id)!;
   const l = lead();
   const forced = task.reviewer_bot_id ? [...members(), ...(l ? [l] : [])].find((b) => b.id === task.reviewer_bot_id && b.id !== owner.id) : undefined;
@@ -339,6 +379,7 @@ async function reviewRun(taskId: string, delivId: string, authorSession: string)
     setAct(reviewer.id, "visiting", tx("{0}에게 결과물 받으러 가는 중", [owner.name]), owner.id);
     task.reviewer_bot_id = reviewer.id;
     await wait(3000);
+    if (S.tasks.find((x) => x.id === taskId)?.status !== "in_review") { setAct(reviewer.id, "idle"); return; }
     const label = `[${clean(reviewer.name)} - ${clean(task.project)} - ${clean(task.title)} 검수]`;
     const s: Sess = { id: uid(), task_id: task.id, manager_bot_id: reviewer.id, member_id: null, label, purpose: "review", status: "running",
       model: MODEL[reviewer.model_tier === "light" ? "coding" : reviewer.model_tier], tokens_used: 0, token_budget: 30000, created_at: now(),
@@ -348,6 +389,7 @@ async function reviewRun(taskId: string, delivId: string, authorSession: string)
     log(tx("{0} 확인 시작", [label]));
     await wait(2000); s.events.push({ type: "note", content: tx("지시서의 완료 기준과 비교 중"), at: now() }); s.tokens_used = 900;
     await wait(2200);
+    if (s.status !== "running") return; // 그사이 취소함
     verdict = mockReview(task, d.version);
     // 규칙: 실행해서 실패한 코드는 통과시킬 수 없다 (검수자 판단과 관계없이)
     const run = S.runs.find((x) => x.deliv_id === d.id);
@@ -383,7 +425,7 @@ async function reviewRun(taskId: string, delivId: string, authorSession: string)
     log(tx("결재 요청: {0}", [LABEL[task.approval_kind] ?? task.approval_kind]));
   } else {
     Object.assign(task, { status: "done", updated_at: now() });
-    if (!S.tasks.some((x) => x.depends_on === task.id || x.after_ids?.includes(task.id)) && !(task.group_id && S.tasks.some((x) => x.group_id === task.group_id && x.id !== task.id && x.status !== "done"))) tell(tx("\"{0}\" 끝났어요. {1} 만들고 {2}.", [task.title, josa(owner.name, "이/가"), checker]), chainHead(task.id));
+    if (!S.tasks.some((x) => x.depends_on === task.id || x.after_ids?.includes(task.id)) && !(task.group_id && S.tasks.some((x) => x.group_id === task.group_id && x.id !== task.id && x.status !== "done"))) tell(tx("\"{0}\" 완료했어요. {1} 만들고 {2}.", [task.title, josa(owner.name, "이/가"), checker]), chainHead(task.id));
     log(tx("\"{0}\" 완료", [task.title]));
     finishTask(task);
   }
@@ -403,7 +445,7 @@ async function approvalAfter(a: Appr) {
     } else tell(tx("인사팀: {0} 님은 계속 함께 일해요.", [target.name]), null, "system");
     return;
   }
-  const task = S.tasks.find((t) => t.id === a.task_id); if (!task) return;
+  const task = S.tasks.find((t) => t.id === a.task_id); if (!task || task.status !== "awaiting_approval") return;
   remember(tx("결재 {0}: {1}{2}", [a.status === "approved" ? tx("승인") : tx("반려"), a.summary, a.decision_note ? tx(" (대표 의견: {0})", [a.decision_note]) : ""]), "decision", "system", task.id);
   const doer = S.bots.find((b) => b.id === task.owner_bot_id) ?? lead();
   if (!doer) return;
@@ -412,7 +454,7 @@ async function approvalAfter(a: Appr) {
     await wait(2500);
     Object.assign(task, { status: "done", updated_at: now() });
     setAct(doer.id, "idle");
-    tell(tx("\"{0}\" 끝났어요. 결재해 주신 \"{1}\"까지 {2} 마쳤어요. (체험판이라 실제 배포·발송 대신 기록만 남겨요)", [task.title, a.summary, josa(doer.name, "이/가")]), chainHead(task.id));
+    tell(tx("\"{0}\" 완료했어요. 결재해 주신 \"{1}\"까지 {2} 마쳤어요. (체험판이라 실제 배포·발송 대신 기록만 남겨요)", [task.title, a.summary, josa(doer.name, "이/가")]), chainHead(task.id));
     log(tx("결재 승인 → \"{0}\" 완료", [task.title]));
     finishTask(task);
     return;
@@ -510,13 +552,11 @@ function routineRun(r: Routine) {
   log(tx("반복 업무 시작: \"{0}\"", [r.text]));
   later(0.5, () => managerHandle({ text: r.text, source: "routine" }));
 }
-const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 setInterval(() => {
-  const d = new Date(); const today = d.toDateString();
   for (const r of S.routines) {
-    if (!r.enabled || !r.days.includes(d.getDay()) || hhmm(d) < r.at_time) continue;
-    if (r.last_run_at && new Date(r.last_run_at).toDateString() === today) continue;
-    routineRun(r);
+    if (!r.enabled) continue;
+    const last = new Date(r.last_run_at ?? Date.now() - 60000);
+    if (occurrences({ days: r.days, at: r.at_time, monthDay: r.month_day }, last, new Date(), 1).length) { r.last_run_at = now(); routineRun(r); }
   }
 }, 20000);
 
@@ -574,6 +614,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     if (names.includes("아틀라스")) throw new HttpErr(400, "‘아틀라스’는 인사팀 이름이라 쓸 수 없어요.");
     if (new Set(names).size !== names.length) throw new HttpErr(400, "이름이 겹치는 사람이 있어요.");
     if (org.members.length < 2 || org.members.length > 8) throw new HttpErr(400, "팀원은 2~8명이에요.");
+    if (b.rules) S.rules = { ...S.rules, ...(b.rules as object) };
     S.workspace = true; applyOrg(org); return { ok: true };
   }
 
@@ -587,7 +628,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
       return { id: t.id, title: t.title, status: t.status, round_trips: t.round_trips, updated_at: t.updated_at, created_at: t.created_at,
         owner: o?.name ?? "", owner_id: t.owner_bot_id, owner_field: o?.field ?? null, project: t.project, dispatched: t.dispatched,
         depends_on: t.depends_on, depends_title: dep?.title ?? null, depends_status: dep?.status ?? null, source: t.source,
-        group_id: t.group_id ?? null, stage: t.stage ?? 0, waiting: (t.after_ids ?? []).some((a) => S.tasks.find((y) => y.id === a)?.status !== "done"),
+        group_id: t.group_id ?? null, stage: t.stage ?? 0, due_at: t.due_at ?? null, start_at: t.start_at ?? null, resume_at: null, pages: t.pages ?? 0, plan_state: t.plan_state ?? null, plan: t.plan ?? null, sections: null, waiting: (t.after_ids ?? []).some((a) => S.tasks.find((y) => y.id === a)?.status !== "done"),
         reviewer: S.bots.find((x) => x.id === t.reviewer_bot_id)?.name ?? null, approval_kind: t.approval_kind, review_note: t.review_note,
         deliverable_id: S.delivs.find((d) => d.task_id === t.id)?.id ?? null, running: run ? (run.purpose === "review" ? "review" : "author") : null,
         handoffs: S.handoffs.filter((h) => h.task_id === t.id).length,
@@ -656,6 +697,8 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     if (b.owner_profile) S.profile = b.owner_profile as typeof S.profile;
     if (b.daily_credit_cap !== undefined) S.rules.daily_credit_cap = b.daily_credit_cap as number | null;
     if (b.approval_kinds) S.rules.approval_kinds = b.approval_kinds as string[];
+    if (b.session_token_budget) S.rules.session_token_budget = Number(b.session_token_budget);
+    if (b.custom_rules) S.rules.custom_rules = b.custom_rules as string[];
     if (b.max_round_trips) S.rules.max_round_trips = Number(b.max_round_trips);
     return { ok: true };
   }
@@ -667,6 +710,37 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
   }
   if ((r = m(/^\/api\/tasks\/([^/]+)$/))) {
     const t = S.tasks.find((x) => x.id === r![1]); if (!t) throw new HttpErr(404, "작업을 찾을 수 없어요.");
+    if (method === "GET") {
+      const g = groupOf(t.id);
+      const hist = g.flatMap((x) => S.sessions.filter((z) => z.task_id === x.id).flatMap((z) => z.events.map((e) => ({ at: e.at, who: bot(z.manager_bot_id)?.name ?? null, task: x.title, type: e.type, text: e.content }))));
+      return { id: g[0].id, title: g[0].title, due_at: g[0].due_at ?? null, plan: g.find((x) => x.plan)?.plan ?? null, plan_state: g[0].plan_state ?? null, chapters: [],
+        history: hist.sort((x, y) => y.at.localeCompare(x.at)).slice(0, 60),
+        steps: g.map((x) => { const o = bot(x.owner_bot_id), dv = S.delivs.find((z) => z.task_id === x.id); return { ...x, owner: o?.name ?? "", owner_id: x.owner_bot_id, owner_field: o?.field ?? null, owner_avatar: o?.avatar ?? 0, reviewer: bot(x.reviewer_bot_id ?? "")?.name ?? null, sections: null, deliverable_id: dv?.id ?? null, chars: dv?.content.length ?? null }; }) };
+    }
+    if (method === "PATCH") {
+      const g = groupOf(t.id), open = (x: Task) => ["queued", "in_progress", "in_review", "awaiting_approval"].includes(x.status);
+      if (b.action === "cancel") {
+        const list = g.filter((x) => open(x) && (b.all || x === t || (x.after_ids ?? []).includes(t.id)));
+        if (!list.length) throw new HttpErr(409, "이미 끝났거나 취소한 작업이에요.");
+        for (const x of list) {
+          Object.assign(x, { status: "cancelled", plan_state: null, updated_at: now() }); setAct(x.owner_bot_id, "idle");
+          for (const z of S.sessions.filter((y) => y.task_id === x.id && y.status === "running")) { z.status = "failed"; setAct(z.manager_bot_id, "idle"); }
+          for (const a of S.approvals.filter((y) => y.task_id === x.id && y.status === "pending")) a.status = "expired";
+        }
+        tell(tx("{0} 작업을 취소했어요. 이미 끝난 결과물은 그대로 있어요. 다시 하고 싶으면 작업 탭에서 [다시 하기]를 눌러 주세요.", [`"${g[0].title}"`]), g[0].id);
+        return { ok: true, cancelled: list.length };
+      }
+      if (b.action === "retry") {
+        const list = g.filter((x) => ["failed", "cancelled"].includes(x.status)); if (!list.length) throw new HttpErr(409, "다시 할 작업이 없어요.");
+        for (const x of list) Object.assign(x, { status: "queued", dispatched: true, round_trips: 0, updated_at: now() });
+        for (const x of list.filter(isReady)) later(1, () => workerRun(x.id));
+        return { ok: true, restarted: list.length };
+      }
+      if (b.action === "now") { const list = g.filter((x) => x.status === "queued" && isReady(x)); for (const x of list) { x.start_at = null; workerRun(x.id); } return { ok: true, started: list.length }; }
+      if (b.action === "accept") { if (!acceptGroup(t.id)) throw new HttpErr(409, "이미 시작한 작업이에요."); return { ok: true }; }
+      for (const x of g) x.due_at = b.due_at ? new Date(String(b.due_at)).toISOString() : null;
+      return { ok: true };
+    }
     if (t.status !== "queued" || t.dispatched) throw new HttpErr(409, method === "DELETE" ? "시작 전 작업만 지울 수 있어요." : "이미 시작한 작업이에요.");
     if (method === "DELETE") { S.tasks = S.tasks.filter((x) => x !== t); return { ok: true }; }
     return { state: startTask(t.id) };
@@ -689,9 +763,9 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
   }
   if (path === "/api/routines") {
     if (method === "GET") return { routines: S.routines.filter((x) => bot(x.bot_id)).sort((a, c) => a.at_time.localeCompare(c.at_time)).map((x) => ({ ...x, bot: bot(x.bot_id)!.name })) };
-    if (bot(String(b.botId))?.role !== "lead") throw new HttpErr(400, "매일 하는 일은 팀장에게 맡겨요.");
+    if (bot(String(b.botId))?.role !== "lead") throw new HttpErr(400, "반복 업무는 팀장에게 맡겨요.");
     const at = String(b.at);
-    S.routines.push({ id: uid(), bot_id: String(b.botId), text: String(b.text), at_time: at, days: b.days as number[], enabled: true, last_run_at: hhmm(new Date()) >= at ? now() : null });
+    S.routines.push({ id: uid(), bot_id: String(b.botId), text: String(b.text), at_time: at, days: b.days as number[], month_day: (b.monthDay as number) ?? null, enabled: true, last_run_at: now() });
     return { ok: true };
   }
   if ((r = m(/^\/api\/routines\/([^/]+)\/run$/))) {
@@ -701,7 +775,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
   if ((r = m(/^\/api\/routines\/([^/]+)$/))) {
     const x = S.routines.find((y) => y.id === r![1]);
     if (method === "DELETE") S.routines = S.routines.filter((y) => y !== x);
-    else if (x) x.enabled = !!b.enabled;
+    else if (x) { if (b.enabled && !x.enabled) x.last_run_at = now(); x.enabled = !!b.enabled; }
     return { ok: true };
   }
   if (path === "/api/ai") {
@@ -719,6 +793,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
   }
   if ((r = m(/^\/api\/ai\/([^/]+)$/))) {
     const x = S.ai.find((y) => y.id === r![1]);
+    if (method === "POST") return { ok: true, model: tx("체험판이라 실제로 연결하지 않아요") };
     if (method === "DELETE") S.ai = S.ai.filter((y) => y !== x);
     else if (x) { if (b.enabled !== undefined) x.enabled = !!b.enabled; if (b.first) S.ai = [x, ...S.ai.filter((y) => y !== x)]; }
     return { ok: true };
@@ -798,7 +873,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
       bot: { ...x, hired_at: now(), template_file_name: S.files.find((f) => f.id === x.template_file_id)?.name ?? null },
       sessions: S.sessions.filter((s) => s.manager_bot_id === x.id).slice(-15).reverse(),
       deliverables: S.delivs.filter((d) => S.tasks.find((t) => t.id === d.task_id)?.owner_bot_id === x.id).map((d) => ({ ...d, task_status: S.tasks.find((t) => t.id === d.task_id)?.status })),
-      stats: { done: own.filter((t) => t.status === "done").length, open: own.filter((t) => !["done", "failed"].includes(t.status)).length },
+      stats: { done: own.filter((t) => t.status === "done").length, open: own.filter((t) => !["done", "failed", "cancelled"].includes(t.status)).length },
     };
   }
   if ((r = m(/^\/api\/approvals\/([^/]+)$/))) {
@@ -807,11 +882,22 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     later(0, () => approvalAfter(a)); return { ok: true };
   }
   // 참고 파일 (올리기는 installSim에서: 본문이 파일이라서)
-  // 바깥 연결: 체험판은 실제로 보내지 않는다 (캘린더 일정만 화면에서 다뤄 본다)
+  // 외부 앱 연동: 체험판은 실제로 보내지 않는다 (캘린더 일정만 화면에서 다뤄 본다)
   if (path === "/api/integrations" && method === "GET") return { integrations: [] };
   if (path === "/api/integrations" && method === "POST") throw new HttpErr(400, "체험판에서는 슬랙·메일·카톡을 실제로 연결하지 않아요. 진짜 앱에서 해 보세요.");
   if (path === "/api/web" && method === "GET") return { enabled: true, provider: "auto", hint: null, engine: "searxng", builtin: true, used: 0, per_day: 80 };
   if (path === "/api/web") throw new HttpErr(400, "체험판에서는 실제로 인터넷 검색을 하지 않아요. 진짜 앱에서 해 보세요.");
+  if (path === "/api/calendar/month") {
+    const [y, mo] = String(q.get("m")).split("-").map(Number);
+    const from = new Date(fromKst(y, mo, 1).getTime() - 7 * 86400000), to = new Date(fromKst(y, mo + 1, 1).getTime() + 7 * 86400000);
+    const inside = (v?: string | null) => !!v && new Date(v) >= from && new Date(v) <= to;
+    const tasks = S.tasks.filter((x) => !x.group_id || x.group_id === x.id).map((x) => { const g = groupOf(x.id); return { id: x.id, title: x.title, due_at: x.due_at ?? null, start_at: x.start_at ?? null, resume_at: null,
+      deadline: x.plan?.deadline ?? null, deadline_from: x.plan?.deadline_from ?? null, proposed: g.some((z) => z.plan_state === "proposed"), steps: g.length, done: g.filter((z) => z.status === "done").length,
+      statuses: g.map((z) => z.status), owners: [...new Set(g.map((z) => bot(z.owner_bot_id)?.name ?? ""))] }; }).filter((x) => inside(x.due_at) || inside(x.start_at) || inside(x.deadline));
+    const routines = S.routines.filter((x) => bot(x.bot_id)).map((x) => ({ ...x, bot: bot(x.bot_id)!.name }));
+    const runs = routines.filter((x) => x.enabled).flatMap((x) => occurrences({ days: x.days, at: x.at_time, monthDay: x.month_day }, new Date() > from ? new Date() : from, to, 60).map((d) => ({ routine: x.id, at: d.toISOString() })));
+    return { tasks, events: S.events.filter((e) => inside(e.starts_at)), routines, runs };
+  }
   if (path === "/api/calendar" && method === "GET") return { events: [...S.events].sort((a, b) => a.starts_at.localeCompare(b.starts_at)), subscribed: false };
   if (path === "/api/calendar" && method === "POST") {
     if (b.action !== "add") throw new HttpErr(400, "체험판에서는 구독 주소를 만들 수 없어요. 진짜 앱에서 해 보세요.");
@@ -821,6 +907,14 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
   }
   if ((r = m(/^\/api\/calendar\/([^/]+)$/)) && method === "DELETE") { S.events = S.events.filter((e) => e.id !== r![1]); return { ok: true }; }
   if (path === "/api/files" && method === "GET") return { files: S.files.map(({ blob: _b, ...f }) => f) };
+  if ((r = m(/^\/api\/files\/([^/]+)\/(preview|summary)$/))) {
+    const f = S.files.find((x) => x.id === r![1]); if (!f) throw new HttpErr(404, "파일을 찾을 수 없어요.");
+    if (r[2] === "summary") {
+      if (!f.text) throw new HttpErr(400, "글자를 읽지 못한 파일이라 요약할 수 없어요.");
+      f.summary_state = "running"; later(1.2, () => { f.summary = mockSummary(f.text ?? ""); f.summary_state = null; }); return { ok: true };
+    }
+    const { blob: _b, ...out } = f; return { file: { ...out, text: f.text ?? "" } };
+  }
   if ((r = m(/^\/api\/files\/([^/]+)$/)) && method === "DELETE") {
     if (!S.files.some((f) => f.id === r![1])) throw new HttpErr(404, "파일을 찾을 수 없어요.");
     S.files = S.files.filter((f) => f.id !== r![1]); for (const x of S.bots) if (x.template_file_id === r![1]) x.template_file_id = null; return { ok: true };
@@ -833,7 +927,7 @@ async function uploadSim(name: string, mime: string, blob: Blob) {
   if (!blob.size) throw new HttpErr(400, "빈 파일이에요.");
   if (blob.size > 20 * 1024 * 1024) throw new HttpErr(413, tx("파일이 너무 커요. 하나에 {0}MB까지 올릴 수 있어요.", [20]));
   const got = extractText(name, mime, new Uint8Array(await blob.arrayBuffer())) ?? { text: "", note: "체험판에서는 PDF 글자를 읽지 않아요. 진짜 앱에서는 읽어요" };
-  const f: RefF = { id: uid(), name, mime, size: blob.size, chars: got.text.length, note: got.note, created_at: now(), blob, text: got.text.slice(0, 8000) };
+  const f: RefF = { id: uid(), name, mime, size: blob.size, chars: got.text.length, note: got.note, created_at: now(), blob, text: got.text.slice(0, 40000), summary: null, summary_state: null };
   S.files.push(f);
   const { blob: _b, ...out } = f;
   return { file: out };

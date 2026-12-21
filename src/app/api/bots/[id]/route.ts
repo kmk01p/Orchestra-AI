@@ -28,7 +28,7 @@ export async function GET(_: Request, { params }: P) {
       const deliverables = (await db.query(
         `SELECT d.id, d.title, d.version, d.created_at, t.status AS task_status FROM deliverables d JOIN tasks t ON t.id = d.task_id
           WHERE t.owner_bot_id = $1 ORDER BY d.created_at DESC LIMIT 20`, [id])).rows;
-      const stats = (await db.query(`SELECT count(*) FILTER (WHERE status = 'done')::int AS done, count(*) FILTER (WHERE status NOT IN ('done','failed'))::int AS open
+      const stats = (await db.query(`SELECT count(*) FILTER (WHERE status = 'done')::int AS done, count(*) FILTER (WHERE status NOT IN ('done','failed','cancelled'))::int AS open
                                        FROM tasks WHERE owner_bot_id = $1`, [id])).rows[0];
       return { bot, sessions, deliverables, stats };
     });
@@ -38,7 +38,7 @@ export async function GET(_: Request, { params }: P) {
 const Patch = z.object({
   name: z.string().trim().min(1).max(20).optional(),
   field: z.string().trim().min(1).max(20).optional(),
-  mission: z.string().trim().min(1).max(120).optional(),
+  mission: z.string().trim().min(1).max(200).optional(),
   model_tier: z.enum(["reasoning", "coding", "light"]).optional(),
   soul_extra: z.string().max(1500).optional(),
   // 모습 (0~ : 기본·고른 모습). 사진은 /photo 로 올린다

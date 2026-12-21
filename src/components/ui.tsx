@@ -1,6 +1,7 @@
 "use client";
-import { trDeep, tx } from "@/lib/i18n";
-import { useEffect, type ReactNode } from "react";
+import { tx } from "@/lib/i18n";
+import { useEffect, useState, type ReactNode } from "react";
+import { copyText } from "@/lib/copy";
 import { Icon } from "./Icon";
 
 /** 페이지 이동. 체험판(브라우저 단독 데모)에서는 진짜 이동 대신 화면만 바꾼다. */
@@ -90,8 +91,24 @@ export function Markdown({ text }: { text: string }) {
   return <div className="md" dangerouslySetInnerHTML={{ __html: mdToHtml(text) }} />;
 }
 
-export const TIER: Record<string, { short: string; long: string }> = trDeep({
-  reasoning: { short: "깊이 생각", long: "깊이 생각하는 모델 (Opus) · 비쌈" },
-  coding: { short: "빠른 손", long: "만들기에 강한 모델 (Sonnet) · 보통" },
-  light: { short: "알뜰", long: "가볍고 저렴한 모델 (Haiku) · 저렴" },
-});
+/** 복사 버튼: 됐으면 '복사됨', 브라우저가 막으면 직접 복사할 수 있는 창을 띄운다. md면 표·제목 모양도 함께 복사 */
+export function CopyButton({ text, md, bare }: { text: string; md?: boolean; bare?: boolean }) {
+  const [ok, setOk] = useState(false);
+  const [manual, setManual] = useState(false);
+  return (
+    <>
+      <button type="button" className={bare ? "copymini" : "btn ghost small"} aria-label={tx("복사")} title={tx("복사")} onClick={async () => {
+        const html = md ? mdToHtml(text).replace(/<table>/g, '<table border="1" style="border-collapse:collapse">') : undefined;
+        if (await copyText(text, html)) { setOk(true); setTimeout(() => setOk(false), 1500); } else setManual(true);
+      }}><Icon name={ok ? "check" : "copy"} size={bare ? 14 : 15} />{bare ? null : ok ? tx("복사됨") : tx("복사")}</button>
+      {manual && (
+        <Modal onClose={() => setManual(false)}>
+          <h2 style={{ margin: 0, fontSize: 20 }}>{tx("직접 복사해 주세요")}</h2>
+          <p className="muted" style={{ margin: 0 }}>{tx("브라우저가 자동 복사를 막았어요. 아래 글이 모두 선택돼 있으니 Ctrl+C (맥은 ⌘C)를 눌러 주세요.")}</p>
+          <textarea className="textarea" readOnly rows={10} value={text} ref={(el) => { el?.focus(); el?.select(); }} onFocus={(e) => e.target.select()} />
+          <button type="button" className="btn" onClick={() => setManual(false)}>{tx("닫기")}</button>
+        </Modal>
+      )}
+    </>
+  );
+}

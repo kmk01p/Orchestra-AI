@@ -2,7 +2,7 @@
 import { tx } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Icon } from "../Icon";
-import { api } from "../ui";
+import { api, CopyButton } from "../ui";
 import { timeAgo } from "./types";
 
 type TRun = { id: string; command: string; exit_code: number | null; timed_out: boolean; duration_ms: number; stdout: string; stderr: string; cut: boolean;
@@ -13,7 +13,6 @@ type TData = { runs: TRun[]; live: { label: string; last: string | null } | null
 export function Terminal({ botId }: { botId: string }) {
   const [d, setD] = useState<TData | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const [copied, setCopied] = useState<string | null>(null);
   useEffect(() => {
     let on = true;
     const load = () => api<TData>(`/api/bots/${botId}/terminal`).then((x) => { if (!on) return; setD(x); setOpen((o) => o ?? x.runs[0]?.id ?? null); }).catch(() => {});
@@ -58,9 +57,7 @@ export function Terminal({ botId }: { botId: string }) {
                 <div className="termfoot">
                   {(r.files ?? []).length > 0 && <small>{tx("만든 파일: {0}", [(r.files ?? []).map((f) => f.path).join(", ")])}</small>}
                   <span className="spacer" />
-                  <button className="btn ghost small" onClick={async () => { try { await navigator.clipboard.writeText(all); setCopied(r.id); setTimeout(() => setCopied(null), 1500); } catch { /* 막힘 */ } }}>
-                    <Icon name={copied === r.id ? "check" : "copy"} size={14} />{copied === r.id ? tx("복사됨") : tx("복사")}
-                  </button>
+                  <CopyButton text={all} />
                 </div>
               </>
             )}

@@ -31,7 +31,7 @@ export async function POST(req: Request) {
       if (Number(u.total) + bytes.length > MAX_TOTAL_BYTES) throw new HttpError(409, "저장 공간이 꽉 찼어요. 안 쓰는 파일을 먼저 지워 주세요.");
       const r = await db.query(
         `INSERT INTO tenant_files (tenant_id, name, mime, size, data, text, note) VALUES ($1,$2,$3,$4,$5,$6,$7)
-         RETURNING id, name, mime, size, length(text)::int AS chars, note, created_at`,
+         RETURNING id, name, mime, size, length(text)::int AS chars, note, created_at, summary, summary_state`,
         [s.tenantId, name, mime, bytes.length, Buffer.from(bytes), got.text, got.note]);
       return { file: r.rows[0] };
     });

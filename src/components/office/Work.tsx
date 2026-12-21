@@ -5,22 +5,24 @@ import { Avatar } from "../Avatar";
 import { Icon } from "../Icon";
 import { api } from "../ui";
 import { ApprovalCard, DocViewer } from "./Drawers";
-import { stepState, timeAgo, type OfficeState, type Task } from "./types";
+import { TaskActions, TaskSheet } from "./TaskSheet";
+import { dday, stepState, timeAgo, type OfficeState, type Task } from "./types";
 
 type Out = { id: string; title: string; version: number; created_at: string; task_status: string; owner: string; avatar: number; project: string; source: string };
 
 /**
  * 작업 탭: 지금 팀이 하는 일을 한눈에.
- * 결재 기다림 → 진행 중 → 시작 대기 → 끝남 순서, 그리고 결과물 모음.
+ * 결재 기다림 → 작업 중 → 시작 대기 → 완료 순서, 그리고 결과물 모음.
  */
 export function WorkTab({ st, toast, onMember, onRecipes }: { st: OfficeState; toast: (m: string) => void; onMember: (id: string) => void; onRecipes: () => void }) {
   const [view, setView] = useState<"now" | "out">("now");
   const [busy, setBusy] = useState("");
   const [doc, setDoc] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<string | null>(null);
   const waiting = st.tasks.filter((t) => t.status === "awaiting_approval");
   const doing = st.tasks.filter((t) => ["in_progress", "in_review"].includes(t.status) || (t.status === "queued" && t.dispatched));
   const ready = st.tasks.filter((t) => t.status === "queued" && !t.dispatched);
-  const ended = st.tasks.filter((t) => ["done", "failed"].includes(t.status)).slice(0, 12);
+  const ended = st.tasks.filter((t) => ["done", "failed", "cancelled"].includes(t.status)).slice(0, 12);
   const loose = st.approvals.filter((a) => !a.task_id || !waiting.some((t) => t.id === a.task_id));
   const act = async (key: string, fn: () => Promise<unknown>, ok: string) => {
     setBusy(key);
@@ -33,12 +35,13 @@ export function WorkTab({ st, toast, onMember, onRecipes }: { st: OfficeState; t
       <div key={t.id} className="wrow">
         <button className="wface" onClick={() => b && onMember(b.id)} aria-label={tx("{0} 보기", [t.owner])}><Avatar n={b?.avatar ?? 0} /></button>
         <span className="wtext">
-          <b>{t.title}</b>
-          <small className="muted">{t.owner}{t.owner_field ? ` (${t.owner_field})` : ""}{t.reviewer ? tx(" → {0} 확인", [t.reviewer]) : ""} · {t.project} · {timeAgo(t.updated_at)}</small>
+          <button className="wname" onClick={() => setSheet(t.id)}><b>{t.title}</b></button>
+          <small className="muted">{t.owner}{t.owner_field ? ` (${t.owner_field})` : ""}{t.reviewer ? tx(" → {0} 검수", [t.reviewer]) : ""} · {t.project} · {timeAgo(t.updated_at)}</small>
           {t.depends_title && t.status === "queued" && <small className="chain">{tx("앞 단계: {0}", [t.depends_title])}</small>}
         </span>
         <span className="wright">
           <span className={`pill ${s.cls}`}>{s.label}</span>
+          {t.due_at && !["done", "cancelled"].includes(t.status) && (() => { const x = dday(t.due_at); return <span className={`pill ${x.cls}`}>{x.label}</span>; })()}
           {t.deliverable_id && <button className="btn plain tiny" onClick={() => setDoc(t.deliverable_id)}>{tx("결과물")}</button>}
           {extra}
         </span>
@@ -64,8 +67,8 @@ export function WorkTab({ st, toast, onMember, onRecipes }: { st: OfficeState; t
             </section>
           )}
           <section className="wsec">
-            <h3><Icon name="bolt" size={17} />{tx("진행 중")}{" "}<span>{doing.length}</span></h3>
-            {doing.length === 0 ? <p className="muted small">{tx("지금 하는 일이 없어요. 대화 탭에서 팀장에게 일을 맡겨 보세요.")}</p> : doing.map((t) => row(t))}
+            <h3><Icon name="bolt" size={17} />{tx("작업 중")}{" "}<span>{doing.length}</span></h3>
+            {doing.length === 0 ? <p className="muted small">{tx("지금 하는 일이 없어요. 대화 탭에서 팀장에게 일을 맡겨 보세요.")}</p> : doing.map((t) => row(t, <button className="btn plain tiny" disabled={busy === t.id} onClick={() => setSheet(t.id)}>{t.plan_state === "proposed" ? tx("기한 확인") : tx("자세히·취소")}</button>))}
           </section>
           {ready.length > 0 && (
             <section className="wsec">
@@ -80,12 +83,13 @@ export function WorkTab({ st, toast, onMember, onRecipes }: { st: OfficeState; t
             </section>
           )}
           <section className="wsec">
-            <h3><Icon name="check" size={17} />{tx("끝난 일")}{" "}<span>{ended.length}</span></h3>
-            {ended.length === 0 ? <p className="muted small">{tx("아직 끝난 일이 없어요.")}</p> : ended.map((t) => row(t))}
+            <h3><Icon name="check" size={17} />{tx("완료한 일")}{" "}<span>{ended.length}</span></h3>
+            {ended.length === 0 ? <p className="muted small">{tx("아직 완료한 일이 없어요.")}</p> : ended.map((t) => row(t, ["failed", "cancelled"].includes(t.status) ? <TaskActions tasks={[t]} toast={toast} /> : undefined))}
           </section>
           <button className="btn ghost" onClick={onRecipes}><Icon name="layers" size={17} />{tx("레시피로 여러 단계 한 번에 맡기기")}</button>
         </div>
       )}
+      {sheet && <TaskSheet id={sheet} toast={toast} onMember={onMember} onClose={() => setSheet(null)} />}
       {doc && <DocViewer id={doc} onClose={() => setDoc(null)} />}
     </div>
   );
@@ -111,7 +115,7 @@ function Outputs() {
             <span style={{ width: 34, flex: "none" }}><Avatar n={d.avatar} /></span>
             <span style={{ display: "grid" }}><b>{d.source === "meeting" ? tx("회의록 · ") : ""}{d.title}</b><small className="muted">{d.owner} · {d.project} · {timeAgo(d.created_at)}</small></span>
           </span>
-          <span className={`pill ${d.task_status === "done" ? "ok" : ""}`}>{d.task_status === "done" ? tx("완료") : d.task_status === "awaiting_approval" ? tx("결재 대기") : tx("진행 중")}</span>
+          <span className={`pill ${d.task_status === "done" ? "ok" : ""}`}>{d.task_status === "done" ? tx("완료") : d.task_status === "awaiting_approval" ? tx("결재 대기") : d.task_status === "cancelled" ? tx("취소됨") : tx("작업 중")}</span>
         </button>
       ))}
       {doc && <DocViewer id={doc} onClose={() => setDoc(null)} />}

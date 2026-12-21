@@ -1,7 +1,7 @@
 // 체험판 한 장짜리 HTML 만들기: node demo/build.mjs → demo/dist/index.html
 import { build } from "esbuild";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-const root = new URL("..", import.meta.url).pathname;
+const root = decodeURIComponent(new URL("..", import.meta.url).pathname);
 const r = await build({
   entryPoints: [root + "demo/main.tsx"], bundle: true, minify: true, write: false, format: "iife", target: "es2020",
   jsx: "automatic", alias: { "@": root + "src" }, define: { "process.env.NODE_ENV": '"production"' }, logLevel: "warning",

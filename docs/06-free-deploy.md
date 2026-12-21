@@ -69,7 +69,7 @@ docker compose -f docker-compose.supabase.yml --env-file .env.supabase up -d --b
 
 ---
 
-## 4. 바깥 연결을 쓸 때
+## 4. 외부 앱 연동을 쓸 때
 
 - 카카오톡 연결은 카카오 개발자 콘솔의 Redirect URI에 `APP_URL/api/integrations/kakao/callback`을 그대로 넣어야 해요. 주소가 바뀌면 다시 넣어 주세요.
 - 메일은 '앱 비밀번호'만 써요. 일반 로그인 비밀번호는 넣지 마세요.

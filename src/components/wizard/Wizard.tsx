@@ -9,7 +9,10 @@ import { AIConnectPanel } from "../office/AIConnect";
 import { FileList } from "../Files";
 import { Icon } from "../Icon";
 import { trOrg } from "@/lib/org/translate";
-import { REVIEWER_RE, type Kind, type Member, type Org, type Tier } from "@/lib/org/types";
+import { DEFAULT_RULES, type Rules } from "@/lib/org/rules";
+import { EditList, RulesEditor } from "../RulesEditor";
+import { TierBadge, TierMap, TierPicker } from "../Tier";
+import { REVIEWER_RE, type Kind, type Member, type Org } from "@/lib/org/types";
 
 /**
  * 온보딩 마법사
@@ -17,11 +20,6 @@ import { REVIEWER_RE, type Kind, type Member, type Org, type Tier } from "@/lib/
  *  ③ 팀 꾸미기: 팀장 1명 + 분야별 팀원(개발·마케팅·디자인·검수…)  ④ 조직도 확정 → 바로 팀장과 대화
  */
 
-const TIERS: { v: Tier; label: string }[] = trDeep([
-  { v: "light", label: "가볍고 빠름" },
-  { v: "coding", label: "만들기" },
-  { v: "reasoning", label: "깊이 생각" },
-]);
 const AVATARS = [0, 2, 4, 6, 7, 8, 9, 10, 1, 3, 5]; // 서버(apply.ts)와 같은 순서
 // 같은 분야를 여러 명 둘 수 있는 분야와, 두 번째·세 번째 사람의 기본 '하는 일' (분야 이름은 화면 언어로 바뀌므로 tx로 맞춰 본다)
 const MORE_ROLE: Record<string, string[]> = {
@@ -57,7 +55,7 @@ const GOALS = trDeep({
 });
 type Chat = { who: "atlas" | "me"; text: string };
 /** 추천 팀(서버의 한국어 기본값)을 지금 언어로 바꿔서 받기. 진짜 AI가 만든 팀은 이미 그 언어라 그대로 */
-type Saved = { stage: number; kind: Kind; name: string; goal: string; sessionId: string | null; chat: Chat[]; choices: string[]; asked: number; org: Org | null; started?: string };
+type Saved = { stage: number; kind: Kind; name: string; goal: string; sessionId: string | null; chat: Chat[]; choices: string[]; asked: number; org: Org | null; started?: string; rules?: Rules };
 const KEY = "orchestra.wizard";
 const blank: Saved = { stage: 0, kind: "company", name: "", goal: "", sessionId: null, chat: [], choices: [], asked: 0, org: null };
 /** 인터뷰를 시작할 때 적은 내용. 그대로면 '다음'을 눌러도 처음부터 다시 묻지 않고 이어서 해요 */
@@ -89,6 +87,11 @@ export function Wizard() {
       let skipped = false;
       try { skipped = sessionStorage.getItem("orchestra.aiSkip") === "1"; } catch {}
       if (saved.stage <= 0 && !n && !ai.server_key && !skipped) saved = { ...saved, stage: -1 };
+      // 다시 만드는 경우: 이미 고쳐 둔 규칙을 처음 값으로 되돌리지 않는다
+      if (me.workspace?.ready && !saved.rules) {
+        const cur = await api<Rules>("/api/settings").catch(() => null);
+        if (cur) saved = { ...saved, rules: Object.fromEntries(Object.entries(DEFAULT_RULES).map(([k, v]) => [k, (cur as Record<string, unknown>)[k] === undefined ? v : (cur as Record<string, unknown>)[k]])) as Rules };
+      }
       setS(saved);
       setLoaded(true);
     })();
@@ -128,7 +131,7 @@ export function Wizard() {
   });
 
   const approve = () => run(async () => {
-    await api("/api/onboarding/approve", "POST", { sessionId: s.sessionId, org: s.org });
+    await api("/api/onboarding/approve", "POST", { sessionId: s.sessionId, org: s.org, rules: s.rules ?? DEFAULT_RULES });
     try { sessionStorage.removeItem(KEY); localStorage.removeItem("orchestra.tip10"); } catch {}
     go("/office");
   });
@@ -142,7 +145,7 @@ export function Wizard() {
       <header className="topnav">
         <Logo /><span className="spacer" />
         {mock && <span className="pill warn" title={tx("AI가 연결되지 않아 미리 준비된 답으로 움직여요")}>{tx("체험 모드")}</span>}
-        {s.stage > 0 && <button className="btn plain" onClick={() => { if (sure) { setS(blank); setSure(false); } else { setSure(true); setTimeout(() => setSure(false), 3000); } }}>{sure ? tx("정말 처음부터? 한 번 더") : tx("처음부터")}</button>}
+        {s.stage > 0 && <button className="btn plain" onClick={() => { if (sure) { setS({ ...blank, rules: s.rules }); setSure(false); } else { setSure(true); setTimeout(() => setSure(false), 3000); } }}>{sure ? tx("정말 처음부터? 한 번 더") : tx("처음부터")}</button>}
       </header>
       <main className="wrap wizard" style={{ maxWidth: 1080 }}>
         <div className="stepper" aria-label={tx("진행 단계")}>
@@ -223,18 +226,10 @@ export function Wizard() {
             </div>
             <OrgChart org={s.org} boss={words.boss} lead={words.lead} />
             <div className="rules-box">
-              <div className="card"><b>{tx("팀이 알아서 끝내는 일")}</b><div className="chips" style={{ marginTop: 10 }}>{s.org.self_approve.map((x) => <span key={x} className="pill ok">{x}</span>)}</div></div>
-              <div className="card"><b>{tx("{0}님 결재가 필요한 일", [words.boss])}</b><div className="chips" style={{ marginTop: 10 }}>{s.org.escalate_to_human.map((x) => <span key={x} className="pill warn">{x}</span>)}</div></div>
+              <div className="card"><b>{tx("팀이 알아서 끝내는 일")}</b><EditList tone="ok" items={s.org.self_approve} onChange={(self_approve) => set({ org: { ...s.org!, self_approve } })} placeholder={tx("예: 자료 조사")} /></div>
+              <div className="card"><b>{tx("{0}님 결재가 필요한 일", [words.boss])}</b><EditList tone="warn" items={s.org.escalate_to_human} onChange={(escalate_to_human) => set({ org: { ...s.org!, escalate_to_human } })} placeholder={tx("예: 고객에게 메일 보내기")} /></div>
             </div>
-            <details className="card">
-              <summary>{tx("자동으로 지켜지는 규칙")}</summary>
-              <ul className="muted" style={{ marginBottom: 0 }}>
-                <li>{tx("{0} 직접 실무를 하지 않고, 알맞은 {1}에게 1~3단계로 나눠 맡겨요.", [josa(words.lead, "은/는"), words.member])}</li>
-                <li>{tx("만든 사람과 확인하는 사람은 항상 달라요. 검수 담당이 결과물을 확인해요.")}</li>
-                <li>{tx("고치기는 최대 3번, 작업 하나에 쓸 수 있는 AI 양도 정해져 있어요.")}</li>
-                <li>{tx("인사팀 아틀라스가 일이 없는 {0} 퇴근시켜 무료 한도를 아껴요.", [josa(words.member, "을/를")])}</li>
-              </ul>
-            </details>
+            <RulesEditor rules={s.rules ?? DEFAULT_RULES} onChange={(rules) => set({ rules })} words={words} />
             {err && <p className="error">{err}</p>}
             <div className="row">
               <button className="btn ghost big" onClick={() => set({ stage: 2 })}>{tx("팀 다시 고치기")}</button>
@@ -331,18 +326,21 @@ function TeamEditor({ org, words, onChange, onBack, onNext }: { org: Org; words:
 
       <div className="mlist">
         <div className="row"><b>{tx("{0} {1}명", [words.member, org.members.length])}</b><small className="muted">{tx("{0} 분야를 보고 일을 나눠 줘요", [josa(words.lead, "이/가")])}</small></div>
+        <TierMap people={org.members.map((m, i) => ({ name: m.name, field: m.field, tier: m.model_tier, avatar: AVATARS[i % AVATARS.length] }))} />
+        <div className="mcards">
         {org.members.map((m, i) => (
-          <div className="mrow" key={i}>
-            <span className="mav"><Avatar n={AVATARS[i % AVATARS.length]} /></span>
-            <input className="input" aria-label={tx("이름")} value={m.name} maxLength={20} onChange={(e) => upd(i, { name: e.target.value })} placeholder={tx("이름")} />
-            <input className="input" aria-label={tx("분야")} value={m.field} maxLength={20} onChange={(e) => upd(i, { field: e.target.value })} placeholder={tx("분야")} list="fields" />
-            <input className="input grow" aria-label={tx("하는 일")} value={m.role} maxLength={60} onChange={(e) => upd(i, { role: e.target.value })} placeholder={tx("하는 일")} />
-            <select className="select" aria-label={tx("AI 종류")} value={m.model_tier} onChange={(e) => upd(i, { model_tier: e.target.value as Tier })}>
-              {TIERS.map((t) => <option key={t.v} value={t.v}>{t.label}</option>)}
-            </select>
-            <button className="iconbtn" aria-label={tx("{0} 빼기", [m.name || "이 팀원"])} disabled={org.members.length <= 2} onClick={() => onChange({ ...org, members: org.members.filter((_, k) => k !== i) })}><Icon name="trash" size={18} /></button>
+          <div className="mcard" key={i}>
+            <div className="mtop">
+              <span className="mav"><Avatar n={AVATARS[i % AVATARS.length]} /></span>
+              <label className="field">{tx("이름")}<input className="input" value={m.name} maxLength={20} onChange={(e) => upd(i, { name: e.target.value })} placeholder={tx("이름")} /></label>
+              <label className="field">{tx("분야")}<input className="input" value={m.field} maxLength={20} onChange={(e) => upd(i, { field: e.target.value })} placeholder={tx("분야")} list="fields" /></label>
+              <button className="iconbtn" aria-label={tx("{0} 빼기", [m.name || "이 팀원"])} disabled={org.members.length <= 2} onClick={() => onChange({ ...org, members: org.members.filter((_, k) => k !== i) })}><Icon name="trash" size={18} /></button>
+            </div>
+            <label className="field">{tx("하는 일")}<textarea className="input mrole" rows={2} value={m.role} maxLength={200} onChange={(e) => upd(i, { role: e.target.value.replace(/\n/g, " ") })} placeholder={tx("하는 일")} /></label>
+            <div className="field">{tx("이 일을 맡을 AI")}<TierPicker value={m.model_tier} field={m.field} role={m.role} onChange={(t) => upd(i, { model_tier: t })} /></div>
           </div>
         ))}
+        </div>
         <datalist id="fields">{FIELD_PRESETS[org.kind].map((p) => <option key={p.field} value={p.field} />)}</datalist>
         {org.members.length < 8 && (
           <div className="chips">
@@ -378,6 +376,8 @@ export function OrgChart({ org, boss, lead = tx("팀장") }: { org: Org; boss: s
               <Avatar n={AVATARS[i % AVATARS.length]} />
               <b>{m.name}</b>
               <span className="t">{m.field}</span>
+              <span className="ocrole">{m.role}</span>
+              <TierBadge tier={m.model_tier} />
             </div>
           </div>
         ))}

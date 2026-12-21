@@ -20,6 +20,8 @@ export async function GET() {
                                   FROM worker_sessions WHERE status = 'running' ORDER BY created_at`);
       const tasks = await q(`SELECT t.id, t.title, t.status, t.round_trips, t.updated_at, t.created_at, b.name AS owner, b.id AS owner_id, b.field AS owner_field,
                                     p.name AS project, t.dispatched, t.depends_on, t.source, t.approval_kind, t.review_note, t.group_id, t.stage,
+                                    t.due_at, t.start_at, t.resume_at, t.pages, t.plan_state, t.plan,
+                                    CASE WHEN t.pages > 0 THEN (SELECT json_build_object('done', count(*) FILTER (WHERE s.status IN ('written','ok')), 'ok', count(*) FILTER (WHERE s.status = 'ok'), 'total', count(*)) FROM doc_sections s WHERE s.task_id = t.id) END AS sections,
                                     EXISTS (SELECT 1 FROM tasks a WHERE a.id = ANY(t.after_ids) AND a.status <> 'done') AS waiting,
                                     d.title AS depends_title, d.status AS depends_status, r.name AS reviewer,
                                     (SELECT id FROM deliverables x WHERE x.task_id = t.id ORDER BY version DESC LIMIT 1) AS deliverable_id,

@@ -1,6 +1,6 @@
 import "server-only";
 /**
- * 바깥 연결 (간단 연결 방식) — 심사나 승인 없이 대표가 바로 연결할 수 있는 것만 쓴다.
+ * 외부 앱 연동 (간단 연결 방식) — 심사나 승인 없이 대표가 바로 연결할 수 있는 것만 쓴다.
  * - 슬랙: 채널의 '수신 웹후크' 주소 하나
  * - 메일: SMTP + 앱 비밀번호 (지메일·네이버·직접 입력)
  * - 카카오톡: 내 카카오 앱(REST 키)으로 로그인해 '나에게 보내기'
@@ -152,7 +152,7 @@ const appUrl = () => (process.env.APP_URL ?? "").replace(/\/+$/, "") || undefine
 export async function notifyOwner(db: PoolClient, event: "approval" | "done", title: string, md?: string, only?: Kind) {
   const rows = only ? (await db.query<Row>(`SELECT * FROM integrations WHERE kind = $1`, [only])).rows
     : (await db.query<Row>(`SELECT * FROM integrations WHERE ${event === "approval" ? "notify_approvals" : "notify_done"}`)).rows;
-  const head = event === "approval" ? tx("[오케스트라] 결재할 일이 있어요: {0}", [title]) : tx("[오케스트라] 끝났어요: {0}", [title]);
+  const head = event === "approval" ? tx("[오케스트라] 결재할 일이 있어요: {0}", [title]) : tx("[오케스트라] 완료했어요: {0}", [title]);
   const link = appUrl() ? `${appUrl()}/office` : undefined;
   for (const r of rows) {
     try {

@@ -1,6 +1,6 @@
 import "server-only";
 import type { PoolClient } from "pg";
-import { buildFileContext, extractText, MAX_TEXT_CHARS, type Extracted, type FileDoc } from "./file-text";
+import { buildFileContext, extractText, joinZip, unpackZip, MAX_TEXT_CHARS, type Extracted, type FileDoc } from "./file-text";
 import { textScore } from "./memory-text";
 
 export * from "./file-text";
@@ -31,6 +31,17 @@ export async function extract(name: string, mime: string, bytes: Uint8Array): Pr
       return { text: "", note: "한글 파일을 여는 중 문제가 생겼어요 (암호가 걸렸거나 손상된 파일일 수 있어요)" };
     }
   }
+  // 압축 안에 PDF·한글이 있으면 서버만 읽을 수 있어서 여기서 하나씩 푼다
+  if (/\.zip$/i.test(name)) {
+    try {
+      const z = unpackZip(bytes);
+      const list: { name: string; got: Extracted }[] = [];
+      for (const f of z.files) list.push({ name: f.name, got: /\.zip$/i.test(f.name) ? { text: "", note: null } : await extract(f.name, "", f.bytes) });
+      return joinZip(list, z.skipped);
+    } catch (e) {
+      return { text: "", note: (e as Error).message === "too big" ? "압축을 풀면 너무 커서 열지 않았어요. 필요한 파일만 따로 올려 주세요" : "압축 파일을 열지 못했어요 (암호가 걸렸거나 손상된 파일일 수 있어요)" };
+    }
+  }
   const r = extractText(name, mime, bytes);
   if (r) return r;
   try {
@@ -45,10 +56,10 @@ export async function extract(name: string, mime: string, bytes: Uint8Array): Pr
   }
 }
 
-export type FileRow = { id: string; name: string; mime: string; size: number; chars: number; note: string | null; created_at: string };
+export type FileRow = { id: string; name: string; mime: string; size: number; chars: number; note: string | null; created_at: string; summary: string | null; summary_state: string | null };
 export async function listFiles(db: PoolClient) {
   return (await db.query<FileRow>(
-    `SELECT id, name, mime, size, length(text)::int AS chars, note, created_at FROM tenant_files ORDER BY created_at, id`)).rows;
+    `SELECT id, name, mime, size, length(text)::int AS chars, note, created_at, summary, summary_state FROM tenant_files ORDER BY created_at, id`)).rows;
 }
 
 /** 일할 때 넣는 '참고 파일' 글. 파일이 없으면 빈 글 */

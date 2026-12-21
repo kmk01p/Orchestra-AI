@@ -5,6 +5,8 @@ import { body, handle } from "@/lib/http";
 import { isLang } from "@/lib/i18n";
 import { clearLangCache } from "@/lib/i18n-server";
 import { enqueue } from "@/lib/engine/queue";
+import { refreshSouls } from "@/lib/org/apply";
+import { RulesSchema } from "@/lib/org/rules";
 
 // 내 정보 + 안전 설정(하루 코인 한도, 결재 받을 일, 고치기 횟수)
 export async function GET() {
@@ -12,10 +14,10 @@ export async function GET() {
     const s = await requireTenant();
     return withTenant(s.tenantId, async (db) => {
       const t = (await db.query(`SELECT owner_profile, language FROM tenants`)).rows[0];
-      const r = (await db.query(`SELECT daily_credit_cap, approval_kinds, max_round_trips, auto_offduty_minutes, daily_call_cap, saver_at_pct FROM org_rules WHERE is_active`)).rows[0] ?? {};
+      const r = (await db.query(`SELECT daily_credit_cap, approval_kinds, max_round_trips, auto_offduty_minutes, daily_call_cap, saver_at_pct, session_token_budget, custom_rules FROM org_rules WHERE is_active`)).rows[0] ?? {};
       const u = (await db.query(`SELECT credits, calls FROM usage_today`)).rows[0] ?? { credits: 0, calls: 0 };
       return { owner_profile: t.owner_profile, language: t.language, daily_credit_cap: r.daily_credit_cap ?? null, approval_kinds: r.approval_kinds ?? [], max_round_trips: r.max_round_trips ?? 3,
-        auto_offduty_minutes: r.auto_offduty_minutes ?? null, daily_call_cap: r.daily_call_cap ?? null, saver_at_pct: r.saver_at_pct ?? 80,
+        auto_offduty_minutes: r.auto_offduty_minutes ?? null, daily_call_cap: r.daily_call_cap ?? null, saver_at_pct: r.saver_at_pct ?? 80, session_token_budget: r.session_token_budget ?? 60000, custom_rules: r.custom_rules ?? [],
         used_today: u.credits, calls_today: u.calls };
     });
   });
@@ -25,7 +27,9 @@ const Body = z.object({
   owner_profile: z.object({ name: z.string().trim().max(30), role: z.string().trim().max(40), about: z.string().trim().max(500) }).optional(),
   daily_credit_cap: z.number().int().positive().max(1_000_000).nullable().optional(),
   approval_kinds: z.array(z.enum(["code_merge", "production_deploy", "external_email", "payment", "certificate_issue"])).optional(),
-  max_round_trips: z.number().int().min(1).max(3).optional(),
+  max_round_trips: RulesSchema.shape.max_round_trips.optional(),
+  session_token_budget: RulesSchema.shape.session_token_budget.optional(),
+  custom_rules: RulesSchema.shape.custom_rules.optional(),
   auto_offduty_minutes: z.number().int().min(5).max(480).nullable().optional(),
   daily_call_cap: z.number().int().min(10).max(100000).nullable().optional(),
   saver_at_pct: z.number().int().min(10).max(100).optional(),
@@ -41,6 +45,9 @@ export async function PATCH(req: Request) {
       if (b.daily_credit_cap !== undefined) await db.query(`UPDATE org_rules SET daily_credit_cap = $1 WHERE is_active`, [b.daily_credit_cap]);
       if (b.approval_kinds) await db.query(`UPDATE org_rules SET approval_kinds = $1 WHERE is_active`, [b.approval_kinds]);
       if (b.max_round_trips) await db.query(`UPDATE org_rules SET max_round_trips = $1 WHERE is_active`, [b.max_round_trips]);
+      if (b.session_token_budget) await db.query(`UPDATE org_rules SET session_token_budget = $1 WHERE is_active`, [b.session_token_budget]);
+      if (b.custom_rules) await db.query(`UPDATE org_rules SET custom_rules = $1 WHERE is_active`, [b.custom_rules]);
+      if (b.max_round_trips || b.session_token_budget) await refreshSouls(db); // 팀 설명서에 적힌 숫자도 맞춘다
       if (b.auto_offduty_minutes !== undefined) await db.query(`UPDATE org_rules SET auto_offduty_minutes = $1 WHERE is_active`, [b.auto_offduty_minutes]);
       if (b.daily_call_cap !== undefined) await db.query(`UPDATE org_rules SET daily_call_cap = $1 WHERE is_active`, [b.daily_call_cap]);
       if (b.language) {

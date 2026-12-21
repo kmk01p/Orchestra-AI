@@ -16,15 +16,16 @@ import { LeadChat } from "./LeadChat";
 import { Scene2D } from "./Scene";
 import { Scene3D } from "./Scene3D";
 import { HireModal, MemberSheet, TeamDrawer, TeamList } from "./Team";
-import { ACTIVITY_LABEL, localize, type OfficeState } from "./types";
+import { ACTIVITY_LABEL, isOpen, localize, type OfficeState } from "./types";
 import { WorkTab } from "./Work";
+import { CalendarTab } from "./Calendar";
 
 type Open = null | "team" | "meeting" | "hire" | "recipes" | "routines" | "me" | "safety" | "more" | "ai" | "memory" | "lang" | "files" | "connect";
-type Tab = "chat" | "office" | "work";
+type Tab = "chat" | "office" | "calendar" | "work";
 
 /**
  * 메인 앱 (휴대폰 우선)
- * - 아래 탭: 대화(팀장과의 대화방, 첫 화면) · 오피스(3D 사무실) · 작업(진행·결재·결과물) · 더 보기
+ * - 아래 탭: 대화(팀장과의 대화방, 첫 화면) · 오피스(3D 사무실) · 캘린더(기한·반복·일정) · 작업(진행·결재·결과물) · 더 보기
  * - 대표는 팀장 한 명하고만 이야기한다. 팀원은 팀장이 알아서 부른다.
  * - 1.5초마다 '지금 상황'을 받아 와서 화면과 아바타를 움직인다.
  */
@@ -58,7 +59,7 @@ export function OfficeApp() {
       if (!localStorage.getItem("orchestra.tip10")) setTip(true);
       setView((localStorage.getItem("orchestra.view") as "3d" | "2d") ?? "3d");
       const h = location.hash.slice(1);
-      if (h === "office" || h === "work") setTab(h);
+      if (h === "office" || h === "work" || h === "calendar") setTab(h);
       // 카카오 로그인에서 돌아왔을 때
       const k = new URLSearchParams(location.search).get("kakao");
       if (k) {
@@ -87,6 +88,8 @@ export function OfficeApp() {
   const team = st.bots.filter((b) => b.role === "member" && b.status === "active");
   const pending = st.approvals.length;
   const ready = st.tasks.filter((t) => t.status === "queued" && !t.dispatched).length;
+  // 오늘·내일이 기한인데 아직 안 끝난 일 (같이 맡긴 단계는 하나로)
+  const dueSoon = new Set(st.tasks.filter((t) => t.due_at && isOpen(t) && new Date(t.due_at).getTime() < Date.now() + 2 * 86400000).map((t) => t.group_id ?? t.id)).size;
   const working = team.filter((b) => b.activity === "working").length;
   const closeTip = () => { setTip(false); try { localStorage.setItem("orchestra.tip10", "1"); } catch { /* 무시 */ } };
   const aiReady = !st.mock || (st.stats.ai ?? 0) > 0;
@@ -102,7 +105,7 @@ export function OfficeApp() {
     { done: st.stats.tasks > 0, t: tx("팀장에게 일 맡기기"), d: tx("대화방 아래 예시 버튼 하나 누르기"), go: () => goTab("chat") },
     { done: st.stats.decided > 0, t: tx("결재하기"), d: tx("배포·발송 같은 일은 승인을 기다려요"), go: () => goTab("work") },
     { done: st.stats.meetings > 0, t: tx("팀 회의 열기"), d: tx("회의록과 후속 할 일이 자동으로"), go: () => (st.meeting ? setRoom(st.meeting.id) : setOpen("meeting")) },
-    { done: st.stats.routines > 0, t: tx("매일 하는 일 예약"), d: tx("매일 아침 브리핑 같은 일"), go: () => setOpen("routines") },
+    { done: st.stats.routines > 0, t: tx("반복 업무 예약"), d: tx("한 번 정하면 매주·매일 알아서 해요"), go: () => setOpen("routines") },
     { done: !!st.stats.profile, t: tx("내 정보 적기"), d: tx("팀이 나를 알고 일해요"), go: () => setOpen("me") },
   ];
   const doneN = missions.filter((m) => m.done).length;
@@ -175,6 +178,7 @@ export function OfficeApp() {
         </div>
       )}
 
+      {tab === "calendar" && <CalendarTab st={st} toast={say} onMember={setMember} onRoutines={() => setOpen("routines")} />}
       {tab === "work" && <WorkTab st={st} toast={say} onMember={setMember} onRecipes={() => setOpen("recipes")} />}
 
       {toast && <div className="toast" role="status">{toast}</div>}
@@ -182,6 +186,7 @@ export function OfficeApp() {
       <nav className="tabbar" aria-label={tx("메뉴")}>
         <button className={tab === "chat" && !open ? "on" : ""} onClick={() => goTab("chat")}><span><Icon name="chat" size={22} /></span>{tx("대화")}</button>
         <button className={tab === "office" && !open ? "on" : ""} onClick={() => goTab("office")}><span><Icon name="office" size={22} />{working > 0 && <i className="badge-n soft">{working}</i>}</span>{uni ? tx("캠퍼스") : tx("오피스")}</button>
+        <button className={tab === "calendar" && !open ? "on" : ""} aria-label={tx("캘린더")} onClick={() => goTab("calendar")}><span><Icon name="calendar" size={22} />{dueSoon > 0 && <i className="badge-n soft">{dueSoon}</i>}</span>{tx("캘린더")}</button>
         <button className={tab === "work" && !open ? "on" : ""} aria-label={tx("작업")} onClick={() => goTab("work")}><span><Icon name="board" size={22} />{pending + ready > 0 && <i className="badge-n">{pending + ready}</i>}</span>{tx("작업")}</button>
         <button className={open === "more" ? "on" : ""} aria-label={tx("더 보기")} onClick={() => setOpen("more")}><span><Icon name="menu" size={22} /></span>{tx("더 보기")}</button>
       </nav>
@@ -193,11 +198,11 @@ export function OfficeApp() {
               <button onClick={() => setOpen("team")}><span><Icon name="users" /></span>{tx("우리 팀")}</button>
               <button onClick={() => (st.meeting ? (setOpen(null), setRoom(st.meeting.id)) : setOpen("meeting"))}><span><Icon name="chat" /></span>{st.meeting ? tx("회의실") : tx("팀 회의")}</button>
               <button onClick={() => setOpen("recipes")}><span><Icon name="layers" /></span>{tx("레시피")}</button>
-              <button onClick={() => setOpen("routines")}><span><Icon name="clock" /></span>{tx("매일 하는 일")}</button>
+              <button onClick={() => setOpen("routines")}><span><Icon name="clock" /></span>{tx("반복 업무")}</button>
               <button onClick={() => setOpen("memory")}><span><Icon name="memory" /></span>{tx("회사 기억")}</button>
               <button onClick={() => setOpen("files")}><span><Icon name="file" /></span>{tx("참고 파일")}</button>
               <button onClick={() => setOpen("ai")}><span><Icon name="spark" /></span>{tx("AI 연결")}</button>
-              <button onClick={() => setOpen("connect")}><span><Icon name="link" /></span>{tx("바깥 연결")}</button>
+              <button onClick={() => setOpen("connect")}><span><Icon name="link" /></span>{tx("외부 앱 연동")}</button>
               <button onClick={() => setOpen("safety")}><span><Icon name="shield" /></span>{tx("비용·안전")}</button>
               <button onClick={() => setOpen("me")}><span><Icon name="user" /></span>{tx("내 정보")}</button>
               <button onClick={() => setOpen("lang")}><span><Icon name="globe" /></span>{tx("언어")}</button>

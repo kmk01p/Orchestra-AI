@@ -1,11 +1,13 @@
 import { tx } from "@/lib/i18n";
 import { inLang } from "../i18n-server";
-import { pool } from "../db";
+import { pool, withTenant } from "../db";
 import type { PoolClient } from "pg";
 import { HttpError } from "../http";
 import { getLead, say, setActivity } from "./office";
 import * as H from "./handlers";
+import { rested, waitFor } from "./plan";
 import { relang } from "./relang";
+import { fileSummary } from "./file-summary";
 
 /**
  * 오케스트레이션 엔진: jobs 테이블에서 쪽지를 하나씩 꺼내 처리한다.
@@ -13,7 +15,7 @@ import { relang } from "./relang";
  *   다른 회사 데이터에 손댈 수 없다(RLS).
  * - 각 단계를 바로바로 저장(autocommit)해서 가상 오피스 화면에 아바타 움직임이 실시간으로 보이게 한다.
  */
-const HANDLERS: Record<string, (ctx: { db: import("pg").PoolClient; tenantId: string }, p: never) => Promise<unknown>> = {
+const HANDLERS: Record<string, (ctx: { db: import("pg").PoolClient; tenantId: string; attempt?: number }, p: never) => Promise<unknown>> = {
   "manager.handle": H.managerHandle,
   "worker.run": H.workerRun,
   "review.run": H.reviewRun,
@@ -23,6 +25,10 @@ const HANDLERS: Record<string, (ctx: { db: import("pg").PoolClient; tenantId: st
   "bot.settle": H.botSettle,
   "bot.retire": H.botRetire,
   "org.relang": relang,
+  "file.summary": fileSummary,
+  "doc.step": H.docStep,
+  "plan.auto": H.planAuto,
+  "task.due": H.dueCheck,
 };
 
 type Job = { id: string; tenant_id: string; type: string; payload: unknown; attempts: number };
@@ -32,14 +38,19 @@ async function runOne(): Promise<boolean> {
   const job = claimed.rows[0];
   if (!job) return false;
   const db = await pool.connect();
+  // 큰 일을 나눠 하면 5분이 넘을 수 있다. 일하는 동안 1분마다 '아직 하는 중'이라고 표시해 같은 쪽지를 두 번 꺼내지 않게 한다
+  const beat = setInterval(() => {
+    withTenant(job.tenant_id, (c) => c.query("UPDATE jobs SET locked_at = now() WHERE id = $1 AND status = 'running'", [job.id])).catch(() => {});
+  }, 60_000);
   try {
     await db.query("SELECT set_config('app.tenant_id', $1, false)", [job.tenant_id]);
     const handler = HANDLERS[job.type];
     if (!handler) throw new Error(`unknown job type ${job.type}`);
-    await inLang(db, job.tenant_id, () => handler({ db, tenantId: job.tenant_id }, job.payload as never));
+    await inLang(db, job.tenant_id, () => handler({ db, tenantId: job.tenant_id, attempt: job.attempts }, job.payload as never));
     await db.query("UPDATE jobs SET status = 'done' WHERE id = $1", [job.id]);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
+    if (await inLang(db, job.tenant_id, () => putOff(db, job, e)).catch(() => false)) return true;
     console.error(`[engine] job ${job.id} ${job.type} failed:`, msg);
     // 한도·연결 문제(다시 해도 똑같은 오류)는 바로 멈추고, 마지막 실패면 대표에게 팀장 입으로 알려 준다
     const final = (e instanceof HttpError && [402, 409, 429].includes(e.status)) || job.attempts >= 3;
@@ -48,9 +59,30 @@ async function runOne(): Promise<boolean> {
               run_at = now() + interval '10 seconds', last_error = $2 WHERE id = $1`, [job.id, msg, final]).catch(() => {});
     if (final) await inLang(db, job.tenant_id, () => tellFailure(db, job, msg)).catch(() => {});
   } finally {
+    clearInterval(beat);
     await db.query("SELECT set_config('app.tenant_id', '', false)").catch(() => {});
     db.release();
   }
+  return true;
+}
+
+/**
+ * 무료 한도에 걸렸거나(429·503) 이미 취소한 일이면 실패로 치지 않는다.
+ * 한도: 쪽지를 나중으로 미뤄 저절로 이어 하게 한다 / 취소: 조용히 끝낸다
+ */
+async function putOff(db: PoolClient, job: Job, e: unknown): Promise<boolean> {
+  const p = (job.payload ?? {}) as { taskId?: string; _retry?: number };
+  if (p.taskId) {
+    const st = (await db.query<{ status: string }>(`SELECT status FROM tasks WHERE id = $1`, [p.taskId])).rows[0]?.status;
+    if (st === "cancelled") { await db.query(`UPDATE jobs SET status = 'done', last_error = 'cancelled' WHERE id = $1`, [job.id]); return true; }
+  }
+  if (!(e instanceof HttpError) || !["worker.run", "review.run", "doc.step", "routine.run"].includes(job.type)) return false;
+  const n = p._retry ?? 0, sec = waitFor(e.status, n);
+  if (sec === null) return false;
+  console.log(`[engine] job ${job.id} ${job.type} rests ${sec}s (${e.status})`);
+  await db.query(`UPDATE jobs SET status = 'queued', attempts = 0, run_at = now() + make_interval(secs => $2), last_error = $3, payload = payload || jsonb_build_object('_retry', $4::int) WHERE id = $1`,
+    [job.id, sec, e.message.slice(0, 500), n + 1]);
+  if (p.taskId) await rested(db, job.tenant_id, p.taskId, sec, e.status, n === 0);
   return true;
 }
 
@@ -58,7 +90,8 @@ async function tellFailure(db: PoolClient, job: Job, msg: string) {
   const p = (job.payload ?? {}) as { botId?: string; taskId?: string };
   let botId = p.botId;
   if (p.taskId) {
-    const t = (await db.query<{ owner_bot_id: string }>(`UPDATE tasks SET status = 'failed', updated_at = now() WHERE id = $1 AND status NOT IN ('done') RETURNING owner_bot_id`, [p.taskId])).rows[0];
+    const t = (await db.query<{ owner_bot_id: string }>(`UPDATE tasks SET status = 'failed', updated_at = now() WHERE id = $1 AND status NOT IN ('done', 'cancelled') RETURNING owner_bot_id`, [p.taskId])).rows[0];
+    await db.query(`UPDATE worker_sessions SET status = 'failed', ended_at = now() WHERE task_id = $1 AND status IN ('running', 'queued')`, [p.taskId]);
     botId = botId ?? t?.owner_bot_id;
   }
   if (botId) await setActivity(db, botId, "idle");

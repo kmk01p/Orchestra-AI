@@ -20,7 +20,7 @@ export async function GET(req: Request, { params }: P) {
   });
 }
 
-const Body = z.object({ text: z.string().trim().min(1).max(2000), file_ids: z.array(z.uuid()).max(30).default([]) });
+const Body = z.object({ text: z.string().trim().min(1).max(20000), file_ids: z.array(z.uuid()).max(30).default([]) });
 
 // 대표 → 팀장: 대표는 팀장하고만 이야기한다. 팀장이 판단해서 팀원에게 나눠 준다.
 export async function POST(req: Request, { params }: P) {

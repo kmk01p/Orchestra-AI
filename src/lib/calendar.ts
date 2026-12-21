@@ -1,7 +1,7 @@
 import { tx } from "./i18n";
 // 캘린더 구독(.ics): 구글·아웃룩·애플 캘린더에 '주소로 구독'하면 팀 일정이 보인다 (읽기 전용)
 export type CalEvent = { id: string; title: string; starts_at: string; minutes: number; note: string };
-export type CalRoutine = { id: string; text: string; at_time: string; days: number[]; tz: string; bot: string };
+export type CalRoutine = { id: string; text: string; at_time: string; days: number[]; month_day?: number | null; tz: string; bot: string };
 
 const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const utc = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -40,7 +40,7 @@ export function buildIcs(name: string, events: CalEvent[], routines: CalRoutine[
     const endMin = Number(h) * 60 + Number(m) + 15;
     const end = `20250106T${String(Math.floor(endMin / 60) % 24).padStart(2, "0")}${String(endMin % 60).padStart(2, "0")}00`;
     L.push("BEGIN:VEVENT", `UID:routine-${r.id}@orchestra`, `DTSTAMP:${now}`, `DTSTART;TZID=${r.tz}:${start}`, `DTEND;TZID=${r.tz}:${end}`,
-      `RRULE:FREQ=WEEKLY;BYDAY=${r.days.map((d) => DAY[d]).join(",")}`, `SUMMARY:${esc(`${labels.routine} ${r.text}`)}`, `DESCRIPTION:${esc(r.bot)}`, "END:VEVENT");
+      r.month_day ? `RRULE:FREQ=MONTHLY;BYMONTHDAY=${r.month_day >= 31 ? -1 : r.month_day}` : `RRULE:FREQ=WEEKLY;BYDAY=${r.days.map((d) => DAY[d]).join(",")}`, `SUMMARY:${esc(`${labels.routine} ${r.text}`)}`, `DESCRIPTION:${esc(r.bot)}`, "END:VEVENT");
   }
   L.push("END:VCALENDAR");
   return L.map(fold).join("\r\n") + "\r\n";

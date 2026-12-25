@@ -22,6 +22,8 @@ export function DocViewer({ id, onClose }: { id: string; onClose: () => void }) 
   const [busy, setBusy] = useState<ExportKind | "pdf" | "zip" | "">("");
   const [err, setErr] = useState("");
   const site = useMemo(() => (doc ? readSite(doc.content) : null), [doc]);
+  // 어떤 사이트의 디자인을 참고했는지 (엔진의 noteDesign이 끝에 적어 둔다)
+  const tail = doc?.content.split(`\n## ${tx("참고한 디자인")}\n`), ref = tail && tail.length > 1 ? tail[tail.length - 1].match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/) : null;
   const files = site?.files ?? [], runs = !!site?.pages.length;
   // 완성된 웹페이지면 코드보다 실행 화면을 먼저 보여 준다
   const [pick, setPick] = useState<"run" | "text" | null>(null);
@@ -37,6 +39,7 @@ export function DocViewer({ id, onClose }: { id: string; onClose: () => void }) 
           <div className="row">
             <span className="pill">v{doc.version}</span>
             {runs && <div className="seg"><button className={view === "run" ? "on" : ""} aria-pressed={view === "run"} onClick={() => setPick("run")}>{tx("실행 화면")}</button><button className={view === "text" ? "on" : ""} aria-pressed={view === "text"} onClick={() => setPick("text")}>{tx("코드와 설명")}</button></div>}
+            {ref && <a className="pill" href={ref[2]} target="_blank" rel="noopener noreferrer">{tx("참고한 디자인: {0}", [ref[1]])}</a>}
             <span className="spacer" />
             <CopyButton text={doc.content} md />
             <button className={`btn small ${dl ? "" : "ghost"}`} aria-expanded={dl} onClick={() => setDl(!dl)}><Icon name="download" size={15} />{tx("내려받기")}</button>

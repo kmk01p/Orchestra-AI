@@ -3572,5 +3572,20 @@
  "앱에 없는 부품이라 비슷한 모양으로 대신했어요: {0}": "This part isn't built in, so a simple stand-in is shown: {0}",
  "화면으로 띄울 리액트 부품을 찾지 못했어요.": "No React component to show was found.",
  "{0} 파일을 읽지 못했어요: {1}": "Couldn't read {0}: {1}",
- "이 결과물은 따로 설치해야 도는 코드(Vue·Svelte 등)라 여기서 바로 실행해 보여 드릴 수 없어요. 팀장에게 “바로 열리는 웹페이지로 만들어 줘”라고 부탁하면 실행 화면을 볼 수 있어요.": "This code (Vue, Svelte and similar) needs a separate install, so it can't run here. Ask your team lead to “make it a web page that opens right away” and you'll see the live screen."
+ "이 결과물은 따로 설치해야 도는 코드(Vue·Svelte 등)라 여기서 바로 실행해 보여 드릴 수 없어요. 팀장에게 “바로 열리는 웹페이지로 만들어 줘”라고 부탁하면 실행 화면을 볼 수 있어요.": "This code (Vue, Svelte and similar) needs a separate install, so it can't run here. Ask your team lead to “make it a web page that opens right away” and you'll see the live screen.",
+ "이 프로젝트에서 정한 참고 사이트를 그대로 따라요: {0}": "Following the reference site already chosen for this project: {0}",
+ "참고할 사이트를 찾아보는 중: {0}": "Looking at reference sites: {0}",
+ "사이트를 열어 디자인을 살펴봄: {0}": "Opened and studied the design of {0}",
+ "열지 못한 사이트: {0} ({1})": "Couldn't open {0} ({1})",
+ "무료로 써도 되는 사진 {0}장을 찾음": "Found {0} free-to-use photos",
+ "참고 사이트로 {0} 고름: {1}": "Chose {0} as the reference: {1}",
+ "참고한 디자인": "Design reference",
+ "배치와 색, 글씨 모양을 참고했고 로고·사진·문구는 가져오지 않았어요.": "Layout, colors and type follow this site. Its logo, photos and wording were not copied.",
+ "사이트를 직접 열지 못해서 널리 알려진 특징을 참고했어요. 로고·사진·문구는 가져오지 않았어요.": "The site couldn't be opened, so this follows its well-known style. Its logo, photos and wording were not copied.",
+ "사진은 누구나 무료로 쓸 수 있는 사진(CC0)이에요.": "Photos are free for anyone to use (CC0).",
+ "참고할 디자인을 찾아보는 중": "Looking for a design reference",
+ "사이트가 구경을 막아 두었어요": "the site blocks visits like this",
+ "디자인을 읽을 수 없어요": "the design couldn't be read",
+ "참고한 디자인: {0}": "Design reference: {0}",
+ "오늘 무료 사진 찾기 한도를 다 썼어요. 내일 다시 만들면 사진이 들어가요": "Today's free photo search limit is used up. Make it again tomorrow to get photos"
 }

@@ -13,7 +13,9 @@ import { deliver, notifyOwner, type SendChoice } from "../integrations";
 import { parseSchedule, whenText } from "../calendar";
 import { isCodeField, parseCode, resultMd, runInSandbox, sandboxEnabled, type SandboxResult } from "../sandbox";
 import { research } from "./research";
+import { designBrief, designOf, hidePhotos, noteDesign, planDesign, putPhotos, siteSoFar, type Design } from "./design";
 import { ensureSources } from "../web-text";
+import { isWebWork } from "../look-text";
 import { HttpError } from "../http";
 import { LONG_PAGES, occurrences, parseDue, parsePages, parseRepeat, parseStart, PROPOSE_PAGES, REPEAT_RE, repeatText, when, type Repeat } from "../schedule";
 import { alive, clean, getTask, isReviewer, ownerContext, ownRules, type Ctx, type TaskRow } from "./common";
@@ -184,6 +186,7 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
 - 끝난 뒤 되돌릴 수 없는 실행(머지, 배포, 외부 발송, 결제, 수료증)이 필요한 단계만 approval_kind를 정한다. 초안·조사는 none.
 - tier: 어려운 조사·설계는 reasoning, 코드·긴 글 만들기는 coding, 정리·요약·짧은 글은 light.
 - 팀원은 일하기 전에 인터넷에서 검색하고 사이트를 직접 읽을 수 있다(웹 검색). 조사·최신 정보·특정 사이트 확인이 필요한 일도 "인터넷을 못 본다"고 하지 말고 팀원에게 맡기며, 지시서에 찾아볼 것과 주소를 적는다.
+- 홈페이지·쇼핑몰 같은 웹 화면을 맡기면 팀원이 업종에 맞는 유명 사이트를 직접 열어 보고 하나를 골라 그 디자인을 따라 만든다. 대표가 참고할 브랜드나 사이트, 원하는 느낌을 말했으면 지시서에 그대로 적고, 말하지 않았으면 되묻지 않는다. 화면을 먼저 디자인 문서로만 만들게 나누지 말고 바로 열리는 화면을 맡긴다.
 - 대표가 워드·엑셀·PPT·한글·PDF 파일을 원하면 팀원에게 '그 파일에 들어갈 완성된 내용'을 맡긴다 (엑셀이면 표로). 파일은 결과물 화면의 [내려받기]로 대표가 바로 받으니 "생성 중", "나중에 전달"이라고 답하지 않는다.
 
 내 팀원: ${team.map((m) => `${m.name}(${m.field}: ${m.mission}, ${m.model_tier}${busy.get(m.id) ? `, 하는 일 ${busy.get(m.id)}개` : ""})`).join(", ") || "없음"}${await ownerContext(db)}${(await memoryBlock(db, text, lead.id)).text}${await fileList(db, fileIds)}${await pluginLine(db)}${recent.length ? `\n\n## 최근 결과물 (이어서 하거나 고쳐 달라고 하면 based_on에 번호)\n${recent.map((r, i) => `${i + 1}. ${r.title} (${r.chars.toLocaleString()}자)`).join("\n")}` : ""}`;
@@ -341,7 +344,9 @@ export const WEB_RULE = `## 웹 화면을 만들 때 (홈페이지·쇼핑몰·�
 - 머리글·바닥글은 페이지마다 직접 넣습니다. 서버가 끼워 주는 방식(#include)이나 빌드가 필요한 CSS(@tailwind, @apply)는 쓰지 않고 styles.css에 보통 CSS로 씁니다 (HTML로 만들 때).
 - "카드 반복", "여기에 상품 추가" 같은 주석으로 줄이지 않습니다. 상품·메뉴·글은 이 프로젝트에 맞는 예시로 실제 개수만큼 채우고, 지어낸 상품과 가격은 예시라고 설명에 적습니다.
 - 버튼은 눌렀을 때 실제로 움직이게 합니다 (장바구니 담기·수량·합계·필터·메뉴 열기 등은 JavaScript와 localStorage로).
-- 그림 파일은 만들 수 없으니 인라인 SVG나 CSS 그러데이션으로 그립니다. 없는 그림 파일을 가리키지 않습니다.
+- '쓸 수 있는 사진' 목록이 있으면 큰 사진과 상품 사진은 모두 그 사진으로 넣습니다. 목록이 없으면 인라인 SVG나 CSS로 그립니다. 목록에 없는 그림 파일은 가리키지 않습니다. 그림문자(이모지)를 아이콘이나 상품 그림으로 쓰지 않습니다.
+- '디자인 기준'이 있으면 그 사이트의 배치, 사진 비율, 여백, 글씨 크기와 굵기, 색, 단추 모양을 거의 그대로 따라 만듭니다. 로고·상표·문구만 우리 것으로 씁니다.
+- 실제로 파는 쇼핑몰·회사 사이트 수준으로 다듬습니다. 색과 글씨 크기는 :root 변수로 정해 모든 페이지에 똑같이 쓰고, 큰 제목과 본문의 크기 차이를 분명히 하고, 칸 사이를 넉넉히 띄우고, 사진을 크게 씁니다. 강조색은 한 가지만 조금 씁니다. 단추·카드·메뉴에는 마우스를 올렸을 때의 변화를 넣습니다. 한글 글꼴은 Pretendard(https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css)나 Google Fonts를 <link>로 부릅니다.
 - 휴대폰과 컴퓨터에서 모두 보기 좋게 만듭니다. 분량이 넘칠 것 같으면 페이지 수를 줄이더라도 남은 페이지를 끝까지 완성합니다.`;
 
 const WORKER_SYSTEM = `당신은 실무 워커입니다. 페르소나 없이, 주어진 작업 지시서만 정확히 수행합니다.
@@ -386,7 +391,8 @@ export async function workerRun(ctx: Ctx, p: { taskId: string }) {
   if (isLong(task, owner)) return docStart(ctx, task, owner);
 
   const rules = await db.query<{ session_token_budget: number }>(`SELECT session_token_budget FROM org_rules WHERE is_active`);
-  const budget = rules.rows[0]?.session_token_budget ?? 60000;
+  // 웹 화면은 참고 사이트를 고르고 여러 파일을 이어 쓰느라 두 배까지 쓴다
+  const budget = (rules.rows[0]?.session_token_budget ?? 60000) * (isWebWork(`${task.title}\n${task.brief}`) ? 2 : 1);
   const { model, tier, downgraded } = (await isMock(db)) ? { model: "mock", tier: task.model_tier, downgraded: false } : await chooseModel(db, task.model_tier);
   const prev = await db.query<{ content: string; version: number }>(
     `SELECT content, version FROM deliverables WHERE task_id = $1 ORDER BY version DESC LIMIT 1`, [task.id]);
@@ -441,6 +447,7 @@ export async function workerRun(ctx: Ctx, p: { taskId: string }) {
 
   let text: string, tokens = 0, truncated = false;
   let handoff: { to: string; reason: string } | null = null;
+  let look: Design | null = null;
   try {
     if ((await isMock(db))) {
       await sleep(code ? 4500 : 6000);
@@ -450,6 +457,12 @@ export async function workerRun(ctx: Ctx, p: { taskId: string }) {
       text = handoff ? `HANDOFF: ${handoff.to} | ${handoff.reason}` : code ? mockCode(task, version, notes, names) : tpl ? mockFromTemplate(task, version, tpl.text) : mockDeliverable(task, version, notes, names);
       tokens = 2400;
     } else {
+      // 웹 화면: 참고할 사이트를 직접 열어 보고 하나를 골라 디자인 기준으로 삼는다 (정하지 못해도 일은 계속한다)
+      if (isWebWork(`${task.title}\n${task.brief}`)) {
+        await setActivity(db, owner.id, "working", tx("참고할 디자인을 찾아보는 중"));
+        look = await planDesign(db, tenantId, task, session, await ownerContext(db)).catch((e) => { if (isRest(e)) throw e; return null; });
+        await setActivity(db, owner.id, "working", label);
+      }
       const canHand = handoffs < 2 && others.length > 0;
       const user = `# 작업 지시서
 프로젝트: ${task.project}
@@ -463,6 +476,7 @@ ${task.feedback ? `\n## 이전 버전에 대한 리뷰/반려 피드백 (모두 
         tpl ? `\n## 문서 양식 (꼭 따를 것)\n결과물은 아래 양식의 제목 순서, 항목, 표 모양을 그대로 따른다. 괄호 안 안내 글과 예시는 이번 일의 실제 내용으로 바꿔 채운다. 양식에 없는 내용이 꼭 필요하면 맨 끝에 '덧붙임'으로 짧게 쓴다.\n<양식>\n${tpl.text}\n</양식>\n` : "",
         canHand ? `\n## 넘기기\n이 작업이 내 분야와 맞지 않고 아래 팀원이 훨씬 잘 맞으면, 결과물 대신 첫 줄에 "HANDOFF: 팀원이름 | 이유" 한 줄만 쓴다. 애매하면 직접 한다.\n팀원: ${others.map((m) => `${m.name}(${m.field})`).join(", ")}` : "",
         await pluginBrief(db, `${task.title}\n${task.brief}`),
+        look ? designBrief(look) : "",
       ].join("");
       const r = await callText({
         db, tier, source: "worker", system: WORKER_SYSTEM + extra + (await ownerContext(db)), messages: [{ role: "user", content: user }],
@@ -470,14 +484,15 @@ ${task.feedback ? `\n## 이전 버전에 대한 리뷰/반려 피드백 (모두 
         refs: [
           { title: tx("회사 기억"), text: mem.text }, { title: tx("참고 파일"), text: files.text }, { title: tx("웹 자료"), text: web?.text ?? "" }, { title: tx("플러그인 자료"), text: plug },
           { title: tx("앞 작업 결과"), to: "user", text: before ? `\n## 앞 작업 결과 (참고 자료): ${before.title}\n${before.content.slice(0, 13000)}\n` : "" },
-          { title: tx("이전 버전"), to: "user", text: prev.rows[0] ? `\n## 이전 버전\n${prev.rows[0].content.slice(0, 12000)}` : "" },
+          { title: tx("이전 버전"), to: "user", text: prev.rows[0] ? `\n## 이전 버전\n${(look ? hidePhotos(prev.rows[0].content, look.photos) : prev.rows[0].content).slice(0, 12000)}` : "" },
         ],
         budget, onStep: (t) => db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`, [tenantId, session, { text: t }]),
-        maxTokens: Math.min(8000, budget), effort: tier === "reasoning" ? "medium" : "low", workerSessionId: session,
+        maxTokens: Math.min(look ? 16000 : 8000, budget), ...(look ? { parts: 9, soFar: siteSoFar } : {}), effort: tier === "reasoning" ? "medium" : "low", workerSessionId: session,
       });
       text = r.text; tokens = r.tokens; truncated = r.truncated;
       const ho = canHand ? text.trim().match(/^HANDOFF:\s*([^|\n]+?)\s*(?:\|\s*([^\n]*))?$/m) : null;
       if (ho && text.trim().startsWith("HANDOFF")) handoff = { to: ho[1].trim(), reason: (ho[2] ?? "").trim() || tx("더 알맞은 팀원이 있어요") };
+      if (!handoff && look) text = noteDesign(putPhotos(text, look.photos), look);
       if (!handoff && web) text = ensureSources(text, web.sources, tx("출처"));
     }
   } catch (e) {
@@ -651,13 +666,16 @@ export async function reviewRun(ctx: Ctx, p: { taskId: string; deliverableId: st
         await sleep(4500);
         verdict = mockReview(task, deliverable.version);
       } else {
+        const look = await designOf(db, task.id);
         const r = await callJSON({
           db, tier: reviewer.model_tier === "light" ? "coding" : reviewer.model_tier, source: "worker", workerSessionId: session,
           system: `당신은 독립 검수자입니다. 작성자와 분리된 세션에서 산출물이 작업 지시서를 충족하는지 엄격하지만 공정하게 확인합니다.
 사소한 문체 취향은 문제로 삼지 않고, 지시서의 목표·완료 기준을 못 채웠거나 사실 오류·위험이 있을 때만 revise로 판정합니다.
 이 업무를 처음 하는 대표가 읽고 바로 다음 행동을 할 수 있는지, 이 분야에서 꼭 필요한 것(절차, 규정, 비용, 안전)이 빠져 잘못된 결정을 하게 만들지 않는지도 봅니다. 고칠 점은 무엇을 어떻게 바꿀지 구체적으로 씁니다.${lastTry ? "\n이미 여러 번 고친 결과물입니다. 사실 오류나 위험이 있을 때만 revise로 하고, 나머지 아쉬운 점은 summary에 적고 pass로 판정합니다." : ""}
 '실행 결과 (샌드박스)'가 있으면 실제로 돌려 본 결과이니 꼭 확인합니다. 회사 기억(대표의 선호)과 어긋나면 고치게 합니다. 참고 파일이 있으면 산출물이 파일 내용과 맞는지도 확인합니다.
-산출물이 내용을 쓰지 않고 "파일 생성 중", "준비되면 전달"처럼 미루기만 하면 revise로 판정합니다 (파일은 대표가 [내려받기]로 만듭니다). '대표가 정한 우리 팀 규칙'이 있으면 어긴 곳이 없는지도 확인합니다.${await ownRules(db)}${await guideBlock(db)}`,
+산출물이 내용을 쓰지 않고 "파일 생성 중", "준비되면 전달"처럼 미루기만 하면 revise로 판정합니다 (파일은 대표가 [내려받기]로 만듭니다). '대표가 정한 우리 팀 규칙'이 있으면 어긴 곳이 없는지도 확인합니다.${look ? `
+웹 화면이면 아래 디자인 기준을 실제로 따랐는지 봅니다. 배치·글씨·색·사진이 기준과 크게 다르거나, 기본 모양 그대로라 밋밋하거나, 페이지가 비었거나, 참고한 사이트의 이름·로고·문구를 그대로 썼으면 revise로 판정하고 고칠 곳을 구체적으로 씁니다. 끝의 '참고한 디자인'은 앱이 붙인 안내이니 문제 삼지 않습니다.
+${look.block.slice(0, 2500)}` : ""}${await ownRules(db)}${await guideBlock(db)}`,
           refs: [
             { title: tx("회사 기억"), text: (await memoryBlock(db, `${task.title} ${task.brief.split("\n")[0].replace(/^목표:\s*/, "")}`)).text },
             { title: tx("참고 파일"), text: (await fileBlock(db, `${task.title} ${task.brief.slice(0, 2000)}`, task.file_ids ?? [], Math.floor(fileBudget() / 2))).text },

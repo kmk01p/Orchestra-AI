@@ -44,7 +44,7 @@ function oauth(t: Target, state = "", onUrl?: (u: string) => void): OAuthClientP
 
 const LIMIT = 25_000;
 async function open(t: Target): Promise<Client> {
-  const make = () => new Client({ name: "orchestra", version: "2.2.2" }, { capabilities: {} });
+  const make = () => new Client({ name: "orchestra", version: "2.2.4" }, { capabilities: {} });
   if (t.kind === "local") {
     if (!isLocal()) throw new HttpError(400, "내 컴퓨터 프로그램은 혼자 쓰는 설치형에서만 연결할 수 있어요.");
     const { getDefaultEnvironment, StdioClientTransport } = await import("@modelcontextprotocol/client/stdio");

@@ -1,4 +1,4 @@
-# Orchestra: talk to one team lead, and an AI team does the work (v2.2.2)
+# Orchestra: talk to one team lead, and an AI team does the work (v2.2.4)
 
 English · [한국어](README.ko.md)
 
@@ -14,9 +14,9 @@ No sign-up, no Docker. Your projects stay on your computer. Text you ask the tea
 
 | Computer | File | First start |
 |---|---|---|
-| Mac with Apple chip (M1 or later) | `Orchestra-2.2.2-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
-| Mac with Intel chip | `Orchestra-2.2.2-mac-x64.zip` | Same as above |
-| Windows 10 / 11 | `Orchestra-2.2.2-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
+| Mac with Apple chip (M1 or later) | `Orchestra-2.2.4-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
+| Mac with Intel chip | `Orchestra-2.2.4-mac-x64.zip` | Same as above |
+| Windows 10 / 11 | `Orchestra-2.2.4-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
 
 The warning appears because the app isn't signed with a paid developer certificate.
 

@@ -171,6 +171,21 @@ export async function readPage(db: PoolClient | null, u: string, opts: { taskId?
   }
 }
 
+/** 바깥 주소의 HTML·CSS를 글 그대로 받는다 (참고 사이트의 디자인을 읽을 때) */
+export async function fetchText(u: string): Promise<{ url: string; text: string }> {
+  let url = checkPublicUrl(u);
+  for (let hop = 0; ; hop++) {
+    const r = await getOnce(url, 2 * 1024 * 1024);
+    if (!r.location) {
+      if (r.status >= 400) throw new Error(tx("사이트가 열리지 않아요 ({0}).", [r.status]));
+      return { url: url.toString(), text: decodeHtml(r.bytes, r.type) };
+    }
+    if (hop >= 4) throw new Error(tx("주소가 너무 여러 번 바뀌어요."));
+    url = checkPublicUrl(new URL(r.location, url).toString());
+  }
+}
+export const noteRead = (db: PoolClient, target: string, ok: boolean, taskId?: string) => note(db, "read", target, ok, taskId);
+
 /** 찾은 자료를 AI에게 넘길 글로 묶는다 */
 export function sourcesBlock(pages: { title: string; url: string; text: string }[], budget: number): { text: string; sources: Source[] } {
   if (!pages.length) return { text: "", sources: [] };

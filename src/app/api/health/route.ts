@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     const r = await pool.query<{ jobs: number }>(`SELECT count(*)::int AS jobs FROM jobs WHERE status = 'queued' AND run_at < now() - interval '2 minutes'`);
-    return Response.json({ ok: true, db: true, stuck_jobs: r.rows[0].jobs, sandbox: await sandboxHealth(), version: process.env.npm_package_version ?? "2.2.2" });
+    return Response.json({ ok: true, db: true, stuck_jobs: r.rows[0].jobs, sandbox: await sandboxHealth(), version: process.env.npm_package_version ?? "2.2.4" });
   } catch {
     return Response.json({ ok: false, db: false }, { status: 503 });
   }

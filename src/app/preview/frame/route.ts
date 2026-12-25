@@ -1,3 +1,5 @@
+import { PHOTO_HOSTS } from "@/lib/photo-hosts";
+
 // 결과물 실행 화면이 도는 빈 칸. 앱이 보내 준 HTML을 그대로 그린다.
 // sandbox라서 앱의 화면·쿠키·데이터에는 손댈 수 없고, 아무 데도 연결(fetch)하거나 폼을 보낼 수 없다.
 // 바깥에서 받아 오는 것은 널리 쓰는 공개 라이브러리·글꼴·견본 사진 주소만 허락한다.
@@ -8,7 +10,7 @@ const CSP = [
   `script-src 'unsafe-inline' 'unsafe-eval' data: blob: ${CDN}`,
   `style-src 'unsafe-inline' https://fonts.googleapis.com ${CDN}`,
   `font-src data: https://fonts.gstatic.com ${CDN}`,
-  `img-src data: blob: https://images.unsplash.com https://plus.unsplash.com https://picsum.photos https://fastly.picsum.photos https://placehold.co https://via.placeholder.com https://dummyimage.com ${CDN}`,
+  `img-src data: blob: https://images.unsplash.com https://plus.unsplash.com https://picsum.photos https://fastly.picsum.photos https://placehold.co https://via.placeholder.com https://dummyimage.com ${PHOTO_HOSTS.join(" ")} ${CDN}`,
   "media-src data: blob:",
   "connect-src 'none'",
   "form-action 'none'",

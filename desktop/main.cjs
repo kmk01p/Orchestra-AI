@@ -5,6 +5,7 @@ const { randomBytes } = require("node:crypto");
 const { existsSync, mkdirSync, readFileSync, writeFileSync, createWriteStream } = require("node:fs");
 const { join } = require("node:path");
 const net = require("node:net");
+const look = require("./look.cjs");
 
 // 자료는 늘 같은 곳에: 맥 ~/Library/Application Support/Orchestra, 윈도우 %APPDATA%\Orchestra
 app.setName("Orchestra");
@@ -56,9 +57,16 @@ async function runServer() {
   server = utilityProcess.fork(join(serverDir, "server.js"), [], {
     cwd: serverDir, serviceName: "Orchestra server", stdio: "pipe",
     env: { ...process.env, NODE_ENV: "production", HOSTNAME: "127.0.0.1", PORT: String(port), AUTH_MODE: "local", ORCH_DATA_DIR: dataDir,
-      ORCH_MIGRATIONS_DIR: join(serverDir, "db", "migrations"), APP_SECRET: secret(), APP_URL: `http://localhost:${port}`, NEXT_TELEMETRY_DISABLED: "1" },
+      ORCH_MIGRATIONS_DIR: join(serverDir, "db", "migrations"), APP_SECRET: secret(), APP_URL: `http://localhost:${port}`, ORCH_CAN_LOOK: "1", NEXT_TELEMETRY_DISABLED: "1" },
   });
   server.stdout?.pipe(log); server.stderr?.pipe(log);
+  // 팀원이 참고 사이트를 구경해 달라고 하면 보이지 않는 창으로 열어 재 준다 (src/lib/look.ts)
+  const mine = server;
+  server.on("message", (m) => {
+    if (!m || typeof m.look !== "string" || !/^https?:\/\//.test(m.look)) return;
+    const back = (x) => { if (server === mine) mine.postMessage({ looked: m.id, ...x }); };
+    look(m.look).then((data) => back({ data }), (e) => back({ error: String(e.message).slice(0, 200) }));
+  });
   let exited = null;
   server.on("exit", (code) => { exited = code; server = null; stopped = true; if (!quitting) fail(new Error(`The Orchestra server stopped (${code}).`)); });
   for (const end = Date.now() + 90_000; Date.now() < end;) {

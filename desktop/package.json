@@ -1,6 +1,6 @@
 {
   "name": "orchestra-desktop",
-  "version": "2.2.2",
+  "version": "2.2.4",
   "private": true,
   "description": "Orchestra: one team lead and an AI team, on your own computer",
   "author": "Orchestra",
@@ -23,7 +23,7 @@
     "npmRebuild": false,
     "afterPack": "sign.cjs",
     "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.cjs", "loading.html", "icon.png", "package.json"],
+    "files": ["main.cjs", "look.cjs", "measure.cjs", "loading.html", "icon.png", "package.json"],
     "extraResources": [
       { "from": "build/server", "to": "server", "filter": ["**/*"] },
       { "from": "build/server/node_modules", "to": "server/node_modules", "filter": ["**/*"] }

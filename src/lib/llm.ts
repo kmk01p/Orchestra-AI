@@ -147,6 +147,9 @@ type CallOpts = {
   freeOnly?: boolean;
   /** 자료가 커서 안 들어갈 때, 조각내어 읽기 전에 먼저 써 볼 '짧은 자료' (호출 수 아끼기) */
   lite?: Ref[];
+  /** 끊긴 글을 몇 번까지 이어서 쓸지 (기본 MORE_PARTS), 이어 쓸 때 앞부분 대신 보여 줄 요약 */
+  parts?: number;
+  soFar?: (text: string) => string;
 };
 export type Ref = { title: string; text: string; to?: "system" | "user" };
 
@@ -417,11 +420,12 @@ export async function callText(o: CallOpts): Promise<{ text: string; model: stri
   let { text, tokens, truncated } = r;
   const budget = (o.budget ?? 60000) * 0.85;
   const { used } = r;
-  for (let i = 0; truncated && r.free && o.source === "worker" && i < MORE_PARTS && tokens < budget; i++) {
+  for (let i = 0; truncated && r.free && o.source === "worker" && i < (o.parts ?? MORE_PARTS) && tokens < budget; i++) {
     await o.onStep?.(tx("글이 길어서 {0}번째 부분을 이어서 써요", [i + 2]));
     const heads = text.split("\n").filter((l) => /^#{1,3} /.test(l)).slice(-12).join("\n");
+    const sum = o.soFar?.(text);
     const next: CallOpts = { ...used, messages: [...used.messages,
-      { role: "assistant", content: `${heads ? `(${tx("지금까지 쓴 제목")})\n${heads}\n…\n` : ""}${text.slice(-1200)}` },
+      { role: "assistant", content: sum ? `(${sum})\n…\n${text.slice(-2000)}` : `${heads ? `(${tx("지금까지 쓴 제목")})\n${heads}\n…\n` : ""}${text.slice(-1200)}` },
       { role: "user", content: tx("길이 제한 때문에 글이 여기서 끊겼어요. 끊긴 바로 다음 글자부터 이어서 쓰세요. 앞 내용을 되풀이하거나 인사말을 붙이지 말고, 남은 부분을 끝까지 마무리하세요.") }] };
     try {
       const more = await tryRoutes(next, { input: sizeOf(next), minOut: 600, rotate: true, only: "free" }, (route, m) => oneText(next, route, m));

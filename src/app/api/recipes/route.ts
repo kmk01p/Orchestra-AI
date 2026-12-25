@@ -28,7 +28,7 @@ export async function POST(req: Request) {
       for (const p of plan) {
         const approval = p.approval && rules?.approval_kinds.includes(p.approval) ? p.approval : null;
         const title = b.topic ? `${p.title} — ${b.topic}`.slice(0, 40) : p.title;
-        const brief = `${p.brief}${b.topic ? `\n주제: ${b.topic}` : ""}`;
+        const brief = `${p.brief}${b.topic ? tx("\n주제: {0}", [b.topic]) : ""}`;
         const id: string = (await db.query<{ id: string }>(
           `INSERT INTO tasks (tenant_id, project_id, owner_bot_id, title, brief, model_tier, status, dispatched, depends_on, approval_kind, approval_summary, source)
            VALUES ($1,$2,$3,$4,$5,$6,'queued',true,$7,$8,$9,'recipe') RETURNING id`,

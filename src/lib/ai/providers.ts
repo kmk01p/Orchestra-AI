@@ -17,7 +17,7 @@ export const PROVIDERS: Record<Provider, { name: string; base: string; free: boo
   groq: { name: "Groq", base: "https://api.groq.com/openai/v1", free: true, keyUrl: "https://console.groq.com/keys", keyLooksLike: /^gsk_[0-9A-Za-z]{20,}$/ },
   openrouter: { name: "OpenRouter (무료 모델)", base: "https://openrouter.ai/api/v1", free: true, keyUrl: "https://openrouter.ai/keys", keyLooksLike: /^sk-or-[0-9A-Za-z_-]{20,}$/ },
   anthropic: { name: "클로드 (유료 키)", base: "https://api.anthropic.com", free: false, keyUrl: "https://console.anthropic.com/settings/keys", keyLooksLike: /^sk-ant-[0-9A-Za-z_-]{20,}$/ },
-  custom: { name: "직접 입력 (OpenAI 호환)", base: "", free: true, keyUrl: "" },
+  custom: { name: "직접 연결", base: "", free: true, keyUrl: "" },
 });
 
 // 난이도별로 '먼저 써 볼 모델 이름' 선호 순서 (정규식). 앞에서부터 목록에 있는 것을 고른다.
@@ -172,18 +172,26 @@ async function geminiChat(key: string, model: string, messages: Chat[], maxToken
     usage: { input_tokens: u.promptTokenCount ?? 0, output_tokens: (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0) } };
 }
 
+/** 새 모델은 max_tokens 대신 다른 이름을 쓴다. 한 번 배우면 그 모델은 계속 그 이름으로 부른다 */
+const newLimitName = new Set<string>();
+
 /** 한 번 부르기. 오류는 ProviderError (너무 큼·한도·키 문제 구분) */
 export async function chat(p: Provider, key: string, model: string, messages: Chat[], maxTokens: number, opts: { json?: boolean; customBase?: string | null } = {}): Promise<Answer> {
   if (p === "gemini") return geminiChat(key, model, messages, maxTokens, !!opts.json);
   const send = (json: boolean) => fetch(`${baseOf(p, opts.customBase)}/chat/completions`, {
     method: "POST", headers: headers(p, key), signal: AbortSignal.timeout(120000),
-    body: JSON.stringify({ model, messages, max_tokens: maxTokens,
+    body: JSON.stringify({ model, messages, ...(newLimitName.has(`${opts.customBase}|${model}`) ? { max_completion_tokens: maxTokens + 2048 } : { max_tokens: maxTokens }),
       // gpt-oss는 생각에 토큰을 다 써 버려 빈 답을 줄 때가 있어서 생각을 짧게
       ...(p === "groq" && /gpt-oss/.test(model) ? { reasoning_effort: "low" } : {}),
       ...(json ? { response_format: { type: "json_object" } } : {}) }),
   });
   let r = await send(!!opts.json && p !== "custom");
   let body = r.ok ? "" : await r.text();
+  if (r.status === 400 && p === "custom" && /max_completion_tokens/.test(body)) {
+    newLimitName.add(`${opts.customBase}|${model}`);
+    r = await send(false);
+    body = r.ok ? "" : await r.text();
+  }
   if (r.status === 400 && opts.json && p !== "custom" && !TOO_LARGE.test(body)) { // JSON 모드를 모르는 모델이면 그냥 부르고 글에서 꺼낸다
     r = await send(false);
     body = r.ok ? "" : await r.text();

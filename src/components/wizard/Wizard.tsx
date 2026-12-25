@@ -2,7 +2,10 @@
 import { trDeep, tx } from "@/lib/i18n";
 import { josa } from "@/lib/ko";
 import { useEffect, useRef, useState } from "react";
-import { Avatar, SchoolIcon, ShopIcon } from "../Avatar";
+import { Avatar } from "../Avatar";
+import { KIND_ICON } from "../projects/Projects";
+import { AREAS, INDUSTRIES } from "@/lib/org/areas";
+import { KIND_IDS, KINDS } from "@/lib/org/kinds";
 import { Logo } from "../TopNav";
 import { api, go, hasQuery } from "../ui";
 import { AIConnectPanel } from "../office/AIConnect";
@@ -29,37 +32,15 @@ const MORE_ROLE: Record<string, string[]> = {
   "마케팅": ["SNS와 광고 문구를 써요"],
 };
 const moreRoles = (field: string) => Object.entries(MORE_ROLE).find(([k]) => tx(k) === field)?.[1].map((r) => tx(r));
-const FIELD_PRESETS: Record<Kind, Member[]> = trDeep({
-  company: [
-    { name: "", field: "개발", role: "웹·앱 화면과 기능을 만들어요", model_tier: "coding" },
-    { name: "", field: "디자인", role: "화면과 이미지 시안을 만들어요", model_tier: "light" },
-    { name: "", field: "마케팅", role: "홍보 문구와 고객 메일을 써요", model_tier: "light" },
-    { name: "", field: "리서치", role: "시장과 경쟁사를 조사해요", model_tier: "reasoning" },
-    { name: "", field: "검수", role: "결과물을 꼼꼼히 확인해요", model_tier: "coding" },
-    { name: "", field: "고객지원", role: "고객 문의에 답장을 써요", model_tier: "light" },
-    { name: "", field: "데이터", role: "숫자를 모아 분석해요", model_tier: "reasoning" },
-  ],
-  university: [
-    { name: "", field: "강의", role: "강의안과 수업 자료를 만들어요", model_tier: "reasoning" },
-    { name: "", field: "실습", role: "실습 문제와 풀이를 만들어요", model_tier: "coding" },
-    { name: "", field: "상담", role: "학생 질문과 진로 상담을 도와요", model_tier: "light" },
-    { name: "", field: "행정", role: "입학·수료 안내를 맡아요", model_tier: "light" },
-    { name: "", field: "채점", role: "과제를 채점하고 결과를 확인해요", model_tier: "coding" },
-    { name: "", field: "연구", role: "자료를 찾아 요약해요", model_tier: "reasoning" },
-  ],
-});
 const NAME_POOL = trDeep(["누리", "다온", "라온", "마루", "보라", "새봄", "아라", "하람", "가람", "솔", "별", "단비"]);
-const GOALS = trDeep({
-  company: ["온라인 쇼핑몰 운영", "예약 앱 만들기", "유튜브 채널 키우기", "카페 마케팅", "1인 개발 스타트업"],
-  university: ["코딩 부트캠프", "영어 회화 학교", "AI 공부 모임", "수능 수학 과외", "디자인 아카데미"],
-});
 type Chat = { who: "atlas" | "me"; text: string };
 /** 추천 팀(서버의 한국어 기본값)을 지금 언어로 바꿔서 받기. 진짜 AI가 만든 팀은 이미 그 언어라 그대로 */
-type Saved = { stage: number; kind: Kind; name: string; goal: string; sessionId: string | null; chat: Chat[]; choices: string[]; asked: number; org: Org | null; started?: string; rules?: Rules };
-const KEY = "orchestra.wizard";
+type Saved = { stage: number; kind: Kind; name: string; goal: string; sessionId: string | null; chat: Chat[]; choices: string[]; why?: string; pick?: number; asked: number; field?: string; scope?: string[]; org: Org | null; started?: string; rules?: Rules };
+/** 하던 곳을 프로젝트마다 따로 기억한다 */
+const keyOf = (id: string) => `orchestra.wizard.${id}`;
 const blank: Saved = { stage: 0, kind: "company", name: "", goal: "", sessionId: null, chat: [], choices: [], asked: 0, org: null };
 /** 인터뷰를 시작할 때 적은 내용. 그대로면 '다음'을 눌러도 처음부터 다시 묻지 않고 이어서 해요 */
-const startKey = (s: Pick<Saved, "kind" | "name" | "goal">) => JSON.stringify([s.kind, s.name.trim(), s.goal.trim()]);
+const startKey = (s: Pick<Saved, "kind" | "name" | "goal" | "field" | "scope">) => JSON.stringify([s.kind, s.name.trim(), s.goal.trim(), s.field ?? "", s.scope ?? null]);
 
 export function Wizard() {
   const [s, setS] = useState<Saved>(blank);
@@ -70,17 +51,23 @@ export function Wizard() {
   const [sure, setSure] = useState(false);
   const [aiCount, setAiCount] = useState(0);
   const [note, setNote] = useState("");
+  const [pid, setPid] = useState("");
   const set = (p: Partial<Saved>) => setS((o) => ({ ...o, ...p }));
 
   useEffect(() => {
     (async () => {
-      const me = await api<{ user: unknown; workspace: { ready: boolean } | null }>("/api/me").catch(() => ({ user: null, workspace: null }));
+      type Me = { user: unknown; workspace: { id: string; name: string; kind: Kind; goal: string; ready: boolean } | null };
+      let me = await api<Me>("/api/me").catch(() => ({ user: null, workspace: null }));
       if (!me.user) { go("/signup"); return; }
       if (me.workspace?.ready && !hasQuery("redo")) { go("/office"); return; }
       // 가입 직후 순서: 워크스페이스 → AI 연결 → 조직 만들기
-      if (!me.workspace) await api("/api/workspace", "POST").catch(() => {});
+      if (!me.workspace) { await api("/api/workspace", "POST").catch(() => {}); me = await api<Me>("/api/me").catch(() => me); }
+      const id = me.workspace?.id ?? "";
+      setPid(id);
       let saved = blank;
-      try { const raw = sessionStorage.getItem(KEY); if (raw && !hasQuery("redo")) saved = { ...blank, ...JSON.parse(raw) }; } catch {}
+      // 다시 만들 때와 이름·목표만 정해 둔 프로젝트는 적어 둔 내용을 채워서 시작한다
+      if (me.workspace?.goal) saved = { ...blank, kind: me.workspace.kind, name: me.workspace.name, goal: me.workspace.goal };
+      try { const raw = localStorage.getItem(keyOf(id)); if (raw && !hasQuery("redo")) saved = { ...blank, ...JSON.parse(raw) }; } catch {}
       const ai = await api<{ connections: { enabled: boolean }[]; server_key: boolean }>("/api/ai").catch(() => ({ connections: [], server_key: false }));
       const n = ai.connections.filter((c) => c.enabled).length;
       setAiCount(n);
@@ -96,7 +83,7 @@ export function Wizard() {
       setLoaded(true);
     })();
   }, []);
-  useEffect(() => { if (loaded) try { sessionStorage.setItem(KEY, JSON.stringify(s)); } catch {} }, [s, loaded]);
+  useEffect(() => { if (loaded && pid) try { localStorage.setItem(keyOf(pid), JSON.stringify(s)); } catch {} }, [s, loaded, pid]);
 
   async function run<T>(fn: () => Promise<T>) {
     setErr(""); setBusy(true);
@@ -110,19 +97,19 @@ export function Wizard() {
     return newInterview();
   };
   const newInterview = () => run(async () => {
-    const r = await api<{ sessionId: string; question: string; choices: string[]; asked: number; mock: boolean }>("/api/onboarding", "POST",
-      { kind: s.kind, name: s.name.trim(), goal: s.goal.trim() });
+    const r = await api<{ sessionId: string; question: string; choices: string[]; why?: string; pick?: number; summary?: string; asked: number; mock: boolean }>("/api/onboarding", "POST",
+      { kind: s.kind, name: s.name.trim(), goal: s.goal.trim(), field: s.field || undefined, scope: scopeOf(s) });
     setMock(r.mock);
-    set({ stage: 1, sessionId: r.sessionId, chat: [{ who: "me", text: s.goal.trim() }, { who: "atlas", text: tx(r.question) }], choices: r.choices.map((c) => tx(c)), asked: r.asked, org: null, started: startKey(s) });
+    set({ stage: 1, sessionId: r.sessionId, chat: [{ who: "me", text: s.goal.trim() }, ...(r.summary ? [{ who: "atlas" as const, text: tx("먼저 이 분야를 살펴봤어요. {0}", [tx(r.summary)]) }] : []), { who: "atlas", text: tx(r.question) }], choices: r.choices.map((c) => tx(c)), why: r.why ? tx(r.why) : "", pick: r.pick ?? -1, asked: r.asked, org: null, started: startKey(s) });
   });
 
   const answer = (text: string) => run(async () => {
     const chat: Chat[] = [...s.chat, { who: "me", text }];
     set({ chat, choices: [] });
-    const r = await api<{ question: string | null; choices: string[]; asked?: number; org: Org | null; mock: boolean }>("/api/onboarding/answer", "POST", { sessionId: s.sessionId, text });
+    const r = await api<{ question: string | null; choices: string[]; why?: string; pick?: number; asked?: number; org: Org | null; mock: boolean }>("/api/onboarding/answer", "POST", { sessionId: s.sessionId, text });
     setMock(r.mock);
-    if (r.org) set({ chat: [...chat, { who: "atlas", text: tx("좋아요. 이 일에 맞는 팀을 짜 봤어요. 자유롭게 고쳐 보세요.") }], org: trOrg({ ...r.org, org_name: s.name.trim() || r.org.org_name }), asked: Math.max(s.asked, 5) });
-    else set({ chat: [...chat, { who: "atlas", text: tx(r.question!) }], choices: r.choices.map((c) => tx(c)), asked: r.asked ?? s.asked + 1 });
+    if (r.org) set({ chat: [...chat, { who: "atlas", text: tx("좋아요. 이 일에 맞는 팀을 짜 봤어요. 자유롭게 고쳐 보세요.") }], org: trOrg({ ...r.org, org_name: s.name.trim() || r.org.org_name }), asked: Math.max(s.asked, 6) });
+    else set({ chat: [...chat, { who: "atlas", text: tx(r.question!) }], choices: r.choices.map((c) => tx(c)), why: r.why ? tx(r.why) : "", pick: r.pick ?? -1, asked: r.asked ?? s.asked + 1 });
   });
 
   const usePreset = () => run(async () => {
@@ -132,18 +119,19 @@ export function Wizard() {
 
   const approve = () => run(async () => {
     await api("/api/onboarding/approve", "POST", { sessionId: s.sessionId, org: s.org, rules: s.rules ?? DEFAULT_RULES });
-    try { sessionStorage.removeItem(KEY); localStorage.removeItem("orchestra.tip10"); } catch {}
+    try { localStorage.removeItem(keyOf(pid)); } catch {}
     go("/office");
   });
 
   if (!loaded) return <div className="wrap muted">{tx("불러오는 중…")}</div>;
-  const words = s.kind === "university" ? { boss: tx("총장"), org: tx("학교"), lead: tx("학과장"), member: tx("교수진") } : { boss: tx("대표"), org: tx("회사"), lead: tx("팀장"), member: tx("팀원") };
+  const info = KINDS[s.kind], words = info.words;
   const stepIdx = s.stage < 0 ? 0 : s.stage <= 1 ? 1 : s.stage;
 
   return (
     <>
       <header className="topnav">
         <Logo /><span className="spacer" />
+        <button className="btn plain" onClick={() => go("/")}><Icon name="board" size={18} />{tx("프로젝트 목록")}</button>
         {mock && <span className="pill warn" title={tx("AI가 연결되지 않아 미리 준비된 답으로 움직여요")}>{tx("체험 모드")}</span>}
         {s.stage > 0 && <button className="btn plain" onClick={() => { if (sure) { setS({ ...blank, rules: s.rules }); setSure(false); } else { setSure(true); setTimeout(() => setSure(false), 3000); } }}>{sure ? tx("정말 처음부터? 한 번 더") : tx("처음부터")}</button>}
       </header>
@@ -177,26 +165,37 @@ export function Wizard() {
         {s.stage === 0 && (
           <section style={{ display: "grid", gap: 22 }}>
             <div>
-              <h1>{tx("무엇을 만들까요?")}</h1>
-              <p className="sub">{tx("하나를 눌러 주세요.")}</p>
-              <div className="pick2">
-                <button type="button" className={`pick ${s.kind === "company" ? "on" : ""}`} onClick={() => set({ kind: "company" })}>
-                  <ShopIcon /><b>{tx("AI 회사")}</b><span>{tx("팀장 한 명과 개발·마케팅 같은 팀원들")}</span>
-                </button>
-                <button type="button" className={`pick ${s.kind === "university" ? "on" : ""}`} onClick={() => set({ kind: "university" })}>
-                  <SchoolIcon /><b>{tx("AI 가상 학교")}</b><span>{tx("학과장 한 명과 강의·실습·상담 교수진")}</span>
-                </button>
+              <h1>{tx("누구를 위한 일인가요?")}</h1>
+              <p className="sub">{tx("하나를 골라 주세요. 종류에 맞는 팀과 예시를 준비해 드려요.")}</p>
+              <div className="kinds" role="radiogroup" aria-label={tx("프로젝트 종류")}>
+                {KIND_IDS.map((k) => (
+                  <button type="button" role="radio" aria-checked={s.kind === k} key={k} className={`kind ${s.kind === k ? "on" : ""}`} onClick={() => set({ kind: k, field: "", scope: undefined })}>
+                    <span className="fic"><Icon name={KIND_ICON[k]} size={22} /></span>
+                    <b>{KINDS[k].label}</b><span className="who">{KINDS[k].who}</span><small>{KINDS[k].desc}</small>
+                  </button>
+                ))}
               </div>
+              <p className="muted kindnot"><Icon name="help" size={16} />{info.not}</p>
             </div>
-            <label className="field" style={{ fontSize: 18 }}>{tx("{0} 이름", [words.org])}
-              <input className="input" maxLength={40} value={s.name} onChange={(e) => set({ name: e.target.value })} placeholder={s.kind === "university" ? tx("예: 별빛 코딩스쿨") : tx("예: 룸레인")} />
-            </label>
-            <div className="field" style={{ fontSize: 18 }}>{tx("어떤 일을 하고 싶어요?")}
+            <FieldPicker key={s.kind} kind={s.kind} value={s.field ?? ""} onPick={(field) => {
+              // 이름과 목표가 비어 있거나 자동으로 채운 것이면 고른 분야로 채워 준다 (직접 쓴 글은 건드리지 않는다)
+              const auto = (f: string) => autoGoal(f);
+              const mine = s.goal.trim() && s.goal !== auto(s.field ?? "") && !info.goals.some((g) => g.goal === s.goal);
+              const named = s.name.trim() && s.name !== s.field && !KIND_IDS.some((k) => KINDS[k].goals.some((g) => g.name === s.name));
+              set({ field, ...(mine ? {} : { goal: field ? auto(field) : "" }), ...(named ? {} : { name: field.slice(0, 40) }) });
+            }} />
+            <ScopePicker kind={s.kind} value={s.scope} onChange={(scope) => set({ scope })} />
+            <div className="field" style={{ fontSize: 18 }}>{tx("자세한 예시 글로 시작하기 (선택)")}
               <div className="chips">
-                {GOALS[s.kind].map((g) => <button type="button" key={g} className={`chip ${s.goal === g ? "on" : ""}`} onClick={() => set({ goal: g })}>{g}</button>)}
+                {info.goals.map((g) => <button type="button" key={g.t} className={`chip ${s.goal === g.goal ? "on" : ""}`} onClick={() => set({ goal: g.goal, name: !s.name.trim() || KIND_IDS.some((k) => KINDS[k].goals.some((x) => x.name === s.name)) ? g.name : s.name })}>{g.t}</button>)}
               </div>
-              <input className="input" maxLength={500} value={s.goal} onChange={(e) => set({ goal: e.target.value })} placeholder={tx("버튼을 누르거나 직접 써도 돼요")} />
             </div>
+            <label className="field" style={{ fontSize: 18 }}>{tx("이름")}
+              <input className="input" maxLength={40} value={s.name} onChange={(e) => set({ name: e.target.value })} placeholder={info.nameEx} />
+            </label>
+            <label className="field" style={{ fontSize: 18 }}>{tx("어떤 일을 하고 싶어요?")}
+              <textarea className="input goalbox" rows={8} maxLength={1500} value={s.goal} onChange={(e) => set({ goal: e.target.value })} placeholder={tx("무엇을 하는지, 지금 상태, 이루고 싶은 목표, 맡길 일, 지켜야 할 조건을 적어 주세요. 위의 예시를 누르고 고쳐 써도 돼요.")} />
+            </label>
             <div className="field" style={{ fontSize: 18 }}>{tx("참고 파일 (선택)")}
               <FileList toast={setErr} hint={tx("공고문, 회사 소개서처럼 팀이 알아야 할 자료를 올려 두면 아틀라스가 팀을 짤 때도, 팀이 일할 때도 모두 참고해요.")} />
             </div>
@@ -207,7 +206,7 @@ export function Wizard() {
               </button>
               <button type="button" className="btn ghost big" onClick={() => set({ stage: -1 })}>{tx("이전: AI 연결")}</button>
               {s.sessionId && s.chat.length > 0 && !resumable && s.name.trim() && s.goal.trim().length >= 2 && <span className="muted">{tx("내용을 바꿔서 질문을 처음부터 다시 해요")}</span>}
-              {(!s.name.trim() || s.goal.trim().length < 2) && <span className="muted">{!s.name.trim() ? tx("{0} 이름을 적어 주세요", [words.org]) : tx("하고 싶은 일을 골라 주세요")}</span>}
+              {(!s.name.trim() || s.goal.trim().length < 2) && <span className="muted">{!s.name.trim() ? tx("이름을 적어 주세요") : tx("하고 싶은 일을 골라 주세요")}</span>}
             </div>
           </section>
         )}
@@ -251,8 +250,8 @@ function Interview({ s, busy, err, onAnswer, onPreset, onBack, onTeam }: { s: Sa
     <section style={{ display: "grid", gap: 18 }}>
       <div>
         <h1>{tx("아틀라스의 질문에 답해 주세요")}</h1>
-        <p className="sub">{s.org ? tx("질문이 끝났어요. 추천 팀을 확인해 보세요.") : tx("버튼을 누르기만 하면 돼요. 필요한 것만 물어봐요 (많아야 5개).")}</p>
-        <div className="progress" aria-label={tx("질문 진행")}><i style={{ width: `${s.org ? 100 : Math.min(100, (s.asked / 5) * 100)}%` }} /></div>
+        <p className="sub">{s.org ? tx("질문이 끝났어요. 추천 팀을 확인해 보세요.") : tx("버튼을 누르기만 하면 돼요. 필요한 것만 물어봐요 (많아야 6개). 잘 모르면 추천을 고르세요.")}</p>
+        <div className="progress" aria-label={tx("질문 진행")}><i style={{ width: `${s.org ? 100 : Math.min(100, (s.asked / 6) * 100)}%` }} /></div>
       </div>
       <div className="atlas-chat">
         {s.chat.map((c, i) => c.who === "atlas" ? (
@@ -268,7 +267,11 @@ function Interview({ s, busy, err, onAnswer, onPreset, onBack, onTeam }: { s: Sa
       )}
       {!busy && !s.org && (
         <div style={{ display: "grid", gap: 12, maxWidth: 760 }}>
-          {s.choices.length > 0 && <div className="chips">{s.choices.map((c) => <button key={c} className="chip" style={{ fontSize: 17 }} onClick={() => onAnswer(c)}>{c}</button>)}</div>}
+          {s.why && <p className="muted" style={{ margin: 0 }}>{tx("왜 묻나요?")} {s.why}</p>}
+          {s.choices.length > 0 && <div className="chips">
+            {s.choices.map((c, i) => <button key={c} className="chip" style={{ fontSize: 17 }} onClick={() => onAnswer(c)}>{c}{i === s.pick && <span className="rec">{tx("추천")}</span>}</button>)}
+            <button className="chip unsure" style={{ fontSize: 17 }} onClick={() => onAnswer((s.pick ?? -1) >= 0 && s.choices[s.pick!] ? tx("잘 모르겠어요. 추천대로 할게요: {0}", [s.choices[s.pick!]]) : tx("잘 모르겠어요. 알아서 정해 주세요."))}>{tx("잘 모르겠어요")}</button>
+          </div>}
           <form className="row" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { onAnswer(text.trim()); setText(""); } }}>
             <input className="input" style={{ flex: 1 }} value={text} onChange={(e) => setText(e.target.value)} placeholder={tx("직접 쓰고 싶으면 여기에 (선택)")} maxLength={1000} />
             <button className="btn" disabled={!text.trim()}>{tx("보내기")}</button>
@@ -282,6 +285,50 @@ function Interview({ s, busy, err, onAnswer, onPreset, onBack, onTeam }: { s: Sa
         {!s.org && <button className="btn ghost" disabled={busy} onClick={onPreset}>{tx("질문 건너뛰고 추천 팀 바로 받기")}</button>}
       </div>
     </section>
+  );
+}
+
+const autoGoal = (field: string) => field ? tx("{0}: 처음부터 끝까지(A부터 Z까지) 맡기고 싶어요.\n- 지금 상태: (예: 준비 중)\n- 3개월 목표: (모르면 비워 두세요. 팀이 제안해요)\n- 조건: 돈 쓰기, 계약, 외부 발송은 내가 승인", [field]) : "";
+const scopeOf = (s: Saved) => s.scope ?? AREAS[s.kind].map((a) => a.id);
+
+/** 어떤 분야인지: 묶음별 목록에서 고르거나, 찾거나, 없으면 직접 적는다 */
+function FieldPicker({ kind, value, onPick }: { kind: Kind; value: string; onPick: (f: string) => void }) {
+  const [q, setQ] = useState("");
+  const [all, setAll] = useState(false);
+  const groups = INDUSTRIES[kind].map((g) => ({ t: g.t, items: [...g.items].filter((i) => !q.trim() || `${i} ${g.t}`.toLowerCase().includes(q.trim().toLowerCase())) })).filter((g) => g.items.length);
+  const known = INDUSTRIES[kind].some((g) => [...g.items].includes(value));
+  const shown = q.trim() || all ? groups : groups.slice(0, 4);
+  return (
+    <div className="field fieldpick" style={{ fontSize: 18 }}>{tx("어떤 분야인가요?")}
+      <input className="input" value={q} maxLength={60} onChange={(e) => setQ(e.target.value)} placeholder={tx("분야 찾기, 없으면 직접 적기 (예: 드론 촬영)")}
+        onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); if (q.trim()) { onPick(q.trim()); setQ(""); } } }} />
+      {value && !known && <div className="chips"><button type="button" className="chip on" onClick={() => onPick("")}>{value} <Icon name="close" size={13} /></button></div>}
+      {shown.map((g) => (
+        <div key={g.t} className="fgroup"><small>{g.t}</small>
+          <div className="chips">{g.items.map((i) => <button type="button" key={i} aria-pressed={value === i} className={`chip ${value === i ? "on" : ""}`} onClick={() => { onPick(value === i ? "" : i); setQ(""); }}>{i}</button>)}</div>
+        </div>
+      ))}
+      {q.trim() && <button type="button" className="btn ghost small" style={{ justifySelf: "start" }} onClick={() => { onPick(q.trim()); setQ(""); }}><Icon name="plus" size={15} />{tx("‘{0}’ 그대로 쓰기", [q.trim()])}</button>}
+      {!q.trim() && groups.length > 4 && <button type="button" className="btn plain small" style={{ justifySelf: "start" }} onClick={() => setAll(!all)}>{all ? tx("접기") : tx("분야 {0}개 모두 보기", [groups.reduce((n, g) => n + g.items.length, 0)])}</button>}
+    </div>
+  );
+}
+
+/** 팀이 맡을 범위: 처음에는 A부터 Z까지 모두 켜져 있고, 필요 없는 것만 끈다 */
+function ScopePicker({ kind, value, onChange }: { kind: Kind; value?: string[]; onChange: (s: string[] | undefined) => void }) {
+  const areas = [...AREAS[kind]], on = value ?? areas.map((a) => a.id), full = on.length === areas.length;
+  return (
+    <div className="field" style={{ fontSize: 18 }}>
+      <span className="row"><span>{tx("팀이 맡을 범위")}</span><span className="pill acc">{full ? tx("A부터 Z까지 전부") : tx("{0}/{1}개", [on.length, areas.length])}</span><span className="spacer" />
+        <button type="button" className="btn plain small" onClick={() => onChange(full ? [areas[0].id] : undefined)}>{full ? tx("몇 가지만 고르기") : tx("전부 맡기기")}</button></span>
+      <div className="scopes">
+        {areas.map((a) => {
+          const has = on.includes(a.id);
+          return <button type="button" key={a.id} aria-pressed={has} className={`scope ${has ? "on" : ""}`} onClick={() => { const n = has ? on.filter((x) => x !== a.id) : [...on, a.id]; if (n.length) onChange(n.length === areas.length ? undefined : n); }}>
+            <i>{has && <Icon name="check" size={13} />}</i><span><b>{a.label}</b><small>{a.desc}</small></span></button>;
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -299,7 +346,7 @@ function TeamEditor({ org, words, onChange, onBack, onNext }: { org: Org; words:
     ...(org.members.some((m) => !m.field.trim() || !m.role.trim()) ? [tx("분야나 하는 일이 빈 칸인 사람이 있어요.")] : []),
   ];
   // 개발처럼 일이 많은 분야는 같은 분야를 여러 명 둘 수 있다 (팀장이 일을 나눠 동시에 맡겨요)
-  const presets = FIELD_PRESETS[org.kind].filter((p) => moreRoles(p.field) || !org.members.some((m) => m.field === p.field));
+  const presets = KINDS[org.kind].fields.filter((p) => moreRoles(p.field) || !org.members.some((m) => m.field === p.field));
   const sameCount = (f: string) => org.members.filter((m) => m.field === f).length;
   const add = (p: Member) => {
     const name = NAME_POOL.find((n) => !names.includes(n)) ?? "";
@@ -311,7 +358,7 @@ function TeamEditor({ org, words, onChange, onBack, onNext }: { org: Org; words:
         <h1>{tx("{0} 1명, {1} {2}명을 추천했어요", [words.lead, words.member, org.members.length])}</h1>
         <p className="sub">{tx("이름·분야·하는 일을 눌러서 고칠 수 있어요. {0}님은 {1}에게만 말하면 돼요.", [words.boss, words.lead])}</p>
       </div>
-      <label className="field" style={{ maxWidth: 420 }}>{tx("{0} 이름", [org.kind === "university" ? tx("학교") : tx("회사")])}
+      <label className="field" style={{ maxWidth: 420 }}>{tx("프로젝트 이름")}
         <input className="input" value={org.org_name} maxLength={40} onChange={(e) => onChange({ ...org, org_name: e.target.value })} />
       </label>
 
@@ -341,7 +388,7 @@ function TeamEditor({ org, words, onChange, onBack, onNext }: { org: Org; words:
           </div>
         ))}
         </div>
-        <datalist id="fields">{FIELD_PRESETS[org.kind].map((p) => <option key={p.field} value={p.field} />)}</datalist>
+        <datalist id="fields">{KINDS[org.kind].fields.map((p) => <option key={p.field} value={p.field} />)}</datalist>
         {org.members.length < 8 && (
           <div className="chips">
             {presets.slice(0, 5).map((p) => {

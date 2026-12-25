@@ -9,3 +9,6 @@ demo/dist
 .env.*
 !.env.example
 !.env.prod.example
+desktop/node_modules
+desktop/build
+desktop/dist

@@ -1,5 +1,8 @@
 "use client";
 import { tx } from "@/lib/i18n";
+import { WORDS, type Kind } from "@/lib/org/types";
+import { css, officeTheme } from "./themes";
+import { ZoomBar } from "./ZoomBar";
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "../Avatar";
 
@@ -74,17 +77,17 @@ export function pathBetween(a: Pt, b: Pt): Pt[] {
 type Motion = { pos: Pt; path: Pt[]; target: Pt; gone: boolean };
 
 export function Scene2D({
-  kind, bots, members, sessions, selected, onSelect, onBoss, bossLabel, pendingApprovals = 0,
-}: {
-  kind: "company" | "university"; bots: Bot[]; members: Member[]; sessions: Session[];
+  kind, bots, members, sessions, selected, onSelect, onBoss, bossLabel, pendingApprovals = 0, design,
+}: { design?: string;
+  kind: Kind; bots: Bot[]; members: Member[]; sessions: Session[];
   selected?: string | null; onSelect?: (id: string) => void; onBoss?: () => void; bossLabel?: string; pendingApprovals?: number;
 }) {
   const motion = useRef(new Map<string, Motion>());
   const [, setTick] = useState(0);
-  const campus = kind === "university";
-  const words = campus
-    ? { meeting: tx("세미나실"), hr: tx("교무·인사처"), boss: tx("총장실"), me: tx("총장 (나)"), desks: tx("교수 연구동") }
-    : { meeting: tx("회의실"), hr: tx("인사·인프라실"), boss: tx("대표실"), me: tx("대표 (나)"), desks: tx("업무 공간") };
+  const campus = kind === "university" && (!design || design === "basic"), T = officeTheme(design, kind);
+  const look = T.id === "basic" ? undefined : { background: css(T.floor), "--rm": css(T.meeting), "--rh": css(T.hr), "--rb": css(T.boss), "--dk": css(T.desk), "--tr": css(T.trim), "--lf": css(T.leaf) } as React.CSSProperties;
+  const w = WORDS[kind];
+  const words = { meeting: w.meeting, hr: tx("인사·인프라실"), boss: w.bossRoom, me: tx("{0} (나)", [w.boss]), desks: tx("업무 공간") };
 
   // 목표 위치가 바뀐 아바타는 복도를 따라 걸어가게 경로를 만든다
   for (const b of bots) {
@@ -136,7 +139,7 @@ export function Scene2D({
   void managers;
 
   return (
-    <div className={`scene ${campus ? "campus" : ""}`} role="img" aria-label={tx("{0} 평면도", [words.desks])}>
+    <div className={`scene ${campus ? "campus" : ""} ${look ? "themed" : ""}`} style={look} role="img" aria-label={tx("{0} 평면도", [words.desks])}>
       <div className="floor" />
       {/* 방 */}
       <div className="room" style={box(ROOMS.meeting)}><span className="rname">{words.meeting}</span></div>
@@ -206,6 +209,36 @@ export function Scene2D({
           </div>
         );
       })}
+    </div>
+  );
+}
+
+/** 평면도 확대: 바탕을 크게 그리고, 넘치는 부분은 끌거나 스크롤해서 본다 */
+export function Scene2DZoom({ full, onFull, ...props }: Parameters<typeof Scene2D>[0] & { full?: boolean; onFull?: () => void }) {
+  const [zoom, setZoom] = useState(1);
+  const box = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const to = (z: number) => {
+    const el = box.current, next = Math.max(1, Math.min(4, z));
+    // 보고 있던 가운데가 그대로 가운데에 있게
+    const cx = el ? (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth : 0.5, cy = el ? (el.scrollTop + el.clientHeight / 2) / el.scrollHeight : 0.5;
+    setZoom(next);
+    requestAnimationFrame(() => { if (el) { el.scrollLeft = cx * el.scrollWidth - el.clientWidth / 2; el.scrollTop = cy * el.scrollHeight - el.clientHeight / 2; } });
+  };
+  return (
+    <div className="scene2dz">
+      <div ref={box} className={`pan ${zoom > 1 ? "on" : ""}`}
+        onPointerDown={(e) => { if (e.pointerType === "mouse") drag.current = { x: e.clientX, y: e.clientY, moved: false }; }}
+        onPointerMove={(e) => {
+          const d = drag.current, el = box.current;
+          if (!d || !el || !e.buttons) return;
+          if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
+          d.moved = true; el.scrollLeft -= e.clientX - d.x; el.scrollTop -= e.clientY - d.y; d.x = e.clientX; d.y = e.clientY;
+        }}
+        onClickCapture={(e) => { if (drag.current?.moved) e.stopPropagation(); drag.current = null; }}>
+        <div style={{ width: `${zoom * 100}%`, minWidth: "100%" }}><Scene2D {...props} /></div>
+      </div>
+      <ZoomBar zoom={zoom} onZoom={(f) => to(zoom * f)} onReset={() => to(1)} full={full} onFull={onFull} />
     </div>
   );
 }

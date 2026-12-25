@@ -10,7 +10,7 @@ export async function GET() {
     const s = await requireTenant();
     return withTenant(s.tenantId, async (db) => {
       const q = async (sql: string) => (await db.query(sql)).rows;
-      const [tenant] = await q(`SELECT t.name, t.kind, p.display_name AS plan, p.max_manager_bots AS max_members
+      const [tenant] = await q(`SELECT t.id, t.name, t.kind, t.goal, t.office_design, p.display_name AS plan, p.max_manager_bots AS max_members
                                   FROM tenants t JOIN plans p ON p.code = t.plan_code`);
       const [wallet] = await q(`SELECT balance_credits::int AS balance FROM credit_wallets`);
       const bots = await q(`SELECT id, name, title, mission, model_tier, is_system, role, field, parent_id, avatar, desk, activity, activity_label,

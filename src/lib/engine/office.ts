@@ -1,4 +1,5 @@
 import type { PoolClient } from "pg";
+import type { Extra } from "../guide-text";
 
 export type Activity = "offline" | "arriving" | "idle" | "working" | "visiting" | "meeting" | "awaiting_approval" | "leaving";
 
@@ -9,15 +10,15 @@ export async function setActivity(db: PoolClient, botId: string, activity: Activ
     [botId, activity, label, target]);
 }
 
-export async function say(db: PoolClient, tenantId: string, botId: string, content: string, taskId: string | null = null, author: "bot" | "system" = "bot") {
-  await db.query(`INSERT INTO bot_messages (tenant_id, bot_id, author, content, task_id) VALUES ($1,$2,$3,$4,$5)`,
-    [tenantId, botId, author, content, taskId]);
+export async function say(db: PoolClient, tenantId: string, botId: string, content: string, taskId: string | null = null, author: "bot" | "system" = "bot", extra: Extra | null = null) {
+  await db.query(`INSERT INTO bot_messages (tenant_id, bot_id, author, content, task_id, extra) VALUES ($1,$2,$3,$4,$5,$6)`,
+    [tenantId, botId, author, content, taskId, extra && JSON.stringify(extra)]);
 }
 
 /** 대표에게 알리기: 대표는 팀장하고만 대화하므로 모든 보고는 팀장 대화방으로 간다 */
-export async function tell(db: PoolClient, tenantId: string, content: string, taskId: string | null = null, author: "bot" | "system" = "bot") {
+export async function tell(db: PoolClient, tenantId: string, content: string, taskId: string | null = null, author: "bot" | "system" = "bot", extra: Extra | null = null) {
   const lead = await getLead(db);
-  if (lead) await say(db, tenantId, lead.id, content, taskId, author);
+  if (lead) await say(db, tenantId, lead.id, content, taskId, author, extra);
 }
 
 export async function log(db: PoolClient, tenantId: string, botId: string | null, text: string) {

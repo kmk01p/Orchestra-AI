@@ -1,4 +1,6 @@
 "use client";
+import { KINDS } from "@/lib/org/kinds";
+import { WORDS, type Kind } from "@/lib/org/types";
 import { trDeep, tx } from "@/lib/i18n";
 import { josa } from "@/lib/ko";
 import { useEffect, useState } from "react";
@@ -14,7 +16,7 @@ import { isCodeField } from "@/lib/sandbox";
 import { ACTIVITY_LABEL, TIER_NAME, stepState, timeAgo, type OfficeState, type StateBot } from "./types";
 
 const statusOf = (b: StateBot) => ACTIVITY_LABEL[b.activity] ?? ACTIVITY_LABEL.idle;
-const LEAD_WORD = (st: OfficeState) => (st.tenant.kind === "university" ? tx("학과장") : tx("팀장"));
+const LEAD_WORD = (st: OfficeState) => WORDS[st.tenant.kind].lead;
 
 /** 지금 이 팀원이 하고 있는 일 한 줄 */
 function nowDoing(st: OfficeState, b: StateBot): string {
@@ -273,7 +275,7 @@ export function TeamDrawer({ st, onClose, onMember, onHire, onSafety, toast }: {
             </div>
             {hr.cap ? <div className="progress"><i style={{ width: `${Math.min(100, hr.pct)}%` }} /></div> : null}
             <small className="muted">
-              {tx("{0}퇴근한 팀원은 AI를 쓰지 않아요. 일이 생기면 팀장이 바로 다시 불러요.", [hr.offMinutes ? `일이 없는 팀원은 ${hr.offMinutes}분 뒤 자동으로 퇴근해요. ` : tx("자동 퇴근이 꺼져 있어요. ")])}
+              {tx("{0}퇴근한 팀원은 AI를 쓰지 않아요. 일이 생기면 팀장이 바로 다시 불러요.", [hr.offMinutes ? tx("일이 없는 팀원은 {0}분 뒤 자동으로 퇴근해요. ", [hr.offMinutes]) : tx("자동 퇴근이 꺼져 있어요. ")])}
             </small>
             {hr.people.filter((p) => p.calls > 0).length > 0 && (
               <div className="usage">
@@ -296,10 +298,9 @@ export function TeamDrawer({ st, onClose, onMember, onHire, onSafety, toast }: {
 }
 
 /** 팀원 채용 (되돌릴 수 있어서 결재 없이 바로 출근) */
-export function HireModal({ uni, onClose, onDone }: { uni: boolean; onClose: () => void; onDone: (m: string) => void }) {
-  const PRESETS = uni
-    ? [{ name: tx("리나"), field: tx("연구"), role: tx("논문과 자료를 찾아 요약해요") }, { name: tx("토키"), field: tx("번역"), role: tx("강의 자료를 영어로 옮겨요") }, { name: tx("헬피"), field: tx("상담"), role: tx("학생 질문에 답해요") }]
-    : [{ name: tx("데이터"), field: tx("데이터"), role: tx("숫자를 모아 분석하고 표로 정리해요") }, { name: tx("헬피"), field: tx("고객지원"), role: tx("고객 문의에 답장을 써요") }, { name: tx("링고"), field: tx("번역"), role: tx("글을 다른 나라 말로 옮겨요") }, { name: tx("파티"), field: tx("기획"), role: tx("이벤트와 일정을 기획해요") }];
+export function HireModal({ kind, onClose, onDone }: { kind: Kind; onClose: () => void; onDone: (m: string) => void }) {
+  const PRESETS = [...KINDS[kind].fields.map((f) => ({ name: "", field: f.field, role: f.role, model_tier: f.model_tier as string })),
+    { name: tx("링고"), field: tx("번역"), role: tx("글을 다른 나라 말로 옮겨요"), model_tier: "light" }];
   const [f, setF] = useState({ name: "", field: "", role: "", model_tier: "light", days: null as number | null });
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -307,7 +308,7 @@ export function HireModal({ uni, onClose, onDone }: { uni: boolean; onClose: () 
     <Modal onClose={onClose}>
       <h2>{tx("팀원 채용")}</h2>
       <p className="muted" style={{ margin: 0 }}>{tx("새 팀원은 팀장 밑으로 들어와요. 바로 출근하고, 팀장이 알맞은 일을 맡겨요.")}</p>
-      <div className="chips">{PRESETS.map((r) => <button key={r.field} className={`chip ${f.field === r.field ? "on" : ""}`} onClick={() => setF({ ...f, ...r })}>{r.field}</button>)}</div>
+      <div className="chips">{PRESETS.map((r) => <button key={r.field} className={`chip ${f.field === r.field ? "on" : ""}`} onClick={() => setF({ ...f, ...r, name: f.name || r.name })}>{r.field}</button>)}</div>
       <div className="row" style={{ flexWrap: "wrap" }}>
         <label className="field" style={{ flex: 1, minWidth: 120 }}>{tx("이름")}<input className="input" value={f.name} maxLength={20} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
         <label className="field" style={{ flex: 1, minWidth: 120 }}>{tx("분야")}<input className="input" value={f.field} maxLength={20} onChange={(e) => setF({ ...f, field: e.target.value })} placeholder={tx("예: 개발")} /></label>

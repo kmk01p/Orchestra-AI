@@ -1,0 +1,32 @@
+// 미리보기용 리액트 묶음 (react·react-dom·라우터·상태 관리·모양 도구). build.mjs 가 묶는다
+import * as React from "react";
+import * as jsx from "react/jsx-runtime";
+import * as ReactDOM from "react-dom";
+import * as client from "react-dom/client";
+import * as router from "react-router-dom";
+import * as zustand from "zustand";
+import * as zmw from "zustand/middleware";
+import * as rtk from "@reduxjs/toolkit";
+import * as redux from "react-redux";
+import * as styled from "styled-components";
+import clsx from "clsx";
+import * as twm from "tailwind-merge";
+import * as cva from "class-variance-authority";
+import PropTypes from "prop-types";
+const es = (ns, def) => ({ ...ns, default: def ?? ns.default ?? ns, __esModule: true });
+const V = (window.__orchV = window.__orchV || {});
+V["react"] = es(React, React.default ?? React);
+V["react/jsx-runtime"] = V["react/jsx-dev-runtime"] = es({ ...jsx, jsxDEV: jsx.jsx });
+V["react-dom/client"] = es(client);
+// 예전 방식(ReactDOM.render)으로 쓴 코드도 돌게
+const roots = new Map();
+const legacy = { render: (el, node) => { if (!roots.has(node)) roots.set(node, client.createRoot(node)); roots.get(node).render(el); }, createRoot: client.createRoot, hydrateRoot: (node, el) => { const r = client.createRoot(node); r.render(el); return r; } };
+V["react-dom"] = es({ ...ReactDOM, ...legacy }, { ...(ReactDOM.default ?? ReactDOM), ...legacy });
+V["react-dom/client"].hydrateRoot = legacy.hydrateRoot; V["react-dom/client"].default = { ...client, ...legacy };
+V["react-router-dom"] = V["react-router"] = es(router);
+V["zustand"] = es(zustand, zustand.create); V["zustand/middleware"] = es(zmw);
+V["@reduxjs/toolkit"] = es(rtk); V["redux"] = es(rtk); V["react-redux"] = es(redux);
+V["styled-components"] = es(styled, styled.styled ?? styled.default);
+V["clsx"] = V["classnames"] = es({ clsx }, clsx); V["tailwind-merge"] = es(twm); V["class-variance-authority"] = es(cva);
+V["prop-types"] = es(PropTypes, PropTypes);
+window.React = V["react"].default; window.ReactDOM = V["react-dom"].default;

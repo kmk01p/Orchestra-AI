@@ -20,7 +20,7 @@ export function TopNav() {
       {me?.user ? (
         <>
           <a className="btn plain" href="#" onClick={async (e) => { e.preventDefault(); await fetch("/api/auth/logout", { method: "POST" }); go("/"); }}>{tx("로그아웃")}</a>
-          <a className="btn yellow" href={me.workspace?.ready ? "/office" : "/start"}>{me.workspace?.ready ? tx("내 오피스로") : tx("이어서 만들기")}</a>
+          <a className="btn yellow" href="/">{tx("내 프로젝트")}</a>
         </>
       ) : (
         <>

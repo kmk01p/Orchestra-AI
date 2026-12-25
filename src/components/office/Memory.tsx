@@ -31,7 +31,7 @@ export function MemoryDrawer({ onClose, toast }: { onClose: () => void; toast: (
   const act = async (fn: () => Promise<unknown>, msg: string) => { try { await fn(); toast(msg); await load(); } catch (x) { toast((x as Error).message); } };
 
   return (
-    <Drawer title={tx("회사 기억")} onClose={onClose}>
+    <Drawer title={tx("팀의 기억")} onClose={onClose}>
       <p className="muted" style={{ margin: 0 }}>{tx("팀장과 팀원이 일할 때 여기서")}{" "}<b>{tx("관련 있는 것만")}</b>{" "}{tx("골라 읽어요. 팀장에게 “기억해 줘: …”라고 말해도 저장돼요. 끝난 일과 결재 결정은 자동으로 쌓여요.")}</p>
       <form className="card stack" onSubmit={add}>
         <div className="chips">{(["preference", "fact", "decision", "note"] as Kind[]).map((k) =>
@@ -47,7 +47,7 @@ export function MemoryDrawer({ onClose, toast }: { onClose: () => void; toast: (
       </form>
       {d && (
         <small className="muted">
-          {tx("{0}개 · {1}{2}", [d.total, d.vector ? (d.embedded ? `의미 검색 켜짐 (${d.embedded}개 준비)` : tx("의미 검색 준비됨 · 제미나이를 연결하면 켜져요")) : tx("글자 검색"), d.mode !== "list" && ` · ${d.mode === "vector" ? tx("의미가 가까운 순") : tx("글자가 겹치는 순")}`])}
+          {tx("{0}개 · {1}{2}", [d.total, d.vector ? (d.embedded ? tx("의미 검색 켜짐 ({0}개 준비)", [d.embedded]) : tx("의미 검색 준비됨 · 제미나이를 연결하면 켜져요")) : tx("글자 검색"), d.mode !== "list" && ` · ${d.mode === "vector" ? tx("의미가 가까운 순") : tx("글자가 겹치는 순")}`])}
         </small>
       )}
       <div className="stack">

@@ -4,6 +4,14 @@ export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   const { checkEnv } = await import("./lib/env");
   checkEnv();
+  // 실행파일판: 화면이 뜨기 전에 내장 DB를 열어 두고, 앱을 끌 때 안전하게 닫는다
+  if (process.env.ORCH_DATA_DIR) {
+    const { openEmbeddedDb } = await import("./lib/db-open");
+    const db = await openEmbeddedDb();
+    const close = () => { db.close().catch(() => {}).finally(() => process.exit(0)); };
+    process.once("SIGTERM", close); process.once("SIGINT", close);
+    (process as unknown as { parentPort?: { on: (e: string, f: (m: { data: unknown }) => void) => void } }).parentPort?.on("message", (m) => { if (m.data === "close") close(); });
+  }
   if (process.env.ENGINE_INLINE !== "false") {
     const { startEngine } = await import("./lib/engine/runner");
     startEngine();

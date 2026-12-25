@@ -1,3 +1,4 @@
+import { tx } from "@/lib/i18n";
 import { z } from "zod";
 import { requireTenant } from "@/lib/auth";
 import { withTenant } from "@/lib/db";
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
         `SELECT id, name, activity FROM manager_bots WHERE id = ANY($1) AND status = 'active' AND role <> 'hr'`, [b.botIds]);
       if (rows.length !== b.botIds.length) throw new HttpError(404, "참가자를 찾을 수 없어요.");
       const busyOne = rows.find((r) => !["idle", "offline", "leaving", "arriving"].includes(r.activity));
-      if (busyOne) throw new HttpError(409, `${busyOne.name} 님이 지금 다른 일을 하고 있어요. 끝나면 다시 모아 주세요.`);
+      if (busyOne) throw new HttpError(409, tx("{0} 님이 지금 다른 일을 하고 있어요. 끝나면 다시 모아 주세요.", [busyOne.name]));
       for (const r of rows) await wakeIfAway(db, s.tenantId, r); // 퇴근한 사람은 인사팀이 불러온다
       const m = (await db.query<{ id: string }>(
         `INSERT INTO meetings (tenant_id, topic, goal, bot_ids, critic_id, rounds) VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`,

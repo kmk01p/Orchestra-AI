@@ -3,7 +3,7 @@ import type { PoolClient } from "pg";
 import { enqueue } from "../engine/queue";
 import { ATLAS, leadSoul, memberSoul, rulesMd, withExtra } from "./soul";
 import { DEFAULT_RULES, type Rules } from "./rules";
-import type { Org } from "./types";
+import type { Kind, Org } from "./types";
 
 const AVATARS = [0, 2, 4, 6, 7, 8, 9, 10, 1, 3, 5];
 
@@ -62,7 +62,7 @@ export async function applyOrg(db: PoolClient, tenantId: string, plan: Org, rule
 
 /** 팀이 바뀌면(채용·내보내기·프로필 수정) 팀장과 팀원의 SOUL.md를 다시 만든다 */
 export async function refreshSouls(db: PoolClient) {
-  const t = (await db.query<{ name: string; kind: "company" | "university" }>(`SELECT name, kind FROM tenants`)).rows[0];
+  const t = (await db.query<{ name: string; kind: Kind }>(`SELECT name, kind FROM tenants`)).rows[0];
   const r = (await db.query(`SELECT mission, escalate, max_round_trips, session_token_budget FROM org_rules WHERE is_active`)).rows[0] ?? { mission: "", escalate: [] };
   const org = { org_name: t.name, kind: t.kind, mission: r.mission ?? "", escalate_to_human: r.escalate ?? [], rounds: r.max_round_trips as number | undefined, budget: r.session_token_budget as number | undefined };
   const bots = (await db.query<{ id: string; name: string; title: string; mission: string; model_tier: "reasoning" | "coding" | "light"; role: string; field: string | null; soul_extra: string }>(

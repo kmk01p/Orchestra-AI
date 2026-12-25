@@ -50,7 +50,7 @@ const owner = (await api("/api/office/state")).bots.find((b) => b.id === task.ow
 check(`일한 사람은 팀원 (${owner?.name} · ${owner?.field})`, owner?.role === "member");
 const det = await api(`/api/bots/${task.owner_id}`);
 check("결과물이 가짜 AI 글", det.deliverables[0] && (await api(`/api/deliverables/${det.deliverables[0].id}`)).content.includes("가짜 AI 결과물"));
-check(`세션 모델 표시: ${det.sessions[0]?.model}`, (det.sessions[0]?.model ?? "").startsWith("custom/"));
+check(`세션 모델 표시: ${det.sessions[0]?.model}`, /^(?!http).+\/fake-model$/.test(det.sessions[0]?.model ?? ""));
 st = await api("/api/office/state");
 check(`코인 그대로 (${before} → ${st.wallet.balance})`, st.wallet.balance === before);
 const hr = await api("/api/hr");

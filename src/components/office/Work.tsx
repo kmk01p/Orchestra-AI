@@ -1,6 +1,6 @@
 "use client";
 import { tx } from "@/lib/i18n";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Avatar } from "../Avatar";
 import { Icon } from "../Icon";
 import { api } from "../ui";
@@ -8,14 +8,11 @@ import { ApprovalCard, DocViewer } from "./Drawers";
 import { TaskActions, TaskSheet } from "./TaskSheet";
 import { dday, stepState, timeAgo, type OfficeState, type Task } from "./types";
 
-type Out = { id: string; title: string; version: number; created_at: string; task_status: string; owner: string; avatar: number; project: string; source: string };
-
 /**
  * 작업 탭: 지금 팀이 하는 일을 한눈에.
- * 결재 기다림 → 작업 중 → 시작 대기 → 완료 순서, 그리고 결과물 모음.
+ * 결재 기다림 → 작업 중 → 시작 대기 → 완료 순서. (만든 것은 결과물 탭에 모인다)
  */
 export function WorkTab({ st, toast, onMember, onRecipes }: { st: OfficeState; toast: (m: string) => void; onMember: (id: string) => void; onRecipes: () => void }) {
-  const [view, setView] = useState<"now" | "out">("now");
   const [busy, setBusy] = useState("");
   const [doc, setDoc] = useState<string | null>(null);
   const [sheet, setSheet] = useState<string | null>(null);
@@ -52,13 +49,8 @@ export function WorkTab({ st, toast, onMember, onRecipes }: { st: OfficeState; t
     <div className="worktab">
       <div className="whead">
         <h1>{tx("작업")}</h1><span className="spacer" />
-        <div className="seg">
-          <button className={view === "now" ? "on" : ""} onClick={() => setView("now")}>{tx("진행")}</button>
-          <button className={view === "out" ? "on" : ""} onClick={() => setView("out")}>{tx("결과물")}</button>
-        </div>
       </div>
-      {view === "out" ? <Outputs /> : (
-        <div className="stack">
+      <div className="stack">
           {(waiting.length > 0 || loose.length > 0) && (
             <section className="wsec">
               <h3><Icon name="stamp" size={17} />{tx("결재 기다림")}{" "}<span>{st.approvals.length}</span></h3>
@@ -87,37 +79,8 @@ export function WorkTab({ st, toast, onMember, onRecipes }: { st: OfficeState; t
             {ended.length === 0 ? <p className="muted small">{tx("아직 완료한 일이 없어요.")}</p> : ended.map((t) => row(t, ["failed", "cancelled"].includes(t.status) ? <TaskActions tasks={[t]} toast={toast} /> : undefined))}
           </section>
           <button className="btn ghost" onClick={onRecipes}><Icon name="layers" size={17} />{tx("레시피로 여러 단계 한 번에 맡기기")}</button>
-        </div>
-      )}
+      </div>
       {sheet && <TaskSheet id={sheet} toast={toast} onMember={onMember} onClose={() => setSheet(null)} />}
-      {doc && <DocViewer id={doc} onClose={() => setDoc(null)} />}
-    </div>
-  );
-}
-
-function Outputs() {
-  const [list, setList] = useState<Out[] | null>(null);
-  const [q, setQ] = useState("");
-  const [doc, setDoc] = useState<string | null>(null);
-  useEffect(() => {
-    const load = () => api<{ deliverables: Out[] }>("/api/deliverables").then((r) => setList(r.deliverables)).catch(() => setList([]));
-    load(); const t = setInterval(load, 5000); return () => clearInterval(t);
-  }, []);
-  const shown = (list ?? []).filter((d) => !q || `${d.title} ${d.owner} ${d.project}`.toLowerCase().includes(q.toLowerCase()));
-  return (
-    <div className="stack">
-      <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tx("제목이나 팀원 이름으로 찾기")} />
-      {list === null && <p className="muted">{tx("불러오는 중…")}</p>}
-      {list?.length === 0 && <div className="card muted">{tx("아직 결과물이 없어요. 팀장에게 일을 맡기면 여기에 모여요.")}</div>}
-      {shown.map((d) => (
-        <button key={d.id} className="list-btn" onClick={() => setDoc(d.id)}>
-          <span className="row" style={{ flexWrap: "nowrap" }}>
-            <span style={{ width: 34, flex: "none" }}><Avatar n={d.avatar} /></span>
-            <span style={{ display: "grid" }}><b>{d.source === "meeting" ? tx("회의록 · ") : ""}{d.title}</b><small className="muted">{d.owner} · {d.project} · {timeAgo(d.created_at)}</small></span>
-          </span>
-          <span className={`pill ${d.task_status === "done" ? "ok" : ""}`}>{d.task_status === "done" ? tx("완료") : d.task_status === "awaiting_approval" ? tx("결재 대기") : d.task_status === "cancelled" ? tx("취소됨") : tx("작업 중")}</span>
-        </button>
-      ))}
       {doc && <DocViewer id={doc} onClose={() => setDoc(null)} />}
     </div>
   );

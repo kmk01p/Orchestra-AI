@@ -22,9 +22,9 @@ export async function POST(_: Request, { params }: P) {
       const atlas = (await db.query(`SELECT id FROM manager_bots WHERE is_system AND status = 'active' LIMIT 1`)).rows[0];
       if (!atlas) throw new HttpError(409, "인사 담당 아틀라스가 없어요.");
       await db.query(`INSERT INTO approval_requests (tenant_id, requested_by, kind, summary, payload) VALUES ($1,$2,'bot_termination',$3,$4)`,
-        [s.tenantId, atlas.id, `${bot.name} 내보내기`, { botId: id }]);
+        [s.tenantId, atlas.id, tx("{0} 내보내기", [bot.name]), { botId: id }]);
       await db.query(`UPDATE manager_bots SET activity = 'awaiting_approval', activity_label = $2, activity_at = now() WHERE id = $1`,
-        [atlas.id, `${bot.name} 내보내기 결재 요청`]);
+        [atlas.id, tx("{0} 내보내기 결재 요청", [bot.name])]);
       await log(db, s.tenantId, atlas.id, tx("인사팀: {0} 내보내기 결재 요청", [bot.name]));
       return { ok: true };
     });

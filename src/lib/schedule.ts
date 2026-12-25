@@ -145,7 +145,7 @@ export function parseRepeat(text: string): Repeat | null {
   const en = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"].flatMap((d, i) => (new RegExp(`every\\s?${d}`, "i").test(text) ? [i] : []));
   const days = [...new Set([...names, ...en])].sort();
   if (days.length) return { days, at: hhmm(), monthDay: null };
-  if (/평일마다|평일에?\s*(아침|오전|오후|저녁|\d)/.test(text)) return { days: [1, 2, 3, 4, 5], at: hhmm(), monthDay: null };
+  if (/평일마다|평일에?\s*(아침|오전|오후|저녁|\d{1,2}\s*(?:시(?!간)|:))/.test(text)) return { days: [1, 2, 3, 4, 5], at: hhmm(), monthDay: null };
   if (/매일|날마다|(아침|점심|저녁|밤|오전|오후)마다|every\s?(day|morning)|daily/i.test(text) && (time || /자동|알아서|반복|정기|마다/.test(text))) return { days: [0, 1, 2, 3, 4, 5, 6], at: hhmm(), monthDay: null };
   if (/매주|주마다|weekly|every week/i.test(text) && (time || /자동|알아서|반복|정기|마다/.test(text))) return { days: [1], at: hhmm(), monthDay: null }; // 요일이 없으면 월요일
   return null;

@@ -1,40 +1,20 @@
 "use client";
-import { trDeep, tx } from "@/lib/i18n";
+import { tx } from "@/lib/i18n";
 import { josa } from "@/lib/ko";
+import type { Extra } from "@/lib/guide-text";
+import { KINDS } from "@/lib/org/kinds";
 import { useEffect, useRef, useState } from "react";
 import { Avatar } from "../Avatar";
 import { FilePreview } from "../FilePreview";
 import { DropHint, FilePicker, useDrop, useFiles, useUpload, type RefFile } from "../Files";
 import { Icon } from "../Icon";
 import { api, CopyButton } from "../ui";
-import { DocViewer, useSendPicker } from "./Drawers";
+import { DocViewer, PluginPlan, useSendPicker } from "./Drawers";
+import { AskCard, StepsCard, type Suggestions } from "./Suggest";
 import { PlanBox, TaskActions, TaskSheet } from "./TaskSheet";
 import { ACTIVITY_LABEL, APPROVAL_LABEL, chainOf, dday, isOpen, stepState, timeAgo, type Approval, type OfficeState, type StateBot, type Task, runState } from "./types";
 
-type Msg = { id: number; author: "user" | "bot" | "system"; content: string; task_id: string | null; file_ids?: string[]; created_at: string };
-
-// 팀원 분야에 맞춘 '눌러서 보내는' 예시
-const FIELD_EX: [RegExp, string][] = trDeep([
-  [/개발|제작|엔지니어/, "로그인 화면 만들어줘"],
-  [/리서치|기획|조사|연구/, "경쟁사 3곳 조사해줘"],
-  [/마케팅|홍보|카피/, "인스타 홍보 문구 3개 써줘"],
-  [/디자인/, "앱 첫 화면 디자인 시안 만들어줘"],
-  [/데이터|분석/, "지난달 매출 분석해줘"],
-  [/고객|지원|CS/, "고객 문의 답장 초안 써줘"],
-  [/강의|교수/, "파이썬 1주차 강의안 만들어줘"],
-  [/실습|조교/, "실습 문제 5개 만들어줘"],
-  [/상담|멘토/, "신입생 상담 계획 세워줘"],
-  [/행정|입학/, "입학 안내문 써줘"],
-]);
-function examples(team: StateBot[], uni: boolean): string[] {
-  const out: string[] = [];
-  for (const m of team) {
-    const hit = FIELD_EX.find(([re]) => re.test(m.field ?? m.title));
-    if (hit && !out.includes(hit[1])) out.push(hit[1]);
-  }
-  const combo = uni ? tx("강의안 만들고 실습 문제도 만들어줘") : tx("경쟁사 조사하고 홍보 문구 써줘");
-  return [combo, ...out].slice(0, 4);
-}
+type Msg = { id: number; author: "user" | "bot" | "system"; content: string; task_id: string | null; file_ids?: string[]; extra?: Extra | null; created_at: string };
 
 /**
  * 팀장과의 대화방 (앱의 첫 화면)
@@ -42,12 +22,18 @@ function examples(team: StateBot[], uni: boolean): string[] {
  * - 팀장이 일을 맡기면 대화 안에 '작업 카드'가 생겨서 누가 무엇을 하는지, 누가 확인하는지 실시간으로 보인다.
  * - 결재가 필요하면 카드 안에서 바로 승인·반려한다.
  */
-export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprovals }: {
+export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprovals, sug, onRoad }: { onRoad: () => void;
   st: OfficeState; lead: StateBot; onCall: () => void; onMember: (id: string) => void;
   onAction: (k: "meeting" | "recipes" | "routines") => void; toast: (m: string) => void; onApprovals: () => void;
+  sug: { data: Suggestions | null; load: () => void };
 }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
+  const [showEx, setShowEx] = useState(false);
+  // 프로젝트 목록에서 미리 적어 둔 일이 있으면 입력칸에 옮겨 놓는다 (보내기는 직접)
+  useEffect(() => { try { const d = sessionStorage.getItem("orchestra.draft"); if (d) { setText(d); sessionStorage.removeItem("orchestra.draft"); setTimeout(() => box.current?.focus(), 50); } } catch { /* 무시 */ } }, []);
+  /** 자세한 예시를 입력칸에 채운다. 바로 보내지 않고, 고쳐서 보낼 수 있게 한다 */
+  const fillAsk = (t: string) => { setText(t); setShowEx(false); setTimeout(() => { const el = box.current; if (el) { el.focus(); el.setSelectionRange(0, 0); el.scrollTop = 0; } }, 30); };
   const [sending, setSending] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [plus, setPlus] = useState(false);
@@ -76,10 +62,10 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   const fname = (id: string) => allFiles?.find((f) => f.id === id)?.name ?? picked.find((f) => f.id === id)?.name ?? tx("지운 파일");
   const last = useRef(0);
   const log = useRef<HTMLDivElement>(null);
-  const uni = st.tenant.kind === "university";
+  const kindInfo = KINDS[st.tenant.kind], words = kindInfo.words;
   const team = st.bots.filter((b) => b.role === "member" && b.status === "active");
   const reviewer = team.find((b) => /검수|QA|품질|채점|평가/.test(b.field ?? ""));
-  const boss = uni ? tx("총장") : tx("대표");
+  const boss = words.boss;
 
   useEffect(() => {
     let live = true;
@@ -111,6 +97,14 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
     finally { setSending(false); }
   }
 
+  // 되물은 질문에 답하기 (질문 카드)
+  async function reply(id: number, t: string) {
+    try { await api(`/api/bots/${lead.id}/messages`, "POST", { text: t, ask_id: id }); setWaiting(true); } catch (e) { toast((e as Error).message); }
+  }
+  const lastSteps = msgs.findLastIndex((m) => m.extra?.type === "steps");
+  const sugLoad = sug.load;
+  useEffect(() => { if (msgs.length) sugLoad(); }, [msgs.length, sugLoad]);
+
   const taskIds = new Set(msgs.map((m) => m.task_id).filter(Boolean));
   const lastCard = new Map<string, number>();
   msgs.forEach((m, i) => { if (m.author === "bot" && m.task_id) { const c = chainOf(st.tasks, m.task_id); if (c.length) lastCard.set(c[0].id, i); } });
@@ -126,7 +120,7 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
       <header className="lhead">
         <span className="lface"><Avatar n={lead.avatar} /><i className={`dot ${lead.activity}`} /></span>
         <button className="lwho" onClick={() => onMember(lead.id)}>
-          <b>{lead.name} <small>{uni ? tx("학과장") : tx("팀장")}</small></b>
+          <b>{lead.name} <small>{words.lead}</small></b>
           <small className="muted">{waiting ? tx("답장을 쓰는 중…") : busyN ? tx("팀원 {0}명 일하는 중", [busyN]) : a.t === tx("쉬는 중") ? tx("팀원 {0}명과 대기 중", [team.length]) : a.t}</small>
         </button>
         <span className="spacer" />
@@ -145,13 +139,13 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
             <span className="tf lead"><Avatar n={lead.avatar} /></span>
             {team.slice(0, 6).map((m) => <span key={m.id} className="tf"><Avatar n={m.avatar} /></span>)}
           </div>
-          <b>{tx("{0} {1}과 팀원 {2}명", [lead.name, uni ? tx("학과장") : tx("팀장"), team.length])}</b>
+          <b>{tx("{0} {1}과 팀원 {2}명", [lead.name, words.lead, team.length])}</b>
           <span className="muted">{team.map((m) => `${tx(m.field ?? m.title)} ${m.name}`).join(" · ")}</span>
         </div>
         <Bubble who="bot" lead={lead}>
           {reviewer
-            ? tx("안녕하세요, {0}님. {1} {2}. 할 일은 저에게만 말씀해 주세요. 알맞은 팀원에게 나눠 맡기고, {3} 확인한 뒤 결과를 보고드릴게요.", [boss, uni ? tx("학과장") : tx("팀장"), josa(lead.name, "이에요/예요"), josa(reviewer.name, "이/가")])
-            : tx("안녕하세요, {0}님. {1} {2}. 할 일은 저에게만 말씀해 주세요. 알맞은 팀원에게 나눠 맡기고, 다른 팀원이 확인한 뒤 결과를 보고드릴게요.", [boss, uni ? tx("학과장") : tx("팀장"), josa(lead.name, "이에요/예요")])}
+            ? tx("안녕하세요, {0}님. {1} {2}. 할 일은 저에게만 말씀해 주세요. 알맞은 팀원에게 나눠 맡기고, {3} 확인한 뒤 결과를 보고드릴게요.", [boss, words.lead, josa(lead.name, "이에요/예요"), josa(reviewer.name, "이/가")])
+            : tx("안녕하세요, {0}님. {1} {2}. 할 일은 저에게만 말씀해 주세요. 알맞은 팀원에게 나눠 맡기고, 다른 팀원이 확인한 뒤 결과를 보고드릴게요.", [boss, words.lead, josa(lead.name, "이에요/예요")])}
         </Bubble>
         {msgs.map((m, i) => {
           if (m.author === "system") return <div key={m.id} className="sysline">{m.content}</div>;
@@ -162,16 +156,23 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
             <div key={m.id} className="mgroup">
               <Bubble who={m.author} lead={lead} at={m.created_at} copy={m.content}>{m.content}</Bubble>
               {!!m.file_ids?.length && <div className="fchips me">{m.file_ids.map((id) => <button type="button" key={id} className="fchip" title={tx("{0} 미리보기", [fname(id)])} onClick={() => setView(id)}><Icon name="file" size={14} /><span>{fname(id)}</span></button>)}</div>}
+              {m.extra?.type === "ask" && <AskCard ask={m.extra} done={msgs.slice(i + 1).some((x) => x.author === "user")} onSend={(t) => reply(m.id, t)} />}
+              {sug.data && m.extra?.type === "steps" && i === lastSteps && <StepsCard data={sug.data} reload={sug.load} toast={toast} onRoad={onRoad} />}
+              {sug.data && (m.extra?.type === "next" || m.extra?.type === "week") && <StepsCard only={m.extra.type === "week" ? m.extra.ids : [m.extra.id]} data={sug.data} reload={sug.load} toast={toast} />}
               {chain.length > 0 && <TaskCard chain={chain} st={st} onMember={onMember} toast={toast} />}
             </div>
           );
         })}
+        {lastSteps < 0 && sug.data && msgs.length < 6 && <StepsCard data={sug.data} reload={sug.load} toast={toast} onRoad={onRoad} />}
         {waiting && <div className="typing" aria-label={tx("답장을 쓰는 중")}><i /><i /><i /></div>}
       </div>
 
       <div className="lcomposer">
-        {msgs.length < 6 && (
-          <div className="chips scrollx">{examples(team, uni).map((e) => <button key={e} className="chip" disabled={sending} onClick={() => send(e)}>{e}</button>)}</div>
+        {(msgs.length < 6 || showEx) && !text && (
+          <div className="askex">
+            <small className="muted">{tx("예시를 누르면 입력칸에 채워져요. 내용을 고친 뒤 보내세요.")}</small>
+            <div className="chips scrollx">{kindInfo.asks.map((e) => <button type="button" key={e.t} className="chip" title={e.text} disabled={sending} onClick={() => fillAsk(e.text)}>{e.t}</button>)}</div>
+          </div>
         )}
         {(picked.length > 0 || up.busy) && (
           <div className="fchips">
@@ -190,6 +191,8 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
         {picker && <FilePicker selected={picked.map((f) => f.id)} toast={toast} onClose={() => { setPicker(false); reloadFiles(); }} onChange={(_, fs) => setPicked(fs)} />}
         {plus && (
           <div className="plusrow">
+            <button onClick={() => { setPlus(false); setText(""); setShowEx(true); }}><Icon name="spark" size={18} />{tx("예시 보기")}</button>
+            <button onClick={() => { setPlus(false); send(tx("뭐부터 하면 좋을지 추천해 줘")); }}><Icon name="map" size={18} />{tx("할 일 추천받기")}</button>
             <button onClick={() => { setPlus(false); onAction("meeting"); }}><Icon name="users" size={18} />{tx("팀 회의")}</button>
             <button onClick={() => { setPlus(false); onAction("recipes"); }}><Icon name="layers" size={18} />{tx("레시피로 맡기기")}</button>
             <button onClick={() => { setPlus(false); onAction("routines"); }}><Icon name="clock" size={18} />{tx("반복 업무")}</button>
@@ -271,12 +274,13 @@ export function InlineApproval({ a, toast }: { a: Approval; toast: (m: string) =
     setBusy(true);
     try {
       await api(`/api/approvals/${a.id}`, "POST", { approve, note: note.trim() || undefined, ...(approve ? sp.body : {}) });
-      toast(approve ? tx("승인했어요. 팀장이 마무리할게요.") : note.trim() ? tx("반려했어요. 의견대로 다시 해 올게요.") : tx("반려했어요. 이 일은 여기서 멈춰요."));
+      toast(approve ? tx("승인했어요. 팀장이 마무리할게요.") : note.trim() ? tx("반려했어요. 의견대로 다시 해 올게요.") : a.kind === "plugin_action" ? tx("알겠어요. 바깥 도구에는 아무것도 하지 않아요.") : tx("반려했어요. 이 일은 여기서 멈춰요."));
     } catch (e) { toast((e as Error).message); setBusy(false); }
   }
   return (
     <div className="iappr">
       <span><span className="pill warn">{APPROVAL_LABEL[a.kind] ?? a.kind}</span> {a.summary}</span>
+      {a.payload?.actions?.length ? <PluginPlan actions={a.payload.actions} /> : null}
       {!rej && sp.ui}
       {rej && <input className="input" autoFocus placeholder={tx("무엇을 고치면 될까요? (비우면 멈춰요)")} value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />}
       <span className="row" style={{ gap: 6 }}>

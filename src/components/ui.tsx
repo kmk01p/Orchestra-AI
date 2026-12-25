@@ -21,7 +21,7 @@ export async function api<T = unknown>(path: string, method = "GET", body?: unkn
   return j as T;
 }
 
-export function Modal({ onClose, children, wide }: { onClose: () => void; children: ReactNode; wide?: boolean }) {
+export function Modal({ onClose, children, wide, cls = "" }: { onClose: () => void; children: ReactNode; wide?: boolean; cls?: string }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     addEventListener("keydown", k);
@@ -29,9 +29,14 @@ export function Modal({ onClose, children, wide }: { onClose: () => void; childr
   }, [onClose]);
   return (
     <div className="scrim" onClick={onClose}>
-      <div className={`modal ${wide ? "wide" : ""}`} role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>{children}</div>
+      <div className={`modal ${wide ? "wide" : ""} ${cls}`} role="dialog" aria-modal onClick={(e) => e.stopPropagation()}><CloseX onClose={onClose} />{children}</div>
     </div>
   );
+}
+
+/** 창 오른쪽 위의 X. 내용을 아래로 내려도 늘 보인다 */
+export function CloseX({ onClose }: { onClose: () => void }) {
+  return <button type="button" className="iconbtn mclose" onClick={onClose} aria-label={tx("닫기")} title={tx("닫기")}><Icon name="close" /></button>;
 }
 
 export function Drawer({ title, onClose, children, wide }: { title: ReactNode; onClose: () => void; children: ReactNode; wide?: boolean }) {

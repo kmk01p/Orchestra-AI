@@ -1,5 +1,6 @@
 import type { PoolClient } from "pg";
 import { REVIEWER_RE } from "../org/types";
+import { guideBlock } from "../guide";
 import type { BotRow } from "./office";
 
 /** 엔진 여러 파일이 같이 쓰는 조각 */
@@ -29,7 +30,7 @@ export async function alive(db: PoolClient, taskId: string, session: string): Pr
 export async function ownerContext(db: PoolClient) {
   const p = (await db.query<{ owner_profile: { name?: string; role?: string; about?: string } }>(`SELECT owner_profile FROM tenants`)).rows[0]?.owner_profile ?? {};
   const parts = [p.name && `이름: ${p.name}`, p.role && `직함: ${p.role}`, p.about && `소개: ${p.about}`].filter(Boolean);
-  return (parts.length ? `\n\n## 대표(사용자) 정보\n${parts.join("\n")}` : "") + (await ownRules(db));
+  return (parts.length ? `\n\n## 대표(사용자) 정보\n${parts.join("\n")}` : "") + (await ownRules(db)) + (await guideBlock(db));
 }
 /** 대표가 직접 정한 규칙: 팀장·팀원·검수자 모두에게 준다 */
 export async function ownRules(db: PoolClient) {

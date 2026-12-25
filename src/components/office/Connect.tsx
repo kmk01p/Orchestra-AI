@@ -239,7 +239,7 @@ function CalendarCard({ toast }: { toast: (m: string) => void }) {
   );
 }
 
-type WebInfo = { enabled: boolean; provider: "auto" | "tavily" | "brave"; hint: string | null; engine: "tavily" | "brave" | "searxng" | null; builtin: boolean; used: number; per_day: number };
+type WebInfo = { enabled: boolean; provider: "auto" | "tavily" | "brave"; hint: string | null; engine: "tavily" | "brave" | "searxng" | "wikipedia" | null; builtin: boolean; used: number; per_day: number };
 const ENGINE_NAME: Record<string, string> = { tavily: "Tavily", brave: "Brave Search", searxng: "SearXNG" };
 
 /** 웹 검색: 팀원이 일하기 전에 인터넷에서 찾아보고 사이트를 직접 읽는다 */
@@ -265,7 +265,7 @@ function WebCard({ toast }: { toast: (m: string) => void }) {
         <span className={`pill ${on ? "ok" : "warn"}`}>{on ? tx("켜짐") : w.engine ? tx("꺼짐") : tx("검색기 없음")}</span>
       </div>
       <small className="muted">
-        {w.engine ? tx("검색기: {0}", [w.engine === "searxng" ? tx("함께 설치된 무료 검색기 (SearXNG)") : `${ENGINE_NAME[w.engine]} ${w.hint ?? ""}`]) : tx("이 서버에는 기본 검색기가 없어요. 아래에서 무료 검색 키를 넣으면 쓸 수 있어요.")}
+        {w.engine ? tx("검색기: {0}", [w.engine === "searxng" ? tx("함께 설치된 무료 검색기 (SearXNG)") : w.engine === "wikipedia" ? tx("위키백과 (가입 없이 되는 기본 검색). 무료 Tavily 키를 넣으면 인터넷 전체에서 찾아요") : `${ENGINE_NAME[w.engine]} ${w.hint ?? ""}`]) : tx("이 서버에는 기본 검색기가 없어요. 아래에서 무료 검색 키를 넣으면 쓸 수 있어요.")}
         {" · "}{tx("오늘 {0} / {1}번", [w.used, w.per_day])}
       </small>
       <small className="muted">{tx("\"요즘 전기차 보조금 조사해 줘\"처럼 찾아볼 일이나 사이트 주소를 주면, 찾아본 자료의 출처를 결과물 끝에 달아요.")}</small>

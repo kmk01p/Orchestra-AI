@@ -44,27 +44,30 @@ const SPLITS: [RegExp, string[]][] = trDeep([
   [/리서치|연구|research|stud/i, ["자료 찾기", "비교·정리"]],
 ]);
 
-export function mockTriage(lead: BotRow, team: BotRow[], text: string, busy: Map<string, number> = new Map()): Triage {
+export function mockTriage(lead: BotRow, team: BotRow[], text: string, busy: Map<string, number> = new Map(), title = ""): Triage {
   const t = text.trim();
   if (t.length < 14 && /안녕|하이|hello|\bhi\b|\bhey\b|thank|뭐해|고마워|감사|수고/i.test(t)) {
-    return { reply: tx("안녕하세요! {0} {1}이에요. 할 일을 편하게 말씀해 주세요. 알맞은 팀원에게 나눠서 처리할게요.", [lead.name, lead.title]), action: "answer", project: tx("일반"), steps: [], remember: [], due: "", start: "", repeat: null, based_on: [] };
+    return { reply: tx("안녕하세요! {0} {1}이에요. 할 일을 편하게 말씀해 주세요. 알맞은 팀원에게 나눠서 처리할게요.", [lead.name, lead.title]), action: "answer", questions: [], project: tx("일반"), steps: [], remember: [], due: "", start: "", repeat: null, based_on: [] };
   }
   const raw = t.replace(/(해\s?줘|해주세요|부탁해|부탁드려요|요$|\.|!)/g, "").replace(/\s+/g, " ").trim();
-  const short = (x: string) => (x.length <= 18 ? x : x.slice(0, 18).replace(/\s+\S*$/, "") || x.slice(0, 18)).trim() || tx("새 작업");
+  const max = /[가-힣]/.test(raw) ? 18 : 48; // 영어는 같은 뜻도 글자 수가 길다
+  const short = (x: string) => (x.length <= max ? x : x.slice(0, max).replace(/\s+\S*$/, "") || x.slice(0, max)).trim() || tx("새 작업");
   const makers = team.filter((m) => !/검수|채점|QA|review|grad/i.test(m.field ?? ""));
   const used = new Set<string>();
   // "~하고/~해서 ~" 처럼 두 가지 일이면 두 단계로 나눈다
-  const parts = raw.split(/\s*(?:하고|해서|한 뒤|한 다음|그리고|,|\band then\b|\bthen\b|\band\b)\s+/i).filter((x) => x.length > 1).slice(0, 2);
+  // 줄을 나눠 자세히 쓴 부탁이나 로드맵에서 맡긴 일은 한 사람이 통째로 맡는다
+  const lines = t.split("\n").map((x) => x.trim()).filter(Boolean), one = title || (lines.length > 1 && !/^(목표|대표)/.test(lines[0]) ? lines[0].replace(/(을|를)?\s*(만들어|써|정리해|조사해|해)\s?(줘|주세요)[.!]?$/, "") : "");
+  const parts = one ? [one] : raw.split(/\s*(?:하고|해서|한 뒤|한 다음|그리고|,|\band then\b|\bthen\b|\band\b)\s+/i).filter((x) => x.length > 1).slice(0, 2);
   const steps: Triage["steps"] = [];
   // 대표가 팀원 이름을 콕 집으면 그 팀원에게 먼저 맡긴다 (분야가 안 맞으면 팀원이 알아서 넘긴다)
   const named = team.find((x) => x.name.length >= 2 && t.includes(x.name));
-  for (const part of parts.length > 1 ? parts : [raw]) {
+  for (const part of one || parts.length > 1 ? parts : [raw]) {
     const m = (named && !used.size ? named : null) ?? pick(makers, part, used, busy) ?? pick(makers, raw, used, busy) ?? makers.find((x) => !used.has(x.id)) ?? makers[0] ?? team[0];
     if (!m) break;
     used.add(m.id);
     const rule = APPROVAL_RULES.find(([re]) => re.test(part));
     // 같은 분야 팀원이 더 있고, 한 가지 일이면 나눠서 동시에 (대표가 이름을 콕 집었으면 나누지 않음)
-    const mates = parts.length > 1 || (named && m.id === named.id) ? [] : makers.filter((x) => x.id !== m.id && x.field === m.field && !used.has(x.id));
+    const mates = one || parts.length > 1 || (named && m.id === named.id) ? [] : makers.filter((x) => x.id !== m.id && x.field === m.field && !used.has(x.id));
     const split = mates.length ? SPLITS.find(([re]) => re.test(m.field ?? ""))?.[1] ?? [tx("앞부분"), tx("뒷부분"), tx("마무리")] : [];
     const crew = [m, ...mates].slice(0, Math.min(3, split.length || 1));
     crew.forEach((w, k) => {
@@ -83,7 +86,7 @@ export function mockTriage(lead: BotRow, team: BotRow[], text: string, busy: Map
   for (const x of steps) { const m = team.find((y) => y.name === x.member)!; const w = tx("{0} 담당 {1}", [m.field, m.name]); if (x.together && names.length) names[names.length - 1] += `·${m.name}`; else names.push(w); }
   const needsOk = steps.some((x) => x.approval_kind !== "none");
   return {
-    action: "delegate",
+    action: "delegate", questions: [],
     remember: [], due: "", start: "", repeat: null, based_on: [],
     project: /버그|오류|에러/.test(t) ? tx("버그수정") : /강의|수업|커리큘럼|퀴즈/.test(t) ? tx("수업준비") : tx("일반"),
     steps,

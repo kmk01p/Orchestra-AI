@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { requireTenant } from "@/lib/auth";
-import { withTenant } from "@/lib/db";
+import { withTenant, withTenantSteps } from "@/lib/db";
+import { defaultLang } from "@/lib/mode";
 import { body, handle, HttpError } from "@/lib/http";
 import { EN, isLang, langInfo } from "@/lib/i18n";
 import { clearLangCache, runInLang } from "@/lib/i18n-server";
@@ -24,7 +25,7 @@ export async function GET(req: Request) {
         // complete=false면 앱이 새로 바뀌어 아직 번역 안 한 글이 있다는 뜻 (화면이 뒤에서 채워 달라고 요청한다)
         return { dict: row.dict, complete: Number(row.dict[TRIED]) === Object.keys(EN).length };
       }
-      const language = (await db.query<{ language: string }>(`SELECT language FROM tenants`)).rows[0]?.language ?? "ko";
+      const language = (await db.query<{ language: string }>(`SELECT language FROM tenants`)).rows[0]?.language ?? defaultLang();
       const translated = (await db.query<{ lang: string }>(`SELECT lang FROM ui_translations ORDER BY lang`)).rows.map((r) => r.lang);
       return { language, translated };
     });
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
     let failed = 0;
     const work = async (chunk: [string, string][]) => {
       try {
-        const r = await withTenant(s.tenantId, (db) => runInLang(code, () => callJSON({
+        const r = await withTenantSteps(s.tenantId, (db) => runInLang(code, () => callJSON({
           db, tier: "light", source: "manager", maxTokens: 8000, effort: "low", schema: Out,
           system: `You translate the user interface of a friendly app for non-technical people. Translate each English text into ${info.name} (${info.native}).
 Rules: keep placeholders exactly as written ({0}, {1}, {n}); keep markdown symbols, emoji, line breaks, quotes and arrows; keep these names unchanged: ${KEEP}.

@@ -1,17 +1,17 @@
 "use client";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
-import { BUILTIN, EN, hasDict, LANGS, lang, langInfo, onLang, setLang, tx } from "@/lib/i18n";
+import { BUILTIN, DEFAULT_LANG, EN, hasDict, LANGS, lang, langInfo, onLang, setLang, tx } from "@/lib/i18n";
 import { Icon } from "./Icon";
 
 /**
  * 화면 언어
  * - 고른 언어는 이 브라우저(localStorage)와 쿠키에 저장한다. 쿠키는 새 회사를 만들 때 그 회사의 언어로 쓴다.
  * - 한국어·영어 사전은 앱에 들어 있고, 다른 언어는 회사가 연결한 AI로 번역한 사전을 서버에서 받아 온다.
- * - 처음 그릴 때는 서버와 같게 한국어로 그리고(하이드레이션), 곧바로 고른 언어로 다시 그린다. 그동안은 화면을 가린다.
+ * - 처음 그릴 때는 서버와 같게 영어로 그리고(하이드레이션), 곧바로 고른 언어로 다시 그린다. 그동안은 화면을 가린다.
  */
 const KEY = "orchestra.lang";
 const DKEY = (c: string) => `orchestra.dict.${c}`;
-export const wantedLang = () => { try { return localStorage.getItem(KEY) || "ko"; } catch { return "ko"; } };
+export const wantedLang = () => { try { return localStorage.getItem(KEY) || DEFAULT_LANG; } catch { return DEFAULT_LANG; } };
 
 function applyDoc() {
   const c = lang();
@@ -54,7 +54,7 @@ export function LangRoot({ children }: { children: ReactNode }) {
   useEffect(() => {
     const off = onLang(() => { setV((x) => x + 1); applyDoc(); });
     const want = wantedLang();
-    if (want === "ko") applyDoc();
+    if (want === lang()) applyDoc();
     else if (hasDict(want)) setLang(want);
     else loadDict(want).then((d) => setLang(d ? want : "en", d ?? undefined)).catch(() => setLang("en"));
     return off;
@@ -69,7 +69,7 @@ export function LangButton() {
   return (
     <span className="langbtn">
       <button className="btn plain" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen(!open)} title={tx("언어")}>
-        <Icon name="globe" size={18} />{cur?.native ?? "한국어"}
+        <Icon name="globe" size={18} />{cur?.native ?? "English"}
       </button>
       {open && (
         <span className="langmenu" role="listbox" aria-label={tx("언어")}>

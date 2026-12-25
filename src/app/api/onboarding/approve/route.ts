@@ -2,6 +2,9 @@ import { z } from "zod";
 import { requireTenant } from "@/lib/auth";
 import { withTenant } from "@/lib/db";
 import { body, handle, HttpError } from "@/lib/http";
+import { enqueue } from "@/lib/engine/queue";
+import { readGuide, saveGuide } from "@/lib/guide";
+import { bookGuide } from "@/lib/guide-text";
 import { loadOnboarding } from "@/lib/onboarding";
 import { applyOrg } from "@/lib/org/apply";
 import { RulesSchema } from "@/lib/org/rules";
@@ -21,6 +24,14 @@ export async function POST(req: Request) {
       if (o.status !== "proposed") throw new HttpError(409, "확정할 조직도가 없어요.");
       await applyOrg(db, s.tenantId, { ...b.org, kind: o.kind }, b.rules);
       await db.query("UPDATE onboarding_sessions SET proposed_org = $2, status = 'approved', updated_at = now() WHERE id = $1", [o.id, b.org]);
+      // 처음에 답한 것을 길잡이에 적어 두고(팀 모두가 본다), 팀장이 할 일을 순서대로 제안하게 한다
+      const qa = o.transcript.slice(1).reduce<string[]>((out, m, i, all) => (m.role === "user" && all[i - 1] ? [...out, `- ${all[i - 1].content} → ${m.content}`] : out), []).join("\n").slice(0, 1500);
+      await saveGuide(db, { ...((await readGuide(db)) ?? bookGuide(o.kind, o.transcript[0]?.content ?? "")), answers: qa || undefined });
+      await db.query(`DELETE FROM suggestions`);
+      // 새 팀에 맞는 점검 항목과 숫자를 다시 채운다. 이미 표시했거나 목표를 정한 것은 남긴다
+      await db.query(`DELETE FROM checks WHERE state = 'open'`);
+      await db.query(`DELETE FROM metrics m WHERE target IS NULL AND NOT EXISTS (SELECT 1 FROM metric_entries e WHERE e.metric_id = m.id)`);
+      await enqueue(db, s.tenantId, "guide.plan", {}, 2);
       return { ok: true };
     });
   });

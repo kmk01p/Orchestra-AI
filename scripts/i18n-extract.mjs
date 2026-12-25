@@ -4,7 +4,7 @@ import ts from "typescript";
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 const HANGUL = /[가-힣]/;
-const ALL_FILES = new Set(["src/lib/org/presets.ts", "src/lib/atlas/mockQuestions.ts"]);
+const ALL_FILES = new Set(["src/lib/org/presets.ts", "src/lib/atlas/mockQuestions.ts", "src/lib/plugins/types.ts"]);
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : /\.(tsx?|mjs)$/.test(p) ? [p] : []; });
 const keys = new Map();
 const add = (k, where) => { if (k && HANGUL.test(k) && !/^[가-힣]+\/[가-힣]+$/.test(k)) keys.set(k, keys.get(k) ?? where); };

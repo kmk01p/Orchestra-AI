@@ -19,9 +19,9 @@ import { costUsdMicros, pickTier, PRICING, TIER_MODEL, type ModelTier } from "./
  */
 const envClaude = () => !!process.env.ANTHROPIC_API_KEY;
 
-type Conn = { id: string; provider: Provider; base_url: string | null; key_enc: string; models: TierModels };
+type Conn = { id: string; provider: Provider; base_url: string | null; key_enc: string; models: TierModels; slot: string; paid: boolean; label: string };
 async function connections(db: PoolClient) {
-  return (await db.query<Conn>(`SELECT id, provider, base_url, key_enc, models FROM ai_connections WHERE enabled ORDER BY priority, created_at`)).rows;
+  return (await db.query<Conn>(`SELECT id, provider, base_url, key_enc, models, slot, paid, label FROM ai_connections WHERE enabled ORDER BY priority, created_at`)).rows;
 }
 
 /** 이 회사는 체험 모드인가? (연결한 AI도 없고 서버 키도 없음) */
@@ -33,8 +33,10 @@ export async function isMock(db: PoolClient) {
 type Route =
   | { via: "server"; model: string }
   | { via: "anthropic"; conn: string; key: string; model: string }
-  | { via: "oai"; conn: string; provider: Provider; key: string; base: string | null; model: string };
-const labelOf = (r: Route) => (r.via === "oai" ? `${r.provider}/${r.model}` : r.model);
+  | { via: "oai"; conn: string; provider: Provider; key: string; base: string | null; model: string; slot: string; paid: boolean; label: string };
+/** 돈이 드는 길인가: 무료 AI를 먼저 다 써 보고, 모자랄 때만 간다 */
+const costs = (r: Route) => r.via === "anthropic" || (r.via === "oai" && r.paid);
+const labelOf = (r: Route) => (r.via === "oai" ? `${r.label || r.provider}/${r.model}` : r.model);
 
 let _client: Anthropic | null = null;
 const serverClaude = () => (_client ??= new Anthropic());
@@ -67,7 +69,7 @@ async function hrGuard(db: PoolClient, wanted: ModelTier): Promise<{ tier: Model
   };
   if (g.calls >= g.cap) {
     await tell("cap", tx("오늘 AI 사용 한도({0}번)를 다 썼어요. 내일 다시 일할게요. 급하면 더 보기 › 비용·안전에서 한도를 늘려 주세요.", [g.cap]));
-    throw new HttpError(429, `오늘 AI 사용 한도(${g.cap}번)를 다 썼어요. 더 보기 › 비용·안전에서 늘릴 수 있어요.`);
+    throw new HttpError(429, tx("오늘 AI 사용 한도({0}번)를 다 썼어요. 더 보기 › 비용·안전에서 늘릴 수 있어요.", [g.cap]));
   }
   if (g.calls >= (g.cap * g.pct) / 100 && wanted !== "light") {
     await tell("saver", tx("오늘 AI 사용이 한도의 {0}%를 넘어서 '알뜰 모드'로 바꿨어요. 남은 일은 가벼운 모델로 처리해요.", [g.pct]));
@@ -88,7 +90,7 @@ export async function chooseModel(db: PoolClient, asked: ModelTier): Promise<{ t
         const key = openKey(c.key_enc);
         const models = c.provider === "anthropic" ? [TIER_MODEL[tier]] : (c.models?.[tier] ?? []);
         for (const model of models) {
-          const r: Route = c.provider === "anthropic" ? { via: "anthropic", conn: c.id, key, model } : { via: "oai", conn: c.id, provider: c.provider, key, base: c.base_url, model };
+          const r: Route = c.provider === "anthropic" ? { via: "anthropic", conn: c.id, key, model } : { via: "oai", conn: c.id, provider: c.provider, key, base: c.base_url, model, slot: c.slot, paid: c.paid, label: c.label };
           if (!routes.some((x) => labelOf(x) === labelOf(r))) routes.push(r);
         }
       }
@@ -103,7 +105,7 @@ export async function chooseModel(db: PoolClient, asked: ModelTier): Promise<{ t
   // 안전 설정: 하루 코인 한도를 넘으면 오늘은 더 쓰지 않는다
   const cap = (await db.query<{ cap: number | null; used: number }>(
     "SELECT (SELECT daily_credit_cap FROM org_rules WHERE is_active) AS cap, (SELECT credits FROM usage_today) AS used")).rows[0];
-  if (cap?.cap && cap.used >= cap.cap) throw new HttpError(402, `오늘 쓸 수 있는 코인(${cap.cap.toLocaleString()})을 다 썼어요. 안전 설정에서 한도를 바꿀 수 있어요.`);
+  if (cap?.cap && cap.used >= cap.cap) throw new HttpError(402, tx("오늘 쓸 수 있는 코인({0})을 다 썼어요. 안전 설정에서 한도를 바꿀 수 있어요.", [cap.cap.toLocaleString()]));
   const tier = pickTier(wanted, Number(w.balance_credits), w.auto_downgrade);
   if (!tier) throw new HttpError(402, "코인(크레딧)이 부족해요. 충전 후 다시 시도해 주세요.");
   return { tier, model: TIER_MODEL[tier], downgraded: saver || tier !== asked, routes: [{ via: "server", model: TIER_MODEL[tier] }] };
@@ -112,7 +114,7 @@ export async function chooseModel(db: PoolClient, asked: ModelTier): Promise<{ t
 /** 지금 연결로 0원에 할 수 있는지, 한 번에 많이 읽을 수 있는 무료 AI가 있는지 (일정 계산·조각 크기 정하기) */
 export async function freeInfo(db: PoolClient): Promise<{ free: boolean; small: boolean }> {
   if (await isMock(db)) return { free: true, small: false };
-  const conns = (await connections(db)).filter((c) => c.provider !== "anthropic");
+  const conns = (await connections(db)).filter((c) => c.provider !== "anthropic" && !c.paid);
   const rooms = conns.flatMap((c) => [...new Set(Object.values(c.models ?? {}).flat())].map((m) => roomOf(c.id, c.provider, m as string)));
   return { free: conns.length > 0, small: rooms.length > 0 && Math.max(...rooms) < 12_000 };
 }
@@ -201,10 +203,12 @@ type Need = { input: number; minOut: number; rotate?: boolean; only?: "free" | "
  */
 async function tryRoutes<T>(o: CallOpts, need: Need, run: (r: Route, maxOut: number) => Promise<T>): Promise<T> {
   let { routes } = await chooseModel(o.db, o.tier);
-  if (o.freeOnly && routes.some((r) => r.via === "oai")) routes = routes.filter((r) => r.via === "oai");
-  const hasPaid = routes.some((r) => r.via === "anthropic");
-  if (need.only === "free") routes = routes.filter((r) => r.via !== "anthropic");
-  if (need.only === "paid") routes = routes.filter((r) => r.via === "anthropic");
+  const hasFree = routes.some((r) => r.via === "oai" && !costs(r));
+  if (o.freeOnly && hasFree) routes = routes.filter((r) => !costs(r));
+  const hasPaid = routes.some(costs);
+  // 연결한 것이 유료 키뿐이면 그것으로 한다
+  if (need.only === "free" && hasFree) routes = routes.filter((r) => !costs(r));
+  if (need.only === "paid") routes = routes.filter(costs);
   // 나눠서 할 때는 가장 오래 쉰 AI부터 → 여러 모델이 번갈아 맡는다
   if (need.rotate) routes = [...routes].sort((a, b) => (a.via === "oai" && b.via === "oai" ? lastUsed(a.conn, a.model) - lastUsed(b.conn, b.model) : 0));
   const maxWait = o.source === "atlas" ? 12_000 : 65_000;
@@ -214,8 +218,8 @@ async function tryRoutes<T>(o: CallOpts, need: Need, run: (r: Route, maxOut: num
     let tooBig = false, room = 0;
     const badConn = new Set<string>();
     for (const r of routes) {
+      if (costs(r) && tooBig && !need.only && hasFree) continue; // 유료 키보다 '나눠서 0원'이 먼저
       if (r.via !== "oai") {
-        if (r.via === "anthropic" && tooBig && !need.only) break; // 유료 키보다 '나눠서 0원'이 먼저
         try { const out = await run(r, o.maxTokens); await note(o.db, r, null); return out; }
         catch (e) {
           if (r.via === "server") throw e; // 서버 키는 기존처럼 바로 알린다
@@ -252,7 +256,7 @@ async function tryRoutes<T>(o: CallOpts, need: Need, run: (r: Route, maxOut: num
     if (w <= maxWait && round < 3) { await new Promise((ok) => setTimeout(ok, w + 300)); continue; }
     if (tooBig) throw new TooBig(Math.max(room, ...free.filter((r) => waitOf(r.conn, r.model) < 600_000).map((r) => roomOf(r.conn, r.provider, r.model)).filter(Number.isFinite)), hasPaid);
     if (waits.length && !errors.size) errors.set(tx("무료 AI"), tx("무료 한도에 걸려 쉬는 중이에요. 약 {0}분 뒤 다시 쓸 수 있어요", [Math.ceil(w / 60000)]));
-    throw new HttpError(503, `연결된 AI가 모두 바쁘거나 오류예요(무료 한도일 수 있어요). 잠시 뒤 다시 시도하거나 AI를 하나 더 연결해 주세요.\n${[...errors].slice(0, 3).map(([k, v]) => `${k}: ${v}`).join("\n")}`);
+    throw new HttpError(503, `${tx("연결된 AI가 모두 바쁘거나 오류예요(무료 한도일 수 있어요). 잠시 뒤 다시 시도하거나 AI를 하나 더 연결해 주세요.")}\n${[...errors].slice(0, 3).map(([k, v]) => `${k}: ${v}`).join("\n")}`);
   }
 }
 

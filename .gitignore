@@ -6,3 +6,8 @@ next-env.d.ts
 *.tsbuildinfo
 .env.prod
 demo/dist
+
+desktop/node_modules/
+desktop/build/
+desktop/dist/
+.tmp/

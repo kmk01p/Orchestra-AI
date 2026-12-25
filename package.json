@@ -1,12 +1,12 @@
 {
   "name": "orchestra",
-  "version": "2.0.0",
+  "version": "2.2.2",
   "private": true,
   "description": "오케스트라 — 채팅으로 만드는 AI 조직 (3D 가상 오피스 프로토타입)",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H 127.0.0.1",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "db:up": "docker compose up -d db",
     "db:migrate": "node scripts/migrate.mjs",
@@ -22,6 +22,9 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-pgvector": "^0.2.0",
+    "@modelcontextprotocol/client": "^2.6.0",
     "@types/nodemailer": "^8.0.2",
     "docx": "^9.18.0",
     "fflate": "^0.8.4",
@@ -34,18 +37,34 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
+    "sucrase": "^3.35.1",
     "three": "^0.180.0",
     "tsx": "^4.23.16",
     "unpdf": "^3.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@reduxjs/toolkit": "^2.17.0",
+    "@tailwindcss/browser": "^4.3.5",
     "@types/node": "^24",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19",
     "@types/three": "^0.180.0",
-    "typescript": "^5.9.3"
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
+    "prop-types": "^15.8.1",
+    "react-is": "^19.3.1",
+    "react-redux": "^9.3.3",
+    "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3",
+    "styled-components": "^6.7.0",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "zustand": "^5.1.1"
   },
   "overrides": {
     "image-size": "^2.4.0"

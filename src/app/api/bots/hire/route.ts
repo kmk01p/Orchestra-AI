@@ -37,7 +37,7 @@ export async function POST(req: Request) {
            contract_project = EXCLUDED.contract_project, contract_until = EXCLUDED.contract_until, desk = EXCLUDED.desk,
            activity = 'arriving', activity_at = now(), retired_at = NULL
          RETURNING id`,
-        [s.tenantId, b.name, `${b.field} 담당`, b.role, [b.role], b.model_tier, b.field, lead.id, contract ? "contract" : "permanent",
+        [s.tenantId, b.name, tx("{0} 담당", [b.field]), b.role, [b.role], b.model_tier, b.field, lead.id, contract ? "contract" : "permanent",
          contract ? b.field : null, b.days ?? null, (desk * 5 + 3) % 11, desk])).rows[0];
       await refreshSouls(db);
       await tell(db, s.tenantId, tx("인사팀: {0} 담당 {1} 님이 {2}팀에 들어왔어요. 곧 출근해요.", [b.field, b.name, contract ? tx("{0}일 계약으로 ", [b.days]) : ""]), null, "system");

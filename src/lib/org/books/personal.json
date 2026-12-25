@@ -1,0 +1,4394 @@
+{
+ "kind": "personal",
+ "types": [
+  {
+   "id": "wedding",
+   "name": [
+    "결혼 준비",
+    "Wedding planning"
+   ],
+   "match": [
+    "결혼 준비",
+    "결혼식",
+    "결혼",
+    "예식",
+    "웨딩",
+    "스드메",
+    "상견례",
+    "wedding",
+    "getting married",
+    "marriage ceremony"
+   ],
+   "summary": [
+    "예산과 하객 수를 먼저 정하면 나머지가 거의 정해져요. 광고 가격보다 '추가금'과 '최소 보증 인원'이 진짜 비용을 만들어요.",
+    "Fix budget and guest count and most choices follow. Extras and minimum guest guarantees, not list prices, decide the real cost."
+   ],
+   "stages": [
+    {
+     "name": [
+      "약속과 예산",
+      "Agree and budget"
+     ],
+     "done_when": [
+      "두 사람과 양가가 예산, 시기, 규모에 동의했어요.",
+      "Couple and families agree on budget, season, size."
+     ],
+     "steps": [
+      {
+       "title": [
+        "둘의 우선순위 대화지",
+        "Priority talk sheet"
+       ],
+       "why": [
+        "나중 다툼은 대부분 말하지 않은 기대에서 와요.",
+        "Most fights come from unspoken expectations."
+       ],
+       "request": [
+        "결혼 준비 대화지를 만들어 줘.\n- 각자 따로 답할 질문 12개\n- 꼭 하고 싶은 것 3, 안 해도 되는 것 3\n- 의견이 다를 때 정하는 방법\n- 양가에 말할 순서와 말",
+        "Make a talk sheet for us.\n- 12 questions to answer separately\n- 3 musts and 3 skips each\n- How to settle differences\n- Order and words for both families"
+       ]
+      },
+      {
+       "title": [
+        "전체 예산표",
+        "Total budget"
+       ],
+       "why": [
+        "식대가 가장 커서 하객 수가 예산을 정해요.",
+        "Food is the largest cost, so guests set the budget."
+       ],
+       "request": [
+        "결혼 예산표를 만들어 줘.\n- 예식장, 식사, 사진·드레스·메이크업, 예물, 신혼여행, 집\n- 하객 100명, 200명일 때 비교\n- 추가금 칸과 예비비 10%\n- 누가 내는지, 언제 내는지\n- 사는 지역 가격 자료 링크",
+        "Make a wedding budget.\n- Venue, food, photo-dress-makeup, gifts, honeymoon, home\n- Compare 100 and 200 guests\n- Extras column and 10% reserve\n- Who pays and when\n- Local price sources"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "큰 계약",
+      "Major contracts"
+     ],
+     "done_when": [
+      "예식장과 주요 업체 계약서를 확인하고 썼어요.",
+      "Venue and key vendors are signed after checks."
+     ],
+     "steps": [
+      {
+       "title": [
+        "예식장 비교표",
+        "Compare venues"
+       ],
+       "why": [
+        "인기 있는 날은 1년 전에 차요.",
+        "Popular dates fill a year ahead."
+       ],
+       "request": [
+        "예식장 5곳을 비교해 줘.\n- 식대, 대관료, 최소 보증 인원, 줄일 수 있는지\n- 교통, 주차, 예식 간격, 음식 후기\n- 취소하면 내는 돈\n- 상담 때 물을 질문 20개\n- 비수기와 평일 가격 차이",
+        "Compare 5 venues.\n- Meal price, hall fee, minimum guests, can it be cut\n- Transit, parking, slot length, food reviews\n- Cancellation cost\n- 20 questions\n- Off-season and weekday difference"
+       ]
+      },
+      {
+       "title": [
+        "계약서 확인 질문",
+        "Contract questions"
+       ],
+       "why": [
+        "경험자 42%가 예상보다 더 냈다고 했어요(한국 조사).",
+        "42% of Korean couples paid more than expected."
+       ],
+       "request": [
+        "업체 계약 전 확인 질문지를 만들어 줘.\n- 추가금: 사진 파일, 드레스 입어 보기, 이른 시간\n- 빼면 돌려주는지, 날짜를 바꾸면\n- 최소 인원과 남은 식권\n- 답을 적는 칸과 문자로 남기는 글",
+        "Make a pre-contract question sheet.\n- Extras: photo files, fittings, early start\n- Refund if dropped, date changes\n- Minimum guests and unused meals\n- Answer boxes and a confirm-in-writing text"
+       ]
+      },
+      {
+       "title": [
+        "업체 상담 기록표",
+        "Vendor meeting log"
+       ],
+       "why": [
+        "여러 곳을 다니면 가격과 조건이 섞여 기억나요.",
+        "After several visits, prices and terms blur together."
+       ],
+       "request": [
+        "업체 상담 기록표를 만들어 줘.\n- 업체, 상품, 기본 가격, 추가금, 마감, 취소 조건\n- '오늘만 할인'에 답하는 말\n- 상담이 끝나고 조건을 문자로 확인하는 글\n- 세 곳을 비교한 최종 추천표",
+        "Make a vendor meeting log.\n- Vendor, package, base price, extras, deadline, cancellation\n- A reply to 'today only' offers\n- A text confirming terms\n- A final 3-way comparison"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "꾸미고 초대하기",
+      "Details and invites"
+     ],
+     "done_when": [
+      "초대 명단이 확정되고 순서가 정해졌어요.",
+      "Guest list is final and the order is set."
+     ],
+     "steps": [
+      {
+       "title": [
+        "하객 명단과 초대 글",
+        "Guest list and invites"
+       ],
+       "why": [
+        "명단이 늦으면 보증 인원을 잘못 정해요.",
+        "A late list leads to a wrong guarantee."
+       ],
+       "request": [
+        "하객 명단표와 초대 글을 만들어 줘.\n- 이름, 관계, 누구 쪽, 연락, 올지, 식사\n- 예상 참석 수 계산\n- 가까운 사이, 회사, 어른용 글\n- 못 부르는 사람에게 전할 말",
+        "Make a guest sheet and invites.\n- Name, relation, side, contact, RSVP, meal\n- Expected attendance\n- Copy for close friends, work, elders\n- Words for those not invited"
+       ]
+      },
+      {
+       "title": [
+        "식순과 대본",
+        "Ceremony script"
+       ],
+       "why": [
+        "짧은 예식도 순서가 비면 어색해져요.",
+        "Even short ceremonies feel awkward with gaps."
+       ],
+       "request": [
+        "식순과 대본을 만들어 줘.\n- 30분, 60분 두 가지\n- 사회자 대본과 신랑·신부 약속의 글 초안\n- 음악, 영상, 축가 자리\n- 담당자와 비상 상황",
+        "Make a ceremony order and script.\n- 30 and 60-minute versions\n- Host script and vow drafts\n- Music, video, song slots\n- Owners and backups"
+       ]
+      },
+      {
+       "title": [
+        "청첩장과 안내 페이지",
+        "Invitation page"
+       ],
+       "why": [
+        "길과 주차를 못 찾는 손님이 두 사람에게 전화해요.",
+        "Lost guests end up calling the couple."
+       ],
+       "request": [
+        "청첩장과 안내 페이지 글을 만들어 줘.\n- 인사말 3가지(담백, 따뜻, 유쾌)\n- 날짜, 장소, 교통, 주차, 식사 안내\n- 참석 여부를 묻는 짧은 양식\n- 계좌를 넣을지와 정중한 문장\n- 종이용과 휴대폰용 길이",
+        "Write the invitation and info page.\n- 3 greetings (plain, warm, playful)\n- Date, place, transit, parking, meal\n- A short RSVP form\n- Whether to add gift details, politely\n- Print and mobile lengths"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "마지막 한 달과 그 뒤",
+      "Final month and after"
+     ],
+     "done_when": [
+      "잔금, 역할, 당일 표가 끝났고 신고할 것을 알아요.",
+      "Balances, roles and day sheet are done, and you know what to file."
+     ],
+     "steps": [
+      {
+       "title": [
+        "당일 시간표",
+        "Wedding day timeline"
+       ],
+       "why": [
+        "당일 두 사람은 전화를 받을 수 없어요.",
+        "On the day you two cannot answer calls."
+       ],
+       "request": [
+        "결혼 당일 시간표를 만들어 줘.\n- 새벽부터 끝까지 사람별 일정\n- 업체 연락처와 잔금\n- 축의금, 식권, 짐 담당\n- 문제가 생기면 결정할 사람 한 명",
+        "Make a wedding day timeline.\n- Per person, dawn to end\n- Vendor contacts and balances\n- Gifts, meal tickets, bags\n- One person who decides"
+       ]
+      },
+      {
+       "title": [
+        "결혼 뒤 할 일",
+        "After the wedding"
+       ],
+       "why": [
+        "예식과 법으로 부부가 되는 것은 따로예요.",
+        "A ceremony does not make you legally married."
+       ],
+       "request": [
+        "결혼 뒤 할 일을 정리해 줘.\n- 혼인신고, 주소, 보험, 세금\n- 감사 인사 글 3종\n- 둘의 돈 관리 방법 3가지 비교\n- 기한이 있는 것부터",
+        "List post-wedding tasks.\n- Legal registration, address, insurance, tax\n- 3 thank-you notes\n- 3 ways to manage money together\n- Deadlines first"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "최소 보증 인원 확인",
+      "Check minimum guests"
+     ],
+     "why": [
+      "한국 예식장 조사에서 3곳 중 2곳쯤은 처음 정한 인원을 줄여 주지 않았어요. 적게 와도 다 내요.",
+      "About two thirds of Korean halls will not lower it later. You pay even if fewer come."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "예식장 계약서",
+      "Venue contract"
+     ],
+     "url": "https://newsis.com/view/NISX20261120_0003876282"
+    },
+    {
+     "title": [
+      "[한국] 취소 위약금 기준 알기",
+      "[Korea] Know cancellation rates"
+     ],
+     "why": [
+      "정부 기준으로 예식 29~10일 전에 취소하면 40%, 9~1일 전 50%, 당일 70%예요. 150일 전이나 계약 뒤 15일 안이면 위약금이 없어요.",
+      "Official guide: 40% at 29-10 days, 50% at 9-1 days, 70% on the day. None 150+ days ahead or within 15 days of signing."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "소비자상담센터 1372",
+      "Consumer line 1372"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1894/2-3-2-4/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "추가금 글로 받기",
+      "Get extras in writing"
+     ],
+     "why": [
+      "한국 조사에서 스튜디오 55%가 사진 파일값을 따로 받았어요.",
+      "55% of Korean studios charged separately for photo files."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "업체 상담 때",
+      "At consultation"
+     ],
+     "url": "https://newsis.com/view/NISX20261120_0003876282"
+    },
+    {
+     "title": [
+      "신혼집 계약 위험 확인",
+      "Check your home contract"
+     ],
+     "why": [
+      "결혼 준비로 바쁠 때 계약 실수가 나와요.",
+      "Mistakes happen while you are busy."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "등기소, 보증 기관",
+      "Registry and insurer"
+     ]
+    },
+    {
+     "title": [
+      "혼인신고 하기",
+      "Register the marriage"
+     ],
+     "why": [
+      "신고해야 법으로 부부가 돼요. 서류와 증인은 나라마다 달라 확인이 필요해요.",
+      "Only registration makes it legal. Papers and witnesses vary by country."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국은 시·구·읍·면 사무소",
+      "Local registry office"
+     ]
+    },
+    {
+     "title": [
+      "업체 잔금 날짜 적기",
+      "Note balance dates"
+     ],
+     "why": [
+      "하루 늦으면 예약이 흔들릴 수 있어요.",
+      "A late payment can cost the booking."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "계약서",
+      "Contracts"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "쓴 돈과 약속한 돈",
+      "Committed vs budget"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "down",
+     "every": "week",
+     "guide": [
+      "낸 돈뿐 아니라 앞으로 낼 잔금까지 넣어요. 넘으면 하객 수부터 봐요.",
+      "Include balances due. If over, look at guest count first."
+     ],
+     "low": [
+      "예산 안으로 맞춰 줘.\n- 하객 수, 날짜, 구성 바꿀 때 줄어드는 돈\n- 줄여도 후회가 적은 것 5가지\n- 업체에 보낼 협의 글",
+      "Fit the budget.\n- Savings from guests, date, package\n- 5 low-regret cuts\n- A negotiation note"
+     ]
+    },
+    {
+     "name": [
+      "답을 준 하객",
+      "Guests who replied"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "예식 3주 전까지 80%가 목표예요(경험 기준).",
+      "Aim for 80% three weeks before (rule of thumb)."
+     ],
+     "low": [
+      "답을 받을 글을 만들어 줘.\n- 관계별 확인 글 3종\n- 전화로 물을 대본\n- 답이 없을 때 세는 방법",
+      "Get replies.\n- 3 nudges by relation\n- A call script\n- How to count silence"
+     ]
+    },
+    {
+     "name": [
+      "끝낸 준비",
+      "Tasks done"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "밀리면 '안 해도 되는 것'을 먼저 지우세요.",
+      "If behind, delete what you can skip."
+     ],
+     "low": [
+      "남은 준비를 줄여 줘.\n- 꼭 할 것과 뺄 것\n- 둘과 가족에게 나누기\n- 이번 주 3가지",
+      "Trim the list.\n- Must and drop\n- Split between us and family\n- 3 for this week"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "한국은 4월 예식이 평균 2,238만원으로 가장 비쌌고 1월이 1,913만원으로 가장 쌌어요(예식장과 스드메, 소비자원 2025~2026).",
+     "In Korea April averaged KRW 22.4m and January 19.1m (hall plus styling, 2025-26)."
+    ],
+    [
+     "한국 예식장 계약 금액의 72.5%가 식대였어요.",
+     "Food was 72.5% of Korean venue contracts."
+    ],
+    [
+     "미국은 2025년 결혼한 부부 기준 평균 34,200달러, 하객 117명이었어요.",
+     "US couples married in 2025 averaged $34,200 and 117 guests."
+    ],
+    [
+     "묶음 상품에서 하나를 빼도 돈을 안 돌려주는 곳이 많아요. 돌려주는 곳은 네 곳 중 한 곳쯤이었어요.",
+     "Only about 1 in 4 Korean package firms refund removed items."
+    ],
+    [
+     "둘 중 한 사람이 다 하면 지쳐요. 분야를 나누고 일주일에 30분만 함께 정하세요(경험에서 나온 조언).",
+     "Split areas and decide together 30 minutes a week (practical advice)."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "언제 하고 싶나요?",
+      "When?"
+     ],
+     "why": [
+      "1년 전부터 준비하면 고를 것이 많아요.",
+      "A year ahead gives most choice."
+     ],
+     "c": [
+      [
+       "1년 뒤쯤",
+       "About a year"
+      ],
+      [
+       "6달 안",
+       "Within 6 months"
+      ],
+      [
+       "아직 몰라요",
+       "Not sure"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "하객은 몇 명쯤인가요?",
+      "How many guests?"
+     ],
+     "why": [
+      "비용의 대부분을 정해요.",
+      "It decides most of the cost."
+     ],
+     "c": [
+      [
+       "50명 이하",
+       "Up to 50"
+      ],
+      [
+       "50~200명",
+       "50-200"
+      ],
+      [
+       "200명 이상",
+       "200+"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "어떤 모습이 좋나요?",
+      "What style?"
+     ],
+     "why": [
+      "업체와 예산이 달라져요.",
+      "It changes vendors and budget."
+     ],
+     "c": [
+      [
+       "간단하고 작게",
+       "Small and simple"
+      ],
+      [
+       "보통 예식장",
+       "Standard hall"
+      ],
+      [
+       "특별한 장소",
+       "Special venue"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "돈은 누가 준비하나요?",
+      "Who is paying?"
+     ],
+     "why": [
+      "결정하는 사람이 누구인지와 이어져요.",
+      "It links to who decides."
+     ],
+     "c": [
+      [
+       "둘이서",
+       "The two of us"
+      ],
+      [
+       "양가와 함께",
+       "With families"
+      ],
+      [
+       "아직 이야기 전",
+       "Not discussed"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "결혼식 비용 분석 (뉴시스, 한국소비자원 2026-08)",
+     "url": "https://www.newsis.com/view/NISX20260804_0003736206"
+    },
+    {
+     "title": "스드메 추가금과 예식장 계약 조사 (뉴시스, 2026-11)",
+     "url": "https://newsis.com/view/NISX20261120_0003876282"
+    },
+    {
+     "title": "예식장 위약금 기준 (찾기쉬운 생활법령)",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1894/2-3-2-4/parsed/content.view.html"
+    },
+    {
+     "title": "소비자분쟁해결기준 개정 (정책브리핑, 2025-12)",
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148956738"
+    },
+    {
+     "title": "결혼 준비 시점별 체크리스트 (베이비뉴스)",
+     "url": "https://www.ibabynews.com/contents/wedding-preparation-checklist"
+    },
+    {
+     "title": "Average wedding cost 2026 (The Knot)",
+     "url": "https://www.theknot.com/content/average-wedding-cost"
+    }
+   ]
+  },
+  {
+   "id": "moving",
+   "name": [
+    "이사·집 구하기",
+    "Moving or finding a home"
+   ],
+   "match": [
+    "이사 준비",
+    "이삿짐",
+    "이사하",
+    "이사 갈",
+    "집 구하기",
+    "자취",
+    "전세",
+    "월세",
+    "원룸",
+    "독립하기",
+    "moving house",
+    "moving to",
+    "moving out",
+    "apartment hunting",
+    "relocation",
+    "rent an apartment"
+   ],
+   "summary": [
+    "가장 큰 위험은 짐이 아니라 계약이에요. 돈을 보내기 전에 집주인과 빚을 확인하고, 이사한 날 바로 주소를 옮기는 것이 보증금을 지켜요.",
+    "The big risk is the contract, not the boxes. Verify the owner and debts before paying, and register your address on moving day."
+   ],
+   "stages": [
+    {
+     "name": [
+      "조건 정하기",
+      "Set criteria"
+     ],
+     "done_when": [
+      "예산과 꼭 필요한 조건 5개가 있어요.",
+      "Budget and 5 must-haves are set."
+     ],
+     "steps": [
+      {
+       "title": [
+        "집 조건표와 예산",
+        "Criteria and budget"
+       ],
+       "why": [
+        "보증금과 월세 말고도 나가는 돈이 많아요.",
+        "Costs go well beyond deposit and rent."
+       ],
+       "request": [
+        "집 조건표와 예산을 만들어 줘.\n- 꼭 필요한 것 5개, 있으면 좋은 것 5개\n- 보증금, 월세, 관리비, 중개비, 이사비, 가구\n- 한 달 집값이 수입의 몇 %인지\n- 추정 금액 표시",
+        "Make criteria and budget.\n- 5 must-haves, 5 nice-to-haves\n- Deposit, rent, fees, agent, moving, furniture\n- Housing as % of income\n- Mark estimates"
+       ]
+      },
+      {
+       "title": [
+        "동네 비교표",
+        "Compare areas"
+       ],
+       "why": [
+        "집은 바꿔도 출퇴근 시간은 매일 겪어요.",
+        "You live the commute every day."
+       ],
+       "request": [
+        "동네 3곳을 비교해 줘.\n- 출퇴근 시간, 시세(공식 실거래 자료 링크)\n- 밤길, 소음, 가게, 병원\n- 낮과 밤에 직접 볼 것 10가지\n- 추천과 이유",
+        "Compare 3 areas.\n- Commute, prices from official data\n- Night safety, noise, shops, clinics\n- 10 things to see by day and night\n- A pick with reasons"
+       ]
+      },
+      {
+       "title": [
+        "집 찾는 문의 글",
+        "Inquiry messages"
+       ],
+       "why": [
+        "조건을 한 번에 적어 보내야 헛걸음이 줄어요.",
+        "Clear criteria up front save wasted visits."
+       ],
+       "request": [
+        "집을 찾는 문의 글을 만들어 줘.\n- 중개사용, 집주인용, 룸메이트용\n- 예산, 날짜, 꼭 필요한 조건 5개\n- 가기 전에 사진과 관리비를 묻는 질문\n- 가짜 매물 신호 7가지\n- 약속을 잡고 취소하는 말",
+        "Write home search messages.\n- For agents, owners, roommates\n- Budget, dates, 5 must-haves\n- Ask photos and fees before visiting\n- 7 fake listing signs\n- Lines to book and cancel"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "보고 계약하기",
+      "View and sign"
+     ],
+     "done_when": [
+      "서류 확인이 끝나고 계약서를 썼어요.",
+      "Papers are checked and the contract is signed."
+     ],
+     "steps": [
+      {
+       "title": [
+        "집 볼 때 점검표",
+        "Viewing checklist"
+       ],
+       "why": [
+        "마음에 들면 나쁜 점이 안 보여요.",
+        "When you like it, you miss the flaws."
+       ],
+       "request": [
+        "집 볼 때 쓸 점검표를 만들어 줘.\n- 물, 곰팡이, 햇빛, 소음, 창문, 전기, 인터넷\n- 집주인과 중개사에게 물을 질문 12개\n- 점수 매기는 칸, 사진 찍을 곳\n- 휴대폰에서 보기 쉽게",
+        "Make a viewing checklist.\n- Water, mold, light, noise, windows, power, internet\n- 12 questions for owner and agent\n- Score boxes and photos to take\n- Phone friendly"
+       ]
+      },
+      {
+       "title": [
+        "계약 전 위험 확인표",
+        "Contract risk check"
+       ],
+       "why": [
+        "보증금은 한 번 보내면 돌려받기 어려워요.",
+        "A deposit is hard to recover once sent."
+       ],
+       "request": [
+        "계약 전 위험 확인표를 만들어 줘.\n- 집주인이 맞는지, 집에 잡힌 빚, 밀린 세금\n- 주변 시세와 보증금 비교\n- 보증보험이 되는지 물어볼 곳\n- 넣으면 좋은 약속 문장 후보(전문가 확인 필요)\n- 사는 나라 규칙에 맞추기",
+        "Make a pre-contract risk check.\n- True owner, debts on the home, unpaid tax\n- Deposit against market price\n- Where to ask about deposit insurance\n- Clause ideas (needs expert check)\n- Adapt to my country"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "이사 준비",
+      "Prepare the move"
+     ],
+     "done_when": [
+      "업체를 예약했고 주소 이전 목록이 있어요.",
+      "Mover is booked and address list ready."
+     ],
+     "steps": [
+      {
+       "title": [
+        "이사 4주 일정표",
+        "4-week schedule"
+       ],
+       "why": [
+        "마지막 주에 몰리면 큰 것을 빠뜨려요.",
+        "A rushed last week misses big things."
+       ],
+       "request": [
+        "이사 4주 일정표를 만들어 줘.\n- 4주, 2주, 1주, 전날, 당일\n- 버릴 것, 팔 것, 청소\n- 가스, 인터넷, 전기, 우편 옮기기\n- 이체 한도와 잔금 시간 확인",
+        "Make a 4-week schedule.\n- 4, 2, 1 weeks, day before, day\n- Toss, sell, clean\n- Gas, internet, power, mail\n- Transfer limit and payment time"
+       ]
+      },
+      {
+       "title": [
+        "이사 업체 비교 질문",
+        "Compare movers"
+       ],
+       "why": [
+        "전화 견적만 믿으면 당일에 돈을 더 달래요.",
+        "Phone quotes often grow on the day."
+       ],
+       "request": [
+        "이사 업체를 비교할 자료를 만들어 줘.\n- 3곳에 똑같이 보낼 문의 글과 짐 목록\n- 견적 비교표(추가 비용, 보상, 취소)\n- 나쁜 업체 신호 7가지\n- 계약서에 적을 것",
+        "Help me compare movers.\n- Same inquiry and inventory for 3 firms\n- Quote table (extras, damage cover, cancellation)\n- 7 red flags\n- What to put in writing"
+       ]
+      },
+      {
+       "title": [
+        "버리고 팔 물건 정리",
+        "Declutter plan"
+       ],
+       "why": [
+        "짐이 줄면 이사비와 푸는 시간이 함께 줄어요.",
+        "Fewer things cut both cost and unpacking."
+       ],
+       "request": [
+        "이사 전 물건 정리 계획을 만들어 줘.\n- 방마다 하루 30분씩 10일 일정\n- 가져가기, 팔기, 나누기, 버리기 기준\n- 중고 판매 글 틀과 가격 정하는 방법\n- 큰 쓰레기와 가전 버리는 방법(지역 확인 표시)",
+        "Plan a declutter.\n- 10 days, 30 minutes each, by room\n- Rules for keep, sell, give, toss\n- Listing template and pricing\n- Bulky waste and appliances (check local rules)"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "이사 당일과 정착",
+      "Move and settle"
+     ],
+     "done_when": [
+      "주소를 옮겼고 옛집 정산이 끝났어요.",
+      "Address is registered and the old home is settled."
+     ],
+     "steps": [
+      {
+       "title": [
+        "당일 운영표",
+        "Moving day sheet"
+       ],
+       "why": [
+        "돈, 열쇠, 짐의 순서가 바뀌면 곤란해져요.",
+        "Wrong order of money, keys and boxes causes trouble."
+       ],
+       "request": [
+        "이사 당일 순서표를 만들어 줘.\n- 옛집: 사진, 계량기 숫자, 정산, 열쇠\n- 새집: 등기 다시 확인, 잔금, 열쇠, 하자 사진\n- 직접 들고 갈 가방 목록\n- 시간과 연락처",
+        "Make a moving day sheet.\n- Old home: photos, meters, bills, keys\n- New home: recheck title, pay, keys, defect photos\n- Bag to carry yourself\n- Times and contacts"
+       ]
+      },
+      {
+       "title": [
+        "첫 2주 할 일",
+        "First two weeks"
+       ],
+       "why": [
+        "기한이 있는 신고가 이때 몰려 있어요.",
+        "Filing deadlines cluster here."
+       ],
+       "request": [
+        "이사 뒤 2주 할 일을 만들어 줘.\n- 기한이 있는 것부터\n- 주소를 바꿀 곳 20군데\n- 고장 난 것 알리는 글\n- 이웃 인사와 동네 익히기",
+        "List the first two weeks.\n- Deadlines first\n- 20 places to update address\n- A repair request message\n- Neighbours and area"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "집주인과 등기부 확인",
+      "Verify owner and title"
+     ],
+     "why": [
+      "집주인이 아닌 사람에게 돈을 보내는 사기가 있어요. 한국은 잔금 날에 등기부를 한 번 더 봐요.",
+      "Scammers pose as owners. In Korea, check the title again on payment day."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "한국은 인터넷등기소",
+      "Land registry"
+     ],
+     "url": "https://www.tossbank.com/articles/rental-scam"
+    },
+    {
+     "title": [
+      "[한국] 전세보증보험 되는지 확인",
+      "[Korea] Check deposit insurance"
+     ],
+     "why": [
+      "가입이 안 되는 집은 이유가 있을 수 있어요.",
+      "If a home is refused, there may be a reason."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "HUG, HF, SGI",
+      "HUG, HF or SGI"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 이사한 날 전입신고",
+      "[Korea] Register your move"
+     ],
+     "why": [
+      "14일 안에 해야 하고, 집에 들어가 신고한 다음 날부터 보증금을 지킬 힘이 생겨요.",
+      "Due within 14 days. Your protection starts the day after you move in and register."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "주민센터, 정부24",
+      "Community center or Gov24"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/629/2-3-1-1/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "[한국] 전월세 계약 신고",
+      "[Korea] Report the lease"
+     ],
+     "why": [
+      "보증금 6천만원 초과나 월세 30만원 초과면 계약하고 30일 안에 신고해요. 늦으면 과태료가 있어요. 지역 조건은 확인하세요.",
+      "Deposits over KRW 60m or rent over 300k: report within 30 days or face a fine. Check your area."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "주민센터, 부동산거래관리시스템",
+      "Community center"
+     ],
+     "url": "https://korea.kr/news/reporterView.do?newsId=148948784"
+    },
+    {
+     "title": [
+      "[미국] 이사 업체 등록 번호 확인",
+      "[US] Check the mover's DOT number"
+     ],
+     "why": [
+      "주를 넘는 이사는 정부에 등록된 업체여야 해요. 견적은 3곳에서 받아요.",
+      "Interstate movers must be registered. Get 3 estimates."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "FMCSA",
+      "FMCSA"
+     ],
+     "url": "https://www.fmcsa.dot.gov/protect-your-move/moving-checklist"
+    },
+    {
+     "title": [
+      "옛집 정산과 돌려받을 돈",
+      "Settle the old home"
+     ],
+     "why": [
+      "보증금과 관리비를 마무리해요. 한국 아파트 세입자는 장기수선충당금도 확인해요.",
+      "Close bills and deposit. Korean tenants should ask about the repair reserve refund."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "집주인, 관리사무소",
+      "Owner or building office"
+     ]
+    },
+    {
+     "title": [
+      "입주 때 하자 사진",
+      "Photograph defects"
+     ],
+     "why": [
+      "나갈 때 내 잘못이 아님을 보여 줘요.",
+      "Proof you did not cause them."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "새집",
+      "New home"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "끝낸 할 일",
+      "Tasks done"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "이사 2주 전에 절반이 끝나 있어야 편해요(경험 기준).",
+      "Half done 2 weeks ahead is comfortable (rule of thumb)."
+     ],
+     "low": [
+      "남은 이사 준비를 정리해 줘.\n- 기한 있는 것부터\n- 맡길 수 있는 것\n- 하루 30분 계획",
+      "Sort what remains.\n- Deadlines first\n- What to hand off\n- 30 minutes a day"
+     ]
+    },
+    {
+     "name": [
+      "본 집",
+      "Homes viewed"
+     ],
+     "unit": [
+      "곳",
+      "homes"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "3곳은 봐야 비교할 눈이 생겨요(경험 기준).",
+      "See at least 3 to compare (rule of thumb)."
+     ],
+     "low": [
+      "볼 집을 더 찾아 줘.\n- 조건 하나를 바꿨을 때 늘어나는 선택\n- 찾는 곳 5군데\n- 약속 잡는 글",
+      "Find more homes.\n- What opens up if one criterion bends\n- 5 places to search\n- A viewing request"
+     ]
+    },
+    {
+     "name": [
+      "쓴 돈",
+      "Spent vs budget"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "down",
+     "every": "week",
+     "guide": [
+      "이사비보다 가구와 청소에서 많이 넘쳐요(경험 기준).",
+      "Furniture and cleaning overrun more than the move (rule of thumb)."
+     ],
+     "low": [
+      "이사 비용을 줄여 줘.\n- 요일과 시간 바꾸기\n- 중고로 살 것과 새로 살 것\n- 첫 달에 안 사도 되는 것",
+      "Cut moving costs.\n- Change day or time\n- Used vs new\n- What can wait"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "전입신고를 해도 힘은 다음 날 0시부터 생겨요. 그날 집주인이 빚을 낼 수 있어서 약속 문장을 계약서에 넣어 두면 좋아요.",
+     "Korean protection starts at midnight the next day, so add a no-new-debt clause."
+    ],
+    [
+     "앞사람이 밀린 가스비가 있으면 이름을 바꿀 때 막힐 수 있어요. 들어간 날 계량기 숫자를 찍어 두세요.",
+     "Unpaid gas from the last tenant can block transfer. Photograph meters on day one."
+    ],
+    [
+     "잔금 날에는 은행 이체 한도에 걸리는 일이 많아요. 2주 전에 올려 두세요.",
+     "Transfer limits often block payment day. Raise them 2 weeks ahead."
+    ],
+    [
+     "높은 층은 사다리차나 엘리베이터 예약이 필요할 수 있어요.",
+     "High floors may need a lift booking."
+    ],
+    [
+     "귀중품, 계약서, 약, 충전기는 직접 들고 가세요.",
+     "Carry valuables, contracts, medicine and chargers yourself."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "지금 어느 단계인가요?",
+      "Which stage are you at?"
+     ],
+     "why": [
+      "할 일이 완전히 달라요.",
+      "Tasks differ completely."
+     ],
+     "c": [
+      [
+       "집을 찾는 중",
+       "Looking"
+      ],
+      [
+       "계약 직전",
+       "About to sign"
+      ],
+      [
+       "이사 날이 정해짐",
+       "Date set"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "어떤 집인가요?",
+      "What kind of deal?"
+     ],
+     "why": [
+      "확인할 위험이 달라요.",
+      "Risks differ."
+     ],
+     "c": [
+      [
+       "월세",
+       "Monthly rent"
+      ],
+      [
+       "전세",
+       "Jeonse (lump deposit)"
+      ],
+      [
+       "사는 집",
+       "Buying"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "어느 나라인가요?",
+      "Which country?"
+     ],
+     "why": [
+      "신고와 계약 규칙이 달라요.",
+      "Rules differ."
+     ],
+     "c": [
+      [
+       "한국",
+       "Korea"
+      ],
+      [
+       "미국",
+       "US"
+      ],
+      [
+       "다른 나라",
+       "Other"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "짐은 얼마나 되나요?",
+      "How much stuff?"
+     ],
+     "why": [
+      "업체와 비용이 달라져요.",
+      "It sets mover and cost."
+     ],
+     "c": [
+      [
+       "원룸 정도",
+       "A studio"
+      ],
+      [
+       "방 2~3개",
+       "2-3 rooms"
+      ],
+      [
+       "그 이상",
+       "More"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "전입신고와 대항력 (찾기쉬운 생활법령)",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/629/2-3-1-1/parsed/content.view.html"
+    },
+    {
+     "title": "주택 임대차 계약 신고 (정책브리핑)",
+     "url": "https://korea.kr/news/reporterView.do?newsId=148948784"
+    },
+    {
+     "title": "전세사기 예방 체크리스트 (토스뱅크)",
+     "url": "https://www.tossbank.com/articles/rental-scam"
+    },
+    {
+     "title": "이사 기간별 체크리스트 (월급쟁이부자들)",
+     "url": "https://weolbu.com/community/3555228"
+    },
+    {
+     "title": "Protect Your Move checklist (US FMCSA)",
+     "url": "https://www.fmcsa.dot.gov/protect-your-move/moving-checklist"
+    },
+    {
+     "title": "이사 후 할 일 (토스피드)",
+     "url": "https://toss.im/tossfeed/article/after-move-checklist"
+    },
+    {
+     "title": "전월세 신고 과태료 (뉴시스, 2025)",
+     "url": "https://www.newsis.com/view/NISX20250428_0003155781"
+    }
+   ]
+  },
+  {
+   "id": "health-habit",
+   "name": [
+    "운동·생활 습관",
+    "Exercise and daily habits"
+   ],
+   "match": [
+    "다이어트",
+    "운동 습관",
+    "운동 계획",
+    "운동",
+    "헬스",
+    "체중",
+    "살 빼기",
+    "홈트",
+    "달리기",
+    "마라톤 준비",
+    "생활 습관",
+    "습관",
+    "루틴",
+    "금연",
+    "수면",
+    "workout",
+    "weight loss",
+    "fitness",
+    "lose weight",
+    "marathon training",
+    "habit",
+    "morning routine",
+    "sleep better",
+    "quit smoking"
+   ],
+   "summary": [
+    "의지보다 '작게, 같은 때, 같은 자리'가 이겨요. 습관이 되는 데 보통 두 달쯤 걸리니 처음 두 달은 결과보다 횟수를 봐요.",
+    "Small, same time, same place beats willpower. Habits take about two months, so count repetitions before results."
+   ],
+   "stages": [
+    {
+     "name": [
+      "준비",
+      "Get ready"
+     ],
+     "done_when": [
+      "이유, 출발점, 안전 확인이 끝났어요.",
+      "Reason, starting point and safety are clear."
+     ],
+     "steps": [
+      {
+       "title": [
+        "목표를 행동으로 바꾸기",
+        "Turn goals into actions"
+       ],
+       "why": [
+        "'5kg 빼기'는 결과이고 오늘 할 수 있는 건 행동이에요.",
+        "'Lose 5kg' is a result. Only actions can be done today."
+       ],
+       "request": [
+        "내 목표를 매일 할 행동으로 바꿔 줘.\n- 먼저 생활, 몸 상태, 싫어하는 것을 묻는 질문 7개\n- 행동 후보 5개와 2분짜리 시작 버전\n- 하나만 추천\n- 의사와 먼저 상의할 경우 안내",
+        "Turn my goal into daily actions.\n- Ask 7 questions on life, health, dislikes\n- 5 actions with a 2-minute version\n- Recommend one\n- When to see a doctor first"
+       ]
+      },
+      {
+       "title": [
+        "출발점 기록표",
+        "Baseline log"
+       ],
+       "why": [
+        "처음을 적어 두지 않으면 좋아져도 몰라요.",
+        "Without a baseline you miss progress."
+       ],
+       "request": [
+        "출발점을 적는 표를 만들어 줘.\n- 일주일 동안 지금 하는 그대로 기록\n- 활동, 잠, 기분, 식사를 짧게\n- 집에서 하는 간단한 체력 확인 3가지\n- 몸무게는 원할 때만",
+        "Make a baseline log.\n- One normal week, unchanged\n- Short notes on activity, sleep, mood, meals\n- 3 simple home fitness checks\n- Weight only if wanted"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "첫 2주",
+      "First two weeks"
+     ],
+     "done_when": [
+      "14일 중 10일 이상 했어요.",
+      "Done on 10 of 14 days."
+     ],
+     "steps": [
+      {
+       "title": [
+        "아주 작은 2주 계획",
+        "Tiny 2-week plan"
+       ],
+       "why": [
+        "처음에 세게 하면 아프거나 지쳐서 멈춰요.",
+        "Starting hard ends in pain or burnout."
+       ],
+       "request": [
+        "아주 작은 2주 계획을 만들어 줘.\n- 하루 5~10분부터, 장비 없이\n- '만약 ~하면, 그러면 ~한다' 문장으로 때와 장소\n- 동작 설명과 아프면 멈추는 기준\n- 바쁜 날 2분 버전",
+        "Make a tiny 2-week plan.\n- 5-10 minutes, no gear\n- If-then lines for time and place\n- Movement notes and when to stop\n- 2-minute busy-day version"
+       ]
+      },
+      {
+       "title": [
+        "환경 바꾸기 목록",
+        "Change your surroundings"
+       ],
+       "why": [
+        "눈앞에 있으면 하고, 멀면 안 하게 돼요.",
+        "You do what is in reach."
+       ],
+       "request": [
+        "습관이 쉬워지게 환경을 바꾸는 목록을 만들어 줘.\n- 좋은 행동을 가깝게 하는 방법 5가지\n- 방해되는 것을 멀게 하는 방법 5가지\n- 오늘 10분 안에 할 수 있는 것부터\n- 가족에게 부탁할 말",
+        "List changes to my surroundings.\n- 5 ways to bring good actions closer\n- 5 ways to push distractions away\n- Start with 10-minute fixes\n- How to ask family"
+       ]
+      },
+      {
+       "title": [
+        "기록 달력",
+        "Tracking calendar"
+       ],
+       "why": [
+        "눈에 보이면 이어 가고 싶어져요.",
+        "Seeing a streak makes you want to keep it."
+       ],
+       "request": [
+        "한눈에 보는 기록 달력을 만들어 줘.\n- 인쇄용과 휴대폰용\n- 한 날, 작은 버전으로 한 날, 쉰 날 표시\n- 빈칸을 실패가 아니라 쉰 날로 보는 문구\n- 일주일에 한 번 적을 한 줄",
+        "Make a tracking calendar.\n- Print and phone versions\n- Marks for done, mini version, rest\n- Wording that treats gaps as rest\n- One line a week"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "두 달 이어 가기",
+      "Two months"
+     ],
+     "done_when": [
+      "8주 동안 계획의 80%를 했어요.",
+      "80% of the plan done over 8 weeks."
+     ],
+     "steps": [
+      {
+       "title": [
+        "8주 계획",
+        "8-week plan"
+       ],
+       "why": [
+        "조금씩 늘려야 몸이 따라와요.",
+        "Bodies adapt to gradual steps."
+       ],
+       "request": [
+        "8주 계획을 만들어 줘.\n- 매주 조금씩 늘리고 4주째는 쉬어 가기\n- 목표: 숨이 조금 찬 운동 일주일 150분, 근육 운동 이틀\n- 내가 좋아하는 활동으로 바꾸기\n- 아픈 곳이 있으면 대신할 동작",
+        "Make an 8-week plan.\n- Small weekly steps, easy week 4\n- Build to 150 moderate minutes plus 2 strength days\n- Swap in activities I like\n- Alternatives for sore spots"
+       ]
+      },
+      {
+       "title": [
+        "식사·잠 작은 규칙",
+        "Small food and sleep rules"
+       ],
+       "why": [
+        "운동만으로는 몸무게가 잘 안 바뀌어요.",
+        "Exercise alone moves weight slowly."
+       ],
+       "request": [
+        "먹기와 잠의 작은 규칙을 제안해 줘.\n- 굶지 않는 규칙 5개 가운데 2개만 시작\n- 내가 자주 먹는 음식에서 바꾸기\n- 잠드는 시간을 지키는 저녁 순서\n- 병이 있거나 먹는 문제로 힘들면 전문가 안내",
+        "Suggest small food and sleep rules.\n- 5 no-starving rules, start with 2\n- Swaps from what I already eat\n- An evening routine\n- Point to professionals for illness or eating problems"
+       ]
+      },
+      {
+       "title": [
+        "함께할 사람과 약속",
+        "Get a partner"
+       ],
+       "why": [
+        "누군가 기다리면 나가기 쉬워져요.",
+        "It is easier to go when someone waits."
+       ],
+       "request": [
+        "함께할 사람을 찾는 계획을 만들어 줘.\n- 부탁할 사람 후보와 부담 없는 글 3개\n- 일주일에 한 번 주고받을 확인 글\n- 근처 모임이나 무료 수업 찾는 방법(링크)\n- 비교하지 않고 응원하는 규칙",
+        "Find a partner.\n- Who to ask and 3 easy messages\n- A weekly check-in text\n- How to find local groups or free classes, linked\n- Rules for support, not comparison"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "다시 일어나기",
+      "Recover and renew"
+     ],
+     "done_when": [
+      "빠진 날 뒤에 이틀 안에 돌아왔어요.",
+      "You return within 2 days after a miss."
+     ],
+     "steps": [
+      {
+       "title": [
+        "무너졌을 때 계획",
+        "Comeback plan"
+       ],
+       "why": [
+        "하루 빠진 건 문제가 아니고, 오래 빠지는 게 문제예요.",
+        "One missed day is harmless, many are not."
+       ],
+       "request": [
+        "무너졌을 때 돌아오는 계획을 만들어 줘.\n- 아플 때, 바쁠 때, 여행 때, 하기 싫을 때\n- 상황마다 가장 작은 행동\n- 스스로에게 할 말(혼내지 않기)\n- 일주일 다시 시작 일정",
+        "Make a comeback plan.\n- For sick, busy, travel, unmotivated\n- Smallest action for each\n- Kind self-talk\n- One-week restart"
+       ]
+      },
+      {
+       "title": [
+        "두 달 돌아보기",
+        "Two-month review"
+       ],
+       "why": [
+        "느낀 변화를 적으면 다음 두 달이 쉬워져요.",
+        "Noting changes fuels the next two months."
+       ],
+       "request": [
+        "두 달 돌아보기를 만들어 줘.\n- 횟수, 체력, 기분, 잠 변화\n- 가장 쉬웠던 때와 어려웠던 때\n- 유지할 것과 새 습관 하나\n- 작은 축하 방법",
+        "Make a two-month review.\n- Count, fitness, mood, sleep\n- Easiest and hardest times\n- Keep and add one habit\n- A small celebration"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "병이 있으면 의사와 먼저",
+      "See a doctor first if unwell"
+     ],
+     "why": [
+      "심장, 혈압, 당뇨, 임신, 오래된 통증이 있으면 운동이 달라야 해요.",
+      "Heart issues, blood pressure, diabetes, pregnancy or pain change the plan."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "다니는 병원",
+      "Your doctor"
+     ]
+    },
+    {
+     "title": [
+      "가슴 통증·어지러움이면 멈추기",
+      "Stop on chest pain or dizziness"
+     ],
+     "why": [
+      "참고 하면 위험해요. 바로 도움을 받으세요.",
+      "Pushing on is dangerous. Get help."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "응급 번호 (한국 119)",
+      "Emergency number"
+     ]
+    },
+    {
+     "title": [
+      "빨리 빠진다는 약 조심",
+      "Beware of quick-fix pills"
+     ],
+     "why": [
+      "검증 안 된 약은 몸을 망칠 수 있어요.",
+      "Unproven pills can harm you."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "의사, 약사",
+      "Doctor or pharmacist"
+     ]
+    },
+    {
+     "title": [
+      "먹는 일로 괴로우면 도움받기",
+      "Get help if food causes distress"
+     ],
+     "why": [
+      "굶거나 토하는 일이 반복되면 혼자 버티지 마세요.",
+      "Do not face repeated starving or purging alone."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "병원, 상담 기관",
+      "Clinic or counsellor"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 무료 체력 측정",
+      "[Korea] Free fitness test"
+     ],
+     "why": [
+      "국민체력100에서 체력을 재고 안내를 받을 수 있어요. 가까운 곳은 확인이 필요해요.",
+      "National Fitness 100 offers testing. Check a nearby center."
+     ],
+     "stage": 0,
+     "must": false,
+     "where": [
+      "국민체력100",
+      "National Fitness 100"
+     ],
+     "url": "https://nfa.kspo.or.kr"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "한 날",
+      "Days done"
+     ],
+     "unit": [
+      "일",
+      "days"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "처음 두 달은 이 숫자만 봐요. 일주일에 4일 아래면 더 작게 만들어요(경험 기준).",
+      "For two months watch only this. Below 4 a week, shrink the habit (rule of thumb)."
+     ],
+     "low": [
+      "계획을 더 쉽게 고쳐 줘.\n- 빠진 날의 공통점 찾기\n- 절반으로 줄인 계획\n- 다른 시간대 제안",
+      "Make the plan easier.\n- Pattern in missed days\n- A half-size plan\n- Another time slot"
+     ]
+    },
+    {
+     "name": [
+      "움직인 시간",
+      "Active minutes"
+     ],
+     "unit": [
+      "분",
+      "minutes"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "어른은 일주일 150분(빠르게 걷기 정도)이 공식 권장이에요. 0에서 시작했다면 천천히 가요.",
+      "150 moderate minutes a week is the official advice. Build up slowly from zero."
+     ],
+     "low": [
+      "움직이는 시간을 늘려 줘.\n- 생활 속 10분짜리 5개\n- 좋아할 만한 활동 5개\n- 이번 주 일정표",
+      "Add active minutes.\n- 5 ten-minute slots\n- 5 activities I may like\n- This week's plan"
+     ]
+    },
+    {
+     "name": [
+      "기운 점수",
+      "Energy score"
+     ],
+     "unit": [
+      "점",
+      "points"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "1~10점으로 적어요. 계속 떨어지면 쉬거나 양을 줄여요.",
+      "Rate 1-10. If it keeps falling, rest or cut back."
+     ],
+     "low": [
+      "기운이 떨어진 이유를 찾아 줘.\n- 잠, 식사, 운동량 돌아보기\n- 쉬는 주 계획\n- 병원에 가야 할 신호",
+      "Find why energy is low.\n- Review sleep, food, load\n- A rest week\n- Signs to see a doctor"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "습관이 되기까지 중간값이 59~66일이었고, 사람에 따라 4일부터 335일까지 달랐어요.",
+     "Habit formation took a median 59-66 days, ranging from 4 to 335."
+    ],
+    [
+     "아침에 하는 습관, 스스로 고른 습관이 더 단단했어요.",
+     "Morning and self-chosen habits grew stronger."
+    ],
+    [
+     "하루 빠지는 건 거의 영향이 없었어요. 여러 번 빠지면 약해졌어요.",
+     "Missing one day barely mattered. Many misses did."
+    ],
+    [
+     "한 번에 여러 습관을 바꾸면 대부분 다 놓쳐요. 하나씩 하세요(경험에서 나온 조언).",
+     "Change one habit at a time (practical advice)."
+    ],
+    [
+     "몸무게는 물 때문에 날마다 오르내려요. 볼 거면 일주일 평균을 보세요.",
+     "Weight swings daily with water. Use a weekly average if you track it."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "무엇을 바꾸고 싶나요?",
+      "What do you want to change?"
+     ],
+     "why": [
+      "시작 행동이 달라요.",
+      "It sets the first action."
+     ],
+     "c": [
+      [
+       "몸을 더 움직이기",
+       "Move more"
+      ],
+      [
+       "몸무게",
+       "Weight"
+      ],
+      [
+       "잠·생활 리듬",
+       "Sleep or rhythm"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "병이나 아픈 곳이 있나요?",
+      "Any illness or pain?"
+     ],
+     "why": [
+      "안전이 먼저예요.",
+      "Safety first."
+     ],
+     "c": [
+      [
+       "없어요",
+       "None"
+      ],
+      [
+       "있어요",
+       "Yes"
+      ],
+      [
+       "잘 모르겠어요",
+       "Not sure"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "하루 중 가장 비어 있는 때는요?",
+      "Freest time of day?"
+     ],
+     "why": [
+      "같은 때에 해야 습관이 돼요.",
+      "Same time builds habit."
+     ],
+     "c": [
+      [
+       "아침",
+       "Morning"
+      ],
+      [
+       "점심",
+       "Midday"
+      ],
+      [
+       "저녁",
+       "Evening"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "예전에 왜 멈췄나요?",
+      "Why did it stop before?"
+     ],
+     "why": [
+      "같은 이유로 또 멈추지 않게 해요.",
+      "So we avoid the same trap."
+     ],
+     "c": [
+      [
+       "너무 힘들어서",
+       "Too hard"
+      ],
+      [
+       "바빠서",
+       "Too busy"
+      ],
+      [
+       "재미없어서",
+       "Boring"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "Time to Form a Habit: systematic review (2024)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/39685110/"
+    },
+    {
+     "title": "How to form a habit (British Psychological Society)",
+     "url": "https://bps.org.uk/research-digest/how-form-habit"
+    },
+    {
+     "title": "Physical Activity and Your Weight (CDC)",
+     "url": "https://www.cdc.gov/healthy-weight-growth/physical-activity/index.html"
+    },
+    {
+     "title": "Implementation intentions (US NCI)",
+     "url": "https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions"
+    }
+   ]
+  },
+  {
+   "id": "job-search",
+   "name": [
+    "취업·이직",
+    "Job search or career change"
+   ],
+   "match": [
+    "취업",
+    "이직",
+    "구직",
+    "자소서",
+    "자기소개서",
+    "면접",
+    "이력서",
+    "경력기술서",
+    "취준",
+    "job search",
+    "find a job",
+    "resume",
+    "cover letter",
+    "job interview",
+    "career change",
+    "get hired"
+   ],
+   "summary": [
+    "지원서를 많이 뿌리기보다 맞는 자리에 맞춘 지원서를 꾸준히 내고, 어느 단계에서 떨어지는지 숫자로 보는 사람이 이겨요. 몇 달 걸리는 일이라 버틸 계획도 필요해요.",
+    "Steady, tailored applications beat mass sending. Track which stage you lose at. It takes months, so plan your money and energy too."
+   ],
+   "stages": [
+    {
+     "name": [
+      "방향 정하기",
+      "Set direction"
+     ],
+     "done_when": [
+      "지원할 직무 1~2개와 조건이 정해졌어요.",
+      "1-2 target roles and must-haves are set."
+     ],
+     "steps": [
+      {
+       "title": [
+        "나에게 맞는 직무 3가지",
+        "3 matching roles"
+       ],
+       "why": [
+        "방향이 넓으면 모든 지원서가 흐려져요.",
+        "A wide target blurs every application."
+       ],
+       "request": [
+        "내 경험을 듣고 맞는 직무 3가지를 추천해 줘.\n- 먼저 경험, 잘하는 것, 싫은 것을 물어보는 질문 8개\n- 직무마다 하는 일, 필요한 기술, 급여 범위(출처)\n- 나에게 있는 것과 부족한 것\n- 추천 순서와 이유",
+        "Suggest 3 roles for me.\n- First ask 8 questions on experience, strengths, dislikes\n- For each: tasks, skills, pay range with sources\n- What I have and lack\n- Ranked with reasons"
+       ]
+      },
+      {
+       "title": [
+        "채용 공고 분석표",
+        "Job posting analysis"
+       ],
+       "why": [
+        "공고 20개를 보면 회사가 원하는 말이 반복돼요.",
+        "Read 20 postings and the same words repeat."
+       ],
+       "request": [
+        "채용 공고를 분석해 줘.\n- 목표 직무 공고 20개에서 자주 나온 요구 10개\n- 꼭 필요한 것과 있으면 좋은 것 나누기\n- 신입, 경력 차이\n- 지금 채울 수 있는 것과 걸리는 시간\n- 공고 링크",
+        "Analyse job postings.\n- Top 10 demands across 20 postings\n- Must-have vs nice-to-have\n- Entry vs experienced\n- What I can close and how long\n- Links"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "무기 만들기",
+      "Build your materials"
+     ],
+     "done_when": [
+      "이력서, 경험 정리, 보여 줄 결과물이 있어요.",
+      "Resume, story bank and proof of work are ready."
+     ],
+     "steps": [
+      {
+       "title": [
+        "경험 창고 만들기",
+        "Story bank"
+       ],
+       "why": [
+        "경험을 미리 정리하면 자소서와 면접에 다 써요.",
+        "One set of stories feeds essays and interviews."
+       ],
+       "request": [
+        "내 경험을 이야기 창고로 정리해 줘.\n- 경험 8개를 상황, 할 일, 행동, 결과로\n- 결과는 숫자로(모르면 어떻게 셀지 질문)\n- 어떤 질문에 쓸 수 있는지 표시\n- 없는 사실은 절대 만들지 않기",
+        "Turn my experience into a story bank.\n- 8 stories: situation, task, action, result\n- Numbers in results (ask me how to count)\n- Tag which questions each answers\n- Never invent facts"
+       ]
+      },
+      {
+       "title": [
+        "이력서 고치기",
+        "Rewrite the resume"
+       ],
+       "why": [
+        "한 연구에서 채용 담당자는 이력서 한 장을 31초쯤 봤어요.",
+        "In one study recruiters spent a median 31 seconds per resume."
+       ],
+       "request": [
+        "내 이력서를 고쳐 줘.\n- 위쪽 3분의 1에 가장 센 근거 3개\n- '했다'보다 '무엇이 얼마나 달라졌다'로\n- 공고에 나온 단어로 바꾸기(사실만)\n- 1쪽, 읽기 쉬운 글 모양\n- 고치기 전과 후 비교",
+        "Fix my resume.\n- 3 strongest proofs in the top third\n- What changed and by how much\n- Use the posting's words, only if true\n- One page, easy to scan\n- Before and after"
+       ]
+      },
+      {
+       "title": [
+        "보여 줄 결과물 계획",
+        "Proof of work"
+       ],
+       "why": [
+        "경험이 적을수록 직접 만든 것이 말해 줘요.",
+        "With little experience, work samples speak."
+       ],
+       "request": [
+        "2주 안에 만들 결과물을 제안해 줘.\n- 목표 직무에서 실제로 하는 일 3가지\n- 하루 단위 만들기 계획\n- 온라인에 보여 주는 방법\n- 면접에서 설명할 1분 대본",
+        "Suggest a 2-week work sample.\n- 3 tasks people in the role really do\n- Day-by-day build plan\n- Where to show it\n- A 1-minute explanation"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "지원하기",
+      "Apply"
+     ],
+     "done_when": [
+      "매주 정한 수만큼 맞춤 지원을 하고 기록해요.",
+      "You send a set number weekly and log each."
+     ],
+     "steps": [
+      {
+       "title": [
+        "지원 관리표와 주간 계획",
+        "Application tracker"
+       ],
+       "why": [
+        "어디서 떨어지는지 알아야 고칠 수 있어요.",
+        "You can only fix the stage you can see."
+       ],
+       "request": [
+        "지원 관리표와 주간 계획을 만들어 줘.\n- 회사, 직무, 마감, 경로, 단계, 다음 할 일\n- 서류, 1차, 최종 통과율 자동 계산\n- 매주 지원 수와 사람 만나기 목표\n- 마감 2일 전을 내 마감으로",
+        "Make a tracker and weekly plan.\n- Company, role, deadline, channel, stage, next step\n- Auto pass rates by stage\n- Weekly targets for applications and contacts\n- My deadline is 2 days early"
+       ]
+      },
+      {
+       "title": [
+        "맞춤 지원서",
+        "Tailored application"
+       ],
+       "why": [
+        "누구에게나 보낸 글은 금방 티가 나요.",
+        "Generic letters are easy to spot."
+       ],
+       "request": [
+        "이 공고에 맞춘 지원서를 써 줘.\n- 공고와 회사 소식에서 필요한 것 3가지\n- 내 이야기 창고에서 맞는 경험 연결\n- 글자 수와 문항 지키기\n- 내 말투로, 사실만, 흔한 말 빼기\n- 회사가 AI 글을 금지하는지 확인 표시",
+        "Tailor my application to this posting.\n- 3 needs from the posting and news\n- Match my real stories\n- Keep to length and questions\n- My voice, facts only, no cliches\n- Flag if AI writing is banned"
+       ]
+      },
+      {
+       "title": [
+        "아는 사람에게 묻는 글",
+        "Networking message"
+       ],
+       "why": [
+        "소개로 들어온 지원자는 뽑힐 가능성이 훨씬 높다는 자료가 많아요.",
+        "Referred candidates are far more likely to be hired."
+       ],
+       "request": [
+        "부담 없는 연락 글을 만들어 줘.\n- 선배, 옛 동료, 모르는 현직자용\n- 일자리를 달라는 말 대신 15분 질문 부탁\n- 물어볼 질문 7개\n- 감사 글과 한 달 뒤 소식",
+        "Write low-pressure outreach.\n- For seniors, ex-colleagues, strangers in the role\n- Ask 15 minutes of questions, not a job\n- 7 questions\n- Thanks and a one-month update"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "면접",
+      "Interviews"
+     ],
+     "done_when": [
+      "예상 질문에 소리 내어 답해 봤어요.",
+      "You have answered likely questions aloud."
+     ],
+     "steps": [
+      {
+       "title": [
+        "예상 질문과 답 뼈대",
+        "Interview questions"
+       ],
+       "why": [
+        "외운 문장은 들키고, 뼈대는 응용할 수 있어요.",
+        "Memorised lines show, outlines adapt."
+       ],
+       "request": [
+        "면접 질문과 답 뼈대를 만들어 줘.\n- 공고 기준 예상 질문 20개\n- 답마다 핵심 한 줄과 쓸 경험\n- 약점, 퇴사 이유, 공백기 답\n- 내가 물을 질문 5개",
+        "Make interview prep.\n- 20 likely questions\n- One-line point and a story for each\n- Weakness, leaving, gap answers\n- 5 questions I ask"
+       ]
+      },
+      {
+       "title": [
+        "모의 면접",
+        "Mock interview"
+       ],
+       "why": [
+        "머릿속 답과 입으로 하는 답은 달라요.",
+        "Answers in your head differ from answers aloud."
+       ],
+       "request": [
+        "모의 면접을 진행해 줘.\n- 한 번에 질문 하나씩, 되묻는 질문 포함\n- 답마다 좋은 점 1, 고칠 점 1\n- 1분 안에 답하기 연습\n- 마지막에 점수표와 다음 연습",
+        "Run a mock interview.\n- One question at a time with follow-ups\n- One strength and one fix per answer\n- Practise one-minute answers\n- Final scorecard"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "결정과 시작",
+      "Decide and start"
+     ],
+     "done_when": [
+      "조건을 비교했고 서류로 확인했어요.",
+      "Offers are compared and confirmed in writing."
+     ],
+     "steps": [
+      {
+       "title": [
+        "제안 비교와 협상 글",
+        "Compare and negotiate"
+       ],
+       "why": [
+        "월급만 보면 다른 큰 차이를 놓쳐요.",
+        "Looking only at pay hides big differences."
+       ],
+       "request": [
+        "제안을 비교하고 협상 글을 써 줘.\n- 급여, 성장, 시간, 출퇴근, 안정성 점수표\n- 비슷한 자리의 급여 범위(출처)\n- 정중한 협상 메일과 전화 대본\n- 거절해야 할 신호 5가지",
+        "Compare offers and draft negotiation.\n- Scorecard: pay, growth, hours, commute, stability\n- Market pay with sources\n- Polite email and call script\n- 5 warning signs"
+       ]
+      },
+      {
+       "title": [
+        "첫 90일 계획",
+        "First 90 days"
+       ],
+       "why": [
+        "처음 석 달의 인상이 오래가요(경험 기준).",
+        "The first three months set your reputation (rule of thumb)."
+       ],
+       "request": [
+        "첫 90일 계획을 만들어 줘.\n- 30일 듣기, 60일 작은 성과, 90일 스스로\n- 첫 주에 물을 질문 10개\n- 만나야 할 사람 유형\n- 상사와 매주 확인할 것",
+        "Plan my first 90 days.\n- 30 listen, 60 small win, 90 own work\n- 10 first-week questions\n- People to meet\n- Weekly check with my manager"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "[한국] 구직 지원금 확인",
+      "[Korea] Check job-seeker support"
+     ],
+     "why": [
+      "국민취업지원제도 1유형은 조건이 맞으면 한 달 60만원씩 6달을 줘요. 자격은 확인이 필요해요.",
+      "Type 1 of Korea's program pays KRW 600k a month for 6 months if eligible."
+     ],
+     "stage": 0,
+     "must": false,
+     "where": [
+      "고용24, 고용센터",
+      "Work24 or Employment Center"
+     ],
+     "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=280261"
+    },
+    {
+     "title": [
+      "[한국] 그만두기 전 실업급여 요건",
+      "[Korea] Check unemployment benefit first"
+     ],
+     "why": [
+      "스스로 그만두면 못 받는 경우가 많아요. 최근 18개월에 180일 이상 보험에 들어 있어야 해요.",
+      "Quitting voluntarily often disqualifies you. 180 insured days in 18 months are needed."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "고용센터 1350",
+      "Employment Center, call 1350"
+     ],
+     "url": "https://www.lawtalk.co.kr/posts/143966"
+    },
+    {
+     "title": [
+      "[한국 밖] 일할 자격 확인",
+      "[Abroad] Check work permission"
+     ],
+     "why": [
+      "비자가 안 되면 합격해도 일할 수 없어요.",
+      "Without a visa you cannot start even if hired."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "해당 나라 이민 담당 기관",
+      "Immigration authority"
+     ]
+    },
+    {
+     "title": [
+      "지원서 사실 확인",
+      "Verify every claim"
+     ],
+     "why": [
+      "거짓이 나오면 합격이 취소될 수 있어요. AI가 쓴 문장도 내 책임이에요.",
+      "False claims can cancel an offer, including AI-written ones."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "본인",
+      "You"
+     ]
+    },
+    {
+     "title": [
+      "돈을 먼저 달라는 곳 피하기",
+      "Avoid pay-to-work scams"
+     ],
+     "why": [
+      "입사 전에 돈, 통장, 카드를 달라는 곳은 사기예요.",
+      "Anyone asking for money, bank book or cards first is a scam."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "경찰, 고용노동부",
+      "Police or labour office"
+     ]
+    },
+    {
+     "title": [
+      "근로계약서 글로 받기",
+      "Get a written contract"
+     ],
+     "why": [
+      "말로 한 약속은 나중에 확인할 수 없어요.",
+      "Verbal promises cannot be proven later."
+     ],
+     "stage": 4,
+     "must": true,
+     "where": [
+      "회사 인사 담당",
+      "Company HR"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "맞춤 지원 수",
+      "Tailored applications"
+     ],
+     "unit": [
+      "건",
+      "apps"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 구직 앱 자료에서 첫 합격의 65%는 지원 50번 안에 나왔어요. 주 5~10건이면 꾸준한 편이에요(경험 기준).",
+      "In one app's data 65% of first offers came within 50 applications. 5-10 a week is steady (rule of thumb)."
+     ],
+     "low": [
+      "지원 수를 늘려 줘.\n- 이번 주 지원할 공고 10개(링크, 마감)\n- 지원서에서 다시 쓸 부분과 바꿀 부분\n- 하루 1시간 계획",
+      "Raise application volume.\n- 10 openings this week with links\n- What to reuse and change\n- A one-hour daily plan"
+     ]
+    },
+    {
+     "name": [
+      "서류 통과율",
+      "Interview rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "같은 자료에서 구인 사이트는 3~4%, 회사 홈페이지는 6%쯤이었어요. 20건에 0이면 이력서부터 고쳐요.",
+      "Same data: 3-4% via job boards, about 6% via company sites. Zero in 20 means fix the resume."
+     ],
+     "low": [
+      "서류가 안 되는 이유를 찾아 줘.\n- 떨어진 공고 5개와 내 이력서 비교\n- 빠진 단어와 약한 근거\n- 고친 이력서와 지원 경로 제안",
+      "Find why I get no interviews.\n- Compare 5 rejections with my resume\n- Missing words and weak proof\n- Fixed resume and better channels"
+     ]
+    },
+    {
+     "name": [
+      "새로 이야기한 사람",
+      "New contacts"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "일주일에 2명만 이야기해도 보이지 않던 자리를 알게 돼요(경험 기준).",
+      "Two talks a week reveal hidden openings (rule of thumb)."
+     ],
+     "low": [
+      "이번 주 연락할 사람을 찾는 방법을 알려 줘.\n- 찾는 곳 5군데\n- 보낼 글 3종\n- 대화 뒤 정리 양식",
+      "Help me reach people this week.\n- 5 places to look\n- 3 messages\n- A note form"
+     ]
+    },
+    {
+     "name": [
+      "면접 통과율",
+      "Interview pass rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "면접까지 가는데 계속 떨어지면 답의 근거와 연습량을 봐요.",
+      "If you reach interviews but fail, check proof and practice."
+     ],
+     "low": [
+      "면접에서 떨어지는 이유를 찾아 줘.\n- 받은 질문과 내 답 돌아보기\n- 약한 답 5개 다시 쓰기\n- 모의 면접 2회",
+      "Find why I fail interviews.\n- Review questions and answers\n- Rewrite 5 weak ones\n- 2 mock sessions"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "한국 청년은 첫 일자리까지 평균 11.2개월 걸렸어요(2026년 조사). 나만 늦은 게 아니에요.",
+     "Young Koreans took 11.2 months on average to a first job (2026). You are not alone."
+    ],
+    [
+     "미국 구직 앱 자료에서는 첫 합격까지 중간값이 102일이었어요(2026년 3분기).",
+     "One job app's median to first offer was 102 days (Q3 2026)."
+    ],
+    [
+     "한국 기업의 21.7%가 채용에 AI를 써요. 이력서는 사람과 기계가 둘 다 읽기 쉬워야 해요.",
+     "21.7% of surveyed Korean firms use AI in hiring. Write for people and machines."
+    ],
+    [
+     "떨어진 이유를 오래 곱씹지 말고 30분만 정리하고 다음으로 가요.",
+     "Give each rejection 30 minutes of review, then move on."
+    ],
+    [
+     "담당자의 서류 판단은 자주 틀려요. 한 연구에서 정확도가 55%였어요. 한 번 떨어진 게 실력의 증거는 아니에요.",
+     "Resume screening is noisy, 55% accurate in one study. One rejection is not proof."
+    ],
+    [
+     "회사를 다니며 옮길 때는 연봉과 입사일이 글로 확정된 뒤에 그만둔다고 말하세요. 한 경력 이직 후기는 지원부터 합격까지 2달, 다 합쳐 4달이 걸렸어요.",
+     "If employed, resign only after pay and start date are confirmed in writing. One switcher took 2 months to an offer and 4 in all."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "지금 상황은 어떤가요?",
+      "Your situation?"
+     ],
+     "why": [
+      "전략이 완전히 달라요.",
+      "Strategy differs completely."
+     ],
+     "c": [
+      [
+       "첫 취업",
+       "First job"
+      ],
+      [
+       "다니면서 이직",
+       "Employed and moving"
+      ],
+      [
+       "쉬었다가 다시",
+       "Returning after a break"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "하고 싶은 일이 정해졌나요?",
+      "Is your target role clear?"
+     ],
+     "why": [
+      "안 정해졌으면 지원보다 탐색이 먼저예요.",
+      "If not, explore before applying."
+     ],
+     "c": [
+      [
+       "정했어요",
+       "Yes"
+      ],
+      [
+       "2~3개 고민 중",
+       "Between 2-3"
+      ],
+      [
+       "모르겠어요",
+       "No idea"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "언제까지 일을 시작해야 하나요?",
+      "Start by when?"
+     ],
+     "why": [
+      "급하면 넓게, 여유 있으면 좁게 지원해요.",
+      "Urgent means wide, relaxed means narrow."
+     ],
+     "c": [
+      [
+       "한두 달 안",
+       "1-2 months"
+      ],
+      [
+       "6달 안",
+       "Within 6 months"
+      ],
+      [
+       "좋은 곳이 나오면",
+       "When it is right"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "어디에서 막히나요?",
+      "Where are you stuck?"
+     ],
+     "why": [
+      "막힌 단계부터 고쳐요.",
+      "Fix the blocked stage first."
+     ],
+     "c": [
+      [
+       "뭘 쓸지 모르겠어요",
+       "Do not know what to write"
+      ],
+      [
+       "서류에서 떨어져요",
+       "No interviews"
+      ],
+      [
+       "면접에서 떨어져요",
+       "Fail interviews"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "어느 나라에서 구하나요?",
+      "Which country?"
+     ],
+     "why": [
+      "이력서 모양과 절차가 달라요.",
+      "Format and process differ."
+     ],
+     "c": [
+      [
+       "한국",
+       "Korea"
+      ],
+      [
+       "다른 나라",
+       "Another country"
+      ],
+      [
+       "원격 근무",
+       "Remote"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "Job Search Trends Q3 2026 (Huntr)",
+     "url": "https://huntr.co/research/job-search-trends-q3-2026"
+    },
+    {
+     "title": "2026년 청년층 부가조사 (KDI 경제정보센터)",
+     "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=284575"
+    },
+    {
+     "title": "Are recruiters better than a coin flip? (interviewing.io)",
+     "url": "https://interviewing.io/blog/are-recruiters-better-than-a-coin-flip-at-judging-resumes"
+    },
+    {
+     "title": "기업·청년 AI 채용 조사 (고용노동부)",
+     "url": "https://moel.go.kr/news/enews/report/enewsView.do?news_seq=18662"
+    },
+    {
+     "title": "2026 하반기 공채 전략 (잡플래닛)",
+     "url": "https://www.jobplanet.co.kr/contents/news-8398"
+    },
+    {
+     "title": "국민취업지원제도 청년 3만명 (고용노동부, 2026-04)",
+     "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=280261"
+    },
+    {
+     "title": "67 hiring statistics 2026 (National University)",
+     "url": "https://nu.edu/blog/67-hiring-statistics"
+    },
+    {
+     "title": "IT 개발자 경력 이직 후기 (velog, 2025)",
+     "url": "https://velog.io/@y005/IT-%EA%B0%9C%EB%B0%9C%EC%9E%90-%EA%B2%BD%EB%A0%A5-%EC%9D%B4%EC%A7%81-%ED%9B%84%EA%B8%B0"
+    }
+   ]
+  },
+  {
+   "id": "language",
+   "name": [
+    "외국어 공부",
+    "Learning a language"
+   ],
+   "match": [
+    "토익",
+    "토플",
+    "오픽",
+    "아이엘츠",
+    "영어 회화",
+    "영어 공부",
+    "영어",
+    "일본어",
+    "중국어",
+    "스페인어",
+    "한국어 공부",
+    "외국어",
+    "회화",
+    "TOEIC",
+    "TOEFL",
+    "IELTS",
+    "TOPIK",
+    "JLPT",
+    "HSK",
+    "learn english",
+    "learn korean",
+    "learn a language",
+    "language learning"
+   ],
+   "summary": [
+    "필요한 시간은 생각보다 길지만 계산할 수 있어요. 한 단계 오르는 데 약 200시간이 드니, 매일 할 수 있는 양을 정하고 일찍 말하기 시작하는 게 핵심이에요.",
+    "It takes longer than people think, but it is countable: about 200 hours per level. Fix a daily amount and start speaking early."
+   ],
+   "stages": [
+    {
+     "name": [
+      "목표와 시간 계산",
+      "Goal and hours"
+     ],
+     "done_when": [
+      "목표 수준, 날짜, 하루 시간이 숫자로 있어요.",
+      "Target level, date and daily time are numbers."
+     ],
+     "steps": [
+      {
+       "title": [
+        "목표 수준 정하기",
+        "Set a target level"
+       ],
+       "why": [
+        "'잘하고 싶다'로는 무엇을 할지 알 수 없어요.",
+        "'Be good at it' does not tell you what to do."
+       ],
+       "request": [
+        "내 목표를 수준으로 바꿔 줘.\n- 쓰고 싶은 상황 5가지(여행, 회의, 시험 등)\n- CEFR(국제 언어 수준, A1~C2) 중 필요한 단계\n- 시험 점수로 바꾸면 얼마인지, 공식 표 링크\n- 지금 수준을 재는 무료 방법 3가지",
+        "Turn my goal into a level.\n- 5 situations I need it for\n- Required CEFR level (A1-C2)\n- Equivalent test scores from official tables\n- 3 free ways to check my level"
+       ]
+      },
+      {
+       "title": [
+        "필요한 시간 계산표",
+        "Hours calculator"
+       ],
+       "why": [
+        "시간을 알아야 석 달 만에 포기하지 않아요.",
+        "Knowing the hours keeps you from quitting at month three."
+       ],
+       "request": [
+        "필요한 시간과 날짜를 계산해 줘.\n- 지금 수준에서 목표까지 시간(한 단계 약 200시간 기준)\n- 하루 30분, 1시간, 2시간일 때 끝나는 날\n- 현실적인 중간 목표 3개\n- 추정이라고 표시",
+        "Calculate hours and dates.\n- Hours to target (about 200 per level)\n- Finish date at 30, 60, 120 minutes a day\n- 3 realistic milestones\n- Label as estimates"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "매일 습관",
+      "Daily habit"
+     ],
+     "done_when": [
+      "14일 가운데 10일 이상 했어요.",
+      "Done on 10 of 14 days."
+     ],
+     "steps": [
+      {
+       "title": [
+        "하루 공부 순서",
+        "Daily routine"
+       ],
+       "why": [
+        "매번 무엇을 할지 고민하면 지쳐요.",
+        "Deciding every day drains you."
+       ],
+       "request": [
+        "하루 공부 순서를 만들어 줘.\n- 듣기, 말하기, 단어, 읽기를 나눈 30분 안과 60분 안\n- 바쁜 날 10분 안\n- 아침, 이동, 저녁 어디에 붙일지\n- 2주 동안 쓸 자료 링크",
+        "Build a daily routine.\n- 30 and 60-minute versions across skills\n- 10-minute busy-day version\n- Attach to morning, commute or evening\n- 2 weeks of material links"
+       ]
+      },
+      {
+       "title": [
+        "자주 쓰는 표현 묶음",
+        "Phrase pack"
+       ],
+       "why": [
+        "내가 쓸 문장부터 외워야 바로 써먹어요.",
+        "Learn sentences you will actually use first."
+       ],
+       "request": [
+        "내 상황에 맞는 표현 묶음을 만들어 줘.\n- 상황 5가지마다 문장 15개\n- 뜻, 발음 도움, 언제 쓰는지\n- 빈칸 채우기 연습\n- 다시 볼 날짜(1일, 3일, 7일, 21일)",
+        "Make a phrase pack.\n- 15 sentences for each of 5 situations\n- Meaning, sound help, when to use\n- Fill-in practice\n- Review dates (1, 3, 7, 21 days)"
+       ]
+      },
+      {
+       "title": [
+        "내 수준 자료 고르기",
+        "Pick the right material"
+       ],
+       "why": [
+        "너무 어려우면 멈추고 너무 쉬우면 안 늘어요.",
+        "Too hard stops you, too easy teaches nothing."
+       ],
+       "request": [
+        "내 수준에 맞는 자료를 골라 줘.\n- 듣기, 읽기, 말하기 2개씩(무료 먼저, 링크)\n- 난이도를 확인하는 방법: 한 쪽에 모르는 단어 수\n- 내가 좋아하는 주제에 맞추기\n- 주 교재는 1개만 추천",
+        "Choose material at my level.\n- 2 each for listening, reading, speaking, free first, linked\n- A difficulty check by unknown words per page\n- Match topics I like\n- Recommend only one main resource"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "써 보기",
+      "Use it"
+     ],
+     "done_when": [
+      "매주 실제로 말하거나 썼어요.",
+      "You speak or write for real each week."
+     ],
+     "steps": [
+      {
+       "title": [
+        "역할극 대화 대본",
+        "Role-play scripts"
+       ],
+       "why": [
+        "틀리면서 말해 보는 것이 가장 빨라요.",
+        "Speaking with mistakes is the fastest route."
+       ],
+       "request": [
+        "역할극 대본을 만들어 줘.\n- 상황 5개, 상대 역할과 내 역할\n- 쉬운 버전과 어려운 버전\n- 막힐 때 쓸 말 10개\n- 끝나고 고칠 점을 적는 표",
+        "Make role-play scripts.\n- 5 situations with both roles\n- Easy and hard versions\n- 10 rescue phrases\n- A sheet for corrections"
+       ]
+      },
+      {
+       "title": [
+        "말할 상대 찾기",
+        "Find partners"
+       ],
+       "why": [
+        "사람과 약속하면 빠지기 어려워요.",
+        "A promise to a person is hard to skip."
+       ],
+       "request": [
+        "대화 상대를 찾는 계획을 만들어 줘.\n- 언어 교환, 수업, 모임 6곳의 비용과 장단점(링크)\n- 처음 보낼 인사글\n- 30분 대화 순서(내 말 15분, 상대 말 15분)\n- 안전하게 만나는 규칙",
+        "Plan how to find partners.\n- 6 exchanges, classes or groups with cost and links\n- First message\n- A 30-minute format, half each\n- Safety rules for meeting"
+       ]
+      },
+      {
+       "title": [
+        "내 글 고쳐 주기",
+        "Writing feedback"
+       ],
+       "why": [
+        "혼자 쓰면 같은 실수를 계속해요.",
+        "Writing alone repeats the same errors."
+       ],
+       "request": [
+        "내가 쓴 글을 고쳐 줘.\n- 뜻은 그대로 두고 자연스럽게\n- 고친 곳마다 쉬운 이유\n- 자주 하는 실수 3개를 모아 연습 문장 5개\n- 더 쉬운 표현과 더 격식 있는 표현",
+        "Correct my writing.\n- Keep my meaning, make it natural\n- A simple reason for each fix\n- Top 3 errors with 5 drills\n- A simpler and a more formal version"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "점수·실전",
+      "Test or real use"
+     ],
+     "done_when": [
+      "모의시험이나 실제 상황에서 목표에 닿았어요.",
+      "You hit the target in a mock or real situation."
+     ],
+     "steps": [
+      {
+       "title": [
+        "시험 유형별 전략",
+        "Test strategy"
+       ],
+       "why": [
+        "시험은 언어 실력과 함께 유형 연습이 필요해요.",
+        "Tests need format practice as well as language."
+       ],
+       "request": [
+        "시험 유형별 계획을 만들어 줘.\n- 파트별 문제 수, 시간, 자주 틀리는 곳\n- 약한 파트부터 4주 계획\n- 모의시험 3회와 기록표\n- 점수 유효 기간과 제출처 확인 목록",
+        "Plan by test section.\n- Questions, time and traps per part\n- 4-week plan from the weakest\n- 3 mocks and a log\n- Validity and submission checks"
+       ]
+      },
+      {
+       "title": [
+        "한 달 돌아보기",
+        "Monthly review"
+       ],
+       "why": [
+        "느는 게 안 보이면 그만두게 돼요.",
+        "People quit when progress is invisible."
+       ],
+       "request": [
+        "한 달 돌아보기를 만들어 줘.\n- 첫날과 오늘의 말하기 녹음 비교 방법\n- 숫자: 시간, 새 단어, 대화 횟수\n- 계속할 것, 바꿀 것\n- 다음 달 목표 하나",
+        "Make a monthly review.\n- Compare day-one and today recordings\n- Hours, words, conversations\n- Keep and change\n- One goal for next month"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "시험 점수 유효 기간 확인",
+      "Check score validity"
+     ],
+     "why": [
+      "오래된 점수는 제출할 수 없을 수 있어요.",
+      "Old scores may be refused."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "시험 공식 사이트, 제출할 곳",
+      "Test site and recipient"
+     ]
+    },
+    {
+     "title": [
+      "필요한 점수를 제출처에 확인",
+      "Confirm the required score"
+     ],
+     "why": [
+      "같은 시험도 회사와 학교마다 기준이 달라요.",
+      "Requirements differ by school or company."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "지원할 학교나 회사",
+      "School or employer"
+     ]
+    },
+    {
+     "title": [
+      "구독 자동 결제 날짜 적기",
+      "Note auto-renewals"
+     ],
+     "why": [
+      "안 쓰는 앱에 돈이 계속 나가요.",
+      "Unused apps keep charging."
+     ],
+     "stage": 1,
+     "must": false,
+     "where": [
+      "앱 스토어 구독 화면",
+      "App store subscriptions"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 교육비 지원 알아보기",
+      "[Korea] Check training subsidy"
+     ],
+     "why": [
+      "외국어 수업도 되는지 과정마다 달라 확인이 필요해요.",
+      "Coverage varies by course, so check."
+     ],
+     "stage": 1,
+     "must": false,
+     "where": [
+      "고용24",
+      "Work24"
+     ],
+     "url": "https://m.work24.go.kr/hr/h/a/1100/selectIssuGudn.do"
+    },
+    {
+     "title": [
+      "온라인 상대와 안전하게 만나기",
+      "Stay safe with partners"
+     ],
+     "why": [
+      "돈이나 개인정보를 달라는 사람은 피하세요.",
+      "Avoid anyone asking for money or private data."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "공개된 장소, 앱 신고 기능",
+      "Public places, in-app report"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "공부한 시간",
+      "Study hours"
+     ],
+     "unit": [
+      "시간",
+      "hours"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 단계에 약 200시간이에요. 하루 30분이면 1년이 조금 넘게 걸려요.",
+      "About 200 hours per level. At 30 minutes a day that is just over a year."
+     ],
+     "low": [
+      "시간을 늘릴 방법을 찾아 줘.\n- 이동, 집안일 때 들을 것\n- 하루 10분짜리 묶음 3개\n- 줄여도 되는 공부",
+      "Find more time.\n- Audio for commuting and chores\n- Three 10-minute blocks\n- What to drop"
+     ]
+    },
+    {
+     "name": [
+      "직접 말한 시간",
+      "Speaking minutes"
+     ],
+     "unit": [
+      "분",
+      "minutes"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "듣기만 하면 말이 안 늘어요. 일주일에 60분을 목표로 해 보세요(경험 기준).",
+      "Listening alone does not build speech. Try 60 minutes a week (rule of thumb)."
+     ],
+     "low": [
+      "말하기를 늘려 줘.\n- 혼자 하는 말하기 연습 5가지\n- 오늘 대화 주제 7개\n- 부끄러움을 줄이는 작은 단계",
+      "Raise speaking time.\n- 5 solo drills\n- 7 topics\n- Small steps to beat shyness"
+     ]
+    },
+    {
+     "name": [
+      "모의시험 점수",
+      "Mock score"
+     ],
+     "unit": [
+      "점",
+      "points"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "토익은 100점 올리는 데 200~300시간이 흔한 기준이고, 점수가 높을수록 더 걸려요.",
+      "TOEIC: 200-300 hours per 100 points is a common guide, more at higher scores."
+     ],
+     "low": [
+      "점수가 멈춘 이유를 찾아 줘.\n- 파트별 맞힌 비율\n- 가장 약한 2곳 연습 문제\n- 2주 계획",
+      "Find why my score is flat.\n- Accuracy by part\n- Drills for the 2 weakest\n- 2-week plan"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "왕초보에서 일상 대화가 되는 B1까지 약 350~400시간, B2까지 500~600시간이에요(케임브리지 영어 기준).",
+     "Cambridge estimates 350-400 hours from zero to B1, 500-600 to B2."
+    ],
+    [
+     "중간 단계에서는 느는 게 잘 안 보여요. 녹음을 남기면 차이가 들려요.",
+     "Progress feels invisible in the middle. Recordings reveal it."
+    ],
+    [
+     "단어만 외우지 말고 문장으로 외우면 바로 쓸 수 있어요.",
+     "Learn words in sentences so you can use them."
+    ],
+    [
+     "한 번에 몰아서 하는 것보다 나눠서 자주 하는 편이 오래 기억나요.",
+     "Short and often beats cramming."
+    ],
+    [
+     "모국어나 이미 아는 언어와 비슷할수록 시간이 줄어요. 계산은 어림값이에요.",
+     "Similar languages take less time. Treat hours as estimates."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "왜 배우나요?",
+      "Why learn it?"
+     ],
+     "why": [
+      "쓸 상황이 공부 내용을 정해요.",
+      "Use decides content."
+     ],
+     "c": [
+      [
+       "시험 점수",
+       "Test score"
+      ],
+      [
+       "일",
+       "Work"
+      ],
+      [
+       "여행·취미",
+       "Travel or hobby"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "지금 어느 정도 하나요?",
+      "Current level?"
+     ],
+     "why": [
+      "시작점이 달라져요.",
+      "It sets the start."
+     ],
+     "c": [
+      [
+       "거의 처음",
+       "Near zero"
+      ],
+      [
+       "짧은 문장은 해요",
+       "Short sentences"
+      ],
+      [
+       "대화는 돼요",
+       "Can converse"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "하루에 얼마나 할 수 있나요?",
+      "Time per day?"
+     ],
+     "why": [
+      "적어도 매일 할 수 있는 양이 좋아요.",
+      "Choose what you can do daily."
+     ],
+     "c": [
+      [
+       "15~30분",
+       "15-30 min"
+      ],
+      [
+       "1시간",
+       "1 hour"
+      ],
+      [
+       "2시간 이상",
+       "2+ hours"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "언제까지 필요한가요?",
+      "By when?"
+     ],
+     "why": [
+      "날짜가 있으면 우선순위가 바뀌어요.",
+      "A date changes priorities."
+     ],
+     "c": [
+      [
+       "3달 안",
+       "Within 3 months"
+      ],
+      [
+       "6달~1년",
+       "6-12 months"
+      ],
+      [
+       "정해지지 않음",
+       "No date"
+      ]
+     ],
+     "pick": 1
+    }
+   ],
+   "sources": [
+    {
+     "title": "Guided learning hours (Cambridge English)",
+     "url": "https://support.cambridgeenglish.org/hc/en-gb/articles/202838506-Guided-learning-hours"
+    },
+    {
+     "title": "TOEIC 100점 올리는 시간 (스터디잉, 일본어)",
+     "url": "https://studying.jp/toeic/about-more/studyhours.html"
+    },
+    {
+     "title": "Spacing effects: optimal gaps (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19076480/"
+    },
+    {
+     "title": "Effective learning techniques (UNB)",
+     "url": "https://www.unb.ca/fredericton/cetl/services/teaching-tips/instructional-methods/effective-learning-techniques.html"
+    },
+    {
+     "title": "Implementation intentions (US NCI)",
+     "url": "https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions"
+    }
+   ]
+  },
+  {
+   "id": "exam",
+   "name": [
+    "시험·자격증 공부",
+    "Exam or certificate study"
+   ],
+   "match": [
+    "자격증",
+    "수능",
+    "공무원 시험",
+    "공시",
+    "임용고시",
+    "검정고시",
+    "국가고시",
+    "기출",
+    "시험 공부",
+    "시험",
+    "합격",
+    "certification",
+    "certificate exam",
+    "exam",
+    "SAT",
+    "GRE",
+    "bar exam"
+   ],
+   "summary": [
+    "많이 읽는 사람보다 '문제를 풀고 틀린 것을 다시 푼' 사람이 붙어요. 시험 날짜에서 거꾸로 계획하고, 매주 실제로 공부한 시간과 점수로 고쳐 가요.",
+    "Passing comes from solving and re-solving, not rereading. Plan backward from the exam date and adjust weekly using real hours and scores."
+   ],
+   "stages": [
+    {
+     "name": [
+      "시험 알기",
+      "Know the exam"
+     ],
+     "done_when": [
+      "시험 날짜, 자격, 합격 점수, 지금 내 점수를 알아요.",
+      "You know the date, eligibility, pass mark and your current score."
+     ],
+     "steps": [
+      {
+       "title": [
+        "시험 정보 한 장",
+        "Exam fact sheet"
+       ],
+       "why": [
+        "응시 자격이 안 되거나 접수를 놓치면 공부가 헛일이 돼요.",
+        "Missing eligibility or registration wastes all the study."
+       ],
+       "request": [
+        "시험 정보를 한 장으로 정리해 줘.\n- 공식 사이트 기준 시험일, 접수 기간, 비용, 준비물\n- 응시 자격과 합격 기준(과목별 최저 점수 포함)\n- 과목별 문제 수와 자주 나오는 단원\n- 최근 합격률 3년, 출처 링크\n- 확인 못 한 것은 표시",
+        "Make a one-page exam sheet.\n- Official dates, registration, fee, what to bring\n- Eligibility and pass mark, including per-subject minimums\n- Question counts and frequent topics\n- 3 years of pass rates with links\n- Mark anything unverified"
+       ]
+      },
+      {
+       "title": [
+        "실력 진단과 해석",
+        "Diagnostic test"
+       ],
+       "why": [
+        "모르는 채 처음부터 다 보면 시간이 모자라요.",
+        "Starting from page one without a test wastes time."
+       ],
+       "request": [
+        "내 실력 진단을 도와줘.\n- 최근 기출을 시간 재고 푸는 방법 안내\n- 점수를 적을 표(과목, 단원, 틀린 이유)\n- 틀린 이유 4가지로 나누기: 몰랐음, 헷갈림, 실수, 시간 부족\n- 결과를 넣으면 약한 단원 5개와 우선순위 정리",
+        "Help me run a diagnostic.\n- How to take a recent past paper under time\n- Score table by subject, unit, reason\n- 4 error types: unknown, confused, slip, out of time\n- From results, rank my 5 weakest units"
+       ]
+      },
+      {
+       "title": [
+        "교재·강의 비교",
+        "Compare materials"
+       ],
+       "why": [
+        "교재를 여러 권 사면 한 권도 못 끝내요.",
+        "Buying many books means finishing none."
+       ],
+       "request": [
+        "교재와 강의를 비교해 추천해 줘.\n- 많이 쓰는 것 5개의 분량, 가격, 난이도\n- 합격 후기에서 반복되는 말(링크)\n- 내 시간에 끝낼 수 있는지 계산\n- 기본서 1권과 기출 1권만 고르기",
+        "Compare books and courses.\n- 5 popular ones: length, price, level\n- What passers repeatedly say, linked\n- Can I finish in my time?\n- Pick one core book and one past-paper set"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "계획 세우기",
+      "Plan"
+     ],
+     "done_when": [
+      "주간 계획이 실제 쓸 수 있는 시간 안에 들어가요.",
+      "The weekly plan fits your real free time."
+     ],
+     "steps": [
+      {
+       "title": [
+        "거꾸로 짠 전체 계획",
+        "Backward study plan"
+       ],
+       "why": [
+        "남은 날을 나눠 봐야 할 수 있는 양인지 알아요.",
+        "Dividing the days shows whether it is realistic."
+       ],
+       "request": [
+        "시험일에서 거꾸로 전체 계획을 짜 줘.\n- 이해, 문제 풀이, 실전 연습 세 구간\n- 마지막 2~4주는 새 내용 없이 복습\n- 매주 비는 날 하루(밀린 것 채우기)\n- 과목 비중은 약한 단원 기준\n- 하루 단위 표로",
+        "Plan backward from the exam date.\n- Phases: learn, practice, mock exams\n- Last 2-4 weeks only review\n- One catch-up day each week\n- Weight weak units\n- As a daily table"
+       ]
+      },
+      {
+       "title": [
+        "만약-그러면 약속표",
+        "If-then plan"
+       ],
+       "why": [
+        "'언제, 어디서'를 정하면 실제로 하게 될 가능성이 커져요(연구 94개를 모은 결과).",
+        "Deciding when and where raises follow-through (94 studies combined)."
+       ],
+       "request": [
+        "공부 약속표를 만들어 줘.\n- '만약 ~하면, 그러면 ~한다' 문장 7개\n- 시간, 장소, 첫 5분에 할 일까지\n- 피곤한 날의 15분짜리 최소 계획\n- 방해되는 것 5가지와 치우는 방법",
+        "Make an if-then plan.\n- 7 'If X, then I will Y' lines\n- Time, place and first 5 minutes\n- A 15-minute plan for tired days\n- 5 distractions and how to remove them"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "문제로 공부하기",
+      "Study by testing"
+     ],
+     "done_when": [
+      "기출을 2번 이상 풀었고 오답 표가 쌓였어요.",
+      "Past papers done twice and an error log exists."
+     ],
+     "steps": [
+      {
+       "title": [
+        "단원별 확인 문제",
+        "Self-test sets"
+       ],
+       "why": [
+        "스스로 떠올리는 연습이 가장 효과 큰 공부법 중 하나예요.",
+        "Self-testing is among the most effective methods known."
+       ],
+       "request": [
+        "공부한 내용으로 확인 문제를 만들어 줘.\n- 내가 준 자료에서만 출제\n- 짧게 답하는 문제 10개, 고르는 문제 10개\n- 정답과 왜 틀리기 쉬운지\n- 며칠 뒤 다시 풀 문제 표시",
+        "Make self-tests from my material.\n- Use only what I provide\n- 10 short-answer, 10 multiple choice\n- Answers and common traps\n- Flag items to redo later"
+       ]
+      },
+      {
+       "title": [
+        "오답 노트와 복습 날짜",
+        "Error log and review dates"
+       ],
+       "why": [
+        "같은 문제를 또 틀리지 않는 것이 점수를 올려요.",
+        "Not repeating errors is what lifts scores."
+       ],
+       "request": [
+        "오답 표와 복습 달력을 만들어 줘.\n- 문제, 내 답, 맞는 답, 이유, 다시 볼 날\n- 복습 간격: 다음 날, 1주 뒤, 3주 뒤처럼 점점 넓게\n- 시험일까지 날짜 계산\n- 매주 많이 틀린 단원 3개 요약",
+        "Make an error log and review calendar.\n- Question, my answer, right answer, reason, next date\n- Widening gaps: next day, 1 week, 3 weeks\n- Dates up to the exam\n- Weekly top 3 weak units"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "실전 연습",
+      "Mock exams"
+     ],
+     "done_when": [
+      "시간 안에 풀고 합격선보다 여유 있게 나와요.",
+      "You finish in time and score above the pass line."
+     ],
+     "steps": [
+      {
+       "title": [
+        "모의시험 일정과 분석",
+        "Mock exam plan"
+       ],
+       "why": [
+        "아는 것과 시간 안에 푸는 것은 달라요.",
+        "Knowing it and doing it in time are different skills."
+       ],
+       "request": [
+        "모의시험 계획을 만들어 줘.\n- 실제와 같은 시각, 같은 시간으로 5회\n- 과목별 시간 나누기와 건너뛰는 기준\n- 점수 기록표와 해석\n- 회차마다 고칠 것 2가지만",
+        "Plan mock exams.\n- 5 at real time of day and length\n- Time per section and when to skip\n- Score log with reading\n- Only 2 fixes after each"
+       ]
+      },
+      {
+       "title": [
+        "시험 전 주와 당일 계획",
+        "Final week and day plan"
+       ],
+       "why": [
+        "마지막 주에는 새로 배우기보다 몸과 시간을 맞춰요.",
+        "The last week is for rhythm, not new content."
+       ],
+       "request": [
+        "시험 전 7일과 당일 계획을 만들어 줘.\n- 매일 볼 요약 1장씩\n- 잠, 밥, 이동 시간\n- 준비물과 시험장 가는 길\n- 막힐 때 할 행동 5가지",
+        "Plan the last 7 days and exam day.\n- One summary page a day\n- Sleep, meals, travel\n- What to bring and the route\n- 5 things to do when stuck"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "결과와 다음",
+      "After the exam"
+     ],
+     "done_when": [
+      "결과를 돌아보고 다음 길을 정했어요.",
+      "You reviewed and chose the next step."
+     ],
+     "steps": [
+      {
+       "title": [
+        "결과 분석과 다음 계획",
+        "Review and next step"
+       ],
+       "why": [
+        "떨어져도 이유를 알면 다음 준비가 짧아져요.",
+        "Knowing why shortens the next attempt."
+       ],
+       "request": [
+        "시험 결과를 분석해 줘.\n- 과목별 점수와 계획한 시간 비교\n- 가장 큰 원인 2가지\n- 붙었을 때: 증명서, 이력서에 쓰는 법, 다음 단계\n- 떨어졌을 때: 다시 볼지 정하는 기준과 90일 계획",
+        "Analyse my result.\n- Scores against planned time\n- Top 2 causes\n- If passed: certificate, resume line, next step\n- If not: how to decide on a retry and a 90-day plan"
+       ]
+      },
+      {
+       "title": [
+        "시험장 기억 정리",
+        "Exam memory notes"
+       ],
+       "why": [
+        "시험 직후 하루가 지나면 기억이 거의 사라져요(경험 기준).",
+        "Within a day most details fade (rule of thumb)."
+       ],
+       "request": [
+        "시험 직후 적을 양식을 만들어 줘.\n- 새로 나온 유형, 헷갈린 문제\n- 시간이 부족했던 곳\n- 시험장 환경과 준비물\n- 다음에 바꿀 것 3가지\n- 시험 문제 공개 금지 규칙이 있으면 지키기",
+        "Make a post-exam note form.\n- New question types, confusing items\n- Where time ran out\n- Room conditions and gear\n- 3 changes\n- Respect any non-disclosure rule"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "응시 자격 확인",
+      "Check eligibility"
+     ],
+     "why": [
+      "학력이나 경력이 안 맞으면 붙어도 취소될 수 있어요.",
+      "You may lose the result if you were not eligible."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "시험 공식 사이트 (한국 국가기술자격은 큐넷)",
+      "Official site (Q-Net for Korean technical exams)"
+     ],
+     "url": "https://www.q-net.or.kr"
+    },
+    {
+     "title": [
+      "원서 접수 날짜 알림 맞추기",
+      "Set registration alerts"
+     ],
+     "why": [
+      "접수 기간은 며칠뿐인 경우가 많아요.",
+      "Registration windows are often only days long."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "시험 공식 사이트",
+      "Official site"
+     ]
+    },
+    {
+     "title": [
+      "과목별 최저 점수 확인",
+      "Check per-subject minimums"
+     ],
+     "why": [
+      "평균이 높아도 한 과목이 낮으면 떨어질 수 있어요.",
+      "One low subject can fail you despite a high average."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "시험 공고",
+      "Exam notice"
+     ]
+    },
+    {
+     "title": [
+      "바뀐 규정 확인",
+      "Check rule changes"
+     ],
+     "why": [
+      "옛날 교재로 바뀐 법이나 범위를 외우면 틀려요.",
+      "Old books teach outdated rules."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "올해 시험 공고",
+      "This year's notice"
+     ]
+    },
+    {
+     "title": [
+      "신분증과 준비물 챙기기",
+      "ID and tools ready"
+     ],
+     "why": [
+      "신분증이 없으면 들어가지 못해요.",
+      "No ID, no entry."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "수험표 안내문",
+      "Admission ticket notes"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 교육비 지원 알아보기",
+      "[Korea] Check training subsidy"
+     ],
+     "why": [
+      "국민내일배움카드는 5년 동안 300만원, 대상에 따라 최대 500만원까지 교육비를 도와줘요.",
+      "Korea's training card covers KRW 3m over 5 years, up to 5m for some."
+     ],
+     "stage": 0,
+     "must": false,
+     "where": [
+      "고용24",
+      "Work24"
+     ],
+     "url": "https://m.work24.go.kr/hr/h/a/1100/selectIssuGudn.do"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "집중한 시간",
+      "Focused hours"
+     ],
+     "unit": [
+      "시간",
+      "hours"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "앉아 있던 시간이 아니라 휴대폰 없이 공부한 시간만 세요. 계획의 70% 아래면 계획을 줄여요(경험 기준).",
+      "Count phone-free study only. Below 70% of plan, shrink the plan (rule of thumb)."
+     ],
+     "low": [
+      "공부 시간이 부족한 이유를 찾아 줘.\n- 하루 시간표에서 새는 곳 찾기\n- 25분짜리 공부 묶음으로 다시 짜기\n- 이번 주 꼭 할 것 3개만 남기기",
+      "Find where study time leaks.\n- Audit my day\n- Rebuild in 25-minute blocks\n- Keep only 3 must-dos"
+     ]
+    },
+    {
+     "name": [
+      "기출 점수",
+      "Past-paper score"
+     ],
+     "unit": [
+      "점",
+      "points"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "합격선보다 10점쯤 높게 나오면 안정적이에요(경험 기준). 멈추면 새 문제보다 오답을 다시 풀어요.",
+      "About 10 above the pass line is safe (rule of thumb). If flat, redo errors rather than new sets."
+     ],
+     "low": [
+      "점수가 멈춘 이유를 분석해 줘.\n- 틀린 이유별 개수\n- 점수를 가장 빨리 올릴 단원 3개\n- 이번 주 복습 계획",
+      "Analyse why my score is flat.\n- Errors by cause\n- 3 units with the quickest gain\n- This week's review"
+     ]
+    },
+    {
+     "name": [
+      "다시 맞힌 오답",
+      "Errors fixed"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "예전에 틀린 문제를 다시 풀어 맞힌 비율이에요. 낮으면 답을 외운 게 아닌지 설명해 보세요.",
+      "Share of old errors now right. If low, explain the reason aloud, not just the answer."
+     ],
+     "low": [
+      "자꾸 틀리는 것을 고쳐 줘.\n- 개념을 쉬운 말로 설명\n- 비슷한 문제 5개\n- 헷갈리는 둘을 비교한 표",
+      "Fix repeated errors.\n- Explain simply\n- 5 similar questions\n- Compare confusing pairs in a table"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "형광펜과 여러 번 읽기는 연구에서 효과가 낮은 공부법으로 나왔어요. 문제 풀기와 나눠서 공부하기가 효과가 높았어요.",
+     "Research rated highlighting and rereading low, and self-testing and spacing high."
+    ],
+    [
+     "한국 7·9급 공무원 합격자는 평균 1년 8개월 준비했고, 37%는 1년 안에 붙었어요(2025년 보도).",
+     "Korean civil service passers took 1 year 8 months on average, 37% within a year (2025)."
+    ],
+    [
+     "시험이 멀수록 복습 간격도 넓게 잡아요. 일주일 뒤 시험이면 1~3일, 1년 뒤면 3~5주 간격이에요.",
+     "The further the exam, the wider the review gap: 1-3 days for a week away, 3-5 weeks for a year."
+    ],
+    [
+     "예쁜 계획표를 만드는 시간은 공부 시간이 아니에요.",
+     "Decorating a planner is not studying."
+    ],
+    [
+     "하루를 빠뜨려도 괜찮아요. 다음 날 바로 돌아오는 것이 중요해요.",
+     "Missing one day is fine. Returning the next day is what counts."
+    ],
+    [
+     "오래 앉아 목과 허리가 아파 고생했다는 합격자가 많아요. 쉬는 시간도 계획에 넣어요.",
+     "Back and neck pain is a common regret. Schedule breaks."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "시험까지 얼마나 남았나요?",
+      "How long until the exam?"
+     ],
+     "why": [
+      "남은 시간이 공부 방법을 정해요.",
+      "Time left decides the method."
+     ],
+     "c": [
+      [
+       "한 달 이내",
+       "Within a month"
+      ],
+      [
+       "1~6달",
+       "1-6 months"
+      ],
+      [
+       "6달 넘게",
+       "Over 6 months"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "하루에 실제로 쓸 수 있는 시간은요?",
+      "Real hours per day?"
+     ],
+     "why": [
+      "희망이 아니라 지난주 기준으로 답해 주세요.",
+      "Answer from last week, not hope."
+     ],
+     "c": [
+      [
+       "1시간쯤",
+       "About 1"
+      ],
+      [
+       "2~4시간",
+       "2-4"
+      ],
+      [
+       "하루 종일",
+       "Full time"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "지금 실력은 어느 정도인가요?",
+      "Current level?"
+     ],
+     "why": [
+      "처음이면 개념부터, 해 봤으면 오답부터 해요.",
+      "Beginners start with concepts, repeaters with errors."
+     ],
+     "c": [
+      [
+       "처음이에요",
+       "New"
+      ],
+      [
+       "한 번 봤어요",
+       "Studied once"
+      ],
+      [
+       "떨어진 적 있어요",
+       "Failed before"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "왜 이 시험이 필요한가요?",
+      "Why this exam?"
+     ],
+     "why": [
+      "목적에 따라 필요한 점수가 달라요.",
+      "It sets the score you need."
+     ],
+     "c": [
+      [
+       "취업·승진",
+       "Job or promotion"
+      ],
+      [
+       "학교 진학",
+       "School entry"
+      ],
+      [
+       "배우고 싶어서",
+       "Interest"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "Effective learning techniques: 10 methods rated (UNB, Dunlosky)",
+     "url": "https://www.unb.ca/fredericton/cetl/services/teaching-tips/instructional-methods/effective-learning-techniques.html"
+    },
+    {
+     "title": "Spacing effects: optimal gaps (PubMed)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19076480/"
+    },
+    {
+     "title": "Implementation intentions (US NCI)",
+     "url": "https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions"
+    },
+    {
+     "title": "7·9급 공무원 합격자 실태연구 (한국경제, 2025)",
+     "url": "https://www.hankyung.com/article/2025041534331"
+    },
+    {
+     "title": "열심히 해도 붙지 못하는 진짜 이유 (변리사 상담 사례)",
+     "url": "https://brunch.co.kr/@gyutorial-study/78"
+    },
+    {
+     "title": "2026 9급 선거행정직 합격수기 (공단기)",
+     "url": "https://gong.conects.com/exam_info/pass_knowhow/detail/7731"
+    },
+    {
+     "title": "국민내일배움카드 안내 (고용24)",
+     "url": "https://m.work24.go.kr/hr/h/a/1100/selectIssuGudn.do"
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "name": [
+    "여행 계획",
+    "Trip planning"
+   ],
+   "match": [
+    "여행",
+    "해외여행",
+    "배낭여행",
+    "신혼여행",
+    "한 달 살기",
+    "관광",
+    "travel",
+    "trip",
+    "vacation",
+    "holiday",
+    "itinerary",
+    "backpacking",
+    "honeymoon"
+   ],
+   "summary": [
+    "꼭 하고 싶은 3~5가지를 먼저 고르고 나머지를 비우는 여행이 만족스러워요. 여권, 입국 허가, 보험처럼 늦으면 못 가는 것부터 챙겨요.",
+    "Pick 3-5 must-dos and leave space around them. Handle the things that can stop you from going first: passport, entry permit, insurance."
+   ],
+   "stages": [
+    {
+     "name": [
+      "어디로, 왜",
+      "Where and why"
+     ],
+     "done_when": [
+      "목적지, 날짜, 예산 한도, 꼭 할 것 3~5개가 있어요.",
+      "Destination, dates, budget cap and 3-5 must-dos are set."
+     ],
+     "steps": [
+      {
+       "title": [
+        "여행지 후보 비교",
+        "Compare destinations"
+       ],
+       "why": [
+        "날씨와 성수기를 모르면 비싸고 힘든 때 가게 돼요.",
+        "Ignoring weather and season means paying more to suffer."
+       ],
+       "request": [
+        "여행지 후보 3곳을 비교해 줘.\n- 내 날짜의 날씨, 붐비는 정도, 비행 시간\n- 1인 하루 비용 어림값(출처)\n- 안전 정보와 입국 조건\n- 이런 사람에게 맞아요, 추천 1곳",
+        "Compare 3 destinations.\n- Weather, crowds, flight time on my dates\n- Rough daily cost per person with sources\n- Safety and entry rules\n- Who each suits, one pick"
+       ]
+      },
+      {
+       "title": [
+        "예산표",
+        "Trip budget"
+       ],
+       "why": [
+        "큰돈은 비행기와 숙소에서 먼저 정해져요.",
+        "Flights and stays fix most of the cost first."
+       ],
+       "request": [
+        "여행 예산표를 만들어 줘.\n- 비행기, 숙소, 교통, 밥, 입장료, 보험, 통신, 선물\n- 아끼는 안, 보통 안, 여유 안\n- 예비비 10~15%와 환율 변화\n- 추정 금액 표시",
+        "Make a trip budget.\n- Flights, stay, transport, food, tickets, insurance, data, gifts\n- Saver, standard, comfort versions\n- 10-15% reserve and exchange swings\n- Mark estimates"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "큰 예약",
+      "Big bookings"
+     ],
+     "done_when": [
+      "비행기와 첫날 숙소를 예약했고 입국 조건을 확인했어요.",
+      "Flights and first night are booked, entry rules checked."
+     ],
+     "steps": [
+      {
+       "title": [
+        "입국 조건 확인표",
+        "Entry checklist"
+       ],
+       "why": [
+        "여권 기간이 짧으면 공항에서 돌아와야 해요.",
+        "A short passport can turn you back at the airport."
+       ],
+       "request": [
+        "입국 조건을 표로 정리해 줘.\n- 내 국적 기준으로 나라마다(경유지 포함)\n- 여권 남은 기간, 비자나 온라인 허가, 돌아오는 표\n- 신청 사이트는 정부 공식만, 비용, 걸리는 시간\n- 확인한 날짜 적기, 불확실하면 표시",
+        "Make an entry rules table.\n- By my nationality, for each country and transit\n- Passport validity, visa or e-permit, return ticket\n- Official sites only, fee, processing time\n- Date checked, flag doubts"
+       ]
+      },
+      {
+       "title": [
+        "비행기·숙소 비교",
+        "Flights and stays"
+       ],
+       "why": [
+        "비싼 순서대로 예약해야 예산이 지켜져요.",
+        "Book in order of cost to protect the budget."
+       ],
+       "request": [
+        "비행기와 숙소 선택지를 비교해 줘.\n- 비행기 3안: 가격, 짐, 경유 시간, 바꿀 수 있는지\n- 숙소 5곳: 위치, 역까지 거리, 취소 규정, 나쁜 후기 공통점\n- 예약하기 좋은 때 안내\n- 추천과 이유",
+        "Compare flights and stays.\n- 3 flights: price, bags, layover, changes\n- 5 stays: location, distance, cancellation, repeated complaints\n- When to book\n- A pick with reasons"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "일정 짜기",
+      "Build the itinerary"
+     ],
+     "done_when": [
+      "하루에 큰 일은 2개 이하이고 빈 시간이 있어요.",
+      "No more than 2 big things a day, with free time."
+     ],
+     "steps": [
+      {
+       "title": [
+        "날짜별 일정",
+        "Day-by-day plan"
+       ],
+       "why": [
+        "욕심낸 일정은 이동만 하다 끝나요.",
+        "Overpacked plans become all transit."
+       ],
+       "request": [
+        "날짜별 일정을 짜 줘.\n- 꼭 할 것 3~5개부터 배치\n- 하루 큰 일 2개, 가까운 곳끼리\n- 이동 시간, 쉬는 날, 문 닫는 요일\n- 비 오는 날 대신할 것\n- 예약해야 하는 곳과 여는 날",
+        "Build a day-by-day plan.\n- Place 3-5 must-dos first\n- 2 big things a day, grouped nearby\n- Transit time, closures, a rest slot\n- Rain backup\n- What needs booking and when"
+       ]
+      },
+      {
+       "title": [
+        "먹을 곳과 예약 목록",
+        "Food and bookings"
+       ],
+       "why": [
+        "인기 있는 곳은 현장에서 표가 없어요.",
+        "Popular spots sell out before you arrive."
+       ],
+       "request": [
+        "식당과 예약 목록을 만들어 줘.\n- 일정 근처 식당 10곳, 가격대, 쉬는 날\n- 알레르기나 못 먹는 음식 반영\n- 미리 예약할 것과 마감일\n- 현지 말로 된 주문 문장 10개",
+        "Make a food and bookings list.\n- 10 places near the route, price, closing days\n- Respect allergies\n- What to book and by when\n- 10 ordering phrases"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "떠나기 전",
+      "Before you go"
+     ],
+     "done_when": [
+      "서류 사본, 보험, 돈, 짐이 준비됐어요.",
+      "Copies, insurance, money and bags are ready."
+     ],
+     "steps": [
+      {
+       "title": [
+        "짐과 할 일 목록",
+        "Packing and to-dos"
+       ],
+       "why": [
+        "떠나기 이틀 전에 몰리면 꼭 하나 빠져요.",
+        "Last-minute packing always misses something."
+       ],
+       "request": [
+        "짐 목록과 떠나기 전 할 일을 만들어 줘.\n- 날씨와 활동에 맞춘 짐\n- 기내와 부치는 짐 나누기(배터리 규정 확인)\n- D-30, D-7, D-1 할 일\n- 집, 우편, 반려동물, 카드사 알리기",
+        "Make a packing and to-do list.\n- Fit weather and activities\n- Cabin vs checked, battery rules\n- Tasks at 30, 7 and 1 days\n- Home, mail, pets, bank notice"
+       ]
+      },
+      {
+       "title": [
+        "비상 카드 한 장",
+        "Emergency card"
+       ],
+       "why": [
+        "여권을 잃으면 당황해서 전화번호도 못 찾아요.",
+        "Losing a passport makes even a phone number hard to find."
+       ],
+       "request": [
+        "비상 카드를 한 장으로 만들어 줘.\n- 현지 긴급 번호, 우리나라 대사관, 보험사, 카드사\n- 여권을 잃었을 때 순서(경찰 신고, 대사관)\n- 약과 알레르기를 현지 말로\n- 가족에게 보낼 일정 요약",
+        "Make a one-page emergency card.\n- Local emergency number, embassy, insurer, card issuer\n- Lost passport steps (police, embassy)\n- Medicine and allergies in local language\n- Itinerary for family"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "여행 중과 뒤",
+      "During and after"
+     ],
+     "done_when": [
+      "돈을 기록했고 청구할 것을 끝냈어요.",
+      "Spending is logged and claims are done."
+     ],
+     "steps": [
+      {
+       "title": [
+        "지출 기록과 정산",
+        "Spending log"
+       ],
+       "why": [
+        "같이 간 사람과 돈 문제가 남으면 추억이 상해요.",
+        "Unsettled money spoils memories."
+       ],
+       "request": [
+        "여행 지출표를 만들어 줘.\n- 날짜, 내용, 현지 돈, 환율, 낸 사람\n- 사람별 정산 자동 계산\n- 예산과 비교\n- 다음 여행에서 줄일 것 3가지",
+        "Make a spending sheet.\n- Date, item, currency, rate, payer\n- Auto split\n- Compare to budget\n- 3 savings for next time"
+       ]
+      },
+      {
+       "title": [
+        "여행 기록 정리",
+        "Trip recap"
+       ],
+       "why": [
+        "돌아와서 일주일이 지나면 잘 안 하게 돼요.",
+        "After a week home, it rarely happens."
+       ],
+       "request": [
+        "여행 기록을 정리해 줘.\n- 날마다 한 줄과 사진 고르는 기준\n- 좋았던 곳과 다시 안 갈 곳\n- 친구에게 줄 추천 일정 한 장\n- 보험이나 환불 청구할 것 목록",
+        "Compile a trip recap.\n- One line a day and photo picks\n- Loved and never again\n- One-page guide for friends\n- Refund or insurance claims list"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "여권 남은 기간 확인",
+      "Check passport validity"
+     ],
+     "why": [
+      "나라마다 달라요. 싱가포르는 6개월, 유럽 솅겐 지역은 떠나는 날부터 3개월이 필요해요.",
+      "Rules vary: Singapore wants 6 months, the Schengen area 3 months after departure."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "목적지 대사관, 외교부",
+      "Destination embassy"
+     ],
+     "url": "https://www.0404.go.kr"
+    },
+    {
+     "title": [
+      "비자·온라인 입국 허가",
+      "Visa or e-permit"
+     ],
+     "why": [
+      "미국 ESTA, 영국 ETA처럼 비자가 없어도 필요한 허가가 있어요. 새 여권이면 다시 신청해요.",
+      "ESTA or ETA may be needed even without a visa. Reapply with a new passport."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "각 나라 정부 공식 사이트",
+      "Official government sites"
+     ]
+    },
+    {
+     "title": [
+      "유럽 ETIAS 시작일 확인",
+      "Check when ETIAS starts"
+     ],
+     "why": [
+      "2026년 12월 발표로는 2027년 4~6월에 시작할 계획이고 아직 신청을 받지 않아요. 지금 대신 신청해 준다는 곳은 조심하세요.",
+      "As of Dec 2026 it is planned for Apr-Jun 2027 and not open yet. Beware of sites selling it now."
+     ],
+     "stage": 1,
+     "must": false,
+     "where": [
+      "EU 공식 사이트",
+      "EU official site"
+     ],
+     "url": "https://travel-europe.europa.eu"
+    },
+    {
+     "title": [
+      "여행자 보험 들기",
+      "Buy travel insurance"
+     ],
+     "why": [
+      "외국 병원비는 여행비보다 클 수 있어요.",
+      "Medical bills abroad can exceed the trip cost."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "보험사 (떠나기 전)",
+      "Insurer, before departure"
+     ]
+    },
+    {
+     "title": [
+      "보조배터리는 기내로",
+      "Power banks in the cabin"
+     ],
+     "why": [
+      "2026년 4월부터 1인당 2개, 160Wh 이하만 되고 부치는 짐에는 못 넣어요. 항공사 규정도 확인해요.",
+      "From April 2026: max 2 per person, up to 160Wh, never in checked bags. Check your airline too."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "항공사",
+      "Airline"
+     ],
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148963434"
+    },
+    {
+     "title": [
+      "[한국] 세관 신고 기준",
+      "[Korea] Customs limits"
+     ],
+     "why": [
+      "800달러가 넘는 물건은 신고해요. 스스로 신고하면 세금을 30% 깎아 주고, 안 하면 40%를 더 내요.",
+      "Declare goods over USD 800: 30% off duty if you declare, 40% surcharge if caught."
+     ],
+     "stage": 4,
+     "must": true,
+     "where": [
+      "관세청",
+      "Korea Customs"
+     ],
+     "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&mi=2842"
+    },
+    {
+     "title": [
+      "가족에게 일정 알리기",
+      "Share your itinerary"
+     ],
+     "why": [
+      "연락이 끊겼을 때 찾을 수 있어요.",
+      "People can find you if contact is lost."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "가족, 친구",
+      "Family or friend"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "끝낸 준비",
+      "Tasks done"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "떠나기 30일 전에 비행기, 숙소, 입국 허가가 끝나 있으면 안정적이에요(경험 기준).",
+      "Flights, stay and entry permits done 30 days ahead is comfortable (rule of thumb)."
+     ],
+     "low": [
+      "남은 준비를 정리해 줘.\n- 늦으면 못 가는 것부터\n- 오늘, 이번 주, 떠나기 전날로 나누기\n- 할 일마다 걸리는 시간",
+      "Sort what is left.\n- Trip-blocking items first\n- Today, this week, day before\n- Time for each"
+     ]
+    },
+    {
+     "name": [
+      "쓴 돈",
+      "Spent vs budget"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "down",
+     "every": "week",
+     "guide": [
+      "예산과 비교해요. 넘으면 숙소 위치와 외식 횟수부터 봐요.",
+      "Compare with budget. If over, check stay location and eating out."
+     ],
+     "low": [
+      "예산 안에 들어오게 고쳐 줘.\n- 줄여도 덜 아쉬운 것 5가지\n- 바꾼 일정과 줄어든 금액\n- 무료로 즐길 것 10개",
+      "Bring it within budget.\n- 5 painless cuts\n- New plan and savings\n- 10 free things"
+     ]
+    },
+    {
+     "name": [
+      "빈 시간",
+      "Free time per day"
+     ],
+     "unit": [
+      "시간",
+      "hours"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "하루 2시간은 비워 두면 늦어져도 즐거워요(경험 기준).",
+      "Keep 2 free hours a day (rule of thumb)."
+     ],
+     "low": [
+      "일정을 가볍게 만들어 줘.\n- 빼도 되는 곳 고르기\n- 가까운 곳끼리 다시 묶기\n- 쉬는 반나절 넣기",
+      "Lighten the plan.\n- Choose drops\n- Regroup by area\n- Add a rest half-day"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "비행기 싸게 사는 때는 자료마다 달라요. 구글은 국제선 약 50~133일 전, 익스피디아는 8~15일 전이 쌌다고 했어요(미국 기준). 가격 알림을 켜 두는 게 안전해요.",
+     "Studies disagree: Google says 50-133 days ahead for international, Expedia says 8-15 days (US data). Use price alerts."
+    ],
+    [
+     "금요일이나 화요일에 타면 일요일보다 싼 경향이 있었어요(미국 2026 자료).",
+     "Friday or Tuesday flights tended to be cheaper than Sunday (US, 2026)."
+    ],
+    [
+     "한국에서 여권을 온라인으로 다시 만드는 데 일주일쯤 걸렸다는 2026년 후기가 있어요. 넉넉히 한 달 전에 확인하세요.",
+     "One Korean applicant got a new passport in about a week. Check a month ahead anyway."
+    ],
+    [
+     "새 여권을 받으면 옛 여권 번호로 받은 입국 허가는 다시 신청해야 할 수 있어요.",
+     "A new passport may void permits tied to the old number."
+    ],
+    [
+     "경유하는 나라의 규정이 목적지보다 까다로울 수 있어요.",
+     "Transit rules can be stricter than the destination's."
+    ],
+    [
+     "술은 2리터, 400달러까지 따로 면세예요(한국 입국 기준).",
+     "Korea separately allows 2 litres of alcohol up to USD 400."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "누구와 가나요?",
+      "Who is going?"
+     ],
+     "why": [
+      "속도와 숙소가 달라져요.",
+      "It sets pace and stay."
+     ],
+     "c": [
+      [
+       "혼자",
+       "Alone"
+      ],
+      [
+       "연인·친구",
+       "Partner or friends"
+      ],
+      [
+       "아이·부모님과",
+       "With kids or parents"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "이번 여행에서 꼭 하고 싶은 것은요?",
+      "What must happen?"
+     ],
+     "why": [
+      "이것부터 넣고 나머지를 맞춰요.",
+      "We place this first."
+     ],
+     "c": [
+      [
+       "푹 쉬기",
+       "Rest"
+      ],
+      [
+       "많이 보기",
+       "Sightseeing"
+      ],
+      [
+       "먹기·체험",
+       "Food and activities"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "날짜를 바꿀 수 있나요?",
+      "Are dates flexible?"
+     ],
+     "why": [
+      "며칠만 옮겨도 비용이 크게 달라요.",
+      "A few days can change cost a lot."
+     ],
+     "c": [
+      [
+       "며칠은 가능",
+       "By a few days"
+      ],
+      [
+       "딱 정해짐",
+       "Fixed"
+      ],
+      [
+       "언제든",
+       "Anytime"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "어느 나라 여권을 쓰나요?",
+      "Which passport?"
+     ],
+     "why": [
+      "입국 조건이 국적마다 달라요.",
+      "Entry rules depend on nationality."
+     ],
+     "c": [
+      [
+       "한국",
+       "Korean"
+      ],
+      [
+       "다른 나라",
+       "Other"
+      ],
+      [
+       "두 개 이상",
+       "Two or more"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "ETIAS planned for April-June 2027 (GTP, 2026-12-23)",
+     "url": "https://news.gtp.gr/2026/12/23/eu-plans-etias-travel-authorization-launch-for-april-june-2027"
+    },
+    {
+     "title": "한국 여권으로 여행할 때 주의할 점 (2026-11)",
+     "url": "https://www.news-wa.com/amp/travel/tour-info/2026/11/05/20261105500023"
+    },
+    {
+     "title": "여행자 휴대품 면세 범위 (관세청)",
+     "url": "https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?cntntsId=829&mi=2842"
+    },
+    {
+     "title": "보조배터리 기내 반입 규정 (정책브리핑, 2026)",
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148963434"
+    },
+    {
+     "title": "10 common itinerary mistakes (SmarterTravel)",
+     "url": "https://www.smartertravel.com/dont-make-these-10-common-itinerary-mistakes/"
+    },
+    {
+     "title": "Google Flights cheapest times (9to5Google, 2026)",
+     "url": "https://9to5google.com/2026/10/05/google-flights-cheap-times/"
+    },
+    {
+     "title": "2026 Air Hacks (Expedia)",
+     "url": "https://www.expedia.com/newsroom/expedia-2026-air-hacks/"
+    },
+    {
+     "title": "여권 온라인 재발급 후기 (서울시)",
+     "url": "https://mediahub.seoul.go.kr/archives/2016637"
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "name": [
+    "돈 관리·저축",
+    "Money and saving"
+   ],
+   "match": [
+    "가계부",
+    "저축",
+    "재테크",
+    "돈 관리",
+    "빚",
+    "대출 갚기",
+    "월급 관리",
+    "비상금",
+    "적금",
+    "노후 준비",
+    "은퇴 준비",
+    "personal budget",
+    "saving money",
+    "personal finance",
+    "debt",
+    "emergency fund",
+    "retirement"
+   ],
+   "summary": [
+    "아끼는 의지보다 '월급날 먼저 빠져나가는 구조'가 이겨요. 순서는 지출 알기, 비상금, 비싼 빚, 그다음 투자예요.",
+    "A system that moves money on payday beats willpower. The order: see spending, build a safety fund, clear costly debt, then invest."
+   ],
+   "stages": [
+    {
+     "name": [
+      "지금 모습 보기",
+      "See where you are"
+     ],
+     "done_when": [
+      "한 달 수입, 지출, 빚, 모은 돈이 한 장에 있어요.",
+      "Income, spending, debt and savings fit on one page."
+     ],
+     "steps": [
+      {
+       "title": [
+        "돈 지도 한 장",
+        "Money map"
+       ],
+       "why": [
+        "모르는 돈은 관리할 수 없어요.",
+        "You cannot manage what you cannot see."
+       ],
+       "request": [
+        "내 돈 지도를 만들어 줘.\n- 수입, 고정비, 변동비, 빚(이자율), 모은 돈 적는 표\n- 채우는 데 필요한 자료 목록\n- 순자산(가진 것 빼기 빚) 계산\n- 계좌번호나 비밀번호는 묻지 않기",
+        "Make my money map.\n- Table for income, fixed, variable, debt with rates, savings\n- List of papers I need\n- Net worth\n- Never ask for account numbers or passwords"
+       ]
+      },
+      {
+       "title": [
+        "새는 돈 찾기",
+        "Find leaks"
+       ],
+       "why": [
+        "작은 자동 결제가 모이면 큰돈이에요.",
+        "Small auto-payments add up."
+       ],
+       "request": [
+        "최근 3달 지출에서 새는 돈을 찾아 줘.\n- 내가 붙여 넣은 내역을 10가지로 나누기\n- 안 쓰는 구독과 겹치는 보험 후보\n- 줄이기 쉬운 순서와 1년 절약액\n- 행복에 도움 된 지출은 남기기",
+        "Find leaks in 3 months of spending.\n- Sort my pasted list into 10 groups\n- Unused subscriptions, overlapping cover\n- Easiest cuts and yearly saving\n- Keep what brings joy"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "자동으로 굴러가게",
+      "Automate"
+     ],
+     "done_when": [
+      "월급날 저축이 자동으로 빠져나가요.",
+      "Savings move automatically on payday."
+     ],
+     "steps": [
+      {
+       "title": [
+        "월급 나누기 계획",
+        "Payday split"
+       ],
+       "why": [
+        "쓰고 남은 돈을 모으면 늘 남지 않아요.",
+        "Saving what is left leaves nothing."
+       ],
+       "request": [
+        "월급 나누기 계획을 만들어 줘.\n- 필요한 것, 원하는 것, 저축을 50/30/20에서 시작해 내 상황에 맞게\n- 통장 4개 역할과 자동이체 날짜\n- 월세가 비싼 경우의 비율\n- 첫 달은 연습으로",
+        "Make a payday split.\n- Start from 50/30/20 and adapt\n- Roles of 4 accounts and transfer dates\n- Ratio if rent is high\n- Treat month one as practice"
+       ]
+      },
+      {
+       "title": [
+        "가계부 양식",
+        "Spending tracker"
+       ],
+       "why": [
+        "매일 적는 것보다 일주일에 10분이 오래가요(경험 기준).",
+        "Ten minutes a week lasts longer than daily logging (rule of thumb)."
+       ],
+       "request": [
+        "10분이면 끝나는 주간 가계부를 만들어 줘.\n- 항목은 7개 이하\n- 자동 합계와 남은 돈\n- 매주 볼 질문 3개\n- 넘었을 때 다음 주에 맞추는 방법",
+        "Make a 10-minute weekly tracker.\n- 7 categories or fewer\n- Auto totals and remaining\n- 3 weekly questions\n- How to adjust after overspending"
+       ]
+      },
+      {
+       "title": [
+        "고정비 줄이는 전화 대본",
+        "Cut fixed costs"
+       ],
+       "why": [
+        "한 번 줄이면 매달 저절로 아껴져요.",
+        "Cut once and you save every month."
+       ],
+       "request": [
+        "고정비를 줄이는 계획을 만들어 줘.\n- 통신비, 보험, 구독, 이자, 관리비 순서로 점검\n- 항목마다 바꿀 때 잃는 것과 위약금 확인\n- 상담원에게 할 말 대본\n- 1년에 줄어드는 돈 계산",
+        "Plan to cut fixed costs.\n- Check phone, insurance, subscriptions, interest, fees\n- What you lose and exit fees for each\n- Call scripts\n- Yearly savings"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "안전망 만들기",
+      "Safety net"
+     ],
+     "done_when": [
+      "한 달 생활비가 따로 있고 비싼 빚이 줄고 있어요.",
+      "One month of costs is set aside and costly debt is falling."
+     ],
+     "steps": [
+      {
+       "title": [
+        "비상금 계획",
+        "Emergency fund"
+       ],
+       "why": [
+        "갑자기 돈이 필요할 때 빚을 지지 않게 해 줘요.",
+        "It keeps surprises from turning into debt."
+       ],
+       "request": [
+        "비상금 계획을 짜 줘.\n- 첫 목표 100만원, 다음은 3~6달 생활비\n- 내 상황(혼자, 맞벌이, 프리랜서)에 맞는 달 수\n- 매달 얼마씩, 언제 끝나는지\n- 바로 꺼낼 수 있는 곳의 조건",
+        "Plan an emergency fund.\n- First a small goal, then 3-6 months of costs\n- Months to suit single, dual or irregular income\n- Monthly amount and end date\n- What makes a good place to keep it"
+       ]
+      },
+      {
+       "title": [
+        "빚 갚는 순서",
+        "Debt order"
+       ],
+       "why": [
+        "이자가 비싼 빚을 먼저 갚으면 전체 돈이 줄어요.",
+        "Clearing the highest rate first costs least."
+       ],
+       "request": [
+        "빚 갚는 계획을 비교해 줘.\n- 이자가 높은 것부터, 작은 것부터 두 방법\n- 끝나는 날과 낼 이자 합계\n- 추가로 갚을 때 수수료 확인할 것\n- 감당하기 어렵다면 공식 상담 기관 안내",
+        "Compare payoff plans.\n- Highest rate first vs smallest first\n- End date and total interest\n- Check early payment fees\n- Official help if it is unmanageable"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "목표와 늘리기",
+      "Grow"
+     ],
+     "done_when": [
+      "목표별 날짜와 금액이 있고 반년마다 봐요.",
+      "Each goal has a date and amount, reviewed twice a year."
+     ],
+     "steps": [
+      {
+       "title": [
+        "목표별 저축 계획",
+        "Goal savings plan"
+       ],
+       "why": [
+        "목표에 이름을 붙이면 덜 깨요.",
+        "Named goals are broken less often."
+       ],
+       "request": [
+        "목표별 저축 계획을 만들어 줘.\n- 목표 3개의 금액, 날짜, 매달 넣을 돈\n- 3년 안에 쓸 돈은 원금이 지켜지는 곳으로\n- 부족하면 날짜나 금액을 바꾸는 안\n- 한눈에 보는 진행표",
+        "Make goal-based savings.\n- 3 goals: amount, date, monthly\n- Money needed within 3 years stays safe\n- Options if short\n- A progress view"
+       ]
+      },
+      {
+       "title": [
+        "투자 공부 안내",
+        "Learn before investing"
+       ],
+       "why": [
+        "모르는 것에 넣으면 떨어질 때 버티지 못해요.",
+        "You cannot hold what you do not understand."
+       ],
+       "request": [
+        "투자를 시작하기 전 공부 안내를 만들어 줘.\n- 예금, 채권, 주식, 펀드를 쉬운 비유로\n- 위험, 수수료, 세금 비교\n- 특정 상품을 사라고 하지 않기\n- 사기 신호 7가지\n- 스스로에게 물을 질문 10개",
+        "Make a pre-investing guide.\n- Deposits, bonds, stocks, funds in simple terms\n- Risk, fees, tax\n- No specific product advice\n- 7 scam signs\n- 10 questions for myself"
+       ]
+      },
+      {
+       "title": [
+        "반년 점검표",
+        "Half-year check"
+       ],
+       "why": [
+        "수입과 생활이 바뀌면 계획도 바뀌어야 해요.",
+        "When life changes, the plan must too."
+       ],
+       "request": [
+        "반년 점검표를 만들어 줘.\n- 순자산, 저축 비율, 빚 변화\n- 보험, 통신비, 구독 다시 비교\n- 다음 반년 목표 2개\n- 잘한 것 칭찬 한 줄",
+        "Make a half-year check.\n- Net worth, savings rate, debt\n- Re-shop insurance, phone, subscriptions\n- 2 goals\n- One thing I did well"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "비싼 이자 빚부터 확인",
+      "List high-interest debt"
+     ],
+     "why": [
+      "카드 돌려막기와 현금서비스는 가장 빨리 불어나요.",
+      "Card rollovers grow fastest."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "카드사, 은행 앱",
+      "Card or bank app"
+     ]
+    },
+    {
+     "title": [
+      "예금 보호 한도 확인",
+      "Check deposit protection"
+     ],
+     "why": [
+      "은행이 문을 닫아도 지켜 주는 금액에 한도가 있어요. 지금 금액은 확인이 필요해요.",
+      "Protection has a cap. Check the current amount."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국은 예금보험공사, 다른 나라는 예금 보호 기관",
+      "KDIC in Korea, or your national scheme"
+     ]
+    },
+    {
+     "title": [
+      "원금 보장 고수익은 의심",
+      "Doubt guaranteed high returns"
+     ],
+     "why": [
+      "높은 수익과 원금 보장을 함께 말하면 사기일 가능성이 커요.",
+      "High returns with no risk usually means fraud."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국은 금융감독원 1332",
+      "Financial regulator (Korea: 1332)"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 월세·전세 대출 공제 확인",
+      "[Korea] Check rent tax relief"
+     ],
+     "why": [
+      "연말정산에서 월세나 전세 대출 이자를 돌려받을 수 있어요. 조건은 해마다 확인이 필요해요.",
+      "Rent or lease-loan relief may apply at year-end. Check yearly conditions."
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "국세청 홈택스",
+      "Hometax"
+     ],
+     "url": "https://www.hometax.go.kr"
+    },
+    {
+     "title": [
+      "보험 겹침 확인",
+      "Check duplicate insurance"
+     ],
+     "why": [
+      "같은 보장을 두 번 내는 경우가 있어요. 없애기 전에 다시 들 수 있는지 확인해요.",
+      "You may pay twice. Before cancelling, check you can rejoin."
+     ],
+     "stage": 1,
+     "must": false,
+     "where": [
+      "보험사",
+      "Insurer"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "이번 주 쓴 돈",
+      "Spent this week"
+     ],
+     "unit": [
+      "원",
+      "KRW"
+     ],
+     "better": "down",
+     "every": "week",
+     "guide": [
+      "한 달 생활비를 4로 나눈 금액과 비교해요. 넘으면 외식, 배달, 택시부터 봐요(경험 기준).",
+      "Compare with a quarter of your monthly living budget. If over, check eating out and taxis."
+     ],
+     "low": [
+      "이번 주 지출을 줄여 줘.\n- 많이 쓴 3가지와 이유\n- 다음 주 대신할 방법\n- 3일 동안 돈 안 쓰기 계획",
+      "Cut next week's spending.\n- Top 3 and why\n- Swaps\n- A 3-day no-spend plan"
+     ]
+    },
+    {
+     "name": [
+      "저축 비율",
+      "Savings rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "흔한 출발점은 월급의 20%예요. 한 번에 어렵다면 매달 1%씩 올려요.",
+      "20% of pay is a common start. If hard, add 1% a month."
+     ],
+     "low": [
+      "저축 비율을 올릴 방법을 만들어 줘.\n- 고정비 줄이기 5가지와 전화 대본\n- 자동이체 금액 올리는 일정\n- 수입을 늘릴 아이디어 3가지",
+      "Raise my savings rate.\n- 5 fixed-cost cuts with call scripts\n- Transfer increase schedule\n- 3 income ideas"
+     ]
+    },
+    {
+     "name": [
+      "비상금",
+      "Emergency fund"
+     ],
+     "unit": [
+      "달치",
+      "months"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "맞벌이는 3달, 혼자 벌면 6달치가 흔한 기준이에요.",
+      "3 months for two earners, 6 for one, is a common guide."
+     ],
+     "low": [
+      "비상금을 빨리 채우는 계획을 만들어 줘.\n- 안 쓰는 물건 팔 목록\n- 보너스와 용돈 넣는 규칙\n- 3달 안에 채울 작은 목표",
+      "Fill the fund faster.\n- Things to sell\n- Rules for bonuses\n- A 3-month mini goal"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "비율은 정답이 아니라 출발점이에요. 토스는 저축·보험·빚·투자 50%, 생활비 50%를 예로 들어요.",
+     "Ratios are a start, not a law. Korean app Toss suggests 50% to saving, insurance, debt and investing."
+    ],
+    [
+     "1년에 한 번 나가는 돈(세금, 명절, 보험)을 12로 나눠 매달 떼어 두세요.",
+     "Divide yearly costs by 12 and set them aside monthly."
+    ],
+    [
+     "비상금을 투자에 넣으면 꼭 떨어졌을 때 꺼내게 돼요.",
+     "Invest your safety fund and you will need it when it is down."
+    ],
+    [
+     "한 주를 망쳐도 가계부를 버리지 마세요. 다음 주부터 다시 하면 돼요.",
+     "One bad week is no reason to quit."
+    ],
+    [
+     "이 앱의 안내는 공부용이에요. 큰 결정은 자격 있는 전문가에게 확인하세요.",
+     "This is for learning. Confirm big decisions with a licensed adviser."
+    ],
+    [
+     "6년 동안 6천만원을 모은 직장인이 통장을 나누고 고정비를 줄여 1년에 4,500만원을 모은 후기가 있어요. 소득과 상황이 다르니 방법만 참고하세요.",
+     "One Korean worker saved KRW 45m in a year after 60m in six years, by splitting accounts and cutting fixed costs. Copy the method, not the amount."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "가장 급한 돈 고민은요?",
+      "Most urgent worry?"
+     ],
+     "why": [
+      "순서가 달라져요.",
+      "It changes the order."
+     ],
+     "c": [
+      [
+       "돈이 안 모여요",
+       "I cannot save"
+      ],
+      [
+       "빚을 갚고 싶어요",
+       "Pay off debt"
+      ],
+      [
+       "목돈이 필요해요",
+       "Need a lump sum"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "수입이 일정한가요?",
+      "Is income steady?"
+     ],
+     "why": [
+      "들쑥날쑥하면 비상금이 더 필요해요.",
+      "Irregular income needs a bigger buffer."
+     ],
+     "c": [
+      [
+       "매달 같아요",
+       "Same monthly"
+      ],
+      [
+       "들쑥날쑥해요",
+       "Varies"
+      ],
+      [
+       "지금은 없어요",
+       "None now"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "혼자 관리하나요?",
+      "Manage alone?"
+     ],
+     "why": [
+      "함께 쓰면 규칙부터 정해야 해요.",
+      "Shared money needs rules first."
+     ],
+     "c": [
+      [
+       "혼자",
+       "Alone"
+      ],
+      [
+       "배우자·연인과",
+       "With a partner"
+      ],
+      [
+       "가족과",
+       "With family"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "일주일에 얼마나 시간을 쓸 수 있나요?",
+      "Time per week?"
+     ],
+     "why": [
+      "짧아도 꾸준한 게 좋아요.",
+      "Short and steady wins."
+     ],
+     "c": [
+      [
+       "10분",
+       "10 min"
+      ],
+      [
+       "30분",
+       "30 min"
+      ],
+      [
+       "더 많이",
+       "More"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "사회초년생 돈 관리: 통장 쪼개기 (토스피드)",
+     "url": "https://toss.im/tossfeed/article/financialplanning-beginner"
+    },
+    {
+     "title": "누구에게나 비상금은 필요하다 (토스피드)",
+     "url": "https://toss.im/tossfeed/article/nest-egg"
+    },
+    {
+     "title": "What is the 50/30/20 rule (Experian)",
+     "url": "https://experian.com/blogs/ask-experian/what-is-the-50-30-20-rule"
+    },
+    {
+     "title": "이사 후 할 일과 월세 공제 (토스피드)",
+     "url": "https://toss.im/tossfeed/article/after-move-checklist"
+    },
+    {
+     "title": "1억 모으기 저축률 후기 (월급쟁이부자들)",
+     "url": "https://weolbu.com/community/4087268/1%EC%96%B5-%EB%8B%AC%EC%84%B1%EA%B8%B0%EC%A0%80%EC%B6%95%EB%A5%A0-20%EC%97%90%EC%84%9C-75%EB%A5%BC-%EC%B0%8D%EA%B8%B0%EA%B9%8C%EC%A7%80-%EC%9C%A1%EC%9C%A1%EC%9D%B4"
+    }
+   ]
+  }
+ ]
+}

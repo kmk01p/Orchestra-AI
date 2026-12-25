@@ -1,12 +1,9 @@
-import { Pool, type PoolClient } from "pg";
+import type { Pool, PoolClient } from "pg";
 import { inLang } from "./i18n-server";
-import { dbConfig } from "./db-ssl";
+import { openPool } from "./db-open";
 
-// 앱은 RLS를 우회할 수 없는 orchestra_app 계정으로만 접속한다.
-const globalForPool = globalThis as unknown as { pgPool?: Pool };
-export const pool =
-  globalForPool.pgPool ?? new Pool({ ...dbConfig(process.env.DATABASE_URL), max: Number(process.env.DATABASE_POOL_MAX) || 10 });
-if (process.env.NODE_ENV !== "production") globalForPool.pgPool = pool;
+// 앱은 RLS를 우회할 수 없는 orchestra_app 계정으로만 접속한다. (실행파일판은 앱 안에 든 DB를 쓴다: db-open.ts)
+export const pool: Pool = openPool();
 
 /**
  * 테넌트 컨텍스트 안에서 DB 작업을 실행한다.
@@ -26,6 +23,21 @@ export async function withTenant<T>(tenantId: string, fn: (db: PoolClient) => Pr
     await client.query("ROLLBACK");
     throw e;
   } finally {
+    client.release();
+  }
+}
+
+/**
+ * withTenant와 같지만 한 묶음(트랜잭션)으로 잠그지 않고 한 줄씩 바로 저장한다.
+ * AI에게 물어보는 동안(몇 초~몇십 초) DB를 붙잡고 있지 않게, 중간에 AI를 부르는 일은 이것을 쓴다.
+ */
+export async function withTenantSteps<T>(tenantId: string, fn: (db: PoolClient) => Promise<T>): Promise<T> {
+  const client = await pool.connect();
+  try {
+    await client.query("SELECT set_config('app.tenant_id', $1, false)", [tenantId]);
+    return await inLang(client, tenantId, () => fn(client));
+  } finally {
+    await client.query("SELECT set_config('app.tenant_id', '', false)").catch(() => {});
     client.release();
   }
 }

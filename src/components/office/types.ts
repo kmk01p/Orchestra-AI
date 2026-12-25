@@ -1,5 +1,6 @@
 import { lang, trDeep, tx } from "@/lib/i18n";
 import { dayKey, when, type Plan } from "@/lib/schedule";
+import type { Kind } from "@/lib/org/types";
 import type { Bot, Session } from "./Scene";
 
 export type StateBot = Bot & { mission: string; model_tier: string; role: "lead" | "member" | "hr"; field: string | null; parent_id: string | null;
@@ -12,10 +13,10 @@ export type Task = { id: string; title: string; status: string; round_trips: num
   due_at?: string | null; start_at?: string | null; resume_at?: string | null; pages?: number; plan_state?: "proposed" | "accepted" | null; plan?: Plan | null;
   sections?: { done: number; ok: number; total: number } | null;
   handoffs?: number; run?: { exit_code: number | null; timed_out: boolean; error: string | null; ms: number } | null };
-export type Approval = { id: string; kind: string; summary: string; payload: { deliverableId?: string; review?: string; reviewer?: string | null; maker?: string; botId?: string; [k: string]: unknown };
+export type Approval = { id: string; kind: string; summary: string; payload: { deliverableId?: string; review?: string; reviewer?: string | null; maker?: string; botId?: string; actions?: { plugin: string; tool: string; args: Record<string, unknown>; summary: string }[]; [k: string]: unknown };
   created_at: string; task_id: string | null; requester: string; requester_id: string };
 export type OfficeState = {
-  tenant: { name: string; kind: "company" | "university"; plan: string; max_members: number | null };
+  tenant: { office_design?: string; id: string; name: string; goal?: string; kind: Kind; plan: string; max_members: number | null };
   wallet: { balance: number }; lead: string | null; bots: StateBot[]; sessions: StateSession[]; tasks: Task[];
   approvals: Approval[]; meeting: { id: string; topic: string; status: string } | null;
   stats: { tasks: number; decided: number; meetings: number; routines: number; profile: boolean | null; ai: number };
@@ -24,7 +25,7 @@ export type OfficeState = {
 
 export const APPROVAL_LABEL: Record<string, string> = trDeep({
   code_merge: "코드 반영(머지)", production_deploy: "서비스 배포", external_email: "외부로 보내기", payment: "결제",
-  certificate_issue: "수료증 발급", bot_termination: "팀원 내보내기", org_change: "조직 변경",
+  certificate_issue: "수료증 발급", bot_termination: "팀원 내보내기", org_change: "조직 변경", plugin_action: "플러그인에서 만들기",
 });
 export const ACTIVITY_LABEL: Record<string, { t: string; cls: string }> = trDeep({
   offline: { t: "퇴근", cls: "" }, arriving: { t: "출근 중", cls: "" }, idle: { t: "쉬는 중", cls: "ok" }, working: { t: "일하는 중", cls: "acc" },

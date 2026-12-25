@@ -13,7 +13,7 @@ import { isIP } from "node:net";
 import type { PoolClient } from "pg";
 import { openKey, sealKey } from "./ai/providers";
 import { extract } from "./files";
-import { tx } from "./i18n";
+import { lang, tx } from "./i18n";
 import { htmlToText, privateIp, type Source } from "./web-text";
 
 export type Provider = "auto" | "tavily" | "brave";
@@ -37,10 +37,11 @@ export async function saveWebSettings(db: PoolClient, s: { enabled?: boolean; pr
                     web_key_sealed = CASE WHEN $3::boolean THEN $4 ELSE web_key_sealed END WHERE id = current_tenant_id()`,
     [s.enabled ?? null, s.provider ?? null, s.key !== undefined, s.key ? sealKey(s.key) : null]);
 }
-/** 지금 쓸 수 있는 검색기 이름 (없으면 null) */
-export function engineOf(s: WebSettings): "tavily" | "brave" | "searxng" | null {
+export type Engine = "tavily" | "brave" | "searxng" | "wikipedia";
+/** 지금 쓸 수 있는 검색기. 키도 함께 설치된 검색기도 없으면(실행파일) 키가 필요 없는 위키백과에서 찾는다 */
+export function engineOf(s: WebSettings): Engine {
   if (s.provider !== "auto" && s.key) return s.provider;
-  return builtinSearch() ? "searxng" : null;
+  return builtinSearch() ? "searxng" : "wikipedia";
 }
 
 export async function usedToday(db: PoolClient) {
@@ -62,7 +63,7 @@ async function getJson(url: string, init: RequestInit = {}) {
 }
 const clip = (s: unknown, n: number) => String(s ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, n);
 
-export async function searchWith(engine: "tavily" | "brave" | "searxng", key: string | null, q: string, n = 5): Promise<Hit[]> {
+export async function searchWith(engine: Engine, key: string | null, q: string, n = 5): Promise<Hit[]> {
   let raw: { title?: unknown; url?: unknown; content?: unknown; description?: unknown }[] = [];
   if (engine === "tavily") {
     const j = await getJson("https://api.tavily.com/search", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${key}` }, body: JSON.stringify({ query: q, max_results: n, search_depth: "basic" }) });
@@ -70,6 +71,10 @@ export async function searchWith(engine: "tavily" | "brave" | "searxng", key: st
   } else if (engine === "brave") {
     const j = await getJson(`https://api.search.brave.com/res/v1/web/search?q=${encodeURIComponent(q)}&count=${n}`, { headers: { "x-subscription-token": key ?? "" } });
     raw = ((j.web as { results?: typeof raw })?.results) ?? [];
+  } else if (engine === "wikipedia") {
+    const code = lang().split("-")[0], site = `https://${/^[a-z]{2,3}$/.test(code) ? code : "en"}.wikipedia.org`;
+    const j = await getJson(`${site}/w/api.php?action=query&list=search&format=json&srlimit=${n}&srsearch=${encodeURIComponent(q)}`);
+    raw = ((j.query as { search?: { title: string; snippet: string }[] })?.search ?? []).map((x) => ({ title: x.title, url: `${site}/wiki/${encodeURIComponent(x.title.replace(/ /g, "_"))}`, content: x.snippet }));
   } else {
     const base = builtinSearch();
     if (!base) throw new Error(tx("검색기가 설치되어 있지 않아요."));

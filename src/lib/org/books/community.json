@@ -1,0 +1,4350 @@
+{
+ "kind": "community",
+ "types": [
+  {
+   "id": "fundraising",
+   "name": [
+    "모금·후원 캠페인",
+    "Fundraising campaign"
+   ],
+   "match": [
+    "모금",
+    "후원금",
+    "기부",
+    "바자회",
+    "자선행사",
+    "크라우드펀딩",
+    "fundraising",
+    "fundraiser",
+    "charity",
+    "donation",
+    "crowdfunding"
+   ],
+   "summary": [
+    "'얼마가 있으면 누구에게 무슨 일이 생기는지'가 분명해야 돈이 모여요. 공개하기 전에 가까운 사람의 약속을 먼저 받고, 쓴 내역을 보여 주는 것이 다음 후원을 만들어요.",
+    "Money comes when people see what a given amount does for whom. Line up early supporters before going public, and show where the money went to earn the next gift."
+   ],
+   "stages": [
+    {
+     "name": [
+      "목적과 규칙",
+      "Purpose and rules"
+     ],
+     "done_when": [
+      "필요한 돈, 쓸 곳, 지켜야 할 신고가 정리됐어요.",
+      "Amount, use and required filings are clear."
+     ],
+     "steps": [
+      {
+       "title": [
+        "모금 이야기와 목표 금액",
+        "Case for support"
+       ],
+       "why": [
+        "숫자와 한 사람의 이야기가 함께 있어야 믿고 내요.",
+        "Donors trust a number paired with one real story."
+       ],
+       "request": [
+        "모금 기획서를 만들어 줘.\n- 무슨 문제인지, 지금 왜 필요한지(출처 링크)\n- 목표 금액과 쓸 곳을 항목별 표로\n- 1만원, 3만원, 10만원으로 할 수 있는 일\n- 목표보다 적게 또는 많이 모였을 때 계획\n- 도움받는 사람을 불쌍하게만 그리지 않기",
+        "Write a fundraising plan.\n- The problem and why now, with links\n- Target and itemised use of funds\n- What small, medium and large gifts achieve\n- Plan if we raise less or more than the goal\n- Portray beneficiaries with dignity"
+       ]
+      },
+      {
+       "title": [
+        "신고와 방법 비교표",
+        "Compare channels and rules"
+       ],
+       "why": [
+        "모으는 방법에 따라 지켜야 할 법이 달라요.",
+        "The rules depend on how you collect."
+       ],
+       "request": [
+        "모금 방법을 비교한 표를 만들어 줘.\n- 회원 회비, 공개 모금, 모금 플랫폼, 행사 판매\n- 수수료, 걸리는 시간, 필요한 자격\n- 사는 나라의 등록이나 신고 규칙(공식 출처 링크)\n- 확실하지 않은 것은 '확인 필요' 표시\n- 우리에게 맞는 방법 추천",
+        "Compare ways to raise money in a table.\n- Member dues, public appeal, platforms, event sales\n- Fees, time, eligibility\n- Registration rules in our country with official links\n- Mark unknowns 'needs check'\n- Recommend one"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "조용한 준비",
+      "Quiet phase"
+     ],
+     "done_when": [
+      "공개 전에 목표의 일부를 약속받았어요.",
+      "Part of the goal is pledged before launch."
+     ],
+     "steps": [
+      {
+       "title": [
+        "첫 후원자 30명 명단",
+        "First 30 supporters"
+       ],
+       "why": [
+        "나를 아는 사람이 가장 먼저 믿고 도와줘요(실무 조언).",
+        "People who know you trust you first (practical advice)."
+       ],
+       "request": [
+        "첫 후원자를 모을 계획을 만들어 줘.\n- 가까운 사람 30명을 적을 표(관계, 부탁할 금액, 연락 방법)\n- 관계별 개인 메시지 3종\n- 전화로 부탁할 때 쓸 짧은 대본\n- 거절해도 관계가 상하지 않는 답장",
+        "Plan how to win the first supporters.\n- Table for 30 close contacts (relation, ask, channel)\n- 3 personal messages by relation\n- A short phone script\n- A gracious reply to a no"
+       ]
+      },
+      {
+       "title": [
+        "모금 페이지와 사진 안내",
+        "Campaign page"
+       ],
+       "why": [
+        "처음 보는 사람은 몇 초 안에 믿을지 정해요.",
+        "Strangers decide in seconds whether to trust you."
+       ],
+       "request": [
+        "모금 페이지 글을 써 줘.\n- 첫 줄: 누가, 무엇을, 언제까지\n- 돈을 쓸 곳 표와 운영자 소개\n- 자주 묻는 질문: 영수증, 환불, 못 모으면\n- 필요한 사진 목록과 촬영 동의 문구\n- 지킬 수 없는 약속은 빼기",
+        "Write the campaign page.\n- First line: who, what, by when\n- Use-of-funds table and who runs it\n- FAQ: receipts, refunds, if we miss the goal\n- Photo list and consent wording\n- No promises we cannot keep"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "공개 모금",
+      "Go public"
+     ],
+     "done_when": [
+      "매주 소식을 올리고 숫자를 보고 있어요.",
+      "Updates go out weekly and numbers are tracked."
+     ],
+     "steps": [
+      {
+       "title": [
+        "4주 모금 일정과 글",
+        "4-week campaign calendar"
+       ],
+       "why": [
+        "중간에 조용해지는 때가 꼭 와서 미리 글을 준비해요.",
+        "A quiet middle always comes, so prepare posts."
+       ],
+       "request": [
+        "4주 모금 일정표와 글을 만들어 줘.\n- 첫 이틀, 가운데 고비, 마지막 3일로 나누기\n- 게시물 12개 완성본과 메일 4통\n- 25%, 50%, 75% 달성 때 올릴 글\n- 같은 사람에게 너무 자주 부탁하지 않는 규칙",
+        "Make a 4-week calendar with copy.\n- First two days, mid slump, last 3 days\n- 12 finished posts and 4 emails\n- Posts for 25%, 50%, 75%\n- A limit on how often we ask the same person"
+       ]
+      },
+      {
+       "title": [
+        "기업·가게 후원 제안서",
+        "Sponsor proposal"
+       ],
+       "why": [
+        "작은 가게도 물건이나 장소는 도와줄 수 있어요.",
+        "Small shops can often give goods or space."
+       ],
+       "request": [
+        "후원 제안서를 2쪽으로 만들어 줘.\n- 우리가 하는 일과 도움받는 사람\n- 3단계 후원과 돌려줄 것(이름 표시 등)\n- 현금이 아닌 물건, 장소 후원 칸\n- 보낼 메일과 1주 뒤 다시 보낼 메일",
+        "Make a 2-page sponsor proposal.\n- What we do and who benefits\n- 3 tiers and what sponsors get\n- Options for goods or space\n- First email and a one-week follow-up"
+       ]
+      },
+      {
+       "title": [
+        "모금 숫자 주간 점검",
+        "Weekly numbers check"
+       ],
+       "why": [
+        "어느 글이 실제 후원으로 이어졌는지 알아야 힘을 모아요.",
+        "Knowing which post led to gifts tells you where to focus."
+       ],
+       "request": [
+        "매주 볼 모금 점검표를 만들어 줘.\n- 본 사람, 후원한 사람, 평균 금액, 온 경로\n- 경로별로 잘된 글과 안된 글\n- 이번 주에 그만둘 일 1개와 늘릴 일 2개\n- 5분 안에 채울 수 있게",
+        "Make a weekly fundraising check.\n- Views, donors, average gift, source\n- Best and worst posts by source\n- 1 thing to stop, 2 to grow\n- Fill in within 5 minutes"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "감사와 공개",
+      "Thank and report"
+     ],
+     "done_when": [
+      "모든 후원자에게 감사했고 쓴 내역을 공개했어요.",
+      "Every donor is thanked and spending is public."
+     ],
+     "steps": [
+      {
+       "title": [
+        "감사 메시지 묶음",
+        "Thank-you messages"
+       ],
+       "why": [
+        "미국 자료에서 처음 후원한 사람은 다음 해에 5명 중 1명쯤만 다시 후원해요.",
+        "In US data only about 1 in 5 first-time donors give again the next year."
+       ],
+       "request": [
+        "감사 메시지를 만들어 줘.\n- 후원 직후, 2주 뒤, 사용 뒤 소식 3번\n- 첫 후원자, 다시 온 후원자, 기업용\n- 사진이나 짧은 이야기 넣을 자리\n- 돈을 또 달라는 말은 넣지 않기",
+        "Write thank-you messages.\n- Right away, 2 weeks later, after funds are used\n- For first-time, returning and corporate donors\n- Room for a photo or short story\n- No new ask in these"
+       ]
+      },
+      {
+       "title": [
+        "사용 내역 보고서",
+        "Spending report"
+       ],
+       "why": [
+        "어디에 썼는지 보여 줘야 다음에도 믿어요.",
+        "People give again when they see where it went."
+       ],
+       "request": [
+        "모금 결과 보고서를 만들어 줘.\n- 모은 돈, 쓴 돈, 남은 돈 표\n- 바뀐 것을 숫자와 이야기로\n- 계획과 달라진 점과 이유를 솔직하게\n- 웹에 올릴 한 장 요약",
+        "Make a results report.\n- Table of raised, spent, left\n- What changed, in numbers and a story\n- Honest note on what differed from plan\n- One-page web summary"
+       ]
+      },
+      {
+       "title": [
+        "매달 후원으로 바꾸기",
+        "Move to monthly giving"
+       ],
+       "why": [
+        "매번 새로 모으는 것보다 꾸준한 후원이 계획 세우기 쉬워요.",
+        "Regular gifts are easier to plan on than one-off drives."
+       ],
+       "request": [
+        "정기 후원 시작 계획을 만들어 줘.\n- 이름, 금액 3가지, 한 달에 한 번 보낼 소식\n- 기존 후원자에게 보낼 초대 글\n- 첫 3달 목표와 그만둘 때 쉽게 끊는 방법",
+        "Plan a monthly giving program.\n- Name, 3 amounts, one monthly update\n- Invitation for past donors\n- 3-month targets and an easy way to stop"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "[한국] 기부금품 모집 등록",
+      "[Korea] Register public fundraising"
+     ],
+     "why": [
+      "모르는 사람들에게 1천만원 이상 모으려면 먼저 등록해야 해요. 안 하면 처벌받을 수 있어요.",
+      "Raising KRW 10 million or more from the public needs prior registration, with criminal penalties if skipped."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "시·도청 (서울은 시민협력과), 1365 기부포털",
+      "City or province office, 1365 donation portal"
+     ],
+     "url": "https://news.seoul.go.kr/gov/archives/111984"
+    },
+    {
+     "title": [
+      "[한국 밖] 사는 곳의 모금 규칙 확인",
+      "[Outside Korea] Check local fundraising law"
+     ],
+     "why": [
+      "나라와 지역마다 등록 규칙이 달라요. 확인이 필요해요.",
+      "Registration rules differ by country and state. Please check."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "지방정부, 자선단체 담당 기관",
+      "Local government or charity regulator"
+     ]
+    },
+    {
+     "title": [
+      "개인 통장과 분리하기",
+      "Use a separate account"
+     ],
+     "why": [
+      "개인 돈과 섞이면 의심을 받고 정산도 못 해요.",
+      "Mixed money causes mistrust and messy books."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "은행",
+      "Bank"
+     ]
+    },
+    {
+     "title": [
+      "영수증 가능 여부 확인",
+      "Check tax receipts"
+     ],
+     "why": [
+      "세금 혜택 영수증은 자격 있는 단체만 줄 수 있어요. 잘못 약속하면 안 돼요.",
+      "Only qualified groups can issue tax receipts. Do not promise wrongly."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "세무서",
+      "Tax office"
+     ]
+    },
+    {
+     "title": [
+      "사진과 사연 동의 받기",
+      "Get consent for stories"
+     ],
+     "why": [
+      "도움받는 사람의 얼굴과 사연을 허락 없이 쓰면 상처가 돼요.",
+      "Using faces or stories without consent harms people."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "본인 또는 보호자",
+      "The person or guardian"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 모집 비용 한도 지키기",
+      "[Korea] Keep costs within the limit"
+     ],
+     "why": [
+      "모은 돈에서 모집 비용으로 쓸 수 있는 비율은 법으로 최대 15% 안에서 정해져 있어요.",
+      "The law caps the share usable for collection costs, at most 15%."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "등록한 관청",
+      "Registering office"
+     ],
+     "url": "https://law.go.kr/lsInfoP.do?lsiSeq=253967"
+    },
+    {
+     "title": [
+      "사용 내역 공개하기",
+      "Publish spending"
+     ],
+     "why": [
+      "등록한 모금은 결과 공개가 의무예요. 의무가 아니어도 신뢰를 만들어요.",
+      "Mandatory for registered drives, and it builds trust anyway."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "단체 홈페이지",
+      "Your website"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "모금 달성률",
+      "Goal reached"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "첫 주에 거의 움직이지 않으면 가까운 사람에게 직접 부탁했는지부터 봐요.",
+      "If week one is flat, first check whether you asked close contacts personally."
+     ],
+     "low": [
+      "모금이 멈춘 이유를 찾고 살릴 계획을 만들어 줘.\n- 페이지 첫 줄과 사진 평가\n- 직접 부탁할 30명과 메시지\n- 이번 주 올릴 소식 3개",
+      "Find why the campaign stalled.\n- Review first line and photo\n- 30 personal asks with a message\n- 3 updates for this week"
+     ]
+    },
+    {
+     "name": [
+      "새 후원자 수",
+      "New donors"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "금액보다 사람 수를 먼저 봐요. 적으면 알리는 곳이 너무 좁은 거예요.",
+      "Watch people before amounts. If low, your reach is too narrow."
+     ],
+     "low": [
+      "새 후원자를 만날 곳을 찾아 줘.\n- 우리 이야기에 관심 있을 모임 10곳\n- 곳마다 보낼 글\n- 기존 후원자가 친구를 초대할 문구",
+      "Find where to meet new donors.\n- 10 groups likely to care\n- A message for each\n- Copy for donors to invite friends"
+     ]
+    },
+    {
+     "name": [
+      "다시 후원한 비율",
+      "Repeat donors"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "미국 2025년 자료에서 처음 후원한 사람은 약 19%, 여러 번 한 사람은 약 59%가 다시 후원했어요.",
+      "US 2025 data: about 19% of new and 59% of repeat donors gave again."
+     ],
+     "low": [
+      "다시 후원하게 만들 계획을 만들어 줘.\n- 감사가 늦거나 빠진 사람 찾는 방법\n- 돈이 쓰인 뒤 보낼 소식 3개\n- 정기 후원 초대 글",
+      "Bring donors back.\n- How to spot missed thank-yous\n- 3 impact updates\n- A monthly giving invite"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "회원이 회칙에 따라 내는 회비는 공개 모금과 다르게 다뤄져요. 하지만 모르는 사람에게 받으면 규칙이 달라져요.",
+     "Dues under your group rules are treated differently from public fundraising in Korea."
+    ],
+    [
+     "미리 약속받은 사람부터 시작하면 첫 글을 쓰기가 훨씬 편해요(실무 조언).",
+     "Starting with pledged supporters makes launch easier (practical advice)."
+    ],
+    [
+     "행사로 모금할 때 비용은 모은 돈의 30~50% 안으로 잡으라는 실무 안내가 있어요.",
+     "A common guide keeps event costs at 30-50% of money raised."
+    ],
+    [
+     "카드 수수료와 플랫폼 수수료를 빼면 실제로 받는 돈은 더 적어요.",
+     "Card and platform fees reduce what you receive."
+    ],
+    [
+     "감사 인사는 금액과 상관없이 빠를수록 좋아요.",
+     "Thank everyone quickly, whatever the amount."
+    ],
+    [
+     "사람들은 첫 후원이 빨라야 성공한다고 하지만, 기부 모금 연구에서는 뚜렷한 관계가 없었어요. 첫날이 조용해도 포기하지 마세요.",
+     "People say a fast first gift predicts success, but one study found no clear link for charity campaigns. Do not give up after a quiet first day."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "얼마가 필요한가요?",
+      "How much do you need?"
+     ],
+     "why": [
+      "한국에서는 1천만원부터 공개 모금 등록이 필요해요.",
+      "In Korea registration starts at KRW 10 million."
+     ],
+     "c": [
+      [
+       "100만원 이하",
+       "Up to KRW 1m"
+      ],
+      [
+       "100만~1천만원",
+       "KRW 1-10m"
+      ],
+      [
+       "1천만원 이상",
+       "KRW 10m or more"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "누구에게 부탁할 건가요?",
+      "Who will you ask?"
+     ],
+     "why": [
+      "아는 사람과 모르는 사람은 방법과 법이 달라요.",
+      "Methods and law differ for friends and strangers."
+     ],
+     "c": [
+      [
+       "아는 사람과 회원",
+       "Friends and members"
+      ],
+      [
+       "모르는 사람까지",
+       "The public"
+      ],
+      [
+       "기업이나 재단",
+       "Companies or foundations"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "모금하는 주체는 누구인가요?",
+      "Who is raising?"
+     ],
+     "why": [
+      "단체 자격이 있어야 쓸 수 있는 플랫폼이 많아요.",
+      "Many platforms need a registered group."
+     ],
+     "c": [
+      [
+       "등록된 단체",
+       "Registered group"
+      ],
+      [
+       "등록 전 모임",
+       "Informal group"
+      ],
+      [
+       "개인",
+       "Individual"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "언제까지 돈이 필요한가요?",
+      "By when?"
+     ],
+     "why": [
+      "너무 길면 긴장감이 사라져요.",
+      "Long campaigns lose urgency."
+     ],
+     "c": [
+      [
+       "한 달 안",
+       "Within a month"
+      ],
+      [
+       "2~3달",
+       "2-3 months"
+      ],
+      [
+       "정해지지 않음",
+       "Not set"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "기부금품 모집등록 절차안내 (서울시, 2026-12-21)",
+     "url": "https://news.seoul.go.kr/gov/archives/111984"
+    },
+    {
+     "title": "기부금품의 모집·사용 및 기부문화 활성화에 관한 법률",
+     "url": "https://law.go.kr/lsInfoP.do?lsiSeq=253967"
+    },
+    {
+     "title": "Fundraising statistics 2026 (Bloomerang)",
+     "url": "https://bloomerang.com/blog/fundraising-statistics"
+    },
+    {
+     "title": "How to Plan a Charity Event (RallyUp)",
+     "url": "https://rallyup.com/blog/how-to-plan-a-charity-event/"
+    },
+    {
+     "title": "Nonprofit event timeline (Trellis)",
+     "url": "https://trellis.org/blog/expert-knowledge/nonprofit-event-planning-timeline/"
+    },
+    {
+     "title": "Crowd signals and fundraising success, multi-platform study (arXiv)",
+     "url": "https://arxiv.org/pdf/2101.06315"
+    }
+   ]
+  },
+  {
+   "id": "seminar",
+   "name": [
+    "세미나·강연·컨퍼런스",
+    "Seminar, talk or conference"
+   ],
+   "match": [
+    "세미나",
+    "강연회",
+    "강연",
+    "컨퍼런스",
+    "콘퍼런스",
+    "포럼",
+    "웨비나",
+    "토크콘서트",
+    "설명회",
+    "seminar",
+    "conference",
+    "webinar",
+    "symposium",
+    "meetup talk"
+   ],
+   "summary": [
+    "누구에게 무엇을 남길지 한 문장으로 정해진 행사가 잘돼요. 신청한 사람이 다 오지 않는다는 점과, 끝난 뒤 48시간 안의 후속 연락이 성패를 갈라요.",
+    "Events win when you can say in one sentence who they are for and what people take home. Two things decide the result: planning for no-shows, and following up within 48 hours."
+   ],
+   "stages": [
+    {
+     "name": [
+      "기획",
+      "Plan"
+     ],
+     "done_when": [
+      "대상, 남길 것, 형식, 예산 한도가 한 장에 적혀 있어요.",
+      "Audience, takeaway, format and budget limit fit on one page."
+     ],
+     "steps": [
+      {
+       "title": [
+        "행사 기획서 한 장",
+        "One-page event plan"
+       ],
+       "why": [
+        "대상이 흐리면 연사, 장소, 홍보가 모두 흔들려요.",
+        "If the audience is vague, speakers, venue and promotion all drift."
+       ],
+       "request": [
+        "행사 기획서를 한 장으로 만들어 줘.\n- 꼭 올 사람 한 명의 모습과 고민\n- 끝나고 나갈 때 가져갈 것 한 문장\n- 강연형, 실습형, 교류형 중 추천과 이유\n- 목표 숫자 3개 (신청, 참석, 만족도)\n- 비슷한 행사 5개와 다른 점, 출처 링크",
+        "Make a one-page event plan.\n- One ideal attendee and their problem\n- One sentence on what they take home\n- Recommend talk, workshop or networking format, with reasons\n- 3 target numbers (sign-ups, attendance, satisfaction)\n- 5 similar events and how ours differs, with links"
+       ]
+      },
+      {
+       "title": [
+        "예산표와 손익 계산",
+        "Budget and break-even"
+       ],
+       "why": [
+        "참가비와 인원을 정하기 전에 얼마가 드는지 알아야 해요.",
+        "You need the cost before you set the price and headcount."
+       ],
+       "request": [
+        "행사 예산표를 만들어 줘.\n- 장소, 연사료, 음식, 인쇄물, 홍보, 보험 항목\n- 예비비(갑자기 쓸 돈) 10~15% 포함\n- 참석 50%, 70%, 100%일 때 남거나 모자라는 돈\n- 참가비 무료, 소액, 유료 3가지 비교\n- 추정한 금액은 '추정'이라고 표시",
+        "Make an event budget sheet.\n- Venue, speaker fees, food, print, promotion, insurance\n- Include a 10-15% reserve\n- Profit or loss at 50%, 70% and 100% attendance\n- Compare free, small fee and paid entry\n- Mark guesses as 'estimate'"
+       ]
+      },
+      {
+       "title": [
+        "날짜와 장소 후보 비교",
+        "Compare dates and venues"
+       ],
+       "why": [
+        "좋은 장소는 먼저 차기 때문에 연사와 함께 가장 먼저 잡아요.",
+        "Good venues go first, so lock them together with speakers."
+       ],
+       "request": [
+        "날짜와 장소 후보를 표로 비교해 줘.\n- 후보 5곳의 수용 인원, 비용, 교통, 장비, 취소 규정\n- 피해야 할 날(연휴, 큰 행사, 시험 기간)\n- 현장 답사 때 물어볼 질문 15개\n- 추천 1곳과 이유, 출처 링크",
+        "Compare date and venue options in a table.\n- 5 venues: capacity, cost, transit, equipment, cancellation terms\n- Dates to avoid (holidays, big events, exam weeks)\n- 15 questions for the site visit\n- One recommendation with reasons and links"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "섭외와 구성",
+      "Speakers and program"
+     ],
+     "done_when": [
+      "연사와 장소가 확정되고 시간표에 여유 시간이 있어요.",
+      "Speakers and venue are confirmed and the schedule has slack."
+     ],
+     "steps": [
+      {
+       "title": [
+        "연사 후보와 섭외 메일",
+        "Speaker list and invitation"
+       ],
+       "why": [
+        "연사 이름이 있어야 홍보를 시작할 수 있어요.",
+        "Promotion can only start once you have speaker names."
+       ],
+       "request": [
+        "연사 후보와 섭외 메일을 만들어 줘.\n- 후보 10명: 왜 맞는지, 최근 활동, 연락 가능한 공개 경로\n- 섭외 메일 초안: 대상, 주제, 시간, 연사료, 답변 기한\n- 거절당했을 때 보낼 짧은 답장\n- 확인 못 한 정보는 비워 두고 표시",
+        "Make a speaker shortlist and an invitation email.\n- 10 candidates: fit, recent work, public contact route\n- Email draft with audience, topic, time, fee, reply date\n- Short reply for a decline\n- Leave unknown facts blank and mark them"
+       ]
+      },
+      {
+       "title": [
+        "시간표와 진행 대본",
+        "Run sheet and host script"
+       ],
+       "why": [
+        "시간을 꽉 채우면 하나가 늦을 때 전부 밀려요.",
+        "A packed schedule collapses when one item runs late."
+       ],
+       "request": [
+        "행사 시간표와 사회자 대본을 만들어 줘.\n- 분 단위 표: 시간, 내용, 담당, 준비물\n- 세션 사이 여유 10분 이상, 질문 시간 포함\n- 여는 말, 연사 소개, 닫는 말 대본\n- 연사가 늦거나 화면이 안 나올 때 할 일",
+        "Make a run sheet and host script.\n- Minute-by-minute table: time, item, owner, props\n- At least 10 minutes slack between sessions, plus Q&A\n- Opening, speaker intros and closing lines\n- What to do if a speaker is late or the screen fails"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "모객",
+      "Get sign-ups"
+     ],
+     "done_when": [
+      "목표 참석 인원에 노쇼(신청하고 안 오는 사람)를 더한 만큼 신청을 받았어요.",
+      "Sign-ups cover your target plus expected no-shows."
+     ],
+     "steps": [
+      {
+       "title": [
+        "신청 페이지 문구",
+        "Registration page copy"
+       ],
+       "why": [
+        "사람들은 연사보다 '나에게 뭐가 좋은지'를 먼저 봐요.",
+        "People look first for what is in it for them."
+       ],
+       "request": [
+        "신청 페이지 글을 써 줘.\n- 제목 후보 5개와 추천 1개\n- 누구를 위한 자리인지, 가져갈 것 3가지\n- 일시, 장소, 비용, 환불 규정, 자주 묻는 질문 6개\n- 신청서 항목은 5개 이하로\n- 개인정보 수집 안내 문구 초안(전문가 확인 필요 표시)",
+        "Write the registration page.\n- 5 title options and a pick\n- Who it is for and 3 takeaways\n- Date, place, price, refund rule, 6 FAQs\n- Keep the form to 5 fields or fewer\n- Draft privacy notice (mark: needs expert check)"
+       ]
+      },
+      {
+       "title": [
+        "3주 홍보 일정표",
+        "3-week promotion plan"
+       ],
+       "why": [
+        "신청은 마지막 일주일에 몰리니 끝까지 알려야 해요.",
+        "Sign-ups cluster in the last week, so keep promoting."
+       ],
+       "request": [
+        "행사 3주 전부터 당일까지 홍보 일정표를 만들어 줘.\n- 날짜, 채널, 올릴 글, 담당을 표로\n- 실제 올릴 글 10개를 완성해서 포함\n- 연사와 함께할 사람에게 줄 공유용 문구\n- 마지막 7일에 할 일은 따로 강조",
+        "Make a promotion calendar from 3 weeks out to the day.\n- Table of date, channel, post, owner\n- Include 10 finished posts\n- Share copy for speakers and partners\n- Highlight the final 7 days"
+       ]
+      },
+      {
+       "title": [
+        "노쇼 줄이는 알림 문구",
+        "Reminder messages"
+       ],
+       "why": [
+        "무료 행사는 신청자의 약 28%, 작은 무료 행사는 약 37%가 안 온다는 조사가 있어요.",
+        "One 2026 study found about 28% no-shows at free events and 37% at small free ones."
+       ],
+       "request": [
+        "참석 알림 메시지를 만들어 줘.\n- 신청 직후, 7일 전, 하루 전, 당일 아침, 2시간 전\n- 메일과 문자 두 가지 길이\n- 못 오면 한 번에 취소하는 방법 안내\n- 대기자에게 보낼 자리 났음 안내\n- 정원과 예상 참석률로 받을 신청 수 계산",
+        "Write attendance reminders.\n- On sign-up, 7 days before, day before, that morning, 2 hours before\n- Email and text versions\n- An easy one-step cancel option\n- A 'seat opened' note for the waitlist\n- Work out how many sign-ups to accept from capacity and expected show rate"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "행사 당일",
+      "Event day"
+     ],
+     "done_when": [
+      "입장, 진행, 안전, 촬영 담당이 모두 정해졌어요.",
+      "Owners are named for entry, stage, safety and photos."
+     ],
+     "steps": [
+      {
+       "title": [
+        "당일 운영표와 준비물",
+        "Day-of plan and packing list"
+       ],
+       "why": [
+        "당일에는 물어볼 시간이 없어서 종이 한 장이 필요해요.",
+        "On the day there is no time to ask, so everyone needs one sheet."
+       ],
+       "request": [
+        "당일 운영표와 준비물 목록을 만들어 줘.\n- 사람별 할 일: 설치, 접수, 무대, 안내, 정리\n- 준비물 체크표(이름표, 펜, 연장선, 상비약 등)\n- 비상 연락처와 대피 안내 칸\n- 문제 10가지와 바로 할 일\n- 한 장으로 인쇄할 수 있게",
+        "Make a day-of plan and packing list.\n- Tasks per person: setup, check-in, stage, guide, cleanup\n- Checklist (name tags, pens, extension cords, first aid)\n- Space for emergency contacts and exits\n- 10 likely problems and the first response\n- Fit on one printable page"
+       ]
+      },
+      {
+       "title": [
+        "만족도 설문",
+        "Feedback survey"
+       ],
+       "why": [
+        "기억이 생생한 당일에 물어야 답이 많아요.",
+        "Ask the same day while memories are fresh."
+       ],
+       "request": [
+        "행사 만족도 설문을 만들어 줘.\n- 질문 7개 이하, 2분 안에 끝나게\n- 추천 의향 0~10점 질문 1개\n- 가장 좋았던 것과 바꿀 것 하나씩\n- 다음 행사 소식을 받을지 묻는 칸(선택)\n- 끝나고 2~3시간 안에 보낼 안내 글",
+        "Make a feedback survey.\n- 7 questions or fewer, under 2 minutes\n- One 0-10 'would you recommend' question\n- One best thing, one thing to change\n- Optional opt-in for future events\n- A message to send within 2-3 hours of closing"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "후속과 다음 행사",
+      "Follow up and grow"
+     ],
+     "done_when": [
+      "감사 연락을 보냈고 다음에 바꿀 3가지를 정했어요.",
+      "Thank-yous are sent and 3 changes are chosen for next time."
+     ],
+     "steps": [
+      {
+       "title": [
+        "감사 메일과 자료 정리",
+        "Thank-you and recap"
+       ],
+       "why": [
+        "끝난 뒤 이틀이 지나면 관심이 빠르게 식어요.",
+        "Interest fades quickly after two days."
+       ],
+       "request": [
+        "행사 후속 글 묶음을 만들어 줘.\n- 참석자, 못 온 사람, 연사에게 보낼 메일 3종\n- 행사 요약 글 1개와 짧은 게시물 3개\n- 발표 자료와 사진을 어디에 둘지\n- 다음 행동 하나만 부탁하기",
+        "Make a follow-up pack.\n- 3 emails: attendees, no-shows, speakers\n- One recap article and 3 short posts\n- Where slides and photos will live\n- Ask for just one next action"
+       ]
+      },
+      {
+       "title": [
+        "결과 보고서와 개선안",
+        "Results report"
+       ],
+       "why": [
+        "숫자를 남겨야 다음 예산과 후원을 설득할 수 있어요.",
+        "Numbers help you win the next budget and sponsor."
+       ],
+       "request": [
+        "행사 결과 보고서를 만들어 줘.\n- 목표와 실제: 신청, 참석, 비용, 만족도\n- 잘된 것 3, 아쉬운 것 3, 원인\n- 다음에 바꿀 것 3가지와 담당\n- 후원사나 윗사람에게 보여 줄 한 장 요약",
+        "Make a results report.\n- Target vs actual: sign-ups, attendance, cost, satisfaction\n- 3 wins, 3 misses, causes\n- 3 changes with owners\n- One-page summary for sponsors or managers"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "장소 계약과 취소 규정 확인",
+      "Sign venue contract"
+     ],
+     "why": [
+      "취소 규정을 안 보면 행사가 바뀔 때 큰돈을 잃어요.",
+      "Without checking cancellation terms you can lose a lot if plans change."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "장소 담당자",
+      "Venue manager"
+     ]
+    },
+    {
+     "title": [
+      "연사와 조건을 글로 확정",
+      "Confirm speaker terms in writing"
+     ],
+     "why": [
+      "말로만 정하면 날짜와 금액이 어긋나요.",
+      "Verbal deals go wrong on dates and fees."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "연사",
+      "Speaker"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 강연료 세금 떼는 법 확인",
+      "[Korea] Check tax on speaker fees"
+     ],
+     "why": [
+      "강연료를 줄 때 세금을 떼고 신고해야 할 수 있어요. 한 번 강연인지 직업인지에 따라 달라서 확인이 필요해요.",
+      "You may have to withhold and report tax. It depends on whether speaking is their job, so check."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "세무서, 국세상담센터 126",
+      "Tax office, call 126"
+     ],
+     "url": "https://www.nts.go.kr"
+    },
+    {
+     "title": [
+      "개인정보 동의 받기",
+      "Get privacy consent"
+     ],
+     "why": [
+      "신청자 연락처를 동의 없이 쓰면 문제가 돼요.",
+      "Using contacts without consent can break the law."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "신청 페이지",
+      "Registration page"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 광고 문자 규칙 지키기",
+      "[Korea] Follow ad-message rules"
+     ],
+     "why": [
+      "홍보 문자는 미리 동의를 받고 앞에 (광고)를 붙여야 해요. 밤 9시부터 아침 8시까지는 따로 동의가 필요해요.",
+      "Promo texts need prior consent and an (광고) label, and separate consent from 9pm to 8am."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국인터넷진흥원 118",
+      "KISA, call 118"
+     ],
+     "url": "https://solapi.com/guides/sms-ad-guide"
+    },
+    {
+     "title": [
+      "장소의 안전 인원 지키기",
+      "Respect the safe capacity"
+     ],
+     "why": [
+      "노쇼를 생각해 더 받더라도 장소가 허용한 인원은 넘기면 안 돼요.",
+      "Even when overbooking, never exceed the venue's legal capacity."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "장소 담당자",
+      "Venue manager"
+     ]
+    },
+    {
+     "title": [
+      "행사 보험 알아보기",
+      "Ask about event insurance"
+     ],
+     "why": [
+      "누가 다치면 주최자가 책임질 수 있어요.",
+      "The organizer may be liable if someone is hurt."
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "보험사, 장소 담당자",
+      "Insurer or venue"
+     ]
+    },
+    {
+     "title": [
+      "사진 촬영 미리 알리기",
+      "Announce photography"
+     ],
+     "why": [
+      "얼굴이 나온 사진을 말없이 올리면 항의를 받아요.",
+      "Posting faces without notice leads to complaints."
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "신청 페이지와 입구 안내문",
+      "Sign-up page and entrance sign"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "신청 수",
+      "Sign-ups"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "온라인 행사는 신청의 절반쯤이 마지막 7일에 들어와요. 그 전에 낮으면 제목과 첫 문장부터 의심해요.",
+      "For webinars about half of sign-ups come in the last 7 days. If low before that, suspect the title and first line."
+     ],
+     "low": [
+      "신청이 적은 이유를 찾아 고쳐 줘.\n- 신청 페이지 첫 화면을 대상의 눈으로 평가\n- 제목 5개 새로 쓰기\n- 직접 초대할 사람 30명을 찾는 방법과 초대 글\n- 이번 주에 할 일 5개",
+      "Find why sign-ups are low and fix it.\n- Review the first screen as the audience\n- 5 new titles\n- How to find 30 people to invite personally, with a message\n- 5 actions for this week"
+     ]
+    },
+    {
+     "name": [
+      "참석률",
+      "Show rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "보통 유료는 약 83%, 무료는 약 72%가 와요(2026 조사 중간값). 웨비나는 약 48%예요.",
+      "Median about 83% for paid and 72% for free events (2026 study). Webinars about 48%."
+     ],
+     "low": [
+      "참석률을 올릴 방법을 만들어 줘.\n- 알림 메시지를 다시 쓰기\n- 소액 참가비나 보증금(오면 돌려주는 돈) 도입 안내문\n- 취소 쉽게 하기와 대기자 운영 방법",
+      "Raise our show rate.\n- Rewrite the reminders\n- Draft a small fee or refundable deposit policy\n- Easy cancel and waitlist process"
+     ]
+    },
+    {
+     "name": [
+      "추천 점수",
+      "Recommendation score (NPS)"
+     ],
+     "unit": [
+      "점",
+      "points"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "추천할 사람 비율에서 말릴 사람 비율을 뺀 점수예요. 0보다 크면 기본, 30~50이면 좋은 편으로 봐요.",
+      "Promoters minus detractors. Above 0 is the baseline, 30-50 is good."
+     ],
+     "low": [
+      "설문 답을 읽고 만족도를 올릴 방법을 정리해 줘.\n- 불만을 3묶음으로 나누기\n- 묶음마다 원인과 고칠 일\n- 다음 행사에서 바꿀 3가지",
+      "Read the survey answers and improve satisfaction.\n- Group complaints into 3\n- Cause and fix for each\n- 3 changes for the next event"
+     ]
+    },
+    {
+     "name": [
+      "한 사람당 비용",
+      "Cost per attendee"
+     ],
+     "unit": [
+      "원",
+      "KRW"
+     ],
+     "better": "down",
+     "every": "week",
+     "guide": [
+      "신청자가 아니라 실제로 온 사람 수로 나눠요. 높으면 장소와 음식값부터 봐요.",
+      "Divide by people who came, not who signed up. If high, look at venue and food first."
+     ],
+     "low": [
+      "한 사람당 비용을 줄이는 안을 만들어 줘.\n- 비용이 큰 순서로 정리\n- 만족도를 해치지 않고 줄일 5가지\n- 후원이나 공동 주최 제안서 초안",
+      "Cut cost per attendee.\n- Rank costs\n- 5 cuts that do not hurt satisfaction\n- Draft a sponsor or co-host proposal"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "신청자 100명이면 100명이 오는 게 아니라 60~80명쯤 온다고 보고 준비해요.",
+     "If 100 sign up, plan for roughly 60 to 80 to show up."
+    ],
+    [
+     "받을 신청 수는 정원 나누기 예상 참석률이에요. 정원 100명에 70%가 온다면 약 143명을 받아요.",
+     "Sign-ups to accept = capacity / expected show rate. For 100 seats at 70%, take about 143."
+    ],
+    [
+     "발표 자료는 전날까지 받아서 행사장 컴퓨터로 직접 열어 봐야 해요.",
+     "Collect slides the day before and open them on the venue computer."
+    ],
+    [
+     "장소를 볼 때 인터넷 속도까지 확인하세요. 100장을 팔아야 하는 행사에서 한 달 뒤에도 50장을 못 팔아 취소한 개발자 행사도 있었어요. 최소 6달 전에, 혼자 말고 함께 준비하라고 했어요.",
+     "Check venue wifi too. One conference needed 100 tickets, sold under 50 and was cancelled. The organizer's advice: start 6 months ahead and never alone."
+    ],
+    [
+     "하루 전 알림과 당일 알림을 둘 다 보내세요. Meetup 실험에서는 2시간 전 알림이 24시간 전보다 조금 더 효과가 있었어요.",
+     "Send both a day-before and a same-day reminder. In a Meetup test, 2 hours before beat 24 hours before slightly."
+    ],
+    [
+     "온라인 행사는 60~75분이 가장 많이 모였다는 2026년 자료가 있어요.",
+     "A 2026 benchmark found 60-75 minute webinars drew the most people."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "끝나고 참석자가 무엇을 얻어 가면 성공인가요?",
+      "What should attendees take home?"
+     ],
+     "why": [
+      "이 답이 연사와 형식을 정해요.",
+      "This decides speakers and format."
+     ],
+     "c": [
+      [
+       "바로 쓸 지식",
+       "Usable knowledge"
+      ],
+      [
+       "새로운 사람과의 만남",
+       "New contacts"
+      ],
+      [
+       "우리 서비스에 대한 관심",
+       "Interest in our service"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "몇 명 규모로 생각하세요?",
+      "How many people?"
+     ],
+     "why": [
+      "장소, 예산, 안전 준비가 달라져요.",
+      "It changes venue, budget and safety."
+     ],
+     "c": [
+      [
+       "30명 이하",
+       "Up to 30"
+      ],
+      [
+       "30~100명",
+       "30-100"
+      ],
+      [
+       "100명 넘게",
+       "Over 100"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "어디에서 열까요?",
+      "Where will it be held?"
+     ],
+     "why": [
+      "온라인은 싸지만 신청자의 절반쯤만 들어와요.",
+      "Online is cheap but only about half join live."
+     ],
+     "c": [
+      [
+       "오프라인",
+       "In person"
+      ],
+      [
+       "온라인",
+       "Online"
+      ],
+      [
+       "둘 다",
+       "Hybrid"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "참가비를 받을까요?",
+      "Will you charge?"
+     ],
+     "why": [
+      "조금이라도 돈을 내면 안 오는 사람이 줄어요.",
+      "Even a small fee lowers no-shows."
+     ],
+     "c": [
+      [
+       "오면 돌려주는 보증금",
+       "Refundable deposit"
+      ],
+      [
+       "무료",
+       "Free"
+      ],
+      [
+       "유료",
+       "Paid"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "행사까지 얼마나 남았나요?",
+      "How long until the event?"
+     ],
+     "why": [
+      "3주보다 짧으면 규모를 줄이는 게 안전해요.",
+      "Under 3 weeks, a smaller event is safer."
+     ],
+     "c": [
+      [
+       "2~3달",
+       "2-3 months"
+      ],
+      [
+       "한 달쯤",
+       "About a month"
+      ],
+      [
+       "3주 이내",
+       "Within 3 weeks"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "Event Data Lab Report #05: no-shows (PheedLoop, 2026)",
+     "url": "https://pheedloop.com/blog/event-data-lab-report-5"
+    },
+    {
+     "title": "How to Reduce No-Shows at Free Events (TickPick)",
+     "url": "https://www.tickpick.com/blog/organizer/reduce-no-shows-free-events"
+    },
+    {
+     "title": "Webinar Benchmark Report 2026 (Livestorm)",
+     "url": "https://livestorm.co/webinar-benchmark-report-2026"
+    },
+    {
+     "title": "오프라인 행사 기획 6가지 체크리스트 (고구마팜)",
+     "url": "https://gogumafarm.kr/?p=48777"
+    },
+    {
+     "title": "행사 준비 체크리스트 A to Z (잡플래닛)",
+     "url": "https://www.jobplanet.co.kr/contents/news-5838"
+    },
+    {
+     "title": "Event NPS (Swoogo)",
+     "url": "https://swoogo.events/blog/event-nps/"
+    },
+    {
+     "title": "Experiments to boost your show-ups (Meetup)",
+     "url": "https://medium.com/meetup/experiments-to-boost-your-show-ups-a62ce5677278"
+    },
+    {
+     "title": "Story of a failed conference (iOS Conf Budapest)",
+     "url": "https://medium.com/@nfgabor/story-of-a-failed-conference-ios-conf-budapest-postmortem-54c3b0199f7d"
+    }
+   ]
+  },
+  {
+   "id": "volunteer",
+   "name": [
+    "봉사단체·비영리 모임",
+    "Volunteer or nonprofit group"
+   ],
+   "match": [
+    "봉사",
+    "봉사단체",
+    "비영리",
+    "시민단체",
+    "환경단체",
+    "volunteer",
+    "volunteering",
+    "nonprofit",
+    "non-profit",
+    "NGO",
+    "charity group"
+   ],
+   "summary": [
+    "좋은 뜻보다 '봉사자가 다시 오는 구조'가 오래가게 해요. 할 일이 분명하고, 끝난 뒤 바로 연락이 가고, 고맙다는 말을 들은 사람이 남아요.",
+    "What lasts is not goodwill but a setup that makes volunteers return: clear tasks, quick follow-up and real thanks."
+   ],
+   "stages": [
+    {
+     "name": [
+      "문제와 활동 정하기",
+      "Pick the problem"
+     ],
+     "done_when": [
+      "누구의 어떤 문제를 무슨 활동으로 도울지 정했어요.",
+      "You know whose problem you help and how."
+     ],
+     "steps": [
+      {
+       "title": [
+        "도움이 필요한 곳 조사",
+        "Needs check"
+       ],
+       "why": [
+        "우리가 하고 싶은 일과 필요한 일이 다를 때가 많아요.",
+        "What we want to do is often not what is needed."
+       ],
+       "request": [
+        "우리 지역에 필요한 도움을 조사해 줘.\n- 도움이 필요한 사람들과 문제 5가지, 근거 자료 링크\n- 이미 돕고 있는 단체 10곳과 빈틈\n- 현장에 물어볼 질문 10개\n- 우리가 시작하기 좋은 활동 3가지와 추천",
+        "Research local needs.\n- 5 problems and who faces them, with links\n- 10 groups already helping, and the gaps\n- 10 questions to ask on site\n- 3 good first activities and a pick"
+       ]
+      },
+      {
+       "title": [
+        "활동 소개 한 장",
+        "One-page mission"
+       ],
+       "why": [
+        "한 문장으로 설명돼야 사람과 협력처가 모여요.",
+        "People and partners join what they can grasp in one line."
+       ],
+       "request": [
+        "단체 소개서를 한 장으로 만들어 줘.\n- 이름 후보 5개와 한 문장 소개\n- 누구를, 어떻게, 얼마나 자주 돕는지\n- 1년 뒤 달라질 것 3가지(셀 수 있게)\n- 하지 않을 일 3가지",
+        "Make a one-page intro.\n- 5 names and a one-line mission\n- Who, how and how often we help\n- 3 countable changes in a year\n- 3 things we will not do"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "작게 해 보기",
+      "Pilot"
+     ],
+     "done_when": [
+      "활동을 한 번 해 보고 고칠 점을 적었어요.",
+      "You ran it once and wrote down fixes."
+     ],
+     "steps": [
+      {
+       "title": [
+        "첫 활동 계획표",
+        "First activity plan"
+       ],
+       "why": [
+        "한 번 해 보면 준비물과 위험이 다 드러나요.",
+        "One trial reveals the gear and the risks."
+       ],
+       "request": [
+        "첫 봉사 활동 계획표를 만들어 줘.\n- 10명 이하, 2~3시간 기준 시간표\n- 역할별 할 일과 설명 대본\n- 준비물, 비용, 안전 주의 10가지\n- 비가 오거나 사람이 적을 때 계획\n- 끝나고 물어볼 질문 5개",
+        "Plan the first activity.\n- Schedule for up to 10 people, 2-3 hours\n- Tasks per role with a briefing script\n- Gear, cost, 10 safety points\n- Plan for rain or low turnout\n- 5 questions to ask afterwards"
+       ]
+      },
+      {
+       "title": [
+        "협력 기관 제안서",
+        "Partner proposal"
+       ],
+       "why": [
+        "기관과 함께하면 장소와 믿음을 얻어요.",
+        "A partner brings space and trust."
+       ],
+       "request": [
+        "협력 제안서를 만들어 줘.\n- 기관이 얻는 것부터 쓰기\n- 활동 내용, 인원, 날짜, 책임 나누기\n- 처음 보낼 메일과 전화 대본\n- 기관이 걱정할 것 5가지와 답",
+        "Write a partner proposal.\n- Lead with what the partner gains\n- Activity, headcount, dates, duties\n- First email and phone script\n- 5 worries they may have, with answers"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "사람 모으고 틀 잡기",
+      "People and structure"
+     ],
+     "done_when": [
+      "역할, 규칙, 통장, 명단이 정리됐어요.",
+      "Roles, rules, account and roster are in place."
+     ],
+     "steps": [
+      {
+       "title": [
+        "봉사자 모집 글",
+        "Volunteer call"
+       ],
+       "why": [
+        "'도와주세요'보다 '토요일 2시간, 이 일'이 더 잘 모여요.",
+        "'2 hours on Saturday doing this' beats 'please help'."
+       ],
+       "request": [
+        "봉사자 모집 글을 만들어 줘.\n- 할 일, 시간, 장소, 필요한 것\n- 처음 온 사람이 걱정할 것 5가지 답\n- 학생, 직장인, 은퇴자용 3가지\n- 신청서 항목(최소한만)과 환영 메시지",
+        "Write a volunteer call.\n- Task, time, place, what to bring\n- 5 first-timer worries answered\n- Versions for students, workers, retirees\n- A minimal form and a welcome message"
+       ]
+      },
+      {
+       "title": [
+        "회칙과 역할표",
+        "Rules and roles"
+       ],
+       "why": [
+        "돈과 결정 방법을 적지 않으면 사람이 늘 때 다퉈요.",
+        "Unwritten money and decision rules cause fights as you grow."
+       ],
+       "request": [
+        "단체 회칙 초안과 역할표를 만들어 줘.\n- 목적, 회원, 대표 뽑기, 회의, 돈, 해산\n- 대표, 총무, 활동 담당, 홍보가 할 일\n- 창립 회의 순서와 회의록 양식\n- 등록할 때 바뀔 수 있는 부분 표시",
+        "Draft rules and a role chart.\n- Purpose, members, elections, meetings, money, closing\n- Duties of lead, treasurer, activity and comms\n- Founding meeting agenda and minutes form\n- Mark parts registration may change"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "꾸준히 운영하기",
+      "Run steadily"
+     ],
+     "done_when": [
+      "3달 일정이 있고 봉사자 절반이 다시 와요.",
+      "A 3-month plan exists and half the volunteers return."
+     ],
+     "steps": [
+      {
+       "title": [
+        "다시 오게 만드는 절차",
+        "Volunteer return plan"
+       ],
+       "why": [
+        "그만두는 큰 이유는 끝난 뒤 아무 연락이 없어서예요.",
+        "A top reason for quitting is that nobody followed up."
+       ],
+       "request": [
+        "봉사자가 다시 오게 만드는 절차를 만들어 줘.\n- 활동 하루 안에 보낼 감사 글\n- 1주, 1달, 3달에 할 연락\n- 맡고 싶은 일을 묻는 질문 5개\n- 한 번 온 사람, 꾸준한 사람, 이끌 사람 단계\n- 오래 쉰 사람에게 보낼 글",
+        "Build a volunteer return plan.\n- Thank-you within a day\n- Contacts at 1 week, 1 month, 3 months\n- 5 questions on preferred roles\n- Steps from first-timer to leader\n- A note for people who drifted away"
+       ]
+      },
+      {
+       "title": [
+        "활동 기록과 사진 틀",
+        "Activity log"
+       ],
+       "why": [
+        "등록과 지원금은 지난 활동의 증거를 요구해요.",
+        "Registration and grants ask for proof of past work."
+       ],
+       "request": [
+        "활동 기록 양식을 만들어 줘.\n- 날짜, 장소, 인원, 시간, 도운 사람 수\n- 영수증과 사진 정리 방법\n- 달마다 한 장으로 모으는 요약\n- 개인정보와 얼굴 사진 주의점",
+        "Make an activity log.\n- Date, place, people, hours, number helped\n- How to file receipts and photos\n- Monthly one-page summary\n- Privacy and photo cautions"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "등록과 성장",
+      "Register and grow"
+     ],
+     "done_when": [
+      "등록할지 정했고 지원금 달력이 있어요.",
+      "You decided on registration and have a grant calendar."
+     ],
+     "steps": [
+      {
+       "title": [
+        "등록 방법 비교",
+        "Compare legal forms"
+       ],
+       "why": [
+        "등록이 늘 정답은 아니에요. 요건과 할 일이 늘어요.",
+        "Registration is not always right. Duties grow too."
+       ],
+       "request": [
+        "단체 등록 방법을 비교해 줘.\n- 그냥 모임, 등록 단체, 비영리 법인\n- 요건, 장점, 해야 할 일, 걸리는 시간\n- 우리 상황에서 추천과 이유\n- 공식 출처 링크와 확인 필요 표시",
+        "Compare legal forms.\n- Informal group, registered group, nonprofit corporation\n- Requirements, benefits, duties, time\n- Recommendation for us\n- Official links, mark unknowns"
+       ]
+      },
+      {
+       "title": [
+        "지원금 신청서 초안",
+        "Grant draft"
+       ],
+       "why": [
+        "공모는 짧게 열려서 미리 써 둔 곳이 유리해요.",
+        "Calls open briefly, so a ready draft wins."
+       ],
+       "request": [
+        "지원금 신청서 기본본을 만들어 줘.\n- 신청할 만한 공모 10개(마감, 금액, 자격, 링크)\n- 문제, 활동, 일정, 예산, 기대 결과\n- 숫자로 보이는 지난 활동\n- 심사위원이 물을 질문 10개와 답",
+        "Make a base grant application.\n- 10 calls (deadline, amount, eligibility, link)\n- Problem, activity, schedule, budget, results\n- Past work in numbers\n- 10 likely reviewer questions with answers"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "활동 전 안전과 보험 확인",
+      "Check safety and insurance"
+     ],
+     "why": [
+      "봉사자가 다쳤을 때 도울 방법이 있어야 해요.",
+      "You need a plan if a volunteer is hurt."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "지역 자원봉사센터, 보험사",
+      "Volunteer center or insurer"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 봉사시간 인정 방법 확인",
+      "[Korea] Check volunteer hour credit"
+     ],
+     "why": [
+      "학생들은 인정되는 시간을 먼저 물어봐요. 우리 단체가 가능한지 확인이 필요해요.",
+      "Students ask about credited hours first. Check whether your group qualifies."
+     ],
+     "stage": 1,
+     "must": false,
+     "where": [
+      "1365 자원봉사포털, 지역 자원봉사센터",
+      "1365 portal, local center"
+     ],
+     "url": "https://www.1365.go.kr"
+    },
+    {
+     "title": [
+      "단체 이름 통장 준비",
+      "Open a group account"
+     ],
+     "why": [
+      "개인 통장으로 받으면 나중에 의심을 받아요. 한국은 세무서에서 받는 번호(고유번호증)가 필요할 수 있어요.",
+      "Personal accounts cause mistrust. In Korea you may need a tax-office ID number for the group."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "세무서, 은행",
+      "Tax office and bank"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 비영리민간단체 등록 요건 확인",
+      "[Korea] Check nonprofit registration rules"
+     ],
+     "why": [
+      "의결권 있는 회원 100명 이상과 최근 1년 이상의 공익 활동이 필요해요. 처음부터 명단과 기록을 남겨야 해요.",
+      "You need 100+ voting members and at least a year of public-interest work, so keep records from day one."
+     ],
+     "stage": 4,
+     "must": false,
+     "where": [
+      "시·도 담당 부서",
+      "City or province office"
+     ],
+     "url": "https://news.seoul.go.kr/gov/archives/78765"
+    },
+    {
+     "title": [
+      "아이·어르신 만날 때 확인 절차",
+      "Safeguarding checks"
+     ],
+     "why": [
+      "약한 사람을 만나는 활동은 신원 확인과 2인 1조 같은 규칙이 필요해요. 법적 의무는 확인이 필요해요.",
+      "Work with children or vulnerable adults needs checks and a two-person rule. Verify legal duties."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "협력 기관",
+      "Partner organisation"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 1천만원 이상 모금은 등록",
+      "[Korea] Register larger fundraising"
+     ],
+     "why": [
+      "모르는 사람에게 1천만원 이상 모으려면 먼저 등록해야 해요.",
+      "Raising KRW 10m+ from the public needs prior registration."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "시·도청",
+      "City or province office"
+     ],
+     "url": "https://news.seoul.go.kr/gov/archives/111984"
+    },
+    {
+     "title": [
+      "1년에 한 번 총회와 회의록",
+      "Annual meeting and minutes"
+     ],
+     "why": [
+      "등록할 때 올해와 작년 총회 회의록, 결산서를 내야 해요.",
+      "Registration asks for this and last year's minutes and accounts."
+     ],
+     "stage": 4,
+     "must": false,
+     "where": [
+      "단체 회의",
+      "Your group"
+     ],
+     "url": "https://www.gb.go.kr/page/10434/10142.do"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "이번 주 활동한 봉사자",
+      "Active volunteers"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "이름만 있는 사람이 아니라 실제로 온 사람을 세요. 줄면 일정과 역할이 분명한지 봐요.",
+      "Count people who came, not names on a list. If it drops, check schedule and role clarity."
+     ],
+     "low": [
+      "봉사자를 늘릴 이번 주 계획을 만들어 줘.\n- 모집 글 다시 쓰기\n- 친구를 데려오게 할 방법 3가지\n- 처음 온 사람 환영 순서",
+      "Grow active volunteers this week.\n- Rewrite the call\n- 3 bring-a-friend ideas\n- A first-timer welcome flow"
+     ]
+    },
+    {
+     "name": [
+      "다시 온 비율",
+      "Return rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "정해진 정답은 없지만 절반 아래면 첫날 경험과 감사 연락부터 고쳐요(경험 기준).",
+      "No official norm. Below half, fix the first day and the thank-you first (rule of thumb)."
+     ],
+     "low": [
+      "봉사자가 다시 오지 않는 이유를 찾아 줘.\n- 그만둔 사람에게 물을 짧은 질문 5개\n- 첫날 경험 점검표\n- 고칠 것 3가지와 보낼 글",
+      "Find why volunteers do not return.\n- 5 short exit questions\n- First-day checklist\n- 3 fixes and a message"
+     ]
+    },
+    {
+     "name": [
+      "도움받은 사람 수",
+      "People helped"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "활동 횟수보다 누가 달라졌는지가 중요해요. 이야기 하나도 같이 적어요.",
+      "Change matters more than activity counts. Log one story too."
+     ],
+     "low": [
+      "우리가 만든 변화를 재는 방법을 만들어 줘.\n- 셀 수 있는 것 3가지\n- 도움받은 분께 물을 질문 5개\n- 한 장 보고 양식",
+      "Design how we measure impact.\n- 3 countable things\n- 5 questions for people helped\n- One-page report form"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "미국 조사에서 봉사자 절반은 1년에 24시간 이하만 활동했어요(2023). 짧고 분명한 일을 많이 만들어요.",
+     "Half of US formal volunteers gave 24 hours or less in a year (2023). Offer short, clear tasks."
+    ],
+    [
+     "봉사자가 조용히 사라지는 건 보통 나쁜 첫 경험 한 번 때문이에요.",
+     "Volunteers often vanish after one bad shift."
+    ],
+    [
+     "등록만 했다고 지원금이 나오지는 않아요. 공모에 따로 신청해서 뽑혀야 해요.",
+     "Registration alone brings no grants. You must apply and be selected."
+    ],
+    [
+     "후원자는 회원 수에 들어가지 않아요. 회의에서 투표할 수 있는 사람만 회원이에요(한국 등록 기준).",
+     "Donors do not count as members for Korean registration, only people with a vote."
+    ],
+    [
+     "대표 한 명이 다 하면 6달 안에 지쳐요. 처음부터 두 번째 책임자를 정하세요(경험에서 나온 조언).",
+     "A lone leader burns out. Name a second lead from the start (practical advice)."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "누구를 돕고 싶나요?",
+      "Who do you want to help?"
+     ],
+     "why": [
+      "대상마다 필요한 준비와 안전 규칙이 달라요.",
+      "Preparation and safety rules differ."
+     ],
+     "c": [
+      [
+       "이웃·어르신·아이",
+       "Neighbours, elders, children"
+      ],
+      [
+       "환경·동물",
+       "Environment or animals"
+      ],
+      [
+       "아직 몰라요",
+       "Not sure yet"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "지금 함께할 사람이 몇 명인가요?",
+      "How many are with you now?"
+     ],
+     "why": [
+      "3명이면 작은 활동은 바로 시작할 수 있어요.",
+      "Three people can already start small."
+     ],
+     "c": [
+      [
+       "혼자",
+       "Just me"
+      ],
+      [
+       "2~9명",
+       "2-9"
+      ],
+      [
+       "10명 이상",
+       "10+"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "얼마나 자주 활동할까요?",
+      "How often?"
+     ],
+     "why": [
+      "지킬 수 있는 주기가 가장 중요해요.",
+      "A pace you can keep matters most."
+     ],
+     "c": [
+      [
+       "한 달에 한 번",
+       "Monthly"
+      ],
+      [
+       "2주에 한 번",
+       "Every two weeks"
+      ],
+      [
+       "매주",
+       "Weekly"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "등록된 단체가 필요한 이유가 있나요?",
+      "Do you need registration?"
+     ],
+     "why": [
+      "지원금이나 후원이 목적이면 일찍부터 기록해야 해요.",
+      "If grants matter, keep records early."
+     ],
+     "c": [
+      [
+       "아직 필요 없어요",
+       "Not yet"
+      ],
+      [
+       "지원금을 받고 싶어요",
+       "I want grants"
+      ],
+      [
+       "잘 몰라요",
+       "Not sure"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "비영리민간단체 등록 요건 (서울시, 2026-08-19)",
+     "url": "https://news.seoul.go.kr/gov/archives/78765"
+    },
+    {
+     "title": "비영리민간단체 등록 구비서류 (경상북도)",
+     "url": "https://www.gb.go.kr/page/10434/10142.do"
+    },
+    {
+     "title": "Literature Review for Volunteer Management (AmeriCorps)",
+     "url": "https://americorps.gov/sites/default/files/document/Literature%20Review%20for%20Volunteer%20Management_0.pdf"
+    },
+    {
+     "title": "Civic Engagement and Volunteerism (US Census, 2024)",
+     "url": "https://www.census.gov/library/stories/2024/11/civic-engagement-and-volunteerism.html"
+    },
+    {
+     "title": "40 Volunteer Statistics (VolunteerHub, 2026)",
+     "url": "https://volunteerhub.com/blog/40-volunteer-statistics"
+    },
+    {
+     "title": "Lessons from parkrun's founder (FPH)",
+     "url": "https://www.fph.org.uk/blog/parkrun-lessons-we-can-learn-from-paul-sinton-hewitt-mbe/"
+    }
+   ]
+  },
+  {
+   "id": "festival-market",
+   "name": [
+    "축제·플리마켓·공연",
+    "Festival, flea market or show"
+   ],
+   "match": [
+    "플리마켓",
+    "벼룩시장",
+    "장터",
+    "축제",
+    "페스티벌",
+    "버스킹",
+    "음악회",
+    "공연 행사",
+    "전시회",
+    "flea market",
+    "festival",
+    "street fair",
+    "craft fair",
+    "concert"
+   ],
+   "summary": [
+    "허가, 안전, 날씨가 먼저이고 꾸미기는 나중이에요. 판매자와 손님을 동시에 모아야 해서 판매자를 먼저 채운 뒤 손님에게 알려요.",
+    "Permits, safety and weather come first, decoration later. You need sellers and visitors at once, so fill sellers first, then promote."
+   ],
+   "stages": [
+    {
+     "name": [
+      "콘셉트와 장소",
+      "Concept and site"
+     ],
+     "done_when": [
+      "장소 주인의 허락과 필요한 신고 목록이 있어요.",
+      "You have site permission and a list of filings."
+     ],
+     "steps": [
+      {
+       "title": [
+        "콘셉트와 규모 제안서",
+        "Concept and size"
+       ],
+       "why": [
+        "비슷한 행사가 많아 '왜 여기 오는지'가 있어야 해요.",
+        "Many events look alike, so give a reason to come."
+       ],
+       "request": [
+        "행사 콘셉트 제안서를 만들어 줘.\n- 비슷한 행사 5개의 인원, 부스 수, 참가비(출처 링크)\n- 우리 콘셉트 3안과 추천\n- 예상 인원과 부스 수, 근거\n- 비나 더위 때 대안 장소",
+        "Make a concept proposal.\n- 5 similar events: visitors, booths, fees, with links\n- 3 concepts and a pick\n- Expected visitors and booths, with basis\n- Backup for rain or heat"
+       ]
+      },
+      {
+       "title": [
+        "허가·신고 목록표",
+        "Permit list"
+       ],
+       "why": [
+        "허가가 안 나면 다른 준비가 모두 헛일이에요.",
+        "Without permits, all other work is wasted."
+       ],
+       "request": [
+        "필요한 허가와 신고를 표로 정리해 줘.\n- 장소 사용, 음식 판매, 소음, 도로, 전기, 공연 안전\n- 어디에, 언제까지, 무슨 서류\n- 공식 출처 링크, 모르면 '확인 필요'\n- 담당자에게 전화로 물어볼 질문 10개",
+        "List permits and filings in a table.\n- Site use, food, noise, roads, power, show safety\n- Where, by when, which papers\n- Official links, else 'needs check'\n- 10 questions for the phone call"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "판매자·출연자 모으기",
+      "Book sellers and acts"
+     ],
+     "done_when": [
+      "부스의 80%가 참가비를 냈어요.",
+      "80% of booths have paid."
+     ],
+     "steps": [
+      {
+       "title": [
+        "판매자 모집 공고",
+        "Seller call"
+       ],
+       "why": [
+        "판매자가 먼저 정해져야 손님에게 자랑할 것이 생겨요.",
+        "Sellers give you something to promote."
+       ],
+       "request": [
+        "판매자 모집 공고와 신청서를 만들어 줘.\n- 날짜, 부스 크기, 참가비, 환불 규칙\n- 받는 물건과 안 받는 물건\n- 고르는 기준과 종류별 부스 수\n- 모집 글을 올릴 곳 10군데와 개인 초대 글",
+        "Write a seller call and form.\n- Date, booth size, fee, refund rule\n- What is and is not allowed\n- Selection criteria and mix\n- 10 places to post and a personal invite"
+       ]
+      },
+      {
+       "title": [
+        "참가 약속서와 안내",
+        "Participant guide"
+       ],
+       "why": [
+        "당일 다툼은 대부분 미리 적지 않은 것에서 나와요.",
+        "Most day-of fights come from unwritten rules."
+       ],
+       "request": [
+        "참가자 안내서와 약속서 초안을 만들어 줘.\n- 설치·철수 시간, 주차, 전기, 쓰레기\n- 비가 올 때 취소와 환불\n- 사고와 물건 분실 책임\n- 전문가 확인이 필요한 부분 표시",
+        "Draft a participant guide and agreement.\n- Setup, teardown, parking, power, waste\n- Rain cancellation and refunds\n- Liability for accidents and loss\n- Mark parts needing expert review"
+       ]
+      },
+      {
+       "title": [
+        "판매자 설명회 자료",
+        "Seller briefing"
+       ],
+       "why": [
+        "2주 전에 판매자끼리 미리 만나면 당일 협력이 쉬웠다는 운영 사례가 있어요.",
+        "One organizer found a call two weeks ahead made sellers cooperate on the day."
+       ],
+       "request": [
+        "판매자 설명회 자료를 만들어 줘.\n- 30분 온라인 설명회 순서\n- 자리, 설치, 결제, 가격표, 주차 안내\n- 물건을 잘 보이게 놓는 방법 7가지\n- 자주 묻는 질문 10개\n- 참석 못 한 사람에게 보낼 요약",
+        "Make a seller briefing.\n- 30-minute online agenda\n- Spots, setup, payment, price tags, parking\n- 7 display tips\n- 10 FAQs\n- Summary for absentees"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "안전과 홍보",
+      "Safety and promotion"
+     ],
+     "done_when": [
+      "안전 계획이 승인됐고 손님에게 알리고 있어요.",
+      "The safety plan is accepted and promotion is live."
+     ],
+     "steps": [
+      {
+       "title": [
+        "배치도와 안전 계획",
+        "Layout and safety plan"
+       ],
+       "why": [
+        "사람이 몰리는 길목이 가장 위험해요.",
+        "Narrow crowded spots are the biggest risk."
+       ],
+       "request": [
+        "배치 설명과 안전 계획을 만들어 줘.\n- 입구, 출구, 부스, 무대, 응급 자리\n- 한꺼번에 있을 수 있는 최대 인원과 멈추는 기준\n- 불, 전기, 바람, 더위 대비\n- 역할별 비상 행동표",
+        "Make a layout and safety plan.\n- Entrances, exits, booths, stage, first aid\n- Maximum crowd and when to stop entry\n- Fire, power, wind and heat plans\n- Emergency actions per role"
+       ]
+      },
+      {
+       "title": [
+        "지역 홍보 묶음",
+        "Local promo pack"
+       ],
+       "why": [
+        "손님 대부분은 가까운 동네에서 와요(경험 기준).",
+        "Most visitors come from nearby (rule of thumb)."
+       ],
+       "request": [
+        "지역 홍보 글 묶음을 만들어 줘.\n- 포스터 문구 3안\n- 3주 게시 일정과 글 12개\n- 판매자가 자기 손님에게 올릴 글\n- 동네 커뮤니티, 지역 언론에 보낼 글",
+        "Make a local promo pack.\n- 3 poster texts\n- 3-week schedule with 12 posts\n- Copy for sellers' own followers\n- Notes to neighbourhood groups and local press"
+       ]
+      },
+      {
+       "title": [
+        "날씨별 결정표",
+        "Weather decision table"
+       ],
+       "why": [
+        "바람에 천막이 날아갈 뻔한 뒤에야 규칙을 만든 시장도 있어요.",
+        "One market only wrote rules after tents nearly blew away."
+       ],
+       "request": [
+        "날씨별 결정표를 만들어 줘.\n- 비, 바람, 더위, 추위마다 그대로, 줄이기, 취소 기준\n- 결정하는 사람과 시각(전날, 당일 아침)\n- 판매자와 손님에게 보낼 글\n- 천막 고정 방법과 확인할 곳\n- 환불 규칙과 맞는지 점검",
+        "Make a weather decision table.\n- Go, shrink or cancel for rain, wind, heat, cold\n- Who decides and when\n- Messages to sellers and visitors\n- Tent anchoring and checks\n- Match with refund rules"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "당일과 정리",
+      "Run and close"
+     ],
+     "done_when": [
+      "사고 없이 끝났고 정산과 청소까지 마쳤어요.",
+      "It ended safely, with money and cleaning done."
+     ],
+     "steps": [
+      {
+       "title": [
+        "당일 운영 책",
+        "Operations sheet"
+       ],
+       "why": [
+        "담당이 정해져 있어야 문제가 작을 때 끝나요.",
+        "Named owners stop problems while small."
+       ],
+       "request": [
+        "당일 운영표를 만들어 줘.\n- 시간대별 할 일과 담당\n- 손님 수를 세는 방법과 시간\n- 날씨별 결정 시각과 알릴 글\n- 문제 10가지와 대응",
+        "Make an operations sheet.\n- Tasks and owners by hour\n- How and when to count visitors\n- Weather decision times and notices\n- 10 problems and responses"
+       ]
+      },
+      {
+       "title": [
+        "정산표와 다음 회 계획",
+        "Accounts and next round"
+       ],
+       "why": [
+        "판매자가 다시 오면 다음번이 훨씬 쉬워요.",
+        "If sellers return, the next one is far easier."
+       ],
+       "request": [
+        "정산표와 결과 보고서를 만들어 줘.\n- 수입, 지출, 남은 돈\n- 판매자 설문 5문항(매출, 다시 올 뜻)\n- 손님 수와 붐빈 시간\n- 다음 회에 바꿀 5가지",
+        "Make accounts and a results report.\n- Income, costs, balance\n- 5-question seller survey (sales, return)\n- Visitors and peak time\n- 5 changes for next time"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "장소 사용 허가 받기",
+      "Get site permission"
+     ],
+     "why": [
+      "공원과 길은 허락 없이 물건을 팔 수 없어요. 서울 공원은 문화·예술 행사 때 허용되도록 바뀌었지만 담당 부서 확인이 필요해요.",
+      "You cannot sell in parks or streets without permission. Seoul now allows it during cultural events, but check with the office."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "공원·도로 담당 부서",
+      "Park or road office"
+     ],
+     "url": "https://mediahub.seoul.go.kr/archives/2016061"
+    },
+    {
+     "title": [
+      "[한국] 음식 판매 신고 확인",
+      "[Korea] Check food sale filing"
+     ],
+     "why": [
+      "신고하지 않고 음식을 팔면 3년 이하 징역이나 3천만원 이하 벌금을 받을 수 있어요. 행사용 신고 방법은 확인이 필요해요.",
+      "Selling food without filing can mean up to 3 years or KRW 30m. Ask how event-only filing works."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "시·군·구 위생 부서",
+      "District hygiene office"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/839/5-1-1-14/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "[한국] 1천명 이상 공연 안전 신고",
+      "[Korea] File safety plan for 1,000+ shows"
+     ],
+     "why": [
+      "공연장이 아닌 곳에서 1천명 이상이 볼 공연은 시작 14일 전까지 신고해야 해요.",
+      "Shows outside a venue expecting 1,000+ must file 14 days before."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "관할 시·군·구",
+      "Local government"
+     ],
+     "url": "https://www.stagesafety.or.kr/resource/venue/file/bo05.pdf"
+    },
+    {
+     "title": [
+      "작은 행사도 안전 담당에 문의",
+      "Ask about safety for small events"
+     ],
+     "why": [
+      "한국은 1천명보다 작은 행사도 위험하면 계획을 내게 하는 방향으로 바꾸고 있어요. 지금 규칙은 확인이 필요해요.",
+      "Korea plans to extend safety plans to smaller risky events. Check the current rule."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "시·군·구 안전 부서",
+      "Local safety office"
+     ],
+     "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=283128"
+    },
+    {
+     "title": [
+      "행사 배상 보험 알아보기",
+      "Get liability insurance"
+     ],
+     "why": [
+      "다치거나 물건이 망가지면 주최자에게 책임을 물을 수 있어요.",
+      "The organizer may be liable for injury or damage."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "보험사",
+      "Insurer"
+     ]
+    },
+    {
+     "title": [
+      "음악 사용 확인",
+      "Check music rights"
+     ],
+     "why": [
+      "사람이 모인 곳에서 음악을 틀면 허락이 필요할 수 있어요.",
+      "Playing music in public may need a licence."
+     ],
+     "stage": 2,
+     "must": false,
+     "where": [
+      "음악 저작권 단체",
+      "Music rights body"
+     ]
+    },
+    {
+     "title": [
+      "쓰레기와 원상복구 약속",
+      "Plan waste and restoration"
+     ],
+     "why": [
+      "치우지 않으면 다음에 장소를 못 빌려요.",
+      "Leave it dirty and you lose the site."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "장소 담당자",
+      "Site manager"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "확정된 부스",
+      "Confirmed booths"
+     ],
+     "unit": [
+      "개",
+      "booths"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "신청이 아니라 참가비를 낸 수를 세요. 낮으면 참가비보다 '예상 손님'을 못 보여 준 거예요.",
+      "Count paid, not applied. If low, you have not shown expected visitors."
+     ],
+     "low": [
+      "판매자를 더 모을 계획을 만들어 줘.\n- 초대할 판매자 30곳 찾는 방법\n- 개인 초대 글 2종\n- 판매자가 걱정할 것과 답 7개",
+      "Recruit more sellers.\n- How to find 30 sellers\n- 2 personal invites\n- 7 seller worries with answers"
+     ]
+    },
+    {
+     "name": [
+      "방문객 수",
+      "Visitors"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "시간마다 세요. 온라인 관심 표시 수는 실제 방문보다 훨씬 많게 나와요.",
+      "Count hourly. Online 'interested' numbers far exceed real visits."
+     ],
+     "low": [
+      "손님을 늘릴 이번 주 계획을 만들어 줘.\n- 동네 채널 10곳과 글\n- 판매자와 함께할 이벤트 3가지\n- 지나가는 사람을 들어오게 할 안내판 문구",
+      "Bring more visitors.\n- 10 local channels with posts\n- 3 joint events with sellers\n- Signs to pull in passers-by"
+     ]
+    },
+    {
+     "name": [
+      "다시 오겠다는 판매자",
+      "Sellers who will return"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "판매자가 다시 오지 않으면 매번 처음부터예요. 낮으면 매출과 자리 배치를 봐요.",
+      "If sellers do not return you start over each time. Check sales and layout."
+     ],
+     "low": [
+      "판매자 만족도를 올릴 방법을 만들어 줘.\n- 설문 답을 3묶음으로 정리\n- 자리와 홍보 개선안\n- 다시 초대하는 글",
+      "Raise seller satisfaction.\n- Group survey answers\n- Layout and promo fixes\n- A return invitation"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "온라인으로 '갈게요'를 누른 사람과 실제 손님 수는 많이 달라요.",
+     "Online RSVPs and real visitors differ a lot."
+    ],
+    [
+     "비가 오면 어떻게 할지, 누가 몇 시에 결정할지 모집할 때부터 적어요.",
+     "State the rain plan, decision time and decider when you recruit."
+    ],
+    [
+     "1천명 기준은 '올 것으로 예상되는 인원'이에요. 실제 온 수가 아니에요.",
+     "The 1,000 threshold is expected, not actual, visitors."
+    ],
+    [
+     "비슷한 물건을 파는 부스가 몰리면 판매자 불만이 커져요. 종류별 수를 미리 정해요.",
+     "Too many similar booths upset sellers. Cap each category."
+    ],
+    [
+     "전기와 화장실은 가장 늦게 생각하고 가장 먼저 문제가 돼요.",
+     "Power and toilets are planned last and fail first."
+    ],
+    [
+     "한 플리마켓은 판매자 12팀에 손님 750명이 왔지만, 미리 관심을 보인 판매자 가운데 실제 신청은 절반도 안 됐어요.",
+     "One market drew 750 visitors with 12 sellers, but under half of the interested sellers really signed up."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "어떤 행사인가요?",
+      "What kind of event?"
+     ],
+     "why": [
+      "허가와 안전 준비가 달라요.",
+      "Permits and safety differ."
+     ],
+     "c": [
+      [
+       "플리마켓·장터",
+       "Market"
+      ],
+      [
+       "공연·음악",
+       "Show or music"
+      ],
+      [
+       "동네 축제",
+       "Local festival"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "동시에 몇 명까지 올까요?",
+      "Expected crowd?"
+     ],
+     "why": [
+      "1천명 이상이면 신고와 안전 준비가 커져요.",
+      "At 1,000+ filings grow."
+     ],
+     "c": [
+      [
+       "300명 이하",
+       "Up to 300"
+      ],
+      [
+       "300~999명",
+       "300-999"
+      ],
+      [
+       "1천명 이상",
+       "1,000+"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "장소는 정해졌나요?",
+      "Do you have a site?"
+     ],
+     "why": [
+      "장소 허락이 모든 일정의 시작이에요.",
+      "Everything starts from the site."
+     ],
+     "c": [
+      [
+       "아직",
+       "Not yet"
+      ],
+      [
+       "이야기 중",
+       "In talks"
+      ],
+      [
+       "확정",
+       "Confirmed"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "음식을 파나요?",
+      "Will food be sold?"
+     ],
+     "why": [
+      "음식은 따로 신고할 수 있어요.",
+      "Food may need its own filing."
+     ],
+     "c": [
+      [
+       "안 팔아요",
+       "No"
+      ],
+      [
+       "포장된 것만",
+       "Packaged only"
+      ],
+      [
+       "직접 만들어요",
+       "Cooked on site"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "공연장 외 공연 재해대처계획 (공연안전지원센터)",
+     "url": "https://www.stagesafety.or.kr/resource/venue/file/bo05.pdf"
+    },
+    {
+     "title": "다중운집인파 안전관리 대책 (행정안전부, 2026-06)",
+     "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=283128"
+    },
+    {
+     "title": "공원 내 장터 규제 완화 (서울시)",
+     "url": "https://mediahub.seoul.go.kr/archives/2016061"
+    },
+    {
+     "title": "식품접객업 영업신고 (생활법령)",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/839/5-1-1-14/parsed/content.view.html"
+    },
+    {
+     "title": "How to Plan a Charity Event (RallyUp)",
+     "url": "https://rallyup.com/blog/how-to-plan-a-charity-event/"
+    },
+    {
+     "title": "HOC 플리마켓 2회 운영 회고 (2024)",
+     "url": "https://blog.highoutputclub.com/hoc-fleamarket-chance-market-2nd/"
+    },
+    {
+     "title": "How to start a vendor market: 5 lessons (ACT)",
+     "url": "https://www.actinsurance.com/?p=25701"
+    }
+   ]
+  },
+  {
+   "id": "study-group",
+   "name": [
+    "독서모임·스터디",
+    "Book club or study group"
+   ],
+   "match": [
+    "독서모임",
+    "북클럽",
+    "독서 모임",
+    "스터디 모임",
+    "스터디 그룹",
+    "스터디",
+    "토론 모임",
+    "글쓰기 모임",
+    "book club",
+    "study group",
+    "reading group",
+    "writing group"
+   ],
+   "summary": [
+    "사람 수보다 '준비하고 오는 약속'이 모임의 질을 정해요. 5~10명, 고정된 날짜, 짧은 사전 과제로 시작하면 오래가요.",
+    "Commitment to come prepared matters more than headcount. Start with 5-10 people, a fixed day and a short pre-task."
+   ],
+   "stages": [
+    {
+     "name": [
+      "모임 정하기",
+      "Define it"
+     ],
+     "done_when": [
+      "주제, 날짜, 인원, 기간이 정해졌어요.",
+      "Topic, day, size and length are set."
+     ],
+     "steps": [
+      {
+       "title": [
+        "모임 소개서",
+        "Club brief"
+       ],
+       "why": [
+        "주제가 넓으면 서로 기대가 달라 금방 흩어져요.",
+        "Broad topics mix expectations and scatter people."
+       ],
+       "request": [
+        "모임 소개서를 만들어 줘.\n- 주제 3안과 추천, 이런 사람에게 맞아요/안 맞아요\n- 요일, 시간, 장소, 인원 5~10명\n- 4회짜리 첫 시즌 일정\n- 비슷한 모임 5개의 참가비와 방식(링크)",
+        "Write a club brief.\n- 3 topics and a pick, who it suits and does not\n- Day, time, place, 5-10 people\n- A 4-session first season\n- 5 similar clubs with fees and format, linked"
+       ]
+      },
+      {
+       "title": [
+        "첫 시즌 책·주제 목록",
+        "First season list"
+       ],
+       "why": [
+        "첫 책이 어려우면 두 번째 모임에 안 와요(경험 기준).",
+        "A hard first pick kills session two (rule of thumb)."
+       ],
+       "request": [
+        "첫 시즌 목록을 만들어 줘.\n- 회차별 책이나 주제 4개와 이유\n- 쪽수, 난이도, 읽는 시간\n- 못 읽은 사람을 위한 10분 요약\n- 대신할 후보 4개",
+        "Make the first season list.\n- 4 picks with reasons\n- Length, difficulty, reading time\n- 10-minute summary for those who fell behind\n- 4 backups"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "모집",
+      "Recruit"
+     ],
+     "done_when": [
+      "참가비나 약속을 한 사람이 5명 이상이에요.",
+      "5+ people have paid or committed."
+     ],
+     "steps": [
+      {
+       "title": [
+        "모집 글과 신청 질문",
+        "Recruiting post"
+       ],
+       "why": [
+        "아무나 받으면 목적이 다른 사람이 섞여요.",
+        "Open doors mix in people with other goals."
+       ],
+       "request": [
+        "모집 글을 만들어 줘.\n- 제목 5개, 본문 300자와 700자\n- 신청 질문 3개(왜 오는지, 읽은 책, 가능한 날)\n- 참가비나 보증금 규칙 안내\n- 올릴 곳 8군데와 맞춘 글",
+        "Write the recruiting post.\n- 5 titles, a short and a long version\n- 3 questions (why, last book, availability)\n- Fee or deposit rule\n- 8 places to post, adapted"
+       ]
+      },
+      {
+       "title": [
+        "약속과 규칙 한 장",
+        "Ground rules"
+       ],
+       "why": [
+        "규칙은 문제가 생기기 전에 말해야 부드러워요.",
+        "Rules feel kinder before trouble starts."
+       ],
+       "request": [
+        "모임 규칙을 한 장으로 만들어 줘.\n- 지각, 결석, 환불, 과제\n- 말하는 시간 나누기와 서로 존중\n- 종교·투자·물건 권유 금지\n- 규칙을 어겼을 때 순서\n- 부드러운 말투로",
+        "Make one page of rules.\n- Late, absent, refund, pre-task\n- Sharing airtime, respect\n- No selling, recruiting or preaching\n- Steps if broken\n- Friendly tone"
+       ]
+      },
+      {
+       "title": [
+        "신청자 고르는 기준",
+        "Choosing applicants"
+       ],
+       "why": [
+        "분위기는 처음 5명이 정해요.",
+        "The first five people set the mood."
+       ],
+       "request": [
+        "신청 답변을 읽고 고르는 기준을 만들어 줘.\n- 목적이 맞는지 보는 질문과 점수\n- 차별이 되지 않는 기준만 쓰기\n- 함께하자는 글과 정중한 거절 글\n- 대기자 관리 방법",
+        "Make criteria for reading applications.\n- Questions and scores for fit\n- Only fair, non-discriminatory criteria\n- Acceptance and kind decline notes\n- Waitlist handling"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "첫 모임",
+      "First session"
+     ],
+     "done_when": [
+      "첫 모임을 마쳤고 다음 날짜를 모두 알아요.",
+      "Session one is done and all know the next date."
+     ],
+     "steps": [
+      {
+       "title": [
+        "첫 모임 진행 대본",
+        "First session script"
+       ],
+       "why": [
+        "첫 10분의 어색함을 줄이면 말이 나와요.",
+        "Ease the first 10 minutes and people talk."
+       ],
+       "request": [
+        "첫 모임 진행 대본을 만들어 줘.\n- 2시간 시간표(소개, 이야기, 쉬는 시간, 정리)\n- 쉬운 시작 질문 5개와 깊은 질문 7개\n- 말이 많은 사람, 없는 사람 대하는 말\n- 끝날 때 다음 약속 잡는 말",
+        "Write a first session script.\n- 2-hour schedule\n- 5 easy and 7 deep questions\n- Lines for talkers and quiet people\n- Closing line to fix the next date"
+       ]
+      },
+      {
+       "title": [
+        "회차별 질문지",
+        "Question sheets"
+       ],
+       "why": [
+        "진행자가 강의하면 참가자는 구경꾼이 돼요.",
+        "If the host lectures, members become spectators."
+       ],
+       "request": [
+        "회차별 질문지를 만들어 줘.\n- 책이나 주제마다 질문 8개\n- 생각이 갈릴 질문 2개 포함\n- 모두 5분씩 말할 수 있는 순서\n- 미리 써 올 한 문단 과제",
+        "Make question sheets.\n- 8 questions per topic\n- 2 that split opinion\n- Order giving everyone 5 minutes\n- One-paragraph pre-task"
+       ]
+      },
+      {
+       "title": [
+        "첫 모임 뒤 확인 글",
+        "After-session check-in"
+       ],
+       "why": [
+        "첫 모임 뒤 하루 안의 연락이 두 번째 참석을 도와요(경험 기준).",
+        "A note within a day helps bring people back (rule of thumb)."
+       ],
+       "request": [
+        "첫 모임 뒤 보낼 글을 만들어 줘.\n- 오늘 나온 이야기 3줄\n- 편하게 답할 질문 2개(좋았던 점, 바꿀 점)\n- 다음 날짜, 장소, 과제\n- 말이 적었던 사람에게 보낼 개인 글",
+        "Write a post-session note.\n- 3 lines on what was said\n- 2 easy questions\n- Next date, place, task\n- A personal note to quiet members"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "이어 가기",
+      "Keep it going"
+     ],
+     "done_when": [
+      "다음 시즌에 절반 이상이 남았어요.",
+      "More than half stay for the next season."
+     ],
+     "steps": [
+      {
+       "title": [
+        "기록과 나눔 글",
+        "Notes and recap"
+       ],
+       "why": [
+        "기록이 있으면 못 온 사람도 돌아오고 새 사람도 와요.",
+        "Notes bring back absentees and attract newcomers."
+       ],
+       "request": [
+        "모임 기록 양식을 만들어 줘.\n- 오늘의 문장, 이야기 3가지, 다음 과제\n- 모임방에 올릴 짧은 글\n- 공개용 글(이름 빼기)\n- 한 시즌 모아 보기 방법",
+        "Make a session note form.\n- Quote, 3 ideas, next task\n- Short chat post\n- Public version without names\n- How to compile a season"
+       ]
+      },
+      {
+       "title": [
+        "시즌 마무리와 다음 안내",
+        "Season close"
+       ],
+       "why": [
+        "끝이 있어야 편하게 나가고 편하게 남아요.",
+        "A clear end lets people leave or stay comfortably."
+       ],
+       "request": [
+        "시즌 마무리 계획을 만들어 줘.\n- 회고 질문 5개\n- 다음 시즌 3안(책, 요일, 방식)\n- 이어 갈 사람과 쉴 사람에게 보낼 글\n- 진행을 돌아가며 맡는 방법",
+        "Plan the season close.\n- 5 reflection questions\n- 3 options for next season\n- Notes for those staying and pausing\n- How to rotate hosting"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "모임 장소 예약",
+      "Book the place"
+     ],
+     "why": [
+      "시끄러운 카페에서는 이야기가 안 돼요.",
+      "A noisy cafe kills discussion."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "도서관, 모임 공간, 온라인 회의",
+      "Library, meeting room or video call"
+     ]
+    },
+    {
+     "title": [
+      "책과 자료를 복사해 나누지 않기",
+      "Do not share copied books"
+     ],
+     "why": [
+      "책 전체를 복사하거나 파일로 나누면 저작권 문제가 돼요.",
+      "Sharing whole copies breaks copyright."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "출판사, 도서관",
+      "Publisher or library"
+     ]
+    },
+    {
+     "title": [
+      "참가비 규칙 미리 알리기",
+      "State fee rules first"
+     ],
+     "why": [
+      "환불 기준이 없으면 한 명의 불만이 모임을 흔들어요.",
+      "No refund rule lets one dispute shake the group."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "모집 글",
+      "Recruiting post"
+     ]
+    },
+    {
+     "title": [
+      "연락처는 필요한 것만 받기",
+      "Collect minimal contacts"
+     ],
+     "why": [
+      "명단이 새면 믿음을 잃어요. 끝나면 지워요.",
+      "Leaked lists destroy trust. Delete when done."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "신청서",
+      "Form"
+     ]
+    },
+    {
+     "title": [
+      "두 번째 진행자 정하기",
+      "Name a second host"
+     ],
+     "why": [
+      "혼자 하면 바쁜 날 모임이 멈춰요.",
+      "A solo host means cancelled sessions."
+     ],
+     "stage": 2,
+     "must": false,
+     "where": [
+      "모임 안",
+      "Within the group"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "출석률",
+      "Attendance"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "유료 모임도 첫 회 뒤에는 3명 중 1명쯤 빠졌다는 운영 후기가 있어요. 60% 아래면 날짜와 과제 양을 봐요(경험 기준).",
+      "One paid-club host reported about a third missing after session one. Below 60%, review day and workload (rule of thumb)."
+     ],
+     "low": [
+      "출석을 올릴 방법을 만들어 줘.\n- 빠진 사람에게 보낼 부담 없는 글\n- 과제를 절반으로 줄인 안\n- 알림 일정(3일 전, 당일)",
+      "Raise attendance.\n- A no-pressure note to absentees\n- A half-size pre-task\n- Reminder schedule"
+     ]
+    },
+    {
+     "name": [
+      "준비해 온 비율",
+      "Came prepared"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "트레바리는 모임 2일 전까지 독후감을 내야 참여할 수 있어요. 낮으면 과제를 더 작게 해요.",
+      "Korean club Trevari requires a short essay 2 days before. If low, shrink the task."
+     ],
+     "low": [
+      "준비를 쉽게 만드는 방법을 제안해 줘.\n- 10분짜리 사전 질문지\n- 요약본\n- 준비 못 한 사람도 참여할 방법",
+      "Make preparing easier.\n- 10-minute pre-questions\n- A summary\n- A way to join unprepared"
+     ]
+    },
+    {
+     "name": [
+      "다음 시즌 남은 사람",
+      "Stayed for next season"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "새 사람을 모으기보다 남게 하는 편이 쉬워요.",
+      "Keeping members is easier than finding new ones."
+     ],
+     "low": [
+      "다음 시즌에 남게 할 제안을 만들어 줘.\n- 그만두는 이유를 묻는 질문\n- 바꿀 것 3가지\n- 초대 글",
+      "Improve renewal.\n- Exit question\n- 3 changes\n- An invitation"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "완전 무료면 안 오는 사람이 늘어요. 작은 보증금이나 과제가 진심인 사람을 골라 줘요.",
+     "Free entry raises no-shows. A small deposit or task filters for commitment."
+    ],
+    [
+     "모두가 되는 날짜를 찾다가는 시작을 못 해요. 날짜를 먼저 정하고 맞는 사람을 모아요.",
+     "Do not wait for a date that suits all. Fix it, then recruit."
+    ],
+    [
+     "간식과 장소보다 질문의 질이 중요해요.",
+     "Good questions beat snacks and venue."
+    ],
+    [
+     "진행자가 절반 넘게 말하고 있으면 줄여야 해요.",
+     "If the host talks over half the time, cut back."
+    ],
+    [
+     "깊은 이야기는 2~5명, 다양한 의견은 10명 안팎이 좋아요(운영자 경험).",
+     "2-5 people for depth, around 10 for variety (hosts' experience)."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "이 모임으로 무엇을 얻고 싶나요?",
+      "What do you want from it?"
+     ],
+     "why": [
+      "목적이 진행 방식을 정해요.",
+      "Purpose sets the format."
+     ],
+     "c": [
+      [
+       "깊은 대화",
+       "Deep talk"
+      ],
+      [
+       "꾸준히 읽고 공부하기",
+       "Steady reading or study"
+      ],
+      [
+       "새 사람 만나기",
+       "Meeting people"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "온라인인가요, 만나서 하나요?",
+      "Online or in person?"
+     ],
+     "why": [
+      "만나는 모임이 더 끈끈하지만 거리가 문제예요.",
+      "In person bonds more, distance is the cost."
+     ],
+     "c": [
+      [
+       "만나서",
+       "In person"
+      ],
+      [
+       "온라인",
+       "Online"
+      ],
+      [
+       "번갈아",
+       "Alternate"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "얼마나 자주 할까요?",
+      "How often?"
+     ],
+     "why": [
+      "책 모임은 한 달에 한 번이 부담이 적어요.",
+      "Monthly is easiest for books."
+     ],
+     "c": [
+      [
+       "한 달에 한 번",
+       "Monthly"
+      ],
+      [
+       "2주에 한 번",
+       "Every 2 weeks"
+      ],
+      [
+       "매주",
+       "Weekly"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "참가비를 받을까요?",
+      "Charge a fee?"
+     ],
+     "why": [
+      "작은 돈이라도 약속의 무게가 달라져요.",
+      "Even a little money changes commitment."
+     ],
+     "c": [
+      [
+       "보증금만",
+       "Deposit only"
+      ],
+      [
+       "무료",
+       "Free"
+      ],
+      [
+       "유료",
+       "Paid"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "망하는 독서모임의 3가지 특징",
+     "url": "https://maily.so/tryletters/posts/92ze3248oep"
+    },
+    {
+     "title": "넷플연가 모임장 운영 회고",
+     "url": "https://maily.so/mondaywriters/posts/92ze9vmdoep"
+    },
+    {
+     "title": "동호회 플랫폼 비교: 트레바리 운영 숫자 (오픈애즈)",
+     "url": "https://www.openads.co.kr/content/contentDetail?contsId=12680"
+    },
+    {
+     "title": "3명이 60일 이어 간 공유 일기 모임 (요즘IT)",
+     "url": "https://yozm.wishket.com/magazine/detail/2531/"
+    },
+    {
+     "title": "How to start a club (Buttondown)",
+     "url": "https://buttondown.com/blog/how-to-start-a-club"
+    },
+    {
+     "title": "Peer pressure will help you finish that MOOC (EdSurge)",
+     "url": "https://edsurge.com/news/2015-10-05-peer-pressure-will-help-you-finish-that-mooc"
+    }
+   ]
+  },
+  {
+   "id": "online-community",
+   "name": [
+    "온라인 커뮤니티",
+    "Online community"
+   ],
+   "match": [
+    "온라인 커뮤니티",
+    "온라인 모임",
+    "디스코드",
+    "오픈채팅",
+    "단톡방",
+    "네이버 카페",
+    "팬카페",
+    "커뮤니티",
+    "discord",
+    "online community",
+    "facebook group",
+    "forum",
+    "slack community"
+   ],
+   "summary": [
+    "처음 20~30명과 매일 이야기가 오가는 것이 회원 1,000명보다 중요해요. 방은 적게 열고, 운영자가 직접 맞이하며 시작해요.",
+    "Daily talk among the first 20-30 people matters more than 1,000 members. Open few rooms and greet everyone yourself."
+   ],
+   "stages": [
+    {
+     "name": [
+      "이유 정하기",
+      "Reason to exist"
+     ],
+     "done_when": [
+      "누가 왜 매주 들어올지 한 문장으로 말할 수 있어요.",
+      "You can say who returns weekly and why."
+     ],
+     "steps": [
+      {
+       "title": [
+        "커뮤니티 소개와 약속",
+        "Community brief"
+       ],
+       "why": [
+        "단톡방은 많아서 '여기서만 얻는 것'이 필요해요.",
+        "Chats are everywhere, so offer something unique."
+       ],
+       "request": [
+        "커뮤니티 기획서를 만들어 줘.\n- 올 사람의 모습, 고민, 지금 가는 곳 5군데\n- 여기서만 얻는 것 한 문장\n- 매주 반복할 일 2가지\n- 비슷한 커뮤니티 5개 비교(링크)",
+        "Write a community brief.\n- Who comes, their problem, 5 places they go now\n- One thing they get only here\n- 2 weekly rituals\n- Compare 5 similar communities with links"
+       ]
+      },
+      {
+       "title": [
+        "플랫폼 비교와 추천",
+        "Pick a platform"
+       ],
+       "why": [
+        "사람들이 이미 매일 쓰는 앱이 가장 좋아요.",
+        "The best app is one they already open daily."
+       ],
+       "request": [
+        "플랫폼을 비교해 추천해 줘.\n- 카카오 오픈채팅, 디스코드, 네이버 카페, 밴드, 슬랙\n- 찾기 쉬움, 기록 남기기, 비용, 관리 기능, 나이대\n- 우리 회원에게 맞는 1곳과 이유\n- 나중에 옮길 때 문제점",
+        "Compare platforms and recommend one.\n- Chat apps, Discord, forums, Facebook groups, Slack\n- Search, archive, cost, moderation, age group\n- One pick with reasons\n- What moving later would cost"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "첫 30명",
+      "First 30"
+     ],
+     "done_when": [
+      "직접 초대한 30명 중 절반이 글을 썼어요.",
+      "Half of 30 invited people have posted."
+     ],
+     "steps": [
+      {
+       "title": [
+        "개인 초대 글과 명단",
+        "Personal invites"
+       ],
+       "why": [
+        "모집 광고보다 아는 사람 초대가 훨씬 잘돼요.",
+        "Personal invites beat ads early on."
+       ],
+       "request": [
+        "첫 30명 초대 계획을 만들어 줘.\n- 초대할 사람 유형 5가지와 찾는 곳\n- 유형별 개인 메시지\n- '첫 회원' 혜택 3가지\n- 하루 5명씩 보내는 일정표",
+        "Plan the first 30 invites.\n- 5 types of people and where to find them\n- A personal message each\n- 3 founding member perks\n- A 5-a-day schedule"
+       ]
+      },
+      {
+       "title": [
+        "방 구조와 환영 순서",
+        "Rooms and welcome flow"
+       ],
+       "why": [
+        "빈 방이 많으면 죽은 곳처럼 보여요.",
+        "Many empty rooms look dead."
+       ],
+       "request": [
+        "방 구조와 환영 순서를 만들어 줘.\n- 처음에는 방 3~5개만, 이름과 설명\n- 들어오면 볼 글(1분 분량)\n- 첫 글을 쉽게 쓰게 하는 질문\n- 하루 안에 보낼 환영 메시지\n- 규칙 7개, 쉬운 말로",
+        "Design rooms and a welcome flow.\n- Only 3-5 rooms, names and descriptions\n- A 1-minute read-first post\n- An easy first question\n- A welcome within a day\n- 7 plain rules"
+       ]
+      },
+      {
+       "title": [
+        "첫 10일 열기 계획",
+        "First 10 days"
+       ],
+       "why": [
+        "처음 들어온 사람이 빈 방을 보면 조용히 나가요.",
+        "Newcomers who see empty rooms leave quietly."
+       ],
+       "request": [
+        "문을 열고 첫 10일 계획을 만들어 줘.\n- 먼저 부를 친구 5명과 부탁할 일\n- 날마다 올릴 글 완성본 10개\n- 하루 두 번 확인할 것\n- 10일 뒤 볼 숫자 3개와 바꿀 기준",
+        "Plan the first 10 days.\n- 5 friends to seed and their roles\n- 10 finished daily posts\n- Two daily checks\n- 3 numbers to judge on day 10"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "습관 만들기",
+      "Build habits"
+     ],
+     "done_when": [
+      "매주 같은 날 행사가 있고 회원끼리 답해요.",
+      "A weekly event runs and members answer each other."
+     ],
+     "steps": [
+      {
+       "title": [
+        "4주 콘텐츠 달력",
+        "4-week content calendar"
+       ],
+       "why": [
+        "처음에는 운영자가 이야기 불씨를 계속 넣어야 해요.",
+        "Early on you must keep lighting the fire."
+       ],
+       "request": [
+        "4주 콘텐츠 달력을 만들어 줘.\n- 요일마다 반복 주제\n- 질문 글 20개 완성본\n- 회원이 자랑할 수 있는 날\n- 반응이 없을 때 바꿀 방법",
+        "Make a 4-week content calendar.\n- A repeating theme per weekday\n- 20 finished question posts\n- A show-your-work day\n- What to change if quiet"
+       ]
+      },
+      {
+       "title": [
+        "온라인 모임 진행안",
+        "Live session plan"
+       ],
+       "why": [
+        "얼굴이나 목소리를 한 번 나누면 훨씬 자주 와요(경험 기준).",
+        "One live talk brings people back (rule of thumb)."
+       ],
+       "request": [
+        "한 시간 온라인 모임 진행안을 만들어 줘.\n- 주제 5개와 추천\n- 시간표, 질문, 역할\n- 알림 글 3개\n- 끝난 뒤 정리 글 양식",
+        "Plan a 1-hour live session.\n- 5 topics and a pick\n- Schedule, questions, roles\n- 3 reminders\n- Recap template"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "키우고 지키기",
+      "Grow and protect"
+     ],
+     "done_when": [
+      "운영을 돕는 회원이 2명 이상이에요.",
+      "At least 2 members help run it."
+     ],
+     "steps": [
+      {
+       "title": [
+        "운영진과 신고 규칙",
+        "Moderation guide"
+       ],
+       "why": [
+        "한 사람의 무례를 놔두면 좋은 사람부터 나가요.",
+        "Tolerate one rude person and the good ones leave first."
+       ],
+       "request": [
+        "운영 안내서를 만들어 줘.\n- 경고, 쉬게 하기, 내보내기 기준\n- 상황별 답변 문구 10개\n- 개인정보, 욕설, 광고, 사기 대응\n- 운영진 역할과 쉬는 날",
+        "Write a moderation guide.\n- Criteria for warn, pause, remove\n- 10 ready replies\n- Handling privacy, abuse, ads, scams\n- Moderator roles and days off"
+       ]
+      },
+      {
+       "title": [
+        "성장과 수익 실험안",
+        "Growth and money tests"
+       ],
+       "why": [
+        "돈은 믿음이 생긴 뒤에 받아야 해요.",
+        "Charge only after trust."
+       ],
+       "request": [
+        "성장과 수익 실험안을 만들어 줘.\n- 회원이 친구를 부를 이유 3가지\n- 유료로 해 볼 것 3가지와 가격\n- 작은 시험 방법과 멈추는 기준\n- 무료 회원에게 알리는 글",
+        "Design growth and revenue tests.\n- 3 reasons to invite friends\n- 3 paid ideas with prices\n- Small tests and stop rules\n- A note to free members"
+       ]
+      },
+      {
+       "title": [
+        "조용한 회원 설문",
+        "Quiet member survey"
+       ],
+       "why": [
+        "떠나는 사람은 이유를 말하지 않고 나가요.",
+        "People leave without saying why."
+       ],
+       "request": [
+        "조용한 회원에게 물을 짧은 설문을 만들어 줘.\n- 1분 안에 끝나는 질문 4개\n- 부담 없는 개인 메시지\n- 답을 묶어서 정리하는 표\n- 결과를 회원에게 알리는 글",
+        "Make a survey for quiet members.\n- 4 questions, under a minute\n- A gentle direct message\n- A table to group answers\n- A post sharing results"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "플랫폼 규칙 읽기",
+      "Read platform rules"
+     ],
+     "why": [
+      "규칙을 어기면 방이 통째로 사라질 수 있어요.",
+      "Breaking rules can delete your space."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "플랫폼 도움말",
+      "Platform help pages"
+     ]
+    },
+    {
+     "title": [
+      "나이 제한과 어린 회원 확인",
+      "Check minors' rules"
+     ],
+     "why": [
+      "어린이 정보는 부모 동의가 필요할 수 있어요. 나라별 나이는 확인이 필요해요.",
+      "Children's data may need parental consent. Check the age in your country."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "개인정보 담당 기관",
+      "Privacy authority"
+     ]
+    },
+    {
+     "title": [
+      "운영자 계정 2명 이상",
+      "Two admin accounts"
+     ],
+     "why": [
+      "한 명이 계정을 잃으면 커뮤니티를 되찾을 수 없어요.",
+      "If the only admin loses access, it is gone."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "플랫폼 설정",
+      "Platform settings"
+     ]
+    },
+    {
+     "title": [
+      "광고·권유 금지 규칙 올리기",
+      "Post a no-solicitation rule"
+     ],
+     "why": [
+      "투자 사기와 광고가 가장 먼저 들어와요.",
+      "Scams and ads arrive first."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "공지",
+      "Pinned post"
+     ]
+    },
+    {
+     "title": [
+      "[한국] 홍보 문자·쪽지 동의 받기",
+      "[Korea] Consent for promo messages"
+     ],
+     "why": [
+      "광고 메시지는 미리 동의가 필요해요.",
+      "Ad messages need prior consent."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국인터넷진흥원 118",
+      "KISA 118"
+     ],
+     "url": "https://solapi.com/guides/sms-ad-guide"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "이번 주 글 쓴 사람",
+      "People who posted"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "온라인에서는 약 90%가 읽기만 한다는 경험 법칙이 있어요. 회원 수보다 이 수를 봐요.",
+      "A rule of thumb says 90% only read. Watch this, not member count."
+     ],
+     "low": [
+      "글 쓰는 사람을 늘려 줘.\n- 10초면 답할 질문 10개\n- 조용한 회원에게 보낼 개인 글\n- 댓글이 달리게 하는 운영자 습관 5가지",
+      "Get more people posting.\n- 10 ten-second questions\n- A note to quiet members\n- 5 host habits that spark replies"
+     ]
+    },
+    {
+     "name": [
+      "새 회원 첫 주 활동",
+      "New members active in week 1"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "첫 주에 한마디도 안 하면 대부분 다시 안 와요(경험 기준). 환영 메시지부터 봐요.",
+      "Silent first weeks rarely recover (rule of thumb). Check the welcome."
+     ],
+     "low": [
+      "새 회원 첫 7일 안내를 다시 만들어 줘.\n- 날마다 할 작은 일\n- 환영 글 3종\n- 비슷한 회원을 소개하는 방법",
+      "Redo the first 7 days.\n- A small action each day\n- 3 welcomes\n- How to introduce similar members"
+     ]
+    },
+    {
+     "name": [
+      "운영자 없이 오간 대화",
+      "Member-to-member talks"
+     ],
+     "unit": [
+      "개",
+      "threads"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 운영자는 회원 20명쯤부터 저절로 대화가 시작됐다고 했어요.",
+      "One founder saw talk become self-starting at about 20 members."
+     ],
+     "low": [
+      "회원끼리 대화하게 만들 방법을 제안해 줘.\n- 서로 돕는 주제 5개\n- 회원에게 맡길 역할 3가지\n- 운영자가 답을 늦게 다는 규칙",
+      "Spark member-to-member talk.\n- 5 help-each-other topics\n- 3 member roles\n- A rule for hosts to wait before answering"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "작은 곳은 방 하나에 20명 정도가 알맞다는 운영자 경험이 있어요. 방을 12개에서 8개로 줄인 사례도 있어요.",
+     "One founder suggests about one room per 20 members, and cut 12 rooms to 8."
+    ],
+    [
+     "개인 초대는 30~50%가 들어오고, 메일 홍보는 5~10%만 유료 회원이 된다는 플랫폼 자료가 있어요.",
+     "One platform reports 30-50% of personal invites join, and 5-10% of an email list pays."
+    ],
+    [
+     "환영 인사가 빠를수록 '알아봐 준다'는 느낌을 줘요.",
+     "A fast welcome makes people feel noticed."
+    ],
+    [
+     "회원 수가 늘면 규칙 위반도 늘어요. 규칙은 100명이 되기 전에 써 두세요.",
+     "Trouble grows with size. Write rules before 100 members."
+    ],
+    [
+     "자동 답변 봇이 너무 자주 말하면 회원이 싫어해요.",
+     "A bot that talks too much annoys members."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "왜 커뮤니티를 만들려고 하나요?",
+      "Why build it?"
+     ],
+     "why": [
+      "목적이 플랫폼과 규칙을 정해요.",
+      "Purpose sets platform and rules."
+     ],
+     "c": [
+      [
+       "같은 관심사 나누기",
+       "Shared interest"
+      ],
+      [
+       "내 서비스 고객 모으기",
+       "Customers of my product"
+      ],
+      [
+       "서로 배우기",
+       "Learning together"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "지금 초대할 수 있는 사람은요?",
+      "Who can you invite now?"
+     ],
+     "why": [
+      "아는 사람이 있으면 훨씬 쉬워요.",
+      "Existing contacts make it far easier."
+     ],
+     "c": [
+      [
+       "10명 이하",
+       "Up to 10"
+      ],
+      [
+       "10~100명",
+       "10-100"
+      ],
+      [
+       "구독자가 많아요",
+       "A large audience"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "일주일에 몇 시간 쓸 수 있나요?",
+      "Hours per week?"
+     ],
+     "why": [
+      "처음 두 달은 매일 조금씩 들여다봐야 해요.",
+      "The first two months need daily attention."
+     ],
+     "c": [
+      [
+       "2시간쯤",
+       "About 2"
+      ],
+      [
+       "5시간쯤",
+       "About 5"
+      ],
+      [
+       "10시간 이상",
+       "10+"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "누구나 들어올 수 있나요?",
+      "Open to anyone?"
+     ],
+     "why": [
+      "질문 하나만 있어도 광고 계정이 줄어요.",
+      "One entry question cuts spam."
+     ],
+     "c": [
+      [
+       "질문에 답하면",
+       "After a question"
+      ],
+      [
+       "누구나",
+       "Anyone"
+      ],
+      [
+       "초대만",
+       "Invite only"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "How to get your first 100 paying members (Circle)",
+     "url": "https://circle.so/blog/first-100-members"
+    },
+    {
+     "title": "Discord community from 0 to 146 members (DEV)",
+     "url": "https://dev.to/ppcvote/discord-community-from-0-to-146-members-a-solo-founders-playbook-with-3-ai-bots-2a4i"
+    },
+    {
+     "title": "How to start a club: 90-9-1 rule (Buttondown)",
+     "url": "https://buttondown.com/blog/how-to-start-a-club"
+    },
+    {
+     "title": "넷플연가 모임장 운영 회고",
+     "url": "https://maily.so/mondaywriters/posts/92ze9vmdoep"
+    },
+    {
+     "title": "광고 문자 규칙 안내 (솔라피)",
+     "url": "https://solapi.com/guides/sms-ad-guide"
+    }
+   ]
+  },
+  {
+   "id": "reunion-party",
+   "name": [
+    "동창회·워크숍·파티",
+    "Reunion, offsite or party"
+   ],
+   "match": [
+    "동창회",
+    "동문회",
+    "송년회",
+    "신년회",
+    "야유회",
+    "워크숍",
+    "워크샵",
+    "체육대회",
+    "생일파티",
+    "돌잔치",
+    "가족 모임",
+    "집들이",
+    "reunion",
+    "offsite",
+    "birthday party",
+    "year-end party",
+    "family gathering"
+   ],
+   "summary": [
+    "모두가 만족하는 날짜는 없어요. 핵심 인원 3~5명의 날짜를 먼저 정하고, 회비와 참석 확인을 미리 끝내면 당일이 편해요.",
+    "No date suits everyone. Fix it around 3-5 key people, then settle money and RSVPs early so the day is easy."
+   ],
+   "stages": [
+    {
+     "name": [
+      "틀 정하기",
+      "Set the frame"
+     ],
+     "done_when": [
+      "날짜, 예산, 준비팀이 정해졌어요.",
+      "Date, budget and helpers are set."
+     ],
+     "steps": [
+      {
+       "title": [
+        "기획안 3가지",
+        "Three plans"
+       ],
+       "why": [
+        "고를 것이 있어야 결정이 빨라요.",
+        "People decide faster when they can choose."
+       ],
+       "request": [
+        "행사 기획안 3가지를 만들어 줘.\n- 목적, 분위기, 인원, 1인 비용\n- 조용한 안, 활동적인 안, 돈이 적게 드는 안\n- 나이·건강·음식 제한 고려\n- 추천 1개와 이유",
+        "Make 3 event plans.\n- Goal, mood, headcount, cost per person\n- Calm, active and low-cost versions\n- Consider age, health, diet\n- One pick with reasons"
+       ]
+      },
+      {
+       "title": [
+        "날짜 투표와 예산표",
+        "Date poll and budget"
+       ],
+       "why": [
+        "돈 이야기를 늦게 하면 서로 불편해져요.",
+        "Late money talk makes everyone awkward."
+       ],
+       "request": [
+        "날짜 투표 글과 예산표를 만들어 줘.\n- 후보 날짜 3개와 마감일이 있는 투표 글\n- 1인 회비 계산(참석 70%와 100%)\n- 예비비 10%\n- 회비 안내와 환불 기준",
+        "Make a date poll and budget.\n- Poll with 3 dates and a deadline\n- Cost per person at 70% and 100%\n- 10% reserve\n- Fee notice and refund rule"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "초대와 예약",
+      "Invite and book"
+     ],
+     "done_when": [
+      "장소를 예약했고 참석자 명단이 있어요.",
+      "Venue is booked and you have a list."
+     ],
+     "steps": [
+      {
+       "title": [
+        "장소 비교표",
+        "Venue comparison"
+       ],
+       "why": [
+        "연말과 주말은 몇 달 전에 차요.",
+        "Year-end and weekends fill months ahead."
+       ],
+       "request": [
+        "장소 후보 5곳을 비교해 줘.\n- 1인 가격, 인원, 주차, 교통, 휠체어, 취소 규정\n- 전화로 물어볼 질문 10개\n- 추천 순위와 링크\n- 확인 못 한 것은 표시",
+        "Compare 5 venues.\n- Price per head, capacity, parking, transit, access, cancellation\n- 10 phone questions\n- Ranking with links\n- Mark unknowns"
+       ]
+      },
+      {
+       "title": [
+        "초대장과 참석 확인 글",
+        "Invitation and RSVP"
+       ],
+       "why": [
+        "한 번만 보내면 절반은 답을 잊어요(경험 기준).",
+        "Send once and many forget to answer (rule of thumb)."
+       ],
+       "request": [
+        "초대 글 묶음을 만들어 줘.\n- 첫 초대, 1주 뒤 확인, 마감 전날\n- 오랜만에 연락하는 사람용 말투\n- 음식 제한, 동반 인원 묻기\n- 회비 보내는 방법",
+        "Make an invitation set.\n- First invite, one-week nudge, last call\n- Tone for long-lost friends\n- Ask diet and guests\n- How to pay"
+       ]
+      },
+      {
+       "title": [
+        "연락처 모으기 계획",
+        "Find everyone"
+       ],
+       "why": [
+        "동창회는 오래된 연락처 때문에 시작부터 막혀요.",
+        "Old contacts stall reunions at the start."
+       ],
+       "request": [
+        "연락 안 되는 사람을 찾는 계획을 만들어 줘.\n- 무리마다 연락 담당 1명씩\n- 담당에게 줄 부탁 글과 명단 양식\n- 본인이 원하지 않으면 멈추는 규칙\n- 행사가 끝난 뒤 연락처를 어떻게 할지",
+        "Plan to reach lost contacts.\n- One contact lead per circle\n- Request note and list form\n- Stop if someone does not want contact\n- What happens to the list afterwards"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "내용 준비",
+      "Prepare the program"
+     ],
+     "done_when": [
+      "시간표와 역할이 있고 준비물을 샀어요.",
+      "Schedule, roles and supplies are ready."
+     ],
+     "steps": [
+      {
+       "title": [
+        "시간표와 놀이",
+        "Program and games"
+       ],
+       "why": [
+        "먹기만 하면 원래 친한 사람끼리만 이야기해요.",
+        "With only food, people talk to those they know."
+       ],
+       "request": [
+        "행사 시간표와 놀이를 만들어 줘.\n- 시작, 식사, 함께하는 활동, 마무리\n- 어색함을 푸는 활동 5개(준비물, 시간)\n- 사회자 대본\n- 술 없이도 즐거운 안\n- 억지로 시키지 않는 방법",
+        "Make a program with games.\n- Opening, meal, activity, close\n- 5 icebreakers (props, time)\n- Host script\n- Fun without alcohol\n- No forced participation"
+       ]
+      },
+      {
+       "title": [
+        "준비물·역할 표",
+        "Supplies and roles"
+       ],
+       "why": [
+        "주최자 혼자 다 하면 정작 즐기지 못해요.",
+        "If you do it all, you miss your own party."
+       ],
+       "request": [
+        "준비물과 역할 표를 만들어 줘.\n- 사는 것, 빌리는 것, 가져올 것\n- 접수, 사진, 돈, 정리 담당\n- D-14, D-7, D-1, 당일 할 일\n- 약과 가까운 병원 칸",
+        "Make a supplies and roles sheet.\n- Buy, borrow, bring\n- Check-in, photos, money, cleanup\n- Tasks at 14, 7, 1 days and the day\n- Space for medicine and nearest hospital"
+       ]
+      },
+      {
+       "title": [
+        "모두를 위한 배려 점검",
+        "Comfort for all guests"
+       ],
+       "why": [
+        "아이, 어르신, 술을 안 마시는 사람이 불편하면 다음에 안 와요.",
+        "If kids, elders or non-drinkers feel left out, they skip the next one."
+       ],
+       "request": [
+        "모든 손님이 편한지 점검해 줘.\n- 계단, 화장실, 자리, 소리 크기\n- 아이와 어르신이 쉴 곳\n- 못 먹는 음식과 술 없는 음료\n- 일찍 가는 사람을 위한 순서\n- 고칠 것을 쉬운 순서로",
+        "Check comfort for everyone.\n- Stairs, toilets, seats, noise\n- Rest spots for kids and elders\n- Diets and alcohol-free drinks\n- Order that suits early leavers\n- Fixes, easiest first"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "마무리",
+      "Wrap up"
+     ],
+     "done_when": [
+      "정산을 알리고 사진을 나눴어요.",
+      "Costs are shared and photos sent."
+     ],
+     "steps": [
+      {
+       "title": [
+        "정산표와 감사 글",
+        "Accounts and thanks"
+       ],
+       "why": [
+        "정산을 바로 알려야 다음에도 믿고 돈을 내요.",
+        "Prompt accounts earn trust for next time."
+       ],
+       "request": [
+        "정산표와 감사 글을 만들어 줘.\n- 걷은 돈, 쓴 돈, 남은 돈과 쓸 곳\n- 감사 글과 사진 나누기 안내\n- 사진을 원하지 않는 사람 배려\n- 3문항 짧은 설문",
+        "Make accounts and a thank-you.\n- Collected, spent, left and its use\n- Thanks and photo sharing note\n- Respect those who opt out of photos\n- 3-question survey"
+       ]
+      },
+      {
+       "title": [
+        "다음 모임 안내서",
+        "Handover guide"
+       ],
+       "why": [
+        "다음 담당자가 처음부터 시작하지 않게 해요.",
+        "Spare the next host from starting over."
+       ],
+       "request": [
+        "다음 담당자용 안내서를 만들어 줘.\n- 업체 연락처, 가격, 좋았던 점\n- 하지 말아야 할 것 5가지\n- 연락처 관리 방법\n- 다음 날짜 후보",
+        "Make a guide for the next host.\n- Vendors, prices, what worked\n- 5 things to avoid\n- How to keep contacts\n- Next date options"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "예약 취소 규정 확인",
+      "Check cancellation rules"
+     ],
+     "why": [
+      "인원이 줄어도 처음 말한 만큼 낼 수 있어요.",
+      "You may pay for the promised headcount."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "장소",
+      "Venue"
+     ]
+    },
+    {
+     "title": [
+      "음식 알레르기 묻기",
+      "Ask about allergies"
+     ],
+     "why": [
+      "한 사람의 사고가 행사 전체를 멈춰요.",
+      "One allergic reaction stops everything."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "참석 확인 글",
+      "RSVP form"
+     ]
+    },
+    {
+     "title": [
+      "운동·물놀이는 보험 확인",
+      "Insure sports and water activities"
+     ],
+     "why": [
+      "다치는 일이 가장 많은 순서예요. 하루짜리 보험이 있는지 물어보세요.",
+      "Most injuries happen here. Ask about one-day cover."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "보험사, 시설",
+      "Insurer or venue"
+     ]
+    },
+    {
+     "title": [
+      "술 마신 뒤 집에 가는 방법",
+      "Plan rides home"
+     ],
+     "why": [
+      "음주 운전을 막는 건 준비한 사람의 몫이에요.",
+      "Hosts should prevent drunk driving."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "대리운전, 택시",
+      "Taxi or driver service"
+     ]
+    },
+    {
+     "title": [
+      "사진 공유 허락",
+      "Ask before sharing photos"
+     ],
+     "why": [
+      "단체방 밖에 올릴 때는 물어봐야 해요.",
+      "Ask before posting outside the group."
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "참석자",
+      "Guests"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "참석 확정",
+      "Confirmed guests"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "'갈 수도'는 빼고 회비를 낸 사람만 세요.",
+      "Exclude maybes. Count those who paid."
+     ],
+     "low": [
+      "참석을 늘릴 글을 만들어 줘.\n- 망설이는 이유 5가지와 답\n- 친한 친구를 통한 초대 글\n- 늦게 오거나 일찍 가도 되는 안내",
+      "Raise RSVPs.\n- 5 hesitations with answers\n- An invite through a friend\n- Come-late, leave-early note"
+     ]
+    },
+    {
+     "name": [
+      "1인 비용",
+      "Cost per person"
+     ],
+     "unit": [
+      "원",
+      "KRW"
+     ],
+     "better": "down",
+     "every": "week",
+     "guide": [
+      "넘치면 장소보다 음식 종류와 시간대를 먼저 바꿔 봐요.",
+      "If too high, change menu and time slot before the venue."
+     ],
+     "low": [
+      "비용을 줄이는 안 3가지를 만들어 줘.\n- 시간대 바꾸기, 나눠 가져오기, 활동 바꾸기\n- 줄어드는 금액\n- 만족도 영향",
+      "Give 3 ways to cut cost.\n- Time slot, potluck, activity\n- Savings\n- Effect on fun"
+     ]
+    },
+    {
+     "name": [
+      "준비 끝난 일",
+      "Tasks done"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "행사 7일 전에 80%가 끝나 있으면 안정적이에요(경험 기준).",
+      "80% done a week before is comfortable (rule of thumb)."
+     ],
+     "low": [
+      "남은 일을 정리해 줘.\n- 꼭 할 것, 줄일 것, 안 해도 되는 것\n- 사람별로 나누기\n- 하루 단위 일정",
+      "Sort remaining tasks.\n- Must, shrink, skip\n- Split by person\n- Day-by-day plan"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "가족이나 동창 모임은 작은 핵심 모임으로 시작해 넓히는 쪽이 오래가요.",
+     "Reunions last longer when they start with a small core and grow."
+    ],
+    [
+     "준비팀은 세대나 무리를 섞어야 한쪽만 오는 일을 막아요.",
+     "Mix generations or circles in the planning team."
+    ],
+    [
+     "시간표는 매번 같은 틀을 쓰면 준비가 절반으로 줄어요.",
+     "Reusing a simple template halves the work."
+    ],
+    [
+     "외부 손님에게는 2주에서 한 달 전에 초대를 보내요.",
+     "Invite outside guests 2 weeks to a month ahead."
+    ],
+    [
+     "전날과 당일 아침에 장소, 주차, 시간을 다시 알려 주세요.",
+     "Resend place, parking and time the day before and that morning."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "어떤 모임인가요?",
+      "What kind of gathering?"
+     ],
+     "why": [
+      "분위기와 준비가 달라요.",
+      "Mood and prep differ."
+     ],
+     "c": [
+      [
+       "동창·가족",
+       "Reunion or family"
+      ],
+      [
+       "회사·팀",
+       "Work team"
+      ],
+      [
+       "생일·축하",
+       "Birthday or celebration"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "몇 명쯤 오나요?",
+      "How many guests?"
+     ],
+     "why": [
+      "장소와 음식 방식이 정해져요.",
+      "It sets venue and food."
+     ],
+     "c": [
+      [
+       "10명 이하",
+       "Up to 10"
+      ],
+      [
+       "10~50명",
+       "10-50"
+      ],
+      [
+       "50명 이상",
+       "50+"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "돈은 어떻게 마련하나요?",
+      "Who pays?"
+     ],
+     "why": [
+      "먼저 말해야 서로 편해요.",
+      "Saying it early helps everyone."
+     ],
+     "c": [
+      [
+       "똑같이 나누기",
+       "Split evenly"
+      ],
+      [
+       "회사나 한 사람이",
+       "Company or one person"
+      ],
+      [
+       "모아 둔 회비",
+       "Existing fund"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "가장 중요한 것은요?",
+      "What matters most?"
+     ],
+     "why": [
+      "하나를 고르면 결정이 쉬워요.",
+      "Choosing one simplifies decisions."
+     ],
+     "c": [
+      [
+       "편하게 이야기하기",
+       "Easy talk"
+      ],
+      [
+       "신나게 놀기",
+       "Fun"
+      ],
+      [
+       "적은 비용",
+       "Low cost"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "행사 준비 체크리스트 A to Z (잡플래닛)",
+     "url": "https://www.jobplanet.co.kr/contents/news-5838"
+    },
+    {
+     "title": "Family reunion planning tips (Kiplinger)",
+     "url": "https://www.kiplinger.com/personal-finance/leisure/family-reunion-planning-tips"
+    },
+    {
+     "title": "How to plan a class reunion (GiveCampus)",
+     "url": "https://go.givecampus.com/blog/how-to-plan-a-class-reunion"
+    }
+   ]
+  },
+  {
+   "id": "hobby-club",
+   "name": [
+    "동호회·동아리·크루",
+    "Hobby club or crew"
+   ],
+   "match": [
+    "동호회",
+    "동아리",
+    "소모임",
+    "러닝크루",
+    "크루",
+    "등산 모임",
+    "취미 모임",
+    "친목 모임",
+    "모임",
+    "hobby club",
+    "running club",
+    "running crew",
+    "social club",
+    "sports club"
+   ],
+   "summary": [
+    "처음 3달 동안 같은 요일, 같은 장소에서 꼭 열리는 것이 전부예요. 사람이 적은 날에도 열어야 '늘 있는 모임'이 돼요.",
+    "For the first 3 months, showing up at the same day and place is everything. Hold it even on thin days so people trust it."
+   ],
+   "stages": [
+    {
+     "name": [
+      "시작 준비",
+      "Set up"
+     ],
+     "done_when": [
+      "활동, 요일, 장소, 첫 약속이 정해졌어요.",
+      "Activity, day, place and rules are set."
+     ],
+     "steps": [
+      {
+       "title": [
+        "모임 한 장 소개",
+        "One-page intro"
+       ],
+       "why": [
+        "'누구나 환영'보다 '퇴근한 초보 러너'가 더 잘 모여요.",
+        "'Beginner runners after work' beats 'everyone welcome'."
+       ],
+       "request": [
+        "동호회 소개서를 만들어 줘.\n- 이름 5개, 한 문장 소개\n- 맞는 사람과 안 맞는 사람\n- 고정 요일, 시간, 장소와 이유\n- 근처 비슷한 모임 5개와 다른 점",
+        "Make a club intro.\n- 5 names, one line\n- Who fits and who does not\n- Fixed day, time, place and why\n- 5 similar local clubs and our difference"
+       ]
+      },
+      {
+       "title": [
+        "첫 3달 일정",
+        "First 3 months"
+       ],
+       "why": [
+        "한 번의 큰 행사보다 작은 반복이 습관을 만들어요.",
+        "Small repeats build habit better than one big event."
+       ],
+       "request": [
+        "첫 3달 일정표를 만들어 줘.\n- 매주 또는 격주 12회\n- 초보자도 되는 활동\n- 달마다 특별한 날 하루\n- 비 오는 날과 2명만 온 날의 계획",
+        "Make a 3-month plan.\n- 12 weekly or biweekly sessions\n- Beginner friendly\n- One special day a month\n- Plan for rain and for just 2 people"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "첫 회원",
+      "First members"
+     ],
+     "done_when": [
+      "첫 모임을 열었고 5명 이상이 다시 온대요.",
+      "First meetup held, 5+ say they will return."
+     ],
+     "steps": [
+      {
+       "title": [
+        "모집 글과 올릴 곳",
+        "Recruiting posts"
+       ],
+       "why": [
+        "처음 온 사람은 '혼자 가도 되나'를 가장 걱정해요.",
+        "Newcomers worry most about coming alone."
+       ],
+       "request": [
+        "모집 글을 만들어 줘.\n- 당근, 소모임, 인스타그램, 학교·회사 게시판용\n- 혼자 와도 되는지, 비용, 실력 답\n- 사진 없이도 분위기가 보이는 문장\n- 친구에게 보낼 짧은 글",
+        "Write recruiting posts.\n- For local apps, Meetup, Instagram and boards\n- Answer coming alone, cost, skill\n- Show the mood in words\n- A short note for friends"
+       ]
+      },
+      {
+       "title": [
+        "첫 모임 진행표",
+        "First meetup plan"
+       ],
+       "why": [
+        "처음 10분에 말을 걸어 준 사람이 있어야 다시 와요.",
+        "People return if someone talks to them in the first 10 minutes."
+       ],
+       "request": [
+        "첫 모임 진행표를 만들어 줘.\n- 도착, 소개, 활동, 마무리 시간\n- 새 사람을 맞는 담당과 할 말\n- 안전 안내와 준비물\n- 끝날 때 다음 날짜 말하기\n- 하루 안에 보낼 인사",
+        "Plan the first meetup.\n- Arrival, intros, activity, close\n- A greeter and what to say\n- Safety and gear\n- Announce the next date\n- A message within a day"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "규칙과 돈",
+      "Rules and money"
+     ],
+     "done_when": [
+      "회칙, 회비, 총무가 있어요.",
+      "Rules, dues and a treasurer exist."
+     ],
+     "steps": [
+      {
+       "title": [
+        "회칙과 회비 규칙",
+        "Club rules and dues"
+       ],
+       "why": [
+        "돈과 사람 문제는 친할 때 정해야 해요.",
+        "Settle money and conduct while friendly."
+       ],
+       "request": [
+        "쉬운 회칙을 만들어 줘.\n- 가입, 쉬기, 나가기\n- 회비 금액, 쓰는 곳, 매달 공개 방법\n- 존중 규칙과 문제를 알리는 사람\n- 다쳤을 때와 물건을 잃었을 때\n- 1쪽 요약본",
+        "Write simple rules.\n- Join, pause, leave\n- Dues, uses, monthly report\n- Respect rules and who to tell\n- Injury and lost items\n- One-page summary"
+       ]
+      },
+      {
+       "title": [
+        "회비 장부 양식",
+        "Dues ledger"
+       ],
+       "why": [
+        "매달 보여 주면 의심이 생길 틈이 없어요.",
+        "Monthly openness leaves no room for doubt."
+       ],
+       "request": [
+        "회비 장부를 만들어 줘.\n- 날짜, 내용, 들어옴, 나감, 남음, 영수증\n- 자동 합계가 되는 표\n- 단체방에 올릴 월간 요약 글\n- 회비가 남거나 모자랄 때 규칙",
+        "Make a dues ledger.\n- Date, item, in, out, balance, receipt\n- Automatic totals\n- Monthly chat summary\n- Rules for surplus or shortage"
+       ]
+      },
+      {
+       "title": [
+        "안전 수칙과 사고 대응",
+        "Safety and accident plan"
+       ],
+       "why": [
+        "사고가 난 뒤에는 누가 무엇을 할지 떠올리기 어려워요.",
+        "After an accident nobody remembers who does what."
+       ],
+       "request": [
+        "우리 활동의 안전 수칙을 만들어 줘.\n- 활동마다 생길 수 있는 사고 5가지와 예방\n- 다쳤을 때 순서와 연락할 곳\n- 초보자와 함께할 때 속도와 짝\n- 활동 전에 읽을 1분 안내문\n- 보험사에 물어볼 질문",
+        "Write safety rules for our activity.\n- 5 likely accidents and prevention\n- Steps and contacts if hurt\n- Pace and buddies for beginners\n- A 1-minute pre-activity notice\n- Questions for an insurer"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "오래가기",
+      "Make it last"
+     ],
+     "done_when": [
+      "운영을 나눠 맡은 사람이 3명 이상이에요.",
+      "3+ people share the work."
+     ],
+     "steps": [
+      {
+       "title": [
+        "새 회원 적응 안내",
+        "Newcomer path"
+       ],
+       "why": [
+        "기존 회원끼리만 친하면 새 사람은 조용히 떠나요.",
+        "Tight cliques make newcomers slip away."
+       ],
+       "request": [
+        "새 회원 적응 순서를 만들어 줘.\n- 첫 3번의 만남에서 할 일\n- 짝꿍 제도와 할 말\n- 첫 달 뒤 물어볼 질문\n- 한 번 오고 안 온 사람에게 보낼 글",
+        "Design a newcomer path.\n- First 3 visits\n- A buddy system\n- One-month questions\n- A note to one-time visitors"
+       ]
+      },
+      {
+       "title": [
+        "운영 나누기 계획",
+        "Share the work"
+       ],
+       "why": [
+        "모임장이 지치면 모임이 끝나요.",
+        "When the leader burns out, the club ends."
+       ],
+       "request": [
+        "운영을 나누는 계획을 만들어 줘.\n- 하는 일을 모두 적고 작은 일로 쪼개기\n- 일마다 걸리는 시간\n- 부탁할 때 쓸 말\n- 모임장이 쉬는 주 정하기\n- 다음 모임장에게 넘길 문서",
+        "Plan to share the work.\n- List and split all tasks\n- Time per task\n- How to ask\n- Leader's weeks off\n- Handover document"
+       ]
+      },
+      {
+       "title": [
+        "반년 돌아보기",
+        "Half-year review"
+       ],
+       "why": [
+        "가끔 멈춰 봐야 재미가 의무가 되지 않아요.",
+        "Pausing keeps fun from turning into duty."
+       ],
+       "request": [
+        "반년 돌아보기 자료를 만들어 줘.\n- 숫자: 모임 수, 평균 인원, 새 회원, 남은 회원\n- 회원에게 물을 질문 5개\n- 계속, 그만, 새로 할 것\n- 다음 반년 계획",
+        "Make a half-year review.\n- Sessions, average turnout, new, stayed\n- 5 member questions\n- Keep, stop, start\n- Next half-year plan"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "장소 이용 규칙 확인",
+      "Check place rules"
+     ],
+     "why": [
+      "한국 일부 운동장은 5명 이상이 함께 달리면 간격을 두게 했어요(2024년 서초구). 지금 규칙은 확인이 필요해요.",
+      "Some Seoul tracks required spacing for running groups of 5+ (2024). Check the current rule."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "공원·운동장 관리소",
+      "Park or track office"
+     ],
+     "url": "https://www.newsis.com/view/NISX20241008_0002912290"
+    },
+    {
+     "title": [
+      "다칠 수 있는 활동은 보험",
+      "Insure risky activities"
+     ],
+     "why": [
+      "등산, 자전거, 물놀이는 미리 가입해야 해요.",
+      "Hiking, cycling and water need cover first."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "보험사",
+      "Insurer"
+     ]
+    },
+    {
+     "title": [
+      "회비 통장 따로 만들기",
+      "Separate dues account"
+     ],
+     "why": [
+      "개인 돈과 섞이면 가장 흔한 다툼이 돼요.",
+      "Mixing funds is the most common fight."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "은행 모임통장",
+      "Bank group account"
+     ]
+    },
+    {
+     "title": [
+      "회원 연락처 조심히 다루기",
+      "Protect contacts"
+     ],
+     "why": [
+      "한국에서 친목 단체는 일부 규칙을 덜 지켜도 되지만 함부로 넘기면 안 돼요.",
+      "Korean social clubs are exempt from some duties, but leaks are still not allowed."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "개인정보보호위원회",
+      "Privacy commission"
+     ]
+    },
+    {
+     "title": [
+      "괴롭힘 신고할 사람 정하기",
+      "Name a contact for harassment"
+     ],
+     "why": [
+      "말할 곳이 없으면 피해자가 조용히 떠나요.",
+      "Without one, victims leave silently."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "모임 공지",
+      "Pinned notice"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "모임 평균 인원",
+      "Average turnout"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "작은 모임은 6~12명이 이야기하기 좋아요(경험 기준). 줄면 요일과 장소가 바뀌었는지 봐요.",
+      "6-12 is comfortable for talk (rule of thumb). If falling, check whether day or place moved."
+     ],
+     "low": [
+      "모임 인원이 줄어든 이유를 찾아 줘.\n- 회원에게 물을 질문 3개\n- 요일, 장소, 활동 바꾸기 안\n- 안 온 회원에게 보낼 글",
+      "Find why turnout fell.\n- 3 questions for members\n- Options for day, place, activity\n- A note to absentees"
+     ]
+    },
+    {
+     "name": [
+      "다시 온 새 회원",
+      "Newcomers who came back"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "두 번째에 오면 계속 올 가능성이 커요(경험 기준). 낮으면 첫 10분을 고쳐요.",
+      "A second visit predicts staying (rule of thumb). If low, fix the first 10 minutes."
+     ],
+     "low": [
+      "새 회원이 다시 오게 만들어 줘.\n- 첫날 맞이 순서\n- 하루 뒤 보낼 글\n- 두 번째 모임에서 줄 작은 역할",
+      "Bring newcomers back.\n- First-day flow\n- A next-day note\n- A small role at visit two"
+     ]
+    },
+    {
+     "name": [
+      "예정대로 열린 모임",
+      "Sessions held as planned"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "취소가 잦으면 사람들은 약속에서 빼요. 90% 넘게 지켜 보세요(경험 기준).",
+      "Frequent cancelling loses people. Aim above 90% (rule of thumb)."
+     ],
+     "low": [
+      "취소 없이 여는 방법을 만들어 줘.\n- 대신 진행할 사람 명단과 안내서\n- 2명만 와도 되는 활동\n- 날씨별 대안",
+      "Stop cancelling.\n- Backup hosts and a guide\n- Activities for 2\n- Weather options"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "parkrun은 2004년 런던의 작은 달리기에서 시작해 매주 같은 요일, 같은 거리로 20개 나라로 퍼졌어요.",
+     "Parkrun began as one small London run in 2004 and spread to 20 countries by keeping the same day and distance."
+    ],
+    [
+     "워드프레스 모임은 750개가 넘지만 거의 절반은 최근 3달 동안 한 번도 열리지 않았어요. 계속 여는 것 자체가 실력이에요.",
+     "Nearly half of 750+ WordPress meetups held nothing in 3 months. Consistency is the skill."
+    ],
+    [
+     "회원 수가 많다고 활발한 건 아니에요. 회원 4천 명에 모임 1번뿐인 곳도 있었어요.",
+     "Size is not activity. One group had 4,000 members and one event."
+    ],
+    [
+     "새 사람은 아는 사람이 있어야 남아요. 맞이하는 담당을 꼭 정하세요.",
+     "Newcomers stay when they know someone. Appoint a greeter."
+    ],
+    [
+     "너무 많은 힘을 쏟으면 모임장이 먼저 지쳐요. 할 수 있는 만큼만 약속하세요.",
+     "Over-giving burns out the host. Promise only what you can keep."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "무엇을 함께하나요?",
+      "What do you do together?"
+     ],
+     "why": [
+      "활동에 따라 안전과 장소가 달라요.",
+      "It sets safety and venue."
+     ],
+     "c": [
+      [
+       "운동·야외",
+       "Sports or outdoors"
+      ],
+      [
+       "취미·만들기",
+       "Hobby or craft"
+      ],
+      [
+       "친목·대화",
+       "Social"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "지금 확실히 올 사람은 몇 명인가요?",
+      "How many will surely come?"
+     ],
+     "why": [
+      "3명만 확실하면 시작할 수 있어요.",
+      "Three sure people is enough."
+     ],
+     "c": [
+      [
+       "나 혼자",
+       "Only me"
+      ],
+      [
+       "2~4명",
+       "2-4"
+      ],
+      [
+       "5명 이상",
+       "5+"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "얼마나 자주 만날까요?",
+      "How often?"
+     ],
+     "why": [
+      "고정된 주기가 습관을 만들어요.",
+      "A fixed rhythm builds habit."
+     ],
+     "c": [
+      [
+       "매주",
+       "Weekly"
+      ],
+      [
+       "2주에 한 번",
+       "Every 2 weeks"
+      ],
+      [
+       "한 달에 한 번",
+       "Monthly"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "회비를 걷나요?",
+      "Will you collect dues?"
+     ],
+     "why": [
+      "적은 돈도 장부가 필요해요.",
+      "Even small sums need a ledger."
+     ],
+     "c": [
+      [
+       "그때그때 나눠 내기",
+       "Split each time"
+      ],
+      [
+       "매달 회비",
+       "Monthly dues"
+      ],
+      [
+       "무료",
+       "Free"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "Lessons from parkrun's founder (FPH)",
+     "url": "https://www.fph.org.uk/blog/parkrun-lessons-we-can-learn-from-paul-sinton-hewitt-mbe/"
+    },
+    {
+     "title": "WordPress Meetup Trends (2024)",
+     "url": "https://make.wordpress.org/community/2024/07/18/wordpress-meetup-trends/"
+    },
+    {
+     "title": "What Makes a Successful Meetup Group (NYC Data Science)",
+     "url": "https://nycdatascience.com/blog/meetup/increasing-engagement-what-makes-a-successful-meetup-group"
+    },
+    {
+     "title": "How to start a club (Buttondown)",
+     "url": "https://buttondown.com/blog/how-to-start-a-club"
+    },
+    {
+     "title": "러닝크루 이용 규칙 논란 (뉴시스, 2024)",
+     "url": "https://www.newsis.com/view/NISX20241008_0002912290"
+    },
+    {
+     "title": "친목단체 개인정보보호법 일부 제외 (네플라)",
+     "url": "https://www.nepla.ai/wiki/it-정보-방송통신/개인정보-위치정보-신용정보/동창회-동호회-등-친목단체-관련-개인정보보호법의-적용-일부-제외-zxk9e20197me"
+    }
+   ]
+  }
+ ]
+}

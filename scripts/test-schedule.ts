@@ -1,5 +1,7 @@
 // 기한·반복·쪽수·마감 찾기 점검 (AI·DB 없이): node --import tsx scripts/test-schedule.ts
 import { estimateCalls, findDeadline, makePlan, occurrences, parseDue, parsePages, parseRepeat, parseStart, when } from "../src/lib/schedule";
+import { setLang } from "../src/lib/i18n";
+setLang("ko"); // 아래 기대값은 한국어 날짜 표기
 let pass = 0, fail = 0;
 const eq = (name: string, got: unknown, want: unknown) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : fail++; if (!ok) console.log(`❌ ${name}\n   got  ${JSON.stringify(got)}\n   want ${JSON.stringify(want)}`); };
 const now = new Date("2026-12-20T12:30:00Z"); // 일요일 21:30 (서울)

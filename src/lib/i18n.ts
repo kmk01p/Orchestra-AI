@@ -3,7 +3,7 @@
  *
  * - 원문(한국어)이 곧 열쇠: tx("기억하기") → 지금 언어 사전에서 찾고, 없으면 한국어 그대로.
  * - 빈칸: tx("{0}에게 일 맡기기", [name]) / tx("{n}개", { n: 3 })
- * - 기본으로 들어 있는 언어: 한국어, 영어(사전 파일). 그 밖의 언어는 회사가 연결한 AI로 한 번 번역해서 저장해 둔다.
+ * - 기본 언어는 영어. 들어 있는 언어: 영어(사전 파일), 한국어(원문). 그 밖의 언어는 회사가 연결한 AI로 한 번 번역해서 저장해 둔다.
  * - 한국어 조사(josa)는 다른 언어일 때 저절로 빠진다 (src/lib/ko.ts).
  */
 import en from "./i18n/en.json";
@@ -11,8 +11,8 @@ import en from "./i18n/en.json";
 export type LangInfo = { code: string; name: string; native: string; rtl?: boolean };
 /** 고를 수 있는 언어 (영어·한국어는 사전이 들어 있고, 나머지는 연결한 AI로 번역) */
 export const LANGS: LangInfo[] = [
-  { code: "ko", name: "Korean", native: "한국어" },
   { code: "en", name: "English", native: "English" },
+  { code: "ko", name: "Korean", native: "한국어" },
   { code: "es", name: "Spanish", native: "Español" },
   { code: "fr", name: "French", native: "Français" },
   { code: "pt", name: "Portuguese", native: "Português" },
@@ -56,8 +56,10 @@ export const isLang = (code: unknown): code is string => typeof code === "string
 
 type Dict = Record<string, string>;
 const DICTS: Record<string, Dict> = { en: en as Dict };
-let cur = "ko";
-let dict: Dict = {};
+/** 앱의 기본 언어 */
+export const DEFAULT_LANG = "en";
+let cur = DEFAULT_LANG;
+let dict: Dict = DICTS[DEFAULT_LANG];
 const subs = new Set<() => void>();
 
 // 서버: 요청·작업마다 그 회사의 언어를 따로 쓴다 (src/lib/i18n-server.ts 가 알려 줌)
@@ -71,7 +73,7 @@ export const lang = () => now().code;
 /** 언어 바꾸기 (AI로 번역한 사전이면 함께 넘김) */
 export function setLang(code: string, d?: Dict) {
   if (d) DICTS[code] = d;
-  cur = isLang(code) ? code : "ko";
+  cur = isLang(code) ? code : DEFAULT_LANG;
   dict = cur === "ko" ? {} : DICTS[cur] ?? {};
   subs.forEach((f) => f());
 }

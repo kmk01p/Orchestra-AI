@@ -1,3 +1,4 @@
+import { guideCheck, guidePlan, guideWeek } from "../guide";
 import { tx } from "@/lib/i18n";
 import { inLang } from "../i18n-server";
 import { pool, withTenant } from "../db";
@@ -29,6 +30,9 @@ const HANDLERS: Record<string, (ctx: { db: import("pg").PoolClient; tenantId: st
   "doc.step": H.docStep,
   "plan.auto": H.planAuto,
   "task.due": H.dueCheck,
+  "guide.plan": guidePlan,
+  "guide.check": guideCheck,
+  "guide.week": guideWeek,
 };
 
 type Job = { id: string; tenant_id: string; type: string; payload: unknown; attempts: number };
@@ -112,8 +116,11 @@ export function startEngine(concurrency = Number(process.env.ENGINE_CONCURRENCY 
     .catch((e) => console.error("[engine] routine tick", e.message));
   // 인사팀 자동 퇴근 (30초마다): 일이 없는 팀장을 퇴근시켜 AI 사용을 막는다
   const hr = () => pool.query("SELECT hr_auto_offduty()").catch((e) => console.error("[engine] hr tick", e.message));
-  tick(); hr();
+  // 팀장이 먼저 하는 점검과 매주 제안 (5분마다): 때가 된 프로젝트에만 쪽지를 넣는다
+  const guide = () => pool.query("SELECT fire_guide_checks()").catch((e) => console.error("[engine] guide tick", e.message));
+  tick(); hr(); guide();
   setInterval(() => { tick(); hr(); }, 30_000);
+  setInterval(guide, 300_000);
   for (let i = 0; i < concurrency; i++) {
     (async function loop() {
       for (;;) {

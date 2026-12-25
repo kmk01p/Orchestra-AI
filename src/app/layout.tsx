@@ -18,10 +18,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="en">
       <head>
-        {/* 고른 언어가 한국어가 아니면, 번역이 끝날 때까지 잠깐 화면을 가린다 (최대 1.5초) */}
-        <script dangerouslySetInnerHTML={{ __html: "try{var l=localStorage.getItem('orchestra.lang');if(l&&l!=='ko'){var d=document.documentElement;d.setAttribute('data-lang-pending','');d.lang=l;setTimeout(function(){d.removeAttribute('data-lang-pending')},1500)}}catch(e){}" }} />
+        {/* 고른 언어가 영어가 아니면, 번역이 끝날 때까지 잠깐 화면을 가린다 (최대 1.5초) */}
+        <script dangerouslySetInnerHTML={{ __html: "try{var l=localStorage.getItem('orchestra.lang');if(l&&l!=='en'){var d=document.documentElement;d.setAttribute('data-lang-pending','');d.lang=l;setTimeout(function(){d.removeAttribute('data-lang-pending')},1500)}}catch(e){}" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}

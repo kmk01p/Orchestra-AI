@@ -12,7 +12,12 @@ import { mockCode, mockDeliverable, mockFromTemplate, mockHandoff, mockMeetingLi
 import { firstLine, guessKind, rememberRequest, textScore, type MemoryKind, type MemorySource } from "@/lib/memory-text";
 import { isCodeField, parseCode, resultMd, type SandboxResult } from "@/lib/sandbox";
 import { RECIPES, planRecipe } from "@/lib/org/recipes";
-import { MOCK_Q } from "@/lib/atlas/mockQuestions";
+import { guessByKey, searchBundled } from "@/lib/ai/catalog-list";
+import { bookCheck, bookGuide, bookSteps, CHECK_EVERY, vagueAsk, wantsHelp, type Extra, type Guide, type Step, type SuggestionRow } from "@/lib/guide-text";
+import { libKind, requestTitle, snippetOf } from "@/lib/library-text";
+import { amount, bookRoad, checkAsk, checkLines, dueChecks, metricState, metricStep, roadStages, weekPick, weekText, type CheckRow, type MetricRow } from "@/lib/road";
+import { AREAS } from "@/lib/org/areas";
+import { presetFor } from "@/lib/org/preset-for";
 import { PRESETS } from "@/lib/org/presets";
 import { ATLAS, leadSoul, memberSoul, withExtra } from "@/lib/org/soul";
 import { REVIEWER_RE, type Kind, type Org } from "@/lib/org/types";
@@ -34,7 +39,7 @@ type Sess = { id: string; task_id: string; manager_bot_id: string; member_id: nu
 type Task = { id: string; title: string; status: string; round_trips: number; created_at: string; updated_at: string; owner_bot_id: string; project: string;
   brief: string; model_tier: Tier; approval_kind: string | null; approval_summary: string | null; feedback: string | null;
   dispatched: boolean; depends_on: string | null; reviewer_bot_id: string | null; review_note: string | null; source: string;
-  group_id?: string | null; stage?: number; after_ids?: string[]; due_at?: string | null; start_at?: string | null; pages?: number; plan_state?: "proposed" | "accepted" | null; plan?: Plan | null; };
+  group_id?: string | null; stage?: number; after_ids?: string[]; due_at?: string | null; start_at?: string | null; pages?: number; plan_state?: "proposed" | "accepted" | null; plan?: Plan | null; starred?: boolean; };
 type Line = { who: "bot" | "user" | "system"; name: string; text: string; at: string };
 type Meeting = { id: string; topic: string; goal: string; bot_ids: string[]; critic_id: string | null; rounds: number; turn: number; status: string;
   transcript: Line[]; summary: ReturnType<typeof mockMeetingSummary> | null; task_id: string | null; created_at: string };
@@ -45,11 +50,12 @@ type Appr = { id: string; kind: string; summary: string; payload: Record<string,
 type Mem = { id: number; content: string; kind: MemoryKind; source: MemorySource; pinned: boolean; scope: string; uses: number; task_id: string | null; created_at: string; score?: number };
 type Run = { task_id: string; deliv_id: string; exit_code: number | null; timed_out: boolean; error: string | null; ms: number; stderr: string; stdout: string;
   id?: string; command?: string; files?: { path: string }[]; at?: string; version?: number };
-type Msg = { id: number; bot_id: string; author: string; content: string; task_id: string | null; file_ids?: string[]; created_at: string };
+type Msg = { id: number; bot_id: string; author: string; content: string; task_id: string | null; file_ids?: string[]; extra?: Extra | null; created_at: string };
+type Sug = Step & { id: string; task_id: string | null; started: number; hidden?: boolean };
 type RefF = { id: string; name: string; mime: string; size: number; chars: number; note: string | null; created_at: string; blob: Blob; text?: string; summary?: string | null; summary_state?: string | null };
 
 const MODEL: Record<Tier, string> = { reasoning: "gemini-2.5-pro", coding: "gemini-2.5-flash", light: "gemini-2.5-flash-lite" };
-const LABEL: Record<string, string> = { code_merge: "코드 반영(머지)", production_deploy: "서비스 배포", external_email: "외부 발송", payment: "결제", certificate_issue: "수료증 발급" };
+const LABEL: Record<string, string> = { code_merge: "코드 반영(머지)", production_deploy: "서비스 배포", external_email: "외부 발송", payment: "결제", certificate_issue: "수료증 발급", plugin_action: "플러그인에서 만들기" };
 const AVATARS = [0, 2, 4, 6, 7, 8, 9, 10, 1, 3, 5];
 const clean = (s: string) => s.replace(/[[\]]/g, "").trim() || "작업";
 const now = () => new Date().toISOString();
@@ -59,7 +65,8 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const fresh = () => ({
   user: null as null | { email: string; name: string },
-  workspace: false, tenant: { name: "내 회사", kind: "company" as Kind }, asked: 0,
+  workspace: false, tenant: { name: "내 회사", kind: "company" as Kind }, goal: "", asked: 0, topic: "", qa: [] as string[],
+  guide: null as Guide | null, sugs: [] as Sug[], checks: [] as CheckRow[], metrics: [] as MetricRow[], pending: false, design: "basic",
   bots: [] as Bot[], sessions: [] as Sess[], tasks: [] as Task[], delivs: [] as Deliv[], approvals: [] as Appr[], msgs: [] as Msg[],
   feed: [] as { id: number; text: string; created_at: string }[],
   usedToday: 0, callsToday: 0, hrNotified: {} as Record<string, string>, busyAt: {} as Record<string, number>,
@@ -85,11 +92,11 @@ function setAct(id: string, activity: Act, label: string | null = null, target: 
   const b = S.bots.find((x) => x.id === id); if (b) Object.assign(b, { activity, activity_label: label, activity_target: target });
   S.busyAt[id] = Date.now();
 }
-function say(botId: string, content: string, author = "bot", taskId: string | null = null) {
-  S.msgs.push({ id: S.msgs.length + 1, bot_id: botId, author, content, task_id: taskId, created_at: now() });
+function say(botId: string, content: string, author = "bot", taskId: string | null = null, extra: Extra | null = null) {
+  S.msgs.push({ id: S.msgs.length + 1, bot_id: botId, author, content, task_id: taskId, extra, created_at: now() });
 }
 /** 모든 보고는 팀장 대화방으로 */
-function tell(content: string, taskId: string | null = null, author = "bot") { const l = lead(); if (l) say(l.id, content, author, taskId); }
+function tell(content: string, taskId: string | null = null, author = "bot", extra: Extra | null = null) { const l = lead(); if (l) say(l.id, content, author, taskId, extra); }
 function log(text: string) { S.feed.unshift({ id: S.feed.length + 1, text, created_at: now() }); S.feed.length = Math.min(S.feed.length, 20); }
 const later = (sec: number, fn: () => unknown) => setTimeout(() => { Promise.resolve(fn()).catch((e) => console.error(e)); }, sec * 1000);
 function settle(id: string, expect?: Act) {
@@ -159,6 +166,59 @@ function applyOrg(org: Org) {
   log(tx("팀이 꾸려졌어요. {0} {1} 팀원 {2}명이 출근합니다.", [l.name, josa(l.title, "과/와"), org.members.length]));
 }
 
+// ───────── 로드맵과 제안 (src/lib/guide.ts 체험 모드와 같다. 계산은 진짜 앱과 같은 파일을 쓴다) ─────────
+const today = () => new Date().toISOString().slice(0, 10);
+const topicOf = () => `${S.guide?.field ?? ""} ${S.goal} ${S.tenant.name}`;
+function sugRows(): SuggestionRow[] {
+  return S.sugs.filter((s) => !s.hidden).map(({ started, hidden: _h, ...s }) => {
+    const g = s.task_id ? S.tasks.filter((t) => t.id === s.task_id || t.group_id === s.task_id) : [];
+    const state = g.length && g.every((t) => t.status === "done") ? "done" : g.some((t) => ["queued", "in_progress", "in_review", "awaiting_approval"].includes(t.status)) || (!s.task_id && started > Date.now() - 180000) ? "doing" : "open";
+    return { ...s, state } as SuggestionRow;
+  });
+}
+function roadmap() {
+  const items = sugRows(), stages = items.length ? roadStages(S.guide, items, bookRoad(S.tenant.kind, topicOf()).stages) : [];
+  return { items, stages, checks: S.checks, due: dueChecks(S.checks, stages), metrics: S.metrics.map((m) => ({ ...m, ...metricState(m, today()) })), today: today() };
+}
+const doneCount = () => new Set(S.tasks.filter((t) => t.status === "done" && t.source !== "meeting").map((t) => t.group_id ?? t.id)).size;
+function addStep(s: Step): string {
+  const first = sugRows().find((x) => x.state === "open"), at = first ? S.sugs.findIndex((x) => x.id === first.id) : S.sugs.length, id = uid();
+  S.sugs.splice(at, 0, { ...s, id, task_id: null, started: 0 }); return id;
+}
+function startStep(id: string, text: string) {
+  const l = lead(), s = S.sugs.find((x) => x.id === id); if (!l || !s) throw new HttpErr(404, "제안을 찾을 수 없어요.");
+  Object.assign(s, { task_id: null, started: Date.now() }); say(l.id, text, "user"); later(0, () => managerHandle({ text, sug: id }));
+}
+function pend(sec: number, fn: () => void) { if (S.pending) return; S.pending = true; later(sec, () => { S.pending = false; fn(); }); }
+function guidePlan(refresh = false) {
+  const l = lead(); if (!l) return;
+  const book = bookGuide(S.tenant.kind, topicOf()), g: Guide = S.guide ?? book; S.guide = { ...g, stages: g.stages ?? bookRoad(S.tenant.kind, topicOf()).stages, sources: g.sources ?? book.sources };
+  S.sugs = S.sugs.filter((s) => s.task_id || s.started);
+  const have = new Set(S.sugs.map((s) => s.title)), steps = bookSteps(S.tenant.kind, topicOf(), g.scope).filter((s) => !have.has(s.title));
+  S.sugs.push(...steps.map((s) => ({ ...s, id: uid(), task_id: null, started: 0 })));
+  const r = bookRoad(S.tenant.kind, topicOf());
+  if (!S.checks.length) S.checks = r.checks.map((c) => ({ ...c, id: uid(), state: "open" as const }));
+  if (!S.metrics.length) S.metrics = r.metrics.map((x) => ({ ...x, id: uid(), target: null, due: null, entries: [] }));
+  if (!steps.length) { if (refresh) say(l.id, tx("지금은 더 제안할 일이 없어요. 하고 싶은 일을 편하게 말씀해 주세요.")); return; }
+  say(l.id, [refresh ? tx("지금까지 한 일을 보고 다음 할 일을 다시 골랐어요.") : tx("맡기실 일을 먼저 살펴보고, 할 일을 순서대로 정리했어요. 잘 모르셔도 괜찮아요. 하나를 고르시면 제가 나머지를 챙길게요."), g.summary].filter(Boolean).join("\n\n"), "bot", null, { type: "steps" });
+  log(tx("할 일 {0}가지를 제안했어요", [steps.length]));
+}
+function guideReview(week: boolean) {
+  const l = lead(); if (!l || !S.guide) return;
+  const behind = roadmap().metrics.filter((m) => m.state === "behind").slice(0, 2).flatMap((m) => {
+    const s = metricStep(m), old = sugRows().find((x) => x.title === s.title && x.state !== "done");
+    return old ? (old.state === "open" ? [old.id] : []) : [addStep({ ...s, phase: roadmap().stages.find((x) => x.now)?.name ?? "" })];
+  });
+  const r = roadmap(), n = doneCount(), picks = weekPick(r.items, behind), next = picks[0]?.id;
+  let text = week ? weekText(r.stages, picks, r.due) : [bookCheck(n, r.items, S.guide.know), checkLines(r.due)].filter(Boolean).join("\n\n");
+  const stale = r.metrics.filter((m) => m.stale).slice(0, 3);
+  if (week && stale.length) text += `\n\n${tx("숫자도 적어 주세요: {0}", [stale.map((m) => m.name).join(", ")])}`;
+  S.guide = { ...S.guide, checked_done: n, checked_at: now() };
+  if (week) say(l.id, `${tx("이번 주 계획을 세워 봤어요.")}\n\n${text}`, "bot", null, picks.length ? { type: "week", ids: picks.map((s) => s.id) } : { type: "steps" });
+  else say(l.id, `${tx("프로젝트를 점검해 봤어요.")}\n\n${text}`, "bot", null, next ? { type: "next", id: next } : { type: "steps" });
+  log(week ? tx("이번 주 할 일을 제안했어요") : tx("프로젝트를 점검하고 다음 할 일을 제안했어요"));
+}
+
 // ───────── 인사팀 (src/lib/engine/hr.ts · hr_auto_offduty · hrGuard) ─────────
 function wakeIfAway(b: Bot) {
   if (b.activity !== "offline" && b.activity !== "leaving") return 0;
@@ -200,7 +260,7 @@ setInterval(() => {
 }, 30000);
 
 // ───────── 엔진 (src/lib/engine/handlers.ts 체험 모드와 같은 흐름) ─────────
-async function managerHandle(p: { text: string; source?: string }) {
+async function managerHandle(p: { text: string; source?: string; sug?: string; ask?: string }) {
   const l = lead(); if (!l) return;
   const team = members();
   const asked = rememberRequest(p.text);
@@ -211,7 +271,8 @@ async function managerHandle(p: { text: string; source?: string }) {
     return;
   }
   const routine = p.source === "routine";
-  const rep = routine ? null : parseRepeat(p.text);
+  const text = p.ask ? `${p.ask}\n\n## 팀장이 되물은 것과 대표의 답\n${p.text}` : p.text;
+  const rep = routine || p.sug ? null : parseRepeat(p.ask ?? p.text);
   if (rep) {
     S.routines.push({ id: uid(), bot_id: l.id, text: p.text, at_time: rep.at, days: rep.days, month_day: rep.monthDay, enabled: true, last_run_at: now() });
     const next = occurrences(rep, new Date(), new Date(Date.now() + 70 * 86400000), 1)[0];
@@ -219,11 +280,16 @@ async function managerHandle(p: { text: string; source?: string }) {
     log(tx("반복 업무 예약: {0}", [repeatText(rep)]));
     return;
   }
-  const ev = routine ? null : parseSchedule(p.text);
+  const ev = routine || p.sug || p.ask ? null : parseSchedule(p.text);
   if (ev) {
     S.events.push({ id: uid(), ...ev, note: "", created_by: "team" });
     say(l.id, tx("{0}에 \"{1}\" 일정을 넣었어요. 아래 캘린더 탭에서 볼 수 있어요.", [whenText(ev), ev.title]));
     log(tx("일정 추가: {0}", [ev.title]));
+    return;
+  }
+  if (!routine && !p.ask && !p.sug && wantsHelp(p.text)) {
+    if (sugRows().some((s) => s.state === "open")) say(l.id, tx("이 순서로 하시면 돼요. 맨 위 것부터 눌러 보세요. 바로 맡겨도 되고, 고쳐서 맡겨도 돼요."), "bot", null, { type: "steps" });
+    else { say(l.id, tx("지금 상황에 맞는 할 일을 찾아볼게요. 잠시만 기다려 주세요.")); pend(2, () => guidePlan(true)); }
     return;
   }
   setAct(l.id, "working", tx("요청 정리 중"));
@@ -231,7 +297,9 @@ async function managerHandle(p: { text: string; source?: string }) {
   spend(l);
   const busy = new Map<string, number>();
   for (const x of S.tasks) if (["queued", "in_progress", "in_review"].includes(x.status) && x.dispatched) busy.set(x.owner_bot_id, (busy.get(x.owner_bot_id) ?? 0) + 1);
-  const t = mockTriage(l as never, team as never, p.text, busy);
+  const vague = routine || p.ask || p.sug ? null : vagueAsk(text, S.goal);
+  if (vague) { say(l.id, tx("더 잘 맞는 결과를 드리려고 몇 가지만 여쭤볼게요."), "bot", null, { type: "ask", questions: vague, request: p.text, fileIds: [] }); setAct(l.id, "idle"); return; }
+  const t = mockTriage(l as never, team as never, text, busy, p.sug ? S.sugs.find((x) => x.id === p.sug)?.title : "");
   const steps = t.steps.slice(0, 4);
   if (t.action === "answer" || !steps.length || !team.length) { say(l.id, t.reply || tx("네, 말씀해 주세요.")); setAct(l.id, "idle"); return; }
   const project = (t.project || "일반").slice(0, 30);
@@ -246,14 +314,15 @@ async function managerHandle(p: { text: string; source?: string }) {
     const approval = st.approval_kind !== "none" && S.rules.approval_kinds.includes(st.approval_kind) ? st.approval_kind : null;
     const title = (st.title || p.text).slice(0, 40);
     const after = stage === 0 ? [] : prevStage;
-    const task = newTask({ owner_bot_id: owner.id, title, brief: st.brief || p.text, model_tier: st.tier, approval_kind: approval,
+    const task = newTask({ owner_bot_id: owner.id, title, brief: st.brief || text, model_tier: st.tier, approval_kind: approval,
       approval_summary: approval ? (st.approval_summary || `${title} 실행`) : null, project, depends_on: after[0] ?? null, source: p.source === "routine" ? "routine" : "chat",
       group_id: first, stage, after_ids: after });
     if (!first) { first = task.id; task.group_id = task.id; }
     curStage.push(task.id); if (stage === 0) starters.push(task.id);
     who.push(owner);
   }
-  const due = parseDue(p.text), startAt = routine ? null : parseStart(p.text), pages = parsePages(p.text) ?? 0;
+  if (p.sug) { const s = S.sugs.find((x) => x.id === p.sug); if (s) s.task_id = first; }
+  const due = p.sug ? null : parseDue(p.ask ?? p.text), startAt = routine || p.sug || p.ask ? null : parseStart(p.text), pages = parsePages(p.text) ?? 0;
   const group = S.tasks.filter((x) => x.group_id === first);
   for (const x of group) x.due_at = due;
   if (pages >= PROPOSE_PAGES && !routine) {
@@ -481,6 +550,11 @@ function finishTask(task: Task) {
     log(tx("앞 작업이 끝나서 {0} 이어서 시작해요", [quoted(n.title, "을/를")]));
     later(3, () => workerRun(n.id));
   }
+  // 제안에서 시작한 일이 끝났으면 다음 일을 이어서 제안하고, 몇 가지를 끝낼 때마다 전체를 점검한다
+  const list = sugRows(), i = list.findIndex((s) => s.state === "done" && s.task_id === (task.group_id ?? task.id)), g = S.guide;
+  const more = i >= 0 ? list.slice(i + 1).find((s) => s.state === "open") ?? list.find((s) => s.state === "open") : undefined;
+  if (g && g.auto !== false && ((i >= 0 && !more) || doneCount() - (g.checked_done ?? 0) >= CHECK_EVERY)) pend(5, () => guideReview(false));
+  else if (more) tell(tx("다음은 이 일을 추천해요: \"{0}\"", [more.title]) + (more.why ? `\n${more.why}` : ""), null, "bot", { type: "next", id: more.id });
 }
 function startTask(id: string) {
   const t = S.tasks.find((x) => x.id === id); if (!t) return "missing";
@@ -570,9 +644,16 @@ function hrReport() {
   };
 }
 
+const GUIDED = (): Org => ({ ...trOrg(presetFor(S.tenant.kind, topicOf(), S.guide?.scope)), org_name: S.tenant.name });
 const PRESET = (kind: Kind, name?: string): Org => ({ ...trOrg(structuredClone(PRESETS[kind])), ...(name ? { org_name: name } : {}) });
 
 // ───────── API 흉내 ─────────
+function demoProject() {
+  const l = lead();
+  return { id: "demo", name: S.tenant.name, kind: S.tenant.kind, goal: S.goal, created_at: now(), last_activity: now(), current: true, ready: !!l, lead: l?.name ?? null, lead_avatar: l?.avatar ?? null,
+    members: S.bots.filter((x) => x.role === "member" && x.status === "active").length, open_tasks: S.tasks.filter((t) => ["queued", "in_progress", "in_review", "awaiting_approval"].includes(t.status)).length,
+    done_tasks: S.tasks.filter((t) => t.status === "done").length, approvals: S.approvals.filter((a) => a.status === "pending").length };
+}
 type Body = Record<string, unknown>;
 function route(method: string, path: string, q: URLSearchParams, b: Body): unknown {
   const m = (re: RegExp) => path.match(re);
@@ -591,23 +672,26 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
   if (path === "/api/auth/logout") { S.user = null; return { ok: true }; }
   if (path === "/api/me") {
     if (method === "DELETE") { S = fresh(); return { ok: true, deleted_workspaces: 1 }; }
-    if (!S.user) return { user: null };
-    return { user: S.user, workspace: S.workspace ? { name: S.tenant.name, kind: S.tenant.kind, ready: !!lead() } : null };
+    if (!S.user) return { user: null, local: false };
+    return { user: S.user, local: false, workspace: S.workspace ? { id: "demo", name: S.tenant.name, kind: S.tenant.kind, goal: S.goal, ready: !!lead() } : null };
   }
   if (!S.user) throw new HttpErr(401, "로그인이 필요해요.");
   if (path === "/api/workspace") { const created = !S.workspace; S.workspace = true; return { ok: true, created }; }
 
   if (path === "/api/onboarding") {
-    S.tenant = { name: String(b.name), kind: b.kind as Kind }; S.asked = 1;
-    const q0 = MOCK_Q[S.tenant.kind][0];
-    return { sessionId: "00000000-0000-4000-8000-000000000001", question: q0.q, choices: q0.c, asked: 1, mock: !S.ai.some((x) => x.enabled) };
+    S.tenant = { name: String(b.name), kind: b.kind as Kind }; S.goal = String(b.goal ?? ""); S.asked = 1; S.qa = [];
+    const field = b.field ? String(b.field) : undefined, scope = Array.isArray(b.scope) && b.scope.length ? AREAS[S.tenant.kind].map((a) => a.id).filter((id) => (b.scope as string[]).includes(id)) : undefined;
+    S.guide = { ...bookGuide(S.tenant.kind, `${field ?? ""} ${S.goal} ${S.tenant.name}`), field, scope };
+    const q0 = S.guide.asks[0]; S.qa.push(q0.q);
+    return { sessionId: "00000000-0000-4000-8000-000000000001", question: q0.q, choices: q0.c, why: q0.why, pick: q0.pick, summary: S.guide.summary, asked: 1, mock: !S.ai.some((x) => x.enabled) };
   }
   if (path === "/api/onboarding/answer") {
-    const next = MOCK_Q[S.tenant.kind][S.asked];
-    if (next) { S.asked++; return { question: next.q, choices: next.c, asked: S.asked, org: null, mock: true }; }
-    return { question: null, choices: [], org: PRESET(S.tenant.kind, S.tenant.name), mock: true };
+    const next = S.guide?.asks[S.asked];
+    S.qa[S.qa.length - 1] = `- ${S.qa.at(-1)} → ${String(b.text)}`;
+    if (next) { S.asked++; S.qa.push(next.q); return { question: next.q, choices: next.c, why: next.why, pick: next.pick, asked: S.asked, org: null, mock: true }; }
+    return { question: null, choices: [], org: GUIDED(), mock: true };
   }
-  if (path === "/api/onboarding/preset") return { org: PRESET(S.tenant.kind, S.tenant.name) };
+  if (path === "/api/onboarding/preset") return { org: GUIDED() };
   if (path === "/api/onboarding/approve") {
     const org = b.org as Org;
     const names = [org.lead.name, ...org.members.map((x) => x.name)].map((x) => x.trim());
@@ -615,7 +699,30 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     if (new Set(names).size !== names.length) throw new HttpErr(400, "이름이 겹치는 사람이 있어요.");
     if (org.members.length < 2 || org.members.length > 8) throw new HttpErr(400, "팀원은 2~8명이에요.");
     if (b.rules) S.rules = { ...S.rules, ...(b.rules as object) };
-    S.workspace = true; applyOrg(org); return { ok: true };
+    S.workspace = true; applyOrg(org);
+    if (S.guide) S.guide.answers = S.qa.filter((x) => x.startsWith("- ")).join("\n") || undefined;
+    S.sugs = []; S.checks = []; S.metrics = []; pend(3, () => guidePlan()); return { ok: true };
+  }
+
+  // 프로젝트 목록 (체험판은 프로젝트 하나만)
+  if (path === "/api/projects") {
+    if (method === "POST") { if (lead()) throw new HttpErr(400, "체험판에서는 프로젝트를 하나만 만들 수 있어요. 진짜 앱에서는 여러 개를 만들 수 있어요."); S.workspace = true; return { id: "demo" }; }
+    return { projects: S.workspace ? [demoProject()] : [] };
+  }
+  if (path === "/api/projects/demo") {
+    if (method === "PATCH") { if (b.name) S.tenant.name = String(b.name); if (b.goal) S.goal = String(b.goal); return { ok: true }; }
+    if (method === "DELETE") { const user = S.user; S = { ...fresh(), user }; return { ok: true }; }
+    return { ...demoProject(),
+      team: S.bots.filter((x) => x.status === "active" && !x.is_system).sort((a, c) => a.desk - c.desk),
+      tasks: S.tasks.filter((t) => ["queued", "in_progress", "in_review", "awaiting_approval"].includes(t.status)).slice(0, 5).map((t) => ({ id: t.id, title: t.title, status: t.status, owner: S.bots.find((x) => x.id === t.owner_bot_id)?.name ?? "" })),
+      results: S.tasks.filter((t) => t.status === "done").sort((a, c) => c.updated_at.localeCompare(a.updated_at)).flatMap((t) => { const d = S.delivs.find((x) => x.task_id === t.id); return d ? [{ id: d.id, title: t.title, owner: S.bots.find((x) => x.id === t.owner_bot_id)?.name ?? "", updated_at: t.updated_at }] : []; }).slice(0, 5),
+      files: S.files.length, routines: S.routines.length };
+  }
+  if (path === "/api/projects/demo/open") return { ok: true };
+  if (path === "/api/projects/demo/reset") {
+    const f = fresh();
+    S = { ...f, user: S.user, workspace: true, tenant: S.tenant, goal: S.goal, ai: S.ai, design: S.design, files: S.files, profile: S.profile, rules: S.rules, guide: S.guide, sugs: S.sugs.map((s) => ({ ...s, task_id: null, started: 0, hidden: false })), checks: S.checks.map((c) => ({ ...c, state: "open" as const })), metrics: S.metrics.map((x) => ({ ...x, entries: [] })), bots: S.bots.map((x) => ({ ...x, activity: x.activity === "offline" ? "offline" : "idle", activity_label: null, activity_target: null })) };
+    return { ok: true };
   }
 
   if (path === "/api/office/state") {
@@ -635,7 +742,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
         run: (() => { const x = S.runs.find((y) => y.task_id === t.id); return x ? { exit_code: x.exit_code, timed_out: x.timed_out, error: x.error, ms: x.ms } : null; })() };
     });
     return {
-      tenant: { name: S.tenant.name, kind: S.tenant.kind, plan: "무료", max_members: 8 }, wallet: { balance: 5000 }, lead: l?.id ?? null,
+      tenant: { id: "demo", office_design: S.design, goal: S.goal, name: S.tenant.name, kind: S.tenant.kind, plan: "무료", max_members: 8 }, wallet: { balance: 5000 }, lead: l?.id ?? null,
       bots: vis, sessions: S.sessions.filter((x) => x.status === "running"), tasks,
       approvals: S.approvals.filter((a) => a.status === "pending").map((a) => ({ ...a, requester: S.bots.find((x) => x.id === a.requested_by)?.name ?? "", requester_id: a.requested_by })),
       meeting: (() => { const x = [...S.meetings].reverse().find((y) => ["running", "paused", "summarizing"].includes(y.status)); return x ? { id: x.id, topic: x.topic, status: x.status } : null; })(),
@@ -644,6 +751,61 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
       feed: S.feed, hr: { cap: S.rules.daily_call_cap, calls: S.callsToday }, mock: true, now: now(), sandbox: true,
     };
   }
+  // 로드맵과 제안
+  if (path === "/api/suggestions") {
+    if (method === "GET") return { ...roadmap(), know: S.guide?.know ?? [], sources: S.guide?.sources ?? [], auto: S.guide?.auto !== false, pending: S.pending };
+    if (b.auto !== undefined) { if (S.guide) S.guide.auto = !!b.auto; }
+    else if (Array.isArray(b.start)) {
+      const list = sugRows().filter((x) => (b.start as string[]).includes(x.id) && x.state === "open"); if (!list.length) throw new HttpErr(409, "이미 하고 있는 일이에요.");
+      for (const x of list) startStep(x.id, x.request);
+    } else pend(2, b.week || b.check ? () => guideReview(!!b.week) : () => guidePlan(true));
+    return { ok: true };
+  }
+  if ((r = m(/^\/api\/suggestions\/([^/]+)$/))) {
+    const s = sugRows().find((x) => x.id === r![1]); if (!s) throw new HttpErr(404, "제안을 찾을 수 없어요.");
+    if (method === "DELETE") { S.sugs.find((x) => x.id === s.id)!.hidden = true; return { ok: true }; }
+    if (s.state === "doing") throw new HttpErr(409, "이미 하고 있는 일이에요.");
+    startStep(s.id, String(b.text ?? s.request)); return { ok: true };
+  }
+  if (path === "/api/checks") {
+    if (S.checks.some((c) => c.title === String(b.title))) throw new HttpErr(409, "이미 있는 항목이에요.");
+    S.checks.push({ id: uid(), title: String(b.title), why: "", stage: String(b.stage ?? ""), must: false, where_to: "", url: "", state: "open" }); return { ok: true };
+  }
+  if ((r = m(/^\/api\/(checks|metrics)\/([^/]+)$/))) {
+    const c = S.checks.find((x) => x.id === r![2]), x = roadmap().metrics.find((y) => y.id === r![2]), own = S.metrics.find((y) => y.id === r![2]);
+    if (c && method === "PATCH") { c.state = b.state as CheckRow["state"]; return { ok: true }; }
+    if (own && method === "DELETE") { S.metrics = S.metrics.filter((y) => y !== own); return { ok: true }; }
+    if (own && method === "PATCH") {
+      if (b.target !== undefined) own.target = b.target as number | null;
+      if (b.due !== undefined) own.due = (b.due as string) || null;
+      if (b.value !== undefined) { const at = String(b.at ?? today()); own.entries = [...own.entries.filter((e) => e.at !== at), { at, value: Number(b.value) }].sort((p1, p2) => p1.at.localeCompare(p2.at)); }
+      return { ok: true };
+    }
+    const phase = roadmap().stages.find((y) => y.now)?.name ?? "", step = c ? { title: tx("{0} 준비", [c.title]), why: c.why, request: checkAsk(c), phase } : x ? { ...metricStep(x), phase } : null;
+    if (!step) throw new HttpErr(404, "제안을 찾을 수 없어요.");
+    const old = sugRows().find((y) => y.title === step.title && y.state !== "done"); if (old?.state === "doing") throw new HttpErr(409, "이미 하고 있는 일이에요.");
+    startStep(old?.id ?? addStep(step), step.request); return { ok: true };
+  }
+  if (path === "/api/metrics") {
+    if (S.metrics.some((x) => x.name === String(b.name))) throw new HttpErr(409, "이미 있는 항목이에요.");
+    S.metrics.push({ id: uid(), name: String(b.name), unit: String(b.unit ?? ""), better: b.better === "down" ? "down" : "up", every: b.every === "month" ? "month" : "week", target: null, due: null, guide: "", low: "", entries: [] }); return { ok: true };
+  }
+  // 결과물 보관함
+  if (path === "/api/library") {
+    const qq = (q.get("q") ?? "").trim().toLowerCase();
+    return { items: S.tasks.filter((t) => t.status !== "cancelled").flatMap((t) => {
+      const d = S.delivs.find((x) => x.task_id === t.id), o = S.bots.find((x) => x.id === t.owner_bot_id), group = t.group_id ?? t.id;
+      if (!d || (qq && !`${t.title} ${d.content} ${o?.name ?? ""} ${t.project}`.toLowerCase().includes(qq))) return [];
+      return [{ id: d.id, task_id: t.id, title: t.title, version: d.version, created_at: d.created_at, status: t.status, starred: !!t.starred, group_id: group, owner: o?.name ?? "", field: o?.field ?? null, avatar: o?.avatar ?? 0, project: t.project,
+        request: requestTitle(S.tasks.find((x) => x.id === group)?.title ?? null), kind: libKind({ content: d.content, field: o?.field ?? null, title: t.title, source: t.source }), snippet: snippetOf(d.content), chars: d.content.length }];
+    }).sort((x, y) => y.created_at.localeCompare(x.created_at)) };
+  }
+  if ((r = m(/^\/api\/library\/([^/]+)$/))) { const t = S.tasks.find((x) => x.id === r![1]); if (!t) throw new HttpErr(404, "결과물을 찾을 수 없어요."); t.starred = !!b.starred; return { ok: true }; }
+  // 플러그인: 체험판은 모양만 보여 주고 바깥과 연결하지 않는다
+  if (path === "/api/plugins" && method === "GET") return { local: false, redirect: "", plugins: [] };
+  if (path === "/api/plugins/search") return { items: [], offline: true };
+  if (path.startsWith("/api/plugins")) throw new HttpErr(400, "체험판에서는 플러그인을 실제로 연결하지 않아요. 진짜 앱에서 해 보세요.");
+  if (path === "/api/ai/catalog") return searchBundled(String(q.get("q") ?? ""));
   if (path === "/api/memory") {
     if (method === "GET") {
       const qq = (q.get("q") ?? "").trim();
@@ -694,6 +856,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
   if (path === "/api/settings") {
     if (method === "GET") return { owner_profile: S.profile, ...S.rules, used_today: S.usedToday, calls_today: S.callsToday };
     for (const k of ["auto_offduty_minutes", "daily_call_cap", "saver_at_pct"] as const) if (b[k] !== undefined) (S.rules as Record<string, unknown>)[k] = b[k];
+    if (b.office_design) S.design = String(b.office_design);
     if (b.owner_profile) S.profile = b.owner_profile as typeof S.profile;
     if (b.daily_credit_cap !== undefined) S.rules.daily_credit_cap = b.daily_credit_cap as number | null;
     if (b.approval_kinds) S.rules.approval_kinds = b.approval_kinds as string[];
@@ -782,17 +945,21 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     if (method === "GET") return { connections: S.ai, server_key: false };
     const P: Record<string, [string, RegExp | null]> = { gemini: ["제미나이 (Google)", /^(AIza[0-9A-Za-z_-]{20,}|AQ\.[0-9A-Za-z_.-]{20,})$/], groq: ["Groq", /^gsk_[0-9A-Za-z]{20,}$/],
       openrouter: ["OpenRouter (무료 모델)", /^sk-or-[0-9A-Za-z_-]{20,}$/], anthropic: ["클로드 (유료 키)", /^sk-ant-[0-9A-Za-z_-]{20,}$/], custom: ["직접 입력 (OpenAI 호환)", null] };
-    const [name, re] = P[String(b.provider)] ?? ["?", null];
-    const key = String(b.key ?? "");
+    const key = String(b.key ?? ""), got = !b.provider && !b.catalog && !b.base_url ? guessByKey(key) : null;
+    if (!b.provider && !b.catalog && !b.base_url && !got) throw new HttpErr(400, "이 키가 어느 회사 것인지 알아보지 못했어요. 회사 이름으로 찾거나 주소를 적어 주세요.");
+    if (got && "provider" in got) b.provider = got.provider; else if (got && "catalog" in got) b.catalog = got.catalog;
+    if (!b.provider) b.provider = "custom";
+    const [name0, re] = P[String(b.provider)] ?? ["?", null], name = b.provider === "custom" ? String(b.label || b.catalog || name0) : name0;
     if (re && !re.test(key)) throw new HttpErr(400, `${name} 키 모양이 아니에요. 다른 곳의 키를 붙여 넣지 않았는지 확인해 주세요.`);
-    S.ai = S.ai.filter((x) => x.provider !== b.provider);
+    S.ai = S.ai.filter((x) => x.provider !== b.provider || (b.provider === "custom" && x.name !== name));
     const demo = ["체험판이라 실제로 연결하지 않아요"];
     S.ai.push({ id: uid(), provider: String(b.provider), name, key_hint: key ? `••••${key.slice(-4)}` : "(키 없음)", models: { reasoning: demo, coding: demo, light: demo },
-      enabled: true, free: b.provider !== "anthropic", last_error: null, last_ok_at: now(), base_url: (b.base_url as string) ?? null });
+      enabled: true, free: b.provider !== "anthropic" && !b.paid, last_error: null, last_ok_at: now(), base_url: (b.base_url as string) ?? null });
     return { ok: true, note: "체험판에서는 연결 모양만 보여 드려요. 키는 어디에도 보내지 않아요. 진짜 앱에서는 이 키로 팀이 진짜 AI로 일해요." };
   }
   if ((r = m(/^\/api\/ai\/([^/]+)$/))) {
     const x = S.ai.find((y) => y.id === r![1]);
+    if (method === "GET") return { models: [] };
     if (method === "POST") return { ok: true, model: tx("체험판이라 실제로 연결하지 않아요") };
     if (method === "DELETE") S.ai = S.ai.filter((y) => y !== x);
     else if (x) { if (b.enabled !== undefined) x.enabled = !!b.enabled; if (b.first) S.ai = [x, ...S.ai.filter((y) => y !== x)]; }
@@ -823,11 +990,12 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     if (method === "GET") { const after = Number(q.get("after") ?? 0); return { messages: S.msgs.filter((x) => x.bot_id === id && x.id > after) }; }
     const x = bot(id); if (!x) throw new HttpErr(404, "대화방을 찾을 수 없어요.");
     if (x.role !== "lead") throw new HttpErr(400, "일은 팀장에게 말씀해 주세요. 팀장이 알맞은 팀원에게 나눠 줘요.");
+    const before = [...S.msgs].reverse().find((y) => (b.ask_id ? y.id === b.ask_id : y.bot_id === id && y.author !== "system")), ask = before?.extra?.type === "ask" ? before.extra : null;
     say(id, String(b.text), "user");
     const fids = Array.isArray(b.file_ids) ? (b.file_ids as string[]).filter((f) => S.files.some((x) => x.id === f)) : [];
     if (fids.length) S.msgs[S.msgs.length - 1].file_ids = fids;
     if (overCalls()) later(0.5, () => say(id, tx("오늘 AI 사용 한도에 닿아서 이 일은 내일 이어서 할게요. 급하면 더 보기 › 비용·안전에서 한도를 올려 주세요.")));
-    else later(0, () => managerHandle({ text: String(b.text) }));
+    else later(0, () => managerHandle({ text: String(b.text), ask: ask?.request }));
     return { ok: true };
   }
   if ((r = m(/^\/api\/bots\/([^/]+)\/terminal$/))) {
@@ -966,4 +1134,9 @@ export function seedTeam(kind: Kind = "company") {
   S.user = S.user ?? { email: "demo@orchestra.local", name: tx("대표") };
   S.workspace = true;
   applyOrg(PRESET(kind, kind === "university" ? tx("별빛 코딩스쿨") : tx("룸레인")));
+  S.goal = kind === "university" ? tx("중고등학생에게 코딩을 가르치는 학원을 열고 싶어요") : tx("자취생을 위한 생활용품 온라인 쇼핑몰을 열고 싶어요");
+  S.guide = bookGuide(kind, topicOf()); pend(2, () => guidePlan());
 }
+
+/** 체험판에서 가입했는지 (첫 화면 대신 프로젝트 목록을 보여 준다) */
+export const demoSignedIn = () => !!S.user;

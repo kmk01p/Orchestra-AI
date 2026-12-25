@@ -1,0 +1,5396 @@
+{
+ "kind": "university",
+ "types": [
+  {
+   "id": "alt-elementary",
+   "name": [
+    "초등 대안학교",
+    "Alternative elementary school"
+   ],
+   "match": [
+    "초등 대안학교",
+    "초등대안학교",
+    "대안 초등학교",
+    "대안초등학교",
+    "초등 대안교육",
+    "발도르프 초등",
+    "숲학교",
+    "alternative elementary",
+    "elementary microschool",
+    "forest school"
+   ],
+   "summary": [
+    "초등 아이에게는 많이 가르치는 것보다 안전한 관계와 하루의 리듬이 먼저예요. 읽기, 쓰기, 셈하기의 기초를 놓치지 않으면서 놀이와 자연으로 배우게 하는 균형이 중요해요.",
+    "For young children, safe relationships and daily rhythm come before more content. The balance is learning through play and nature without missing reading, writing and number basics."
+   ],
+   "stages": [
+    {
+     "name": [
+      "학교의 이유 찾기",
+      "Find the why"
+     ],
+     "done_when": [
+      "5가정 이상이 이 학교에 보내고 싶은 이유를 자기 말로 했고, 어떤 아이를 위한 학교인지 한 문장으로 말해요.",
+      "5+ families say in their own words why they want it, and you can say who it is for in one sentence."
+     ],
+     "steps": [
+      {
+       "title": [
+        "가정 이야기 듣기",
+        "Listen to families"
+       ],
+       "why": [
+        "좋다는 말과 실제로 아이를 보내는 결정은 달라요.",
+        "Liking the idea and sending a child are different."
+       ],
+       "request": [
+        "초등학생 보호자와 아이 인터뷰 질문지를 만들어 줘.\n- 지금 학교에서 힘든 일과 이미 해 본 방법\n- 옮기기를 망설이는 이유, 낼 수 있는 학비, 통학 시간\n- 보호자 8개, 아이 6개 질문(쉬운 말)\n- 답을 모아 공통점을 찾는 표",
+        "Create interview questions for elementary children and their guardians.\n- What is hard now and what they already tried\n- Why they hesitate, what they can pay, travel time\n- 8 for guardians, 6 for children in simple words\n- A table to find patterns"
+       ]
+      },
+      {
+       "title": [
+        "비슷한 학교 살펴보기",
+        "Study similar schools"
+       ],
+       "why": [
+        "잘된 학교의 방식을 보면 처음부터 다 만들 필요가 없어요.",
+        "Seeing what works saves you from inventing everything."
+       ],
+       "request": [
+        "초등 대안학교와 작은 학교 사례 비교표를 만들어 줘.\n- 국내 5곳, 해외 3곳의 교육 방식, 학생 수, 학비, 하루 일과\n- 배울 점과 우리에게 맞지 않는 점\n- 방문했을 때 물을 질문 10개\n- 출처와 확인한 날짜",
+        "Compare elementary alternative and small schools.\n- 5 local and 3 overseas: approach, students, tuition, daily schedule\n- What to borrow and what does not fit us\n- 10 questions for a visit\n- Sources and dates"
+       ]
+      },
+      {
+       "title": [
+        "교육 철학 한 장",
+        "One-page philosophy"
+       ],
+       "why": [
+        "철학이 흐리면 교사마다 다르게 가르쳐요.",
+        "A vague philosophy means each teacher does something different."
+       ],
+       "request": [
+        "학교 소개 한 장을 만들어 줘.\n- 어떤 아이로 자라기를 바라는지 3가지\n- 그래서 하는 일 5가지와 하지 않는 일 5가지\n- 예: 숙제, 시험, 스마트폰, 다툼을 어떻게 다루는지\n- 부모가 1분에 읽을 쉬운 말",
+        "Write a one-page school statement.\n- 3 hopes for who children become\n- 5 things we do and 5 we do not\n- Examples: homework, tests, phones, conflict\n- Plain words, readable in one minute"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "배움 설계하기",
+      "Design the learning"
+     ],
+     "done_when": [
+      "한 주를 실제 아이들과 살아 봤고 기초 배움을 확인하는 방법이 있어요.",
+      "You have lived one real week with children and can check the basics."
+     ],
+     "steps": [
+      {
+       "title": [
+        "6년 배움 지도",
+        "Six-year learning map"
+       ],
+       "why": [
+        "목표를 먼저 정해야 재미있는 활동이 배움으로 이어져요.",
+        "Goals first, so that fun activities become learning."
+       ],
+       "request": [
+        "1~6학년 배움 지도를 만들어 줘.\n- 읽기·쓰기, 수, 몸, 자연, 예술, 관계별로 학년이 끝날 때 할 수 있는 것\n- 그것을 어떻게 알아볼지(관찰, 작품, 말하기)\n- 국가 교육과정과 비교해 빠진 곳 표시\n- 다시 일반학교로 갈 때 필요한 것",
+        "Create a learning map for grades 1 to 6.\n- What children can do by year end in literacy, number, body, nature, arts, relationships\n- How we will see it (observation, work, speaking)\n- Gaps against the national curriculum\n- What is needed to return to a regular school"
+       ]
+      },
+      {
+       "title": [
+        "하루·한 주 시간표",
+        "Daily and weekly rhythm"
+       ],
+       "why": [
+        "어린아이는 예측할 수 있는 하루에서 마음이 놓여요.",
+        "Young children feel safe in a predictable day."
+       ],
+       "request": [
+        "하루와 한 주 시간표를 만들어 줘.\n- 아침 모임, 집중 배움, 바깥 놀이, 점심, 작업, 마무리 모임\n- 나이별 집중 시간과 쉬는 시간\n- 비 오는 날과 교사가 아픈 날 대안\n- 교사 한 명이 맡는 아이 수 표시",
+        "Create a daily and weekly rhythm.\n- Morning circle, focus time, outdoor play, lunch, making, closing circle\n- Focus and rest length by age\n- Plans for rain and an absent teacher\n- Children per adult at each time"
+       ]
+      },
+      {
+       "title": [
+        "첫 4주 수업안",
+        "First four weeks"
+       ],
+       "why": [
+        "처음 한 달은 진도보다 서로 알고 약속을 세우는 때예요.",
+        "Month one is for knowing each other, not covering content."
+       ],
+       "request": [
+        "학교 첫 4주 수업안을 만들어 줘.\n- 1주: 관계와 약속, 2~4주: 한 주제로 이어지는 프로젝트\n- 날마다 목표, 활동, 준비물, 살펴볼 점\n- 읽기와 수 수준을 놀이처럼 확인하는 활동\n- 도움이 더 필요한 아이를 위한 쉬운 방법",
+        "Plan the first 4 weeks.\n- Week 1: relationships and agreements, weeks 2 to 4: one connected project\n- Daily goal, activity, materials, what to observe\n- Playful checks of reading and number level\n- Easier options for children needing support"
+       ]
+      },
+      {
+       "title": [
+        "아이 성장 기록 양식",
+        "Growth record"
+       ],
+       "why": [
+        "점수가 없으면 부모는 불안해해서 자란 모습을 보여 줘야 해요.",
+        "Without grades parents worry, so show growth."
+       ],
+       "request": [
+        "아이 성장 기록 양식을 만들어 줘.\n- 매주 1분 안에 적는 교사 관찰 칸\n- 작품 사진과 아이 자신의 말\n- 학기마다 보호자에게 보낼 편지 예시 2개\n- 읽기, 쓰기, 수의 기초가 늦을 때 알리는 기준",
+        "Create a child growth record.\n- A one-minute weekly teacher note\n- Work photos and the child's own words\n- 2 sample term letters to guardians\n- When to flag delays in literacy or number"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "학교 세우기",
+      "Set up the school"
+     ],
+     "done_when": [
+      "건물, 등록, 보험, 교사가 준비됐고 학생이 적어도 한 해를 버틸 돈이 있어요.",
+      "Building, registration, insurance and teachers are ready, with money for a year even at low enrollment."
+     ],
+     "steps": [
+      {
+       "title": [
+        "5년 학교 살림 계산",
+        "Five-year school budget"
+       ],
+       "why": [
+        "학생 수가 계획보다 적을 때 버틸 수 있어야 아이들이 학교를 잃지 않아요.",
+        "If you survive low enrollment, children do not lose their school."
+       ],
+       "request": [
+        "5년 학교 예산표를 만들어 줘.\n- 학생 수, 학비, 교사 수, 교사 월급, 건물비를 바꾸면 결과가 바뀌게\n- 학생이 계획의 100%, 70%, 50%일 때 비교\n- 예상 밖 비용 20%를 따로 넣기\n- 손해가 나지 않는 최소 학생 수와 버틸 수 있는 달 수",
+        "Create a 5-year school budget.\n- Results change with students, tuition, teachers, pay and building cost\n- Compare 100%, 70% and 50% of planned enrollment\n- Add 20% for surprises\n- Minimum students to break even and months of reserve"
+       ]
+      },
+      {
+       "title": [
+        "공간 후보 비교",
+        "Compare spaces"
+       ],
+       "why": [
+        "건물 문제는 학교를 닫게 하는 가장 흔한 이유 중 하나예요.",
+        "Buildings are one of the common reasons schools close."
+       ],
+       "request": [
+        "학교 공간 후보 비교표를 만들어 줘.\n- 면적, 월세, 계약 기간, 건물 용도, 소방, 화장실, 바깥 놀이 공간\n- 구청·교육청·소방서에 각각 물을 질문\n- 답을 문서로 받기 위한 문의 글\n- 하나라도 안 되면 포기할 조건",
+        "Compare candidate spaces.\n- Size, rent, lease length, building use, fire safety, toilets, outdoor space\n- Questions for the building, education and fire offices\n- An inquiry letter that asks for a written answer\n- Deal-breakers"
+       ]
+      },
+      {
+       "title": [
+        "안전과 생활 약속",
+        "Safety and community rules"
+       ],
+       "why": [
+        "사고와 다툼은 언젠가 생기고, 미리 정한 순서가 아이를 지켜요.",
+        "Accidents and conflicts will happen, and set steps protect children."
+       ],
+       "request": [
+        "학교 안전 규칙과 생활 약속 초안을 만들어 줘.\n- 다침, 실종, 따돌림, 학대 의심 때 할 일을 순서대로\n- 어른이 아이와 단둘이 있을 때의 규칙\n- 아이들과 함께 정할 약속 회의 진행안\n- 보호자에게 언제 어떻게 알릴지",
+        "Draft safety rules and community agreements.\n- Ordered steps for injury, missing child, bullying and suspected abuse\n- Rules for adults alone with a child\n- A meeting plan to set agreements with students\n- When and how to inform guardians"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "아이 맞이하기",
+      "Welcome families"
+     ],
+     "done_when": [
+      "첫 학기 학생이 정해졌고 모든 보호자가 규칙과 학비, 학력 인정 여부에 서명했어요.",
+      "First-term students are set and all guardians signed rules, fees and credential notice."
+     ],
+     "steps": [
+      {
+       "title": [
+        "입학 설명회 준비",
+        "Admissions info session"
+       ],
+       "why": [
+        "부모는 철학보다 '우리 아이의 하루'와 '그다음 길'을 먼저 궁금해해요.",
+        "Parents first ask what a day looks like and what comes next."
+       ],
+       "request": [
+        "입학 설명회 자료를 만들어 줘.\n- 하루 모습, 배우는 것, 교사 소개, 학비 전체\n- 학력 인정 여부와 졸업 뒤 길을 솔직하게\n- 어려운 질문 15개와 답\n- 관심 가정, 상담, 체험, 입학까지 단계별 연락 표",
+        "Prepare the admissions session.\n- A typical day, what is learned, teachers, full cost\n- Honest facts on credentials and what follows graduation\n- 15 hard questions with answers\n- A follow-up table from interest to visit, trial and enrollment"
+       ]
+      },
+      {
+       "title": [
+        "교사 뽑기와 첫 연수",
+        "Hire and train teachers"
+       ],
+       "why": [
+        "작은 학교에서는 교사 한 명이 학교 전체 분위기를 만들어요.",
+        "In a small school one teacher sets the whole mood."
+       ],
+       "request": [
+        "교사 채용 공고와 5일 연수안을 만들어 줘.\n- 하는 일, 월급, 바라는 사람, 솔직한 어려움\n- 아이와 함께하는 시범 수업 평가표\n- 연수: 철학, 안전, 관찰, 다툼 다루기, 부모 대화\n- 한 달 뒤 확인할 질문",
+        "Create a teacher ad and a 5-day training.\n- Duties, pay, who fits, honest difficulties\n- A rubric for a trial lesson with children\n- Training: philosophy, safety, observation, conflict, parent talks\n- Questions to check after a month"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "운영하고 자라기",
+      "Run and grow"
+     ],
+     "done_when": [
+      "대부분의 아이가 다시 등록했고 교사가 바뀌어도 이어지는 기록이 있어요.",
+      "Most children re-enroll and records keep things going when teachers change."
+     ],
+     "steps": [
+      {
+       "title": [
+        "매달 학교 점검 회의",
+        "Monthly school review"
+       ],
+       "why": [
+        "작은 불만을 늦게 알면 여러 가정이 한꺼번에 떠나요.",
+        "If small complaints surface late, several families leave at once."
+       ],
+       "request": [
+        "매달 쓸 학교 점검표와 회의 순서를 만들어 줘.\n- 출석, 배움 기록, 보호자 의견, 교사 피로, 현금\n- 신호등 색으로 위험 표시하는 기준\n- 회의 60분 순서\n- 결정한 일의 담당과 날짜 적는 칸",
+        "Create a monthly school review sheet and agenda.\n- Attendance, learning records, guardian feedback, teacher fatigue, cash\n- Rules for red, yellow, green\n- A 60-minute agenda\n- Owner and date for each decision"
+       ]
+      },
+      {
+       "title": [
+        "부모 배움 모임",
+        "Parent learning circle"
+       ],
+       "why": [
+        "집과 학교가 다르면 아이가 가장 힘들어요.",
+        "When home and school differ, the child suffers most."
+       ],
+       "request": [
+        "한 학기 부모 모임 계획을 만들어 줘.\n- 한 달에 한 번, 90분 주제 4개\n- 부모가 할 일과 하지 않을 일\n- 불만을 말하는 바른 길 안내\n- 바쁜 부모를 위한 한 장 요약",
+        "Plan a term of parent circles.\n- 4 topics, once a month, 90 minutes\n- What parents do and do not do\n- The right way to raise complaints\n- A one-page summary for busy parents"
+       ]
+      },
+      {
+       "title": [
+        "첫해 보고서와 다음 해",
+        "Year report and next year"
+       ],
+       "why": [
+        "숫자와 이야기를 함께 보여야 다시 등록하고 새 가정도 믿어요.",
+        "Numbers plus stories earn re-enrollment and new families."
+       ],
+       "request": [
+        "한 해 보고서와 다음 해 계획을 만들어 줘.\n- 아이들이 자란 점을 기록과 작품으로\n- 안 된 일 3가지와 바꿀 점\n- 수입과 지출을 쉽게 보여 주는 표\n- 다음 해 학생 수, 교사, 학비 제안과 이유",
+        "Write the year report and next-year plan.\n- Growth shown through records and work\n- 3 things that failed and what changes\n- Simple income and spending table\n- Proposed enrollment, staffing and tuition with reasons"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "교육청 등록 요건 확인",
+      "Check registration rules (Korea)"
+     ],
+     "why": [
+      "한국은 등록 접수 기간이 따로 있고 조건부 등록이 없어서 시설과 서류가 다 갖춰져야 해요.",
+      "Korea accepts registration only in set periods and has no conditional approval."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 시·도교육청 대안교육 담당 / 해외: 그 나라 교육 당국",
+      "Korea: provincial education office / elsewhere: education authority"
+     ],
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": [
+      "건물 용도를 문서로 확인",
+      "Get building use in writing"
+     ],
+     "why": [
+      "용도가 맞지 않아 이행강제금 8,600만 원을 받은 학교가 있어요. 말로 들은 답은 증거가 되기 어려워요.",
+      "One school was charged 86 million won over building use. Verbal answers are weak evidence."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 구청 건축과와 교육청 / 해외: 시청 용도 부서",
+      "Korea: district building office and education office / elsewhere: zoning office"
+     ],
+     "url": "https://weekly.khan.co.kr/article/202601120600041"
+    },
+    {
+     "title": [
+      "학적과 취학 유예 절차",
+      "Settle compulsory schooling"
+     ],
+     "why": [
+      "초·중학생은 의무교육이에요. 한국은 교육청에 등록된 기관에 다니면 유예 대상이 되니 등록 여부가 중요해요.",
+      "Elementary and middle school are compulsory. In Korea, attending a registered institution can qualify for deferral."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "한국: 다니던 학교와 교육지원청 / 해외: 그 나라 교육 당국",
+      "Korea: current school and local education office / elsewhere: education authority"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/02/23c460f6-fbdd-443a-8adc-4468f91f55c3.pdf"
+    },
+    {
+     "title": [
+      "학력 인정 여부 알리기",
+      "Tell parents about credentials"
+     ],
+     "why": [
+      "등록 기관은 졸업해도 학력이 인정되지 않아 검정고시가 필요해요. 미리 말하지 않으면 큰 다툼이 돼요.",
+      "Registered institutions in Korea do not grant recognized diplomas, so exams are needed. Say it early."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 입학 설명회와 계약서 / 해외: 그 나라 인가 규정",
+      "Korea: info session and contract / elsewhere: accreditation rules"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/4-1-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "일할 사람 범죄경력 확인",
+      "Background checks for all adults"
+     ],
+     "why": [
+      "아이를 만나는 사람은 일하기 전에 확인해야 해요. 본인 동의가 필요해요.",
+      "Anyone working with children must be checked first, with consent."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 경찰서 또는 범죄경력회보서 발급 서비스 / 해외: 그 나라 경찰",
+      "Korea: police / elsewhere: local police"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1121/4-2-1-10/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "학생 보험 가입하기",
+      "Insure students"
+     ],
+     "why": [
+      "다쳤을 때 치료비와 책임을 감당할 수 있어야 해요. 한국 등록 기관은 등록증을 받고 14일 안에 증권을 내요.",
+      "It covers injuries and liability. Registered schools in Korea submit proof within 14 days."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "보험사 또는 공제회",
+      "Insurer or mutual fund"
+     ],
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": [
+      "아동학대 신고 교육 받기",
+      "Child abuse reporting training"
+     ],
+     "why": [
+      "아이를 돌보는 기관은 신고 의무가 있을 수 있어 모든 어른이 방법을 알아야 해요.",
+      "Adults caring for children may have a duty to report, so all must know how."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 교육청 안내 / 해외: 아동 보호 기관",
+      "Korea: education office guidance / elsewhere: child protection agency"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/42de0414-9ecf-464d-8faf-a8c1de5c907d.pdf"
+    },
+    {
+     "title": [
+      "통학차 규칙 확인",
+      "School bus rules"
+     ],
+     "why": [
+      "13세 미만 아이를 태우면 한국은 경찰서 신고와 함께 타는 어른이 필요해요.",
+      "In Korea, carrying children under 13 needs police registration and an adult escort."
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "한국: 관할 경찰서",
+      "Korea: local police"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/631/2-2-5-17/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "학비·환불 규칙 서면으로",
+      "Tuition and refund in writing"
+     ],
+     "why": [
+      "중간에 그만두는 가정은 꼭 생겨요. 글로 정하지 않으면 관계가 깨져요.",
+      "Some families will leave midyear. Unwritten rules break trust."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "입학 계약서, 필요하면 변호사",
+      "Enrollment contract, lawyer if needed"
+     ],
+     "url": "https://www.the74million.org/article/we-launched-a-microschool-loan-program-and-were-surprised-by-what-we-learned/"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "정원 채운 비율",
+      "Seats filled"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "본전 학생 수와 비교해요. 낮으면 홍보보다 설명회 뒤 연락이 끊긴 이유부터 물어요.",
+      "Compare with break-even enrollment. If low, first ask why families went quiet after the session."
+     ],
+     "low": [
+      "입학생이 적은 이유 분석을 만들어 줘.\n- 관심, 상담, 체험, 입학 단계별 수\n- 멈춘 가정에게 보낼 짧은 질문\n- 다음 4주 모집 일정\n- 학생이 적을 때 줄일 비용",
+      "Analyze low enrollment.\n- Counts at interest, visit, trial and enrollment\n- Short questions for families who stopped\n- A 4-week recruiting schedule\n- Costs to cut if numbers stay low"
+     ]
+    },
+    {
+     "name": [
+      "출석률",
+      "Attendance"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 아이의 출석이 갑자기 줄면 성적보다 관계와 마음을 먼저 살펴요.",
+      "If one child's attendance drops, look at relationships and feelings before grades."
+     ],
+     "low": [
+      "출석이 줄어든 학생 돕기 계획을 만들어 줘.\n- 요일과 활동별로 빠진 때\n- 아이와 보호자에게 물을 따뜻한 질문\n- 일주일 안에 할 작은 도움 3가지\n- 전문 상담이 필요한 신호",
+      "Plan support for falling attendance.\n- Absences by day and activity\n- Warm questions for child and guardian\n- 3 small helps within a week\n- Signs that need a professional"
+     ]
+    },
+    {
+     "name": [
+      "기초 배움이 늦은 아이 수",
+      "Children behind in basics"
+     ],
+     "unit": [
+      "명",
+      "children"
+     ],
+     "better": "down",
+     "every": "month",
+     "guide": [
+      "읽기, 쓰기, 수에서 목표보다 많이 늦은 아이예요. 늘면 활동이 재미만 있고 연습이 부족한지 봐요.",
+      "Children well behind in reading, writing or number. If rising, check whether practice is missing."
+     ],
+     "low": [
+      "기초 배움 도움 계획을 만들어 줘.\n- 아이별로 막힌 곳을 찾는 짧은 활동\n- 한 번에 1~3명, 일주일에 3번 이상 하는 도움\n- 놀이로 하는 연습 6가지\n- 10주 뒤 확인 방법과 보호자 안내",
+      "Plan support for the basics.\n- Short activities to find where each child is stuck\n- Help for 1 to 3 children, 3+ times a week\n- 6 playful practices\n- Check after 10 weeks and a note to guardians"
+     ]
+    },
+    {
+     "name": [
+      "다시 등록한 비율",
+      "Re-enrollment"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "학기 끝나기 두세 달 전부터 뜻을 물어요. 낮으면 배움보다 소통 부족이 이유일 때가 많아요.",
+      "Ask 2 or 3 months before term end. Low numbers often come from poor communication."
+     ],
+     "low": [
+      "재등록을 높이는 계획을 만들어 줘.\n- 떠난 가정에게 물을 질문\n- 떠날 것 같은 신호와 미리 할 대화\n- 보호자에게 아이의 성장을 보여 줄 방법\n- 다음 학기 바뀌는 점 안내문",
+      "Plan to raise re-enrollment.\n- Questions for families who left\n- Warning signs and early conversations\n- Ways to show growth to guardians\n- Notice of changes next term"
+     ]
+    },
+    {
+     "name": [
+      "버틸 수 있는 달 수",
+      "Months of cash left"
+     ],
+     "unit": [
+      "개월",
+      "months"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "가진 돈을 한 달 비용으로 나눈 값이에요. 석 달보다 적으면 새로 쓰는 일을 멈추고 대책을 세워요.",
+      "Cash divided by monthly cost. Under 3 months, pause new spending and plan."
+     ],
+     "low": [
+      "학교 현금 대책을 만들어 줘.\n- 다음 6개월 들어올 돈과 나갈 돈\n- 밀린 학비와 부드러운 안내 글\n- 아이에게 영향이 적은 순서로 줄일 비용\n- 후원·지원금 후보와 마감",
+      "Create a school cash plan.\n- Money in and out for 6 months\n- Late tuition and a gentle message\n- Cuts ordered by least impact on children\n- Grants and donors with deadlines"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "교육청에 등록했다고 건물까지 합법이 되는 건 아니에요. 따로 확인해야 해요.",
+     "Registering with the education office does not make the building legal. Check it separately."
+    ],
+    [
+     "학생이 다 찰 거라고 예산을 짜면 첫 학기부터 월급이 밀려요.",
+     "Budgeting for full enrollment means unpaid salaries in term one."
+    ],
+    [
+     "자유로운 놀이에도 어른의 관찰과 계획이 필요해요. 그냥 두는 것과 달라요.",
+     "Free play still needs adult observation and planning. It is not neglect."
+    ],
+    [
+     "부모는 처음엔 응원하지만 3학년쯤 '공부는 괜찮나' 불안해해요. 미리 기록을 보여 주세요.",
+     "Supportive parents often grow anxious about academics around grade 3. Show records early."
+    ],
+    [
+     "졸업해도 학력이 인정되지 않으면 초졸 검정고시(만 11세 이상)가 필요할 수 있어요.",
+     "If the diploma is not recognized, the elementary equivalency exam (age 11+) may be needed."
+    ],
+    [
+     "교사가 쉬지 못하면 학교가 무너져요. 대신할 어른을 정해 두세요.",
+     "If teachers never rest the school collapses. Name substitutes."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "어떤 아이들을 위한 학교예요?",
+      "Which children is it for?"
+     ],
+     "why": [
+      "아이에 따라 교사 수와 공간이 달라져요.",
+      "Staffing and space depend on it."
+     ],
+     "c": [
+      [
+       "자연과 놀이가 필요한 아이",
+       "Children who need nature and play"
+      ],
+      [
+       "일반학교가 힘든 아이",
+       "Children struggling in regular school"
+      ],
+      [
+       "특별한 도움이 필요한 아이",
+       "Children with special needs"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "처음에 몇 명으로 시작해요?",
+      "How many children at first?"
+     ],
+     "why": [
+      "작게 시작하면 고칠 수 있어요. 너무 적으면 교사 월급이 안 나와요.",
+      "Small is fixable, but too small cannot pay a teacher."
+     ],
+     "c": [
+      [
+       "5~8명",
+       "5 to 8"
+      ],
+      [
+       "10~15명",
+       "10 to 15"
+      ],
+      [
+       "20명 이상",
+       "20 or more"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "지금 어디까지 준비됐어요?",
+      "How far along are you?"
+     ],
+     "why": [
+      "단계에 맞는 일부터 드리려고요.",
+      "So we start at the right step."
+     ],
+     "c": [
+      [
+       "생각만 있어요",
+       "Just an idea"
+      ],
+      [
+       "함께할 부모·교사가 있어요",
+       "I have parents or teachers"
+      ],
+      [
+       "공간까지 있어요",
+       "I have a space"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "학교 공부와 얼마나 맞출까요?",
+      "How close to the regular curriculum?"
+     ],
+     "why": [
+      "돌아갈 가능성이 있으면 기초 과목을 맞춰야 해요.",
+      "If children may return, basics must match."
+     ],
+     "c": [
+      [
+       "기초 과목은 맞춰요",
+       "Match the basics"
+      ],
+      [
+       "완전히 새롭게",
+       "Completely new"
+      ],
+      [
+       "거의 똑같이",
+       "Almost the same"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "어느 나라에서 열어요?",
+      "Which country?"
+     ],
+     "why": [
+      "등록과 학력 인정 규칙이 완전히 달라요.",
+      "Registration and credential rules differ completely."
+     ],
+     "c": [
+      [
+       "한국",
+       "Korea"
+      ],
+      [
+       "해외",
+       "Another country"
+      ],
+      [
+       "아직 몰라요",
+       "Not sure"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "경기도교육청 대안교육기관 등록 안내 자료집",
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": "전자신문: 대안교육기관 건축물 용도 신설 (2026-07)",
+     "url": "https://m.etnews.com/20260729000158"
+    },
+    {
+     "title": "주간경향: 학교는 하루아침에 불법이 됐다 (2026-01)",
+     "url": "https://weekly.khan.co.kr/article/202601120600041"
+    },
+    {
+     "title": "찾기쉬운 생활법령: 대안학교",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/4-1-1-5/parsed/content.view.html"
+    },
+    {
+     "title": "Wildflower Schools: How to start a school",
+     "url": "https://www.wildflowerschools.org/post/how-to-start-a-school-a-step-by-step-guide-for-educators-and-community-leaders"
+    },
+    {
+     "title": "The 74: 7 things to know about microschools in 2026",
+     "url": "https://www.the74million.org/article/exclusive-7-things-to-know-about-microschools-in-2026/"
+    },
+    {
+     "title": "EdResearch: High-Impact Tutoring",
+     "url": "https://nssa.stanford.edu/sites/default/files/EdResearch%20Accelerating%20Student%20Learning%20With%20High-Impact%20Tutoring.pdf"
+    },
+    {
+     "title": "Backward Design (Toronto)",
+     "url": "https://ocw.utoronto.ca/backward-design/"
+    }
+   ]
+  },
+  {
+   "id": "alt-middle",
+   "name": [
+    "중학 대안학교",
+    "Alternative middle school"
+   ],
+   "match": [
+    "중학 대안학교",
+    "중등 대안학교",
+    "중등대안학교",
+    "대안 중학교",
+    "대안중학교",
+    "중등 대안교육",
+    "alternative middle school",
+    "middle microschool"
+   ],
+   "summary": [
+    "중학생은 친구, 나, 앞으로의 길로 가장 많이 흔들리는 때예요. 스스로 정하고 책임지는 경험을 주면서 마음 건강과 기초 학습을 함께 돌봐야 학교가 살아나요.",
+    "Middle schoolers wrestle with friends, identity and the future. The school works when students decide and take responsibility while mental health and basic skills are cared for."
+   ],
+   "stages": [
+    {
+     "name": [
+      "아이들 이야기 듣기",
+      "Hear the students"
+     ],
+     "done_when": [
+      "중학생 8명 이상과 보호자의 이야기를 들었고 이 학교가 풀 문제를 하나로 정했어요.",
+      "You heard 8+ students and guardians and chose one problem to solve."
+     ],
+     "steps": [
+      {
+       "title": [
+        "가정 이야기 듣기",
+        "Listen to families"
+       ],
+       "why": [
+        "좋다는 말과 실제로 아이를 보내는 결정은 달라요.",
+        "Liking the idea and sending a child are different."
+       ],
+       "request": [
+        "중학생 보호자와 아이 인터뷰 질문지를 만들어 줘.\n- 지금 학교에서 힘든 일과 이미 해 본 방법\n- 옮기기를 망설이는 이유, 낼 수 있는 학비, 통학 시간\n- 보호자 8개, 아이 6개 질문(쉬운 말)\n- 답을 모아 공통점을 찾는 표",
+        "Create interview questions for middle schoolers and their guardians.\n- What is hard now and what they already tried\n- Why they hesitate, what they can pay, travel time\n- 8 for guardians, 6 for children in simple words\n- A table to find patterns"
+       ]
+      },
+      {
+       "title": [
+        "사례와 다른 길 조사",
+        "Study cases and options"
+       ],
+       "why": [
+        "공립 대안, 위탁, 등록 기관은 학력과 돈이 완전히 달라요.",
+        "Public, contracted and registered options differ in diploma and funding."
+       ],
+       "request": [
+        "중학생이 갈 수 있는 대안교육 비교표를 만들어 줘.\n- 공립 대안학교, 위탁교육, 등록 대안교육기관, 홈스쿨링\n- 학력 인정, 학비, 들어가는 방법, 다시 돌아가는 방법\n- 국내외 사례 5곳의 수업과 평가 방식\n- 우리가 채울 빈 곳과 출처",
+        "Compare alternative options for middle schoolers.\n- Public alternative, contracted programs, registered institutions, homeschooling\n- Credential, cost, entry and how to return\n- Teaching and assessment in 5 cases\n- The gap we fill, with sources"
+       ]
+      },
+      {
+       "title": [
+        "학교 약속과 방향",
+        "School promise and direction"
+       ],
+       "why": [
+        "무엇을 하지 않을지까지 정해야 비슷한 학교와 달라져요.",
+        "Saying what you will not do makes you distinct."
+       ],
+       "request": [
+        "학교 방향 한 장을 만들어 줘.\n- 졸업할 때 할 수 있기를 바라는 것 5가지\n- 학생이 정하는 것, 교사가 정하는 것, 함께 정하는 것\n- 스마트폰, 결석, 따돌림을 다루는 원칙\n- 학생에게 직접 읽어 줘도 어색하지 않은 말",
+        "Write a one-page direction.\n- 5 things graduates can do\n- What students decide, teachers decide and both decide\n- Principles on phones, absence and bullying\n- Words that feel natural read aloud to students"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "배움 설계하기",
+      "Design the learning"
+     ],
+     "done_when": [
+      "학생들이 직접 해 본 프로젝트가 하나 있고 기초 과목과 평가 방법이 정해졌어요.",
+      "Students have tried one project, and basics and assessment are set."
+     ],
+     "steps": [
+      {
+       "title": [
+        "3년 배움 지도",
+        "Three-year learning map"
+       ],
+       "why": [
+        "고등학교나 검정고시로 이어질 길이 보여야 가족이 안심해요.",
+        "Families relax when the path to high school or the exam is clear."
+       ],
+       "request": [
+        "중학 3년 배움 지도를 만들어 줘.\n- 국어, 수학, 영어 기초와 프로젝트, 몸, 관계, 진로를 학년별로\n- 학년이 끝날 때 할 수 있는 것과 확인 방법\n- 중졸 검정고시와 일반고 진학에 필요한 것\n- 수준이 다른 학생을 함께 가르치는 방법",
+        "Create a 3-year learning map.\n- Core literacy, math and English plus projects, body, relationships, future by year\n- What students can do at year end and how we check\n- What the equivalency exam and regular high school need\n- How to teach mixed levels together"
+       ]
+      },
+      {
+       "title": [
+        "첫 프로젝트 수업안",
+        "First project unit"
+       ],
+       "why": [
+        "진짜 문제를 풀고 다른 사람에게 보여 줄 때 가장 많이 배워요.",
+        "Students learn most solving a real problem and showing it to others."
+       ],
+       "request": [
+        "6주 프로젝트 수업안을 만들어 줘.\n- 우리 동네의 진짜 문제 하나를 큰 질문으로\n- 주마다 탐구, 만들기, 의견 받고 고치기, 돌아보기\n- 학생이 고를 수 있는 것과 꼭 해야 하는 것\n- 마지막에 동네 사람에게 보여 주는 발표와 평가 기준",
+        "Create a 6-week project unit.\n- One real local problem as the driving question\n- Weekly inquiry, making, critique and revision, reflection\n- What students choose and what is required\n- A final public presentation and criteria"
+       ]
+      },
+      {
+       "title": [
+        "성장 기록과 평가",
+        "Growth record and assessment"
+       ],
+       "why": [
+        "점수 대신 무엇이 자랐는지 보여야 학생과 부모가 믿어요.",
+        "Without scores you must show what grew."
+       ],
+       "request": [
+        "점수 없는 평가 방법을 만들어 줘.\n- 학생이 스스로 정하는 목표 카드\n- 자기, 친구, 교사 평가 질문(쉬운 말)\n- 학기마다 모으는 작품과 발표\n- 기초 과목이 늦은 학생을 찾는 짧은 확인 활동",
+        "Design assessment without grades.\n- Goal cards set by students\n- Self, peer and teacher questions in plain words\n- Work and presentations collected each term\n- Short checks to find gaps in basics"
+       ]
+      },
+      {
+       "title": [
+        "마음 돌봄 계획",
+        "Wellbeing plan"
+       ],
+       "why": [
+        "학교를 떠나는 큰 이유가 마음의 어려움이에요.",
+        "Emotional difficulty is a major reason for leaving school."
+       ],
+       "request": [
+        "학생 마음 돌봄 계획을 만들어 줘.\n- 입학 때와 매주 하는 짧은 마음 확인\n- 교사가 할 수 있는 일과 전문가에게 맡길 일\n- 위험한 신호와 바로 연락할 순서\n- 지역 상담 기관을 찾아 적을 칸과 보호자 동의서",
+        "Create a wellbeing plan.\n- Short check-ins at entry and weekly\n- What teachers do and what professionals do\n- Danger signs and who to call in order\n- Space for local counseling contacts and guardian consent"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "학교 세우기",
+      "Set up the school"
+     ],
+     "done_when": [
+      "건물, 등록, 보험이 준비됐고 학생이 절반이어도 버틸 계획이 있어요.",
+      "Building, registration and insurance are ready, with a plan for half enrollment."
+     ],
+     "steps": [
+      {
+       "title": [
+        "5년 학교 살림 계산",
+        "Five-year school budget"
+       ],
+       "why": [
+        "학생 수가 계획보다 적을 때 버틸 수 있어야 아이들이 학교를 잃지 않아요.",
+        "If you survive low enrollment, children do not lose their school."
+       ],
+       "request": [
+        "5년 학교 예산표를 만들어 줘.\n- 학생 수, 학비, 교사 수, 교사 월급, 건물비를 바꾸면 결과가 바뀌게\n- 학생이 계획의 100%, 70%, 50%일 때 비교\n- 예상 밖 비용 20%를 따로 넣기\n- 손해가 나지 않는 최소 학생 수와 버틸 수 있는 달 수",
+        "Create a 5-year school budget.\n- Results change with students, tuition, teachers, pay and building cost\n- Compare 100%, 70% and 50% of planned enrollment\n- Add 20% for surprises\n- Minimum students to break even and months of reserve"
+       ]
+      },
+      {
+       "title": [
+        "공간 후보 비교",
+        "Compare spaces"
+       ],
+       "why": [
+        "건물 문제는 학교를 닫게 하는 가장 흔한 이유 중 하나예요.",
+        "Buildings are one of the common reasons schools close."
+       ],
+       "request": [
+        "학교 공간 후보 비교표를 만들어 줘.\n- 면적, 월세, 계약 기간, 건물 용도, 소방, 화장실, 바깥 놀이 공간\n- 구청·교육청·소방서에 각각 물을 질문\n- 답을 문서로 받기 위한 문의 글\n- 하나라도 안 되면 포기할 조건",
+        "Compare candidate spaces.\n- Size, rent, lease length, building use, fire safety, toilets, outdoor space\n- Questions for the building, education and fire offices\n- An inquiry letter that asks for a written answer\n- Deal-breakers"
+       ]
+      },
+      {
+       "title": [
+        "안전과 생활 약속",
+        "Safety and community rules"
+       ],
+       "why": [
+        "사고와 다툼은 언젠가 생기고, 미리 정한 순서가 아이를 지켜요.",
+        "Accidents and conflicts will happen, and set steps protect children."
+       ],
+       "request": [
+        "학교 안전 규칙과 생활 약속 초안을 만들어 줘.\n- 다침, 실종, 따돌림, 학대 의심 때 할 일을 순서대로\n- 어른이 아이와 단둘이 있을 때의 규칙\n- 아이들과 함께 정할 약속 회의 진행안\n- 보호자에게 언제 어떻게 알릴지",
+        "Draft safety rules and community agreements.\n- Ordered steps for injury, missing child, bullying and suspected abuse\n- Rules for adults alone with a child\n- A meeting plan to set agreements with students\n- When and how to inform guardians"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "학생과 교사 모으기",
+      "Recruit students and staff"
+     ],
+     "done_when": [
+      "학생이 체험을 하고 스스로 오겠다고 말했고 가족과 계약을 마쳤어요.",
+      "Students tried it and chose it themselves, and contracts are signed."
+     ],
+     "steps": [
+      {
+       "title": [
+        "입학 설명회 준비",
+        "Admissions info session"
+       ],
+       "why": [
+        "부모는 철학보다 '우리 아이의 하루'와 '그다음 길'을 먼저 궁금해해요.",
+        "Parents first ask what a day looks like and what comes next."
+       ],
+       "request": [
+        "입학 설명회 자료를 만들어 줘.\n- 하루 모습, 배우는 것, 교사 소개, 학비 전체\n- 학력 인정 여부와 졸업 뒤 길을 솔직하게\n- 어려운 질문 15개와 답\n- 관심 가정, 상담, 체험, 입학까지 단계별 연락 표",
+        "Prepare the admissions session.\n- A typical day, what is learned, teachers, full cost\n- Honest facts on credentials and what follows graduation\n- 15 hard questions with answers\n- A follow-up table from interest to visit, trial and enrollment"
+       ]
+      },
+      {
+       "title": [
+        "3일 체험 학교",
+        "Three-day trial"
+       ],
+       "why": [
+        "부모가 고른 학교는 금방 그만두고, 자기가 고른 학교는 버텨요.",
+        "Students stay when they choose the school, not when parents do."
+       ],
+       "request": [
+        "3일 체험 학교 계획을 만들어 줘.\n- 하루 일정, 프로젝트 맛보기, 함께 밥 먹는 시간\n- 학생, 부모, 교사가 각각 적는 돌아보기\n- 우리 학교가 맞지 않는 경우를 알리는 따뜻한 방법\n- 준비물, 안전, 비용",
+        "Plan a 3-day trial.\n- Daily schedule, project taste, shared meals\n- Reflections by student, parent and teacher\n- A kind way to say we are not the right fit\n- Materials, safety, cost"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "운영하고 자라기",
+      "Run and grow"
+     ],
+     "done_when": [
+      "학생 회의가 실제로 결정을 하고, 졸업 뒤 갈 길이 학생마다 있어요.",
+      "The student assembly makes real decisions and every student has a next step."
+     ],
+     "steps": [
+      {
+       "title": [
+        "매달 학교 점검 회의",
+        "Monthly school review"
+       ],
+       "why": [
+        "작은 불만을 늦게 알면 여러 가정이 한꺼번에 떠나요.",
+        "If small complaints surface late, several families leave at once."
+       ],
+       "request": [
+        "매달 쓸 학교 점검표와 회의 순서를 만들어 줘.\n- 출석, 배움 기록, 보호자 의견, 교사 피로, 현금\n- 신호등 색으로 위험 표시하는 기준\n- 회의 60분 순서\n- 결정한 일의 담당과 날짜 적는 칸",
+        "Create a monthly school review sheet and agenda.\n- Attendance, learning records, guardian feedback, teacher fatigue, cash\n- Rules for red, yellow, green\n- A 60-minute agenda\n- Owner and date for each decision"
+       ]
+      },
+      {
+       "title": [
+        "학생 회의 만들기",
+        "Student assembly"
+       ],
+       "why": [
+        "규칙을 함께 만들면 지키는 사람이 늘어요.",
+        "People keep rules they helped make."
+       ],
+       "request": [
+        "학생 회의 운영안을 만들어 줘.\n- 학생이 진짜로 정할 수 있는 일의 범위\n- 40분 회의 순서와 역할 카드\n- 다툼이 났을 때 듣고 고치는 대화 순서\n- 첫 세 번의 회의 주제",
+        "Design a student assembly.\n- What students truly decide\n- A 40-minute agenda with role cards\n- A listen-and-repair process for conflict\n- Topics for the first 3 meetings"
+       ]
+      },
+      {
+       "title": [
+        "졸업 뒤 길 안내",
+        "Next-step guide"
+       ],
+       "why": [
+        "다음 길이 안 보이면 2학년 말에 많이 떠나요.",
+        "Without a visible next step students leave in year two."
+       ],
+       "request": [
+        "졸업 뒤 갈 길 안내서를 만들어 줘.\n- 일반고, 특성화고, 대안고, 검정고시, 해외 비교\n- 길마다 준비할 것과 달력\n- 학생별 상담 기록 양식\n- 공식 확인 링크와 확인 날짜",
+        "Create a guide to what comes next.\n- Compare regular, vocational and alternative high schools, exam, overseas\n- Preparation and calendar for each\n- Counseling record per student\n- Official links and date checked"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "학적과 취학 유예 절차",
+      "Settle compulsory schooling"
+     ],
+     "why": [
+      "초·중학생은 의무교육이에요. 한국은 교육청에 등록된 기관에 다니면 유예 대상이 되니 등록 여부가 중요해요.",
+      "Elementary and middle school are compulsory. In Korea, attending a registered institution can qualify for deferral."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "한국: 다니던 학교와 교육지원청 / 해외: 그 나라 교육 당국",
+      "Korea: current school and local education office / elsewhere: education authority"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/02/23c460f6-fbdd-443a-8adc-4468f91f55c3.pdf"
+    },
+    {
+     "title": [
+      "교육청 등록 요건 확인",
+      "Check registration rules (Korea)"
+     ],
+     "why": [
+      "한국은 등록 접수 기간이 따로 있고 조건부 등록이 없어서 시설과 서류가 다 갖춰져야 해요.",
+      "Korea accepts registration only in set periods and has no conditional approval."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 시·도교육청 대안교육 담당 / 해외: 그 나라 교육 당국",
+      "Korea: provincial education office / elsewhere: education authority"
+     ],
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": [
+      "건물 용도를 문서로 확인",
+      "Get building use in writing"
+     ],
+     "why": [
+      "용도가 맞지 않아 이행강제금 8,600만 원을 받은 학교가 있어요. 말로 들은 답은 증거가 되기 어려워요.",
+      "One school was charged 86 million won over building use. Verbal answers are weak evidence."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 구청 건축과와 교육청 / 해외: 시청 용도 부서",
+      "Korea: district building office and education office / elsewhere: zoning office"
+     ],
+     "url": "https://weekly.khan.co.kr/article/202601120600041"
+    },
+    {
+     "title": [
+      "학력 인정 여부 알리기",
+      "Tell parents about credentials"
+     ],
+     "why": [
+      "등록 기관은 졸업해도 학력이 인정되지 않아 검정고시가 필요해요. 미리 말하지 않으면 큰 다툼이 돼요.",
+      "Registered institutions in Korea do not grant recognized diplomas, so exams are needed. Say it early."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 입학 설명회와 계약서 / 해외: 그 나라 인가 규정",
+      "Korea: info session and contract / elsewhere: accreditation rules"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/4-1-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "일할 사람 범죄경력 확인",
+      "Background checks for all adults"
+     ],
+     "why": [
+      "아이를 만나는 사람은 일하기 전에 확인해야 해요. 본인 동의가 필요해요.",
+      "Anyone working with children must be checked first, with consent."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 경찰서 또는 범죄경력회보서 발급 서비스 / 해외: 그 나라 경찰",
+      "Korea: police / elsewhere: local police"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1121/4-2-1-10/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "학생 보험 가입하기",
+      "Insure students"
+     ],
+     "why": [
+      "다쳤을 때 치료비와 책임을 감당할 수 있어야 해요. 한국 등록 기관은 등록증을 받고 14일 안에 증권을 내요.",
+      "It covers injuries and liability. Registered schools in Korea submit proof within 14 days."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "보험사 또는 공제회",
+      "Insurer or mutual fund"
+     ],
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": [
+      "아동학대 신고 교육 받기",
+      "Child abuse reporting training"
+     ],
+     "why": [
+      "아이를 돌보는 기관은 신고 의무가 있을 수 있어 모든 어른이 방법을 알아야 해요.",
+      "Adults caring for children may have a duty to report, so all must know how."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 교육청 안내 / 해외: 아동 보호 기관",
+      "Korea: education office guidance / elsewhere: child protection agency"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/42de0414-9ecf-464d-8faf-a8c1de5c907d.pdf"
+    },
+    {
+     "title": [
+      "학비·환불 규칙 서면으로",
+      "Tuition and refund in writing"
+     ],
+     "why": [
+      "중간에 그만두는 가정은 꼭 생겨요. 글로 정하지 않으면 관계가 깨져요.",
+      "Some families will leave midyear. Unwritten rules break trust."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "입학 계약서, 필요하면 변호사",
+      "Enrollment contract, lawyer if needed"
+     ],
+     "url": "https://www.the74million.org/article/we-launched-a-microschool-loan-program-and-were-surprised-by-what-we-learned/"
+    },
+    {
+     "title": [
+      "학생 자료·사진 동의",
+      "Consent for data and photos"
+     ],
+     "why": [
+      "마음 상담 기록은 특히 조심해야 하고, 만 14세 미만은 보호자 동의가 필요해요.",
+      "Wellbeing notes need special care, and in Korea under-14s need guardian consent."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "입학 서류에 동의서 넣기",
+      "Consent form in the enrollment pack"
+     ],
+     "url": "https://braindetox.kr/posts/web_service_launch_legal_checklist_2026.html"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "출석률",
+      "Attendance"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 아이의 출석이 갑자기 줄면 성적보다 관계와 마음을 먼저 살펴요.",
+      "If one child's attendance drops, look at relationships and feelings before grades."
+     ],
+     "low": [
+      "출석이 줄어든 학생 돕기 계획을 만들어 줘.\n- 요일과 활동별로 빠진 때\n- 아이와 보호자에게 물을 따뜻한 질문\n- 일주일 안에 할 작은 도움 3가지\n- 전문 상담이 필요한 신호",
+      "Plan support for falling attendance.\n- Absences by day and activity\n- Warm questions for child and guardian\n- 3 small helps within a week\n- Signs that need a professional"
+     ]
+    },
+    {
+     "name": [
+      "목표를 이룬 학생 비율",
+      "Students meeting own goals"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "학생이 직접 세운 목표예요. 낮으면 목표가 너무 큰지, 중간에 봐 주는 사람이 없는지 확인해요.",
+      "Goals set by students. If low, check whether goals are too big or nobody follows up."
+     ],
+     "low": [
+      "학생 목표 돕기 계획을 만들어 줘.\n- 목표를 2주 크기로 나누는 카드\n- 일주일 10분 대화 질문\n- 자주 막히는 이유와 도움\n- 다시 확인할 날짜",
+      "Plan support for student goals.\n- Cards that split goals into 2-week pieces\n- Questions for a 10-minute weekly talk\n- Common blocks and help\n- A date to check again"
+     ]
+    },
+    {
+     "name": [
+      "정원 채운 비율",
+      "Seats filled"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "본전 학생 수와 비교해요. 낮으면 홍보보다 설명회 뒤 연락이 끊긴 이유부터 물어요.",
+      "Compare with break-even enrollment. If low, first ask why families went quiet after the session."
+     ],
+     "low": [
+      "입학생이 적은 이유 분석을 만들어 줘.\n- 관심, 상담, 체험, 입학 단계별 수\n- 멈춘 가정에게 보낼 짧은 질문\n- 다음 4주 모집 일정\n- 학생이 적을 때 줄일 비용",
+      "Analyze low enrollment.\n- Counts at interest, visit, trial and enrollment\n- Short questions for families who stopped\n- A 4-week recruiting schedule\n- Costs to cut if numbers stay low"
+     ]
+    },
+    {
+     "name": [
+      "다시 등록한 비율",
+      "Re-enrollment"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "학기 끝나기 두세 달 전부터 뜻을 물어요. 낮으면 배움보다 소통 부족이 이유일 때가 많아요.",
+      "Ask 2 or 3 months before term end. Low numbers often come from poor communication."
+     ],
+     "low": [
+      "재등록을 높이는 계획을 만들어 줘.\n- 떠난 가정에게 물을 질문\n- 떠날 것 같은 신호와 미리 할 대화\n- 보호자에게 아이의 성장을 보여 줄 방법\n- 다음 학기 바뀌는 점 안내문",
+      "Plan to raise re-enrollment.\n- Questions for families who left\n- Warning signs and early conversations\n- Ways to show growth to guardians\n- Notice of changes next term"
+     ]
+    },
+    {
+     "name": [
+      "버틸 수 있는 달 수",
+      "Months of cash left"
+     ],
+     "unit": [
+      "개월",
+      "months"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "가진 돈을 한 달 비용으로 나눈 값이에요. 석 달보다 적으면 새로 쓰는 일을 멈추고 대책을 세워요.",
+      "Cash divided by monthly cost. Under 3 months, pause new spending and plan."
+     ],
+     "low": [
+      "학교 현금 대책을 만들어 줘.\n- 다음 6개월 들어올 돈과 나갈 돈\n- 밀린 학비와 부드러운 안내 글\n- 아이에게 영향이 적은 순서로 줄일 비용\n- 후원·지원금 후보와 마감",
+      "Create a school cash plan.\n- Money in and out for 6 months\n- Late tuition and a gentle message\n- Cuts ordered by least impact on children\n- Grants and donors with deadlines"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "학교를 떠난 청소년이 꼽은 가장 큰 이유는 마음의 어려움(32.4%, 2025년 조사)이에요. 상담 준비 없이 시작하면 안 돼요.",
+     "Emotional difficulty was the top reason for leaving school in Korea (32.4%, 2025 survey). Do not start without support."
+    ],
+    [
+     "자유롭게 두면 스스로 할 거라는 기대는 자주 무너져요. 작은 목표와 매주 대화가 필요해요.",
+     "Expecting self-direction without structure often fails. Use small goals and weekly talks."
+    ],
+    [
+     "단체 채팅방의 다툼도 학교 일이 돼요. 약속을 미리 정해요.",
+     "Group chat fights become school matters. Agree rules early."
+    ],
+    [
+     "힘든 학생만 모으면 교사가 감당하기 어려워요. 받을 수 있는 수와 도울 사람을 정해요.",
+     "Taking only struggling students overwhelms teachers. Set limits and support."
+    ],
+    [
+     "프로젝트만 하면 수학 같은 기초가 비어요. 따로 연습하는 시간을 두세요.",
+     "Projects alone leave gaps in basics like math. Keep separate practice time."
+    ],
+    [
+     "고등학교로 돌아갈 학생은 원서 날짜를 놓치면 한 해를 기다려요.",
+     "Students returning to regular high school lose a year if they miss application dates."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "어떤 중학생을 가장 돕고 싶어요?",
+      "Which students do you most want to help?"
+     ],
+     "why": [
+      "필요한 교사와 상담이 달라져요.",
+      "Teachers and counseling differ."
+     ],
+     "c": [
+      [
+       "학교가 힘든 학생",
+       "Struggling at school"
+      ],
+      [
+       "다르게 배우고 싶은 학생",
+       "Want to learn differently"
+      ],
+      [
+       "둘 다",
+       "Both"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "졸업 뒤 어디로 가면 좋겠어요?",
+      "Where should graduates go?"
+     ],
+     "why": [
+      "기초 과목의 양이 정해져요.",
+      "It sets how much core study is needed."
+     ],
+     "c": [
+      [
+       "일반고로",
+       "Regular high school"
+      ],
+      [
+       "대안고로 이어서",
+       "Alternative high school"
+      ],
+      [
+       "학생마다 다르게",
+       "Different for each"
+      ]
+     ],
+     "pick": 2
+    },
+    {
+     "q": [
+      "통학인가요, 기숙인가요?",
+      "Day or boarding?"
+     ],
+     "why": [
+      "기숙은 밤 안전과 급식까지 책임져야 해서 비용이 크게 늘어요.",
+      "Boarding adds night safety, meals and much cost."
+     ],
+     "c": [
+      [
+       "통학",
+       "Day"
+      ],
+      [
+       "기숙",
+       "Boarding"
+      ],
+      [
+       "주중만 기숙",
+       "Weekday boarding"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "전문 상담을 맡을 사람이 있나요?",
+      "Do you have a counselor?"
+     ],
+     "why": [
+      "없으면 지역 기관과 연결부터 해요.",
+      "If not, we connect with local services first."
+     ],
+     "c": [
+      [
+       "있어요",
+       "Yes"
+      ],
+      [
+       "지역 기관과 할게요",
+       "Local services"
+      ],
+      [
+       "없어요",
+       "No"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "처음에 몇 명으로 시작해요?",
+      "How many students at first?"
+     ],
+     "why": [
+      "친구 관계가 생기려면 너무 적어도 힘들어요.",
+      "Too few makes friendships hard."
+     ],
+     "c": [
+      [
+       "8~12명",
+       "8 to 12"
+      ],
+      [
+       "15~20명",
+       "15 to 20"
+      ],
+      [
+       "30명 이상",
+       "30 or more"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "경기도교육청 대안교육기관 등록 안내 자료집",
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": "전자신문: 대안교육기관 건축물 용도 신설 (2026-07)",
+     "url": "https://m.etnews.com/20260729000158"
+    },
+    {
+     "title": "주간경향: 학교는 하루아침에 불법이 됐다 (2026-01)",
+     "url": "https://weekly.khan.co.kr/article/202601120600041"
+    },
+    {
+     "title": "찾기쉬운 생활법령: 대안학교",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/4-1-1-5/parsed/content.view.html"
+    },
+    {
+     "title": "Wildflower Schools: How to start a school",
+     "url": "https://www.wildflowerschools.org/post/how-to-start-a-school-a-step-by-step-guide-for-educators-and-community-leaders"
+    },
+    {
+     "title": "주간경향: 시험 없는 교실의 실험, 신나는학교 (2026-11)",
+     "url": "https://weekly.khan.co.kr/article/202611300600081"
+    },
+    {
+     "title": "PBLWorks: Gold Standard PBL",
+     "url": "https://www.pblworks.org/blog/gold-standard-pbl-essential-project-design-elements"
+    },
+    {
+     "title": "노컷뉴스: 학교 밖 청소년과 대안교육기관",
+     "url": "https://www.nocutnews.co.kr/news/6624291"
+    }
+   ]
+  },
+  {
+   "id": "alt-high",
+   "name": [
+    "고등 대안학교",
+    "Alternative high school"
+   ],
+   "match": [
+    "고등 대안학교",
+    "고등대안학교",
+    "대안 고등학교",
+    "대안고등학교",
+    "고등 대안교육",
+    "자퇴생 학교",
+    "alternative high school",
+    "high school microschool"
+   ],
+   "summary": [
+    "고등학생과 부모가 가장 궁금한 건 '졸업하면 어디로 가나요'예요. 프로젝트와 실제 일 경험을 학력, 진학, 취업에 쓸 수 있는 기록으로 바꿔 주는 것이 핵심이에요.",
+    "Students and parents ask first: where does this lead? The key is turning projects and real work into records that count for credentials, college and jobs."
+   ],
+   "stages": [
+    {
+     "name": [
+      "학생과 길 정하기",
+      "Students and pathways"
+     ],
+     "done_when": [
+      "어떤 학생이 졸업 뒤 어떤 길로 가는 학교인지 세 문장으로 말할 수 있어요.",
+      "You can say in 3 sentences which students go where after graduating."
+     ],
+     "steps": [
+      {
+       "title": [
+        "가정 이야기 듣기",
+        "Listen to families"
+       ],
+       "why": [
+        "좋다는 말과 실제로 아이를 보내는 결정은 달라요.",
+        "Liking the idea and sending a child are different."
+       ],
+       "request": [
+        "고등학생이나 학교를 떠난 청소년 보호자와 아이 인터뷰 질문지를 만들어 줘.\n- 지금 학교에서 힘든 일과 이미 해 본 방법\n- 옮기기를 망설이는 이유, 낼 수 있는 학비, 통학 시간\n- 보호자 8개, 아이 6개 질문(쉬운 말)\n- 답을 모아 공통점을 찾는 표",
+        "Create interview questions for high schoolers or teens who left school and their guardians.\n- What is hard now and what they already tried\n- Why they hesitate, what they can pay, travel time\n- 8 for guardians, 6 for children in simple words\n- A table to find patterns"
+       ]
+      },
+      {
+       "title": [
+        "졸업 뒤 길 조사",
+        "Research pathways"
+       ],
+       "why": [
+        "길이 확실하지 않으면 아무리 좋은 수업도 고르기 어려워요.",
+        "Without clear pathways, even great teaching is hard to choose."
+       ],
+       "request": [
+        "졸업 뒤 길 비교표를 만들어 줘.\n- 검정고시 뒤 대학, 해외 대학, 취업, 창업, 계속 배우기\n- 길마다 필요한 서류, 시험, 돈, 날짜\n- 비슷한 학교 졸업생이 실제로 간 곳과 출처\n- 확인하지 못한 것은 비워 두기",
+        "Compare pathways after graduation.\n- College via equivalency exam, overseas, work, startup, further study\n- Papers, exams, cost and dates for each\n- Where graduates of similar schools really went, with sources\n- Leave blank what cannot be confirmed"
+       ]
+      },
+      {
+       "title": [
+        "학교 방향 한 장",
+        "One-page direction"
+       ],
+       "why": [
+        "모든 길을 약속하는 학교는 어느 길도 잘 못 해요.",
+        "A school promising every path does none well."
+       ],
+       "request": [
+        "고등 과정 소개 한 장을 만들어 줘.\n- 받을 학생, 받기 어려운 학생\n- 3년 뒤 갖게 되는 힘 5가지와 증거가 되는 결과물\n- 학력이 인정되는지 솔직한 설명\n- 다른 학교와 다른 점 3가지",
+        "Write a one-page program summary.\n- Who fits and who does not\n- 5 strengths after 3 years and the work that proves them\n- Honest note on credentials\n- 3 differences from other schools"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "배움 설계하기",
+      "Design the learning"
+     ],
+     "done_when": [
+      "학생이 고른 프로젝트 하나를 밖의 전문가에게 보여 주고 의견을 받았어요.",
+      "One student-chosen project has been shown to an outside expert for feedback."
+     ],
+     "steps": [
+      {
+       "title": [
+        "3년 과정과 시간표",
+        "Three-year program"
+       ],
+       "why": [
+        "기초, 프로젝트, 시험 준비가 서로 시간을 뺏지 않게 해야 해요.",
+        "Basics, projects and exam prep must not fight for time."
+       ],
+       "request": [
+        "고등 3년 과정과 한 주 시간표를 만들어 줘.\n- 1년: 찾기, 2년: 깊게 하기, 3년: 세상과 연결하기\n- 국어·영어·수학 기초와 검정고시 준비 시간\n- 학생이 스스로 고르는 시간의 비율\n- 학기마다 남는 결과물",
+        "Create a 3-year program and weekly timetable.\n- Year 1 explore, year 2 deepen, year 3 connect to the world\n- Time for core subjects and equivalency exam prep\n- Share of time students choose\n- Work produced each term"
+       ]
+      },
+      {
+       "title": [
+        "깊은 프로젝트 안내서",
+        "Deep project guide"
+       ],
+       "why": [
+        "혼자 오래 하는 프로젝트는 중간에 포기하기 쉬워요.",
+        "Long solo projects are easily abandoned."
+       ],
+       "request": [
+        "한 학기 개인 프로젝트 안내서를 만들어 줘.\n- 질문 정하기, 계획, 중간 보기 3번, 발표\n- 멘토에게 부탁하는 편지와 만나는 규칙\n- 막혔을 때 다시 작게 만드는 방법\n- 평가 기준표와 잘한 예시 설명",
+        "Create a one-term personal project guide.\n- Question, plan, 3 check-ins, presentation\n- A letter to ask a mentor, and meeting rules\n- How to shrink the project when stuck\n- A rubric with a described good example"
+       ]
+      },
+      {
+       "title": [
+        "인턴십·현장 연결",
+        "Internships and field work"
+       ],
+       "why": [
+        "진짜 일터를 보면 배우는 이유가 생겨요.",
+        "Seeing real work gives a reason to learn."
+       ],
+       "request": [
+        "현장 배움 계획을 만들어 줘.\n- 우리 지역에서 부탁할 곳 20곳의 종류와 이유\n- 부탁 편지, 역할 설명, 안전 확인표\n- 학생이 일만 하고 배우지 못하는 일을 막는 규칙\n- 끝난 뒤 발표와 기록 양식",
+        "Plan field learning.\n- 20 kinds of local places to ask and why\n- Request letter, role sheet, safety checklist\n- Rules so students learn rather than do free labor\n- Presentation and record forms"
+       ]
+      },
+      {
+       "title": [
+        "포트폴리오 틀 만들기",
+        "Portfolio template"
+       ],
+       "why": [
+        "성적표가 없으면 기록이 학생의 증명서예요.",
+        "Without transcripts, the portfolio is the proof."
+       ],
+       "request": [
+        "학생 포트폴리오 틀을 만들어 줘.\n- 자기소개, 프로젝트 3개, 배운 점, 추천의 말\n- 대학용과 취업용으로 다르게 보이는 방법\n- 달마다 채우는 순서\n- 사실을 부풀리지 않는 쓰기 안내",
+        "Create a student portfolio template.\n- Intro, 3 projects, lessons, references\n- How to adapt for college or work\n- What to fill in each month\n- Guidance on writing without exaggeration"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "학교 세우기",
+      "Set up the school"
+     ],
+     "done_when": [
+      "건물, 등록, 보험이 준비됐고 학생이 절반이어도 버틸 계획이 있어요.",
+      "Building, registration and insurance are ready, with a plan for half enrollment."
+     ],
+     "steps": [
+      {
+       "title": [
+        "5년 학교 살림 계산",
+        "Five-year school budget"
+       ],
+       "why": [
+        "학생 수가 계획보다 적을 때 버틸 수 있어야 아이들이 학교를 잃지 않아요.",
+        "If you survive low enrollment, children do not lose their school."
+       ],
+       "request": [
+        "5년 학교 예산표를 만들어 줘.\n- 학생 수, 학비, 교사 수, 교사 월급, 건물비를 바꾸면 결과가 바뀌게\n- 학생이 계획의 100%, 70%, 50%일 때 비교\n- 예상 밖 비용 20%를 따로 넣기\n- 손해가 나지 않는 최소 학생 수와 버틸 수 있는 달 수",
+        "Create a 5-year school budget.\n- Results change with students, tuition, teachers, pay and building cost\n- Compare 100%, 70% and 50% of planned enrollment\n- Add 20% for surprises\n- Minimum students to break even and months of reserve"
+       ]
+      },
+      {
+       "title": [
+        "공간 후보 비교",
+        "Compare spaces"
+       ],
+       "why": [
+        "건물 문제는 학교를 닫게 하는 가장 흔한 이유 중 하나예요.",
+        "Buildings are one of the common reasons schools close."
+       ],
+       "request": [
+        "학교 공간 후보 비교표를 만들어 줘.\n- 면적, 월세, 계약 기간, 건물 용도, 소방, 화장실, 바깥 놀이 공간\n- 구청·교육청·소방서에 각각 물을 질문\n- 답을 문서로 받기 위한 문의 글\n- 하나라도 안 되면 포기할 조건",
+        "Compare candidate spaces.\n- Size, rent, lease length, building use, fire safety, toilets, outdoor space\n- Questions for the building, education and fire offices\n- An inquiry letter that asks for a written answer\n- Deal-breakers"
+       ]
+      },
+      {
+       "title": [
+        "안전과 생활 약속",
+        "Safety and community rules"
+       ],
+       "why": [
+        "사고와 다툼은 언젠가 생기고, 미리 정한 순서가 아이를 지켜요.",
+        "Accidents and conflicts will happen, and set steps protect children."
+       ],
+       "request": [
+        "학교 안전 규칙과 생활 약속 초안을 만들어 줘.\n- 다침, 실종, 따돌림, 학대 의심 때 할 일을 순서대로\n- 어른이 아이와 단둘이 있을 때의 규칙\n- 아이들과 함께 정할 약속 회의 진행안\n- 보호자에게 언제 어떻게 알릴지",
+        "Draft safety rules and community agreements.\n- Ordered steps for injury, missing child, bullying and suspected abuse\n- Rules for adults alone with a child\n- A meeting plan to set agreements with students\n- When and how to inform guardians"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "학생과 멘토 모으기",
+      "Recruit students and mentors"
+     ],
+     "done_when": [
+      "학생이 직접 지원했고, 도와줄 밖의 어른이 5명 넘게 정해졌어요.",
+      "Students applied themselves and 5+ outside adults have agreed to help."
+     ],
+     "steps": [
+      {
+       "title": [
+        "입학 설명회 준비",
+        "Admissions info session"
+       ],
+       "why": [
+        "부모는 철학보다 '우리 아이의 하루'와 '그다음 길'을 먼저 궁금해해요.",
+        "Parents first ask what a day looks like and what comes next."
+       ],
+       "request": [
+        "입학 설명회 자료를 만들어 줘.\n- 하루 모습, 배우는 것, 교사 소개, 학비 전체\n- 학력 인정 여부와 졸업 뒤 길을 솔직하게\n- 어려운 질문 15개와 답\n- 관심 가정, 상담, 체험, 입학까지 단계별 연락 표",
+        "Prepare the admissions session.\n- A typical day, what is learned, teachers, full cost\n- Honest facts on credentials and what follows graduation\n- 15 hard questions with answers\n- A follow-up table from interest to visit, trial and enrollment"
+       ]
+      },
+      {
+       "title": [
+        "학생 선발과 상담",
+        "Selection and interview"
+       ],
+       "why": [
+        "맞지 않는 학생을 받으면 그 학생이 가장 힘들어요.",
+        "Admitting a poor fit hurts that student most."
+       ],
+       "request": [
+        "입학 과정과 면담 질문을 만들어 줘.\n- 지원서, 체험, 학생 면담, 보호자 면담 순서\n- 시험 점수 없이 보는 기준 4가지\n- 도움이 많이 필요한 학생을 받을 때 준비할 것\n- 떨어진 학생에게 다른 길을 알려 주는 편지",
+        "Design admissions and interview questions.\n- Application, trial, student and guardian interviews\n- 4 criteria without test scores\n- What to prepare for students needing much support\n- A letter offering other options to those declined"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "졸업까지 이끌기",
+      "Lead to graduation"
+     ],
+     "done_when": [
+      "졸업생 모두 갈 곳이 정해졌고 1년 뒤에도 연락해 결과를 모아요.",
+      "Every graduate has a next step and you follow up a year later."
+     ],
+     "steps": [
+      {
+       "title": [
+        "매달 학교 점검 회의",
+        "Monthly school review"
+       ],
+       "why": [
+        "작은 불만을 늦게 알면 여러 가정이 한꺼번에 떠나요.",
+        "If small complaints surface late, several families leave at once."
+       ],
+       "request": [
+        "매달 쓸 학교 점검표와 회의 순서를 만들어 줘.\n- 출석, 배움 기록, 보호자 의견, 교사 피로, 현금\n- 신호등 색으로 위험 표시하는 기준\n- 회의 60분 순서\n- 결정한 일의 담당과 날짜 적는 칸",
+        "Create a monthly school review sheet and agenda.\n- Attendance, learning records, guardian feedback, teacher fatigue, cash\n- Rules for red, yellow, green\n- A 60-minute agenda\n- Owner and date for each decision"
+       ]
+      },
+      {
+       "title": [
+        "진로 상담 달력",
+        "Pathway calendar"
+       ],
+       "why": [
+        "원서와 시험 날짜는 한 번 놓치면 돌이킬 수 없어요.",
+        "A missed exam or application date cannot be undone."
+       ],
+       "request": [
+        "학생별 진로 달력을 만들어 줘.\n- 검정고시, 대학 원서, 장학금, 취업 지원 날짜(공식 링크)\n- 달마다 할 일과 상담 질문\n- 1순위가 안 될 때의 두 번째 길\n- 보호자에게 보낼 월간 안내",
+        "Create a pathway calendar for each student.\n- Exam, college, scholarship and job dates with official links\n- Monthly tasks and counseling questions\n- A second path if the first fails\n- Monthly note for guardians"
+       ]
+      },
+      {
+       "title": [
+        "졸업생 결과 모으기",
+        "Track graduate outcomes"
+       ],
+       "why": [
+        "졸업생 이야기가 다음 학생에게 가장 믿을 만한 설명이에요.",
+        "Graduates' stories are the most trusted explanation."
+       ],
+       "request": [
+        "졸업생 추적 조사와 결과 발표안을 만들어 줘.\n- 6개월, 1년 뒤에 물을 질문 8개\n- 모든 졸업생을 넣어 계산하는 방법\n- 숫자를 부풀리지 않는 공개 문장\n- 학교를 고칠 점으로 바꾸는 회의 순서",
+        "Create a graduate follow-up and public report.\n- 8 questions at 6 and 12 months\n- Count every graduate in the total\n- Honest wording for publishing numbers\n- Agenda for turning results into changes"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "학력 인정 여부 알리기",
+      "Tell parents about credentials"
+     ],
+     "why": [
+      "등록 기관은 졸업해도 학력이 인정되지 않아 검정고시가 필요해요. 미리 말하지 않으면 큰 다툼이 돼요.",
+      "Registered institutions in Korea do not grant recognized diplomas, so exams are needed. Say it early."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "한국: 입학 설명회와 계약서 / 해외: 그 나라 인가 규정",
+      "Korea: info session and contract / elsewhere: accreditation rules"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/4-1-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "교육청 등록 요건 확인",
+      "Check registration rules (Korea)"
+     ],
+     "why": [
+      "한국은 등록 접수 기간이 따로 있고 조건부 등록이 없어서 시설과 서류가 다 갖춰져야 해요.",
+      "Korea accepts registration only in set periods and has no conditional approval."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 시·도교육청 대안교육 담당 / 해외: 그 나라 교육 당국",
+      "Korea: provincial education office / elsewhere: education authority"
+     ],
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": [
+      "건물 용도를 문서로 확인",
+      "Get building use in writing"
+     ],
+     "why": [
+      "용도가 맞지 않아 이행강제금 8,600만 원을 받은 학교가 있어요. 말로 들은 답은 증거가 되기 어려워요.",
+      "One school was charged 86 million won over building use. Verbal answers are weak evidence."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 구청 건축과와 교육청 / 해외: 시청 용도 부서",
+      "Korea: district building office and education office / elsewhere: zoning office"
+     ],
+     "url": "https://weekly.khan.co.kr/article/202601120600041"
+    },
+    {
+     "title": [
+      "검정고시 자격과 날짜",
+      "Equivalency exam eligibility"
+     ],
+     "why": [
+      "한국은 고등학교를 그만둔 뒤 공고일까지 6개월이 지나야 고졸 시험을 볼 수 있어요. 예외도 있어요.",
+      "In Korea, 6 months must pass between leaving high school and the exam notice, with exceptions."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "한국: 시·도교육청 검정고시 담당",
+      "Korea: provincial education office"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/2-1-2-8/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "일할 사람 범죄경력 확인",
+      "Background checks for all adults"
+     ],
+     "why": [
+      "아이를 만나는 사람은 일하기 전에 확인해야 해요. 본인 동의가 필요해요.",
+      "Anyone working with children must be checked first, with consent."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 경찰서 또는 범죄경력회보서 발급 서비스 / 해외: 그 나라 경찰",
+      "Korea: police / elsewhere: local police"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1121/4-2-1-10/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "학생 보험 가입하기",
+      "Insure students"
+     ],
+     "why": [
+      "다쳤을 때 치료비와 책임을 감당할 수 있어야 해요. 한국 등록 기관은 등록증을 받고 14일 안에 증권을 내요.",
+      "It covers injuries and liability. Registered schools in Korea submit proof within 14 days."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "보험사 또는 공제회",
+      "Insurer or mutual fund"
+     ],
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": [
+      "아동학대 신고 교육 받기",
+      "Child abuse reporting training"
+     ],
+     "why": [
+      "아이를 돌보는 기관은 신고 의무가 있을 수 있어 모든 어른이 방법을 알아야 해요.",
+      "Adults caring for children may have a duty to report, so all must know how."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 교육청 안내 / 해외: 아동 보호 기관",
+      "Korea: education office guidance / elsewhere: child protection agency"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/42de0414-9ecf-464d-8faf-a8c1de5c907d.pdf"
+    },
+    {
+     "title": [
+      "학비·환불 규칙 서면으로",
+      "Tuition and refund in writing"
+     ],
+     "why": [
+      "중간에 그만두는 가정은 꼭 생겨요. 글로 정하지 않으면 관계가 깨져요.",
+      "Some families will leave midyear. Unwritten rules break trust."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "입학 계약서, 필요하면 변호사",
+      "Enrollment contract, lawyer if needed"
+     ],
+     "url": "https://www.the74million.org/article/we-launched-a-microschool-loan-program-and-were-surprised-by-what-we-learned/"
+    },
+    {
+     "title": [
+      "현장 실습 안전과 노동 규칙",
+      "Rules for student placements"
+     ],
+     "why": [
+      "학생이 실제로 일하면 나이 제한, 보험, 임금 규칙이 적용될 수 있어요. 확인이 필요해요.",
+      "If students truly work, age, insurance and wage rules may apply. Check first."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "한국: 고용노동부 상담 1350 / 해외: 노동 담당 기관",
+      "Korea: labor ministry line 1350 / elsewhere: labor office"
+     ],
+     "url": "https://www.moel.go.kr"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "출석률",
+      "Attendance"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 아이의 출석이 갑자기 줄면 성적보다 관계와 마음을 먼저 살펴요.",
+      "If one child's attendance drops, look at relationships and feelings before grades."
+     ],
+     "low": [
+      "출석이 줄어든 학생 돕기 계획을 만들어 줘.\n- 요일과 활동별로 빠진 때\n- 아이와 보호자에게 물을 따뜻한 질문\n- 일주일 안에 할 작은 도움 3가지\n- 전문 상담이 필요한 신호",
+      "Plan support for falling attendance.\n- Absences by day and activity\n- Warm questions for child and guardian\n- 3 small helps within a week\n- Signs that need a professional"
+     ]
+    },
+    {
+     "name": [
+      "다음 길이 정해진 학생",
+      "Students with a next step"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "마지막 해 학생 가운데 갈 곳과 준비가 정해진 비율이에요. 낮으면 상담 횟수부터 늘려요.",
+      "Final-year students with a clear plan. If low, raise counseling frequency first."
+     ],
+     "low": [
+      "길을 못 정한 학생 돕기 계획을 만들어 줘.\n- 학생별로 막힌 이유\n- 2주 안에 만날 사람과 가 볼 곳\n- 두 가지 길을 함께 준비하는 표\n- 보호자와 나눌 대화 순서",
+      "Plan help for undecided students.\n- What blocks each student\n- People to meet and places to visit in 2 weeks\n- A table preparing two paths at once\n- Order of a talk with guardians"
+     ]
+    },
+    {
+     "name": [
+      "프로젝트 끝낸 비율",
+      "Projects completed"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "낮으면 게으름보다 주제가 너무 크거나 중간 확인이 없는지 봐요.",
+      "If low, look for oversized topics or missing check-ins, not laziness."
+     ],
+     "low": [
+      "프로젝트 완주 계획을 만들어 줘.\n- 멈춘 프로젝트와 멈춘 단계\n- 작게 줄인 새 목표\n- 매주 15분 확인 질문\n- 발표 날짜와 볼 사람",
+      "Plan to finish projects.\n- Stalled projects and stage\n- A smaller new goal\n- 15-minute weekly check questions\n- Presentation date and audience"
+     ]
+    },
+    {
+     "name": [
+      "다시 등록한 비율",
+      "Re-enrollment"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "학기 끝나기 두세 달 전부터 뜻을 물어요. 낮으면 배움보다 소통 부족이 이유일 때가 많아요.",
+      "Ask 2 or 3 months before term end. Low numbers often come from poor communication."
+     ],
+     "low": [
+      "재등록을 높이는 계획을 만들어 줘.\n- 떠난 가정에게 물을 질문\n- 떠날 것 같은 신호와 미리 할 대화\n- 보호자에게 아이의 성장을 보여 줄 방법\n- 다음 학기 바뀌는 점 안내문",
+      "Plan to raise re-enrollment.\n- Questions for families who left\n- Warning signs and early conversations\n- Ways to show growth to guardians\n- Notice of changes next term"
+     ]
+    },
+    {
+     "name": [
+      "버틸 수 있는 달 수",
+      "Months of cash left"
+     ],
+     "unit": [
+      "개월",
+      "months"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "가진 돈을 한 달 비용으로 나눈 값이에요. 석 달보다 적으면 새로 쓰는 일을 멈추고 대책을 세워요.",
+      "Cash divided by monthly cost. Under 3 months, pause new spending and plan."
+     ],
+     "low": [
+      "학교 현금 대책을 만들어 줘.\n- 다음 6개월 들어올 돈과 나갈 돈\n- 밀린 학비와 부드러운 안내 글\n- 아이에게 영향이 적은 순서로 줄일 비용\n- 후원·지원금 후보와 마감",
+      "Create a school cash plan.\n- Money in and out for 6 months\n- Late tuition and a gentle message\n- Cuts ordered by least impact on children\n- Grants and donors with deadlines"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "졸업장 대신 학교 자체 수료증만 줄 수 있다면 입학 전에 꼭 글로 알려야 해요.",
+     "If you can only give your own certificate, say so in writing before enrollment."
+    ],
+    [
+     "한국의 고등학교 자퇴생은 2024년 26,753명으로 늘고 있어요. 하지만 모두가 대안학교를 찾는 건 아니라 직접 만나야 해요.",
+     "Korean high school dropouts rose to 26,753 in 2024, but not all seek an alternative school, so reach out directly."
+    ],
+    [
+     "취업률이나 진학률은 떠난 학생까지 모두 넣어 계산해야 정직해요.",
+     "Placement rates are honest only if students who left are counted."
+    ],
+    [
+     "유명한 대학 합격 한 명을 앞세우면 나머지 학생이 실패한 것처럼 느껴요.",
+     "Showcasing one elite admission makes others feel like failures."
+    ],
+    [
+     "멘토는 좋은 마음으로 시작해도 바빠져요. 만나는 날과 끝나는 날을 정하세요.",
+     "Mentors mean well but get busy. Fix meeting days and an end date."
+    ],
+    [
+     "시험 준비를 마지막 해에 몰면 프로젝트가 멈춰요. 조금씩 일찍 시작해요.",
+     "Cramming exam prep into the final year kills projects. Start early and small."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "학생들이 졸업 뒤 어디로 가길 바라요?",
+      "Where should students go next?"
+     ],
+     "why": [
+      "과정과 교사가 여기서 정해져요.",
+      "It decides program and staff."
+     ],
+     "c": [
+      [
+       "대학",
+       "College"
+      ],
+      [
+       "취업·창업",
+       "Work or startup"
+      ],
+      [
+       "학생마다 다르게",
+       "Different for each"
+      ]
+     ],
+     "pick": 2
+    },
+    {
+     "q": [
+      "학력 인정은 어떻게 할 계획이에요?",
+      "What about credentials?"
+     ],
+     "why": [
+      "검정고시를 준비하면 시간표에 넣어야 해요.",
+      "Exam prep must be in the timetable."
+     ],
+     "c": [
+      [
+       "검정고시",
+       "Equivalency exam"
+      ],
+      [
+       "인가 학교로 준비",
+       "Seek accreditation"
+      ],
+      [
+       "아직 몰라요",
+       "Not sure"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "주로 어떤 주제로 배우면 좋을까요?",
+      "What theme should learning follow?"
+     ],
+     "why": [
+      "멘토와 공간이 달라져요.",
+      "Mentors and space differ."
+     ],
+     "c": [
+      [
+       "기술·AI",
+       "Technology and AI"
+      ],
+      [
+       "예술·미디어",
+       "Arts and media"
+      ],
+      [
+       "사회·환경 문제",
+       "Social and environmental issues"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "도와줄 전문가나 회사가 있나요?",
+      "Do experts or companies already help?"
+     ],
+     "why": [
+      "없으면 멘토 찾기를 먼저 해요.",
+      "If not, we find mentors first."
+     ],
+     "c": [
+      [
+       "여러 곳 있어요",
+       "Several"
+      ],
+      [
+       "한두 명 있어요",
+       "One or two"
+      ],
+      [
+       "없어요",
+       "None"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "통학인가요, 기숙인가요?",
+      "Day or boarding?"
+     ],
+     "why": [
+      "비용과 안전 책임이 크게 달라져요.",
+      "Cost and safety duties differ greatly."
+     ],
+     "c": [
+      [
+       "통학",
+       "Day"
+      ],
+      [
+       "기숙",
+       "Boarding"
+      ],
+      [
+       "온라인과 섞기",
+       "Mixed with online"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "경기도교육청 대안교육기관 등록 안내 자료집",
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": "전자신문: 대안교육기관 건축물 용도 신설 (2026-07)",
+     "url": "https://m.etnews.com/20260729000158"
+    },
+    {
+     "title": "주간경향: 학교는 하루아침에 불법이 됐다 (2026-01)",
+     "url": "https://weekly.khan.co.kr/article/202601120600041"
+    },
+    {
+     "title": "찾기쉬운 생활법령: 대안학교",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/4-1-1-5/parsed/content.view.html"
+    },
+    {
+     "title": "Wildflower Schools: How to start a school",
+     "url": "https://www.wildflowerschools.org/post/how-to-start-a-school-a-step-by-step-guide-for-educators-and-community-leaders"
+    },
+    {
+     "title": "ZDNet: 거꾸로캠퍼스 (2026-08)",
+     "url": "https://zdnet.co.kr/view/?no=20260805175313"
+    },
+    {
+     "title": "찾기쉬운 생활법령: 검정고시",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/2-1-2-8/parsed/content.view.html"
+    },
+    {
+     "title": "PBLWorks: Gold Standard PBL",
+     "url": "https://www.pblworks.org/blog/gold-standard-pbl-essential-project-design-elements"
+    }
+   ]
+  },
+  {
+   "id": "alternative-school",
+   "name": [
+    "대안학교 (초·중·고 통합)",
+    "Alternative school (K-12)"
+   ],
+   "match": [
+    "대안학교",
+    "대안 학교",
+    "대안교육기관",
+    "대안교육",
+    "학교 설립",
+    "학교를 세",
+    "마이크로스쿨",
+    "alternative school",
+    "microschool",
+    "micro school",
+    "start a school",
+    "private school"
+   ],
+   "summary": [
+    "학교는 좋은 수업보다 건물, 등록, 돈에서 먼저 무너져요. 초, 중, 고를 한꺼번에 열지 말고 한 나이대부터 제대로 해 본 뒤 이어 가는 편이 안전해요.",
+    "Schools fall on buildings, registration and money before they fall on teaching. Start with one age group, do it well, then extend."
+   ],
+   "stages": [
+    {
+     "name": [
+      "이유와 첫 가정",
+      "Why and first families"
+     ],
+     "done_when": [
+      "10가정 이상이 관심을 넘어 상담까지 했고, 처음 열 나이대를 하나 정했어요.",
+      "10+ families had a real conversation and you chose one age group to start."
+     ],
+     "steps": [
+      {
+       "title": [
+        "가정 이야기 듣기",
+        "Listen to families"
+       ],
+       "why": [
+        "좋다는 말과 실제로 아이를 보내는 결정은 달라요.",
+        "Liking the idea and sending a child are different."
+       ],
+       "request": [
+        "초·중·고 학생 보호자와 아이 인터뷰 질문지를 만들어 줘.\n- 지금 학교에서 힘든 일과 이미 해 본 방법\n- 옮기기를 망설이는 이유, 낼 수 있는 학비, 통학 시간\n- 보호자 8개, 아이 6개 질문(쉬운 말)\n- 답을 모아 공통점을 찾는 표",
+        "Create interview questions for elementary, middle and high school students and their guardians.\n- What is hard now and what they already tried\n- Why they hesitate, what they can pay, travel time\n- 8 for guardians, 6 for children in simple words\n- A table to find patterns"
+       ]
+      },
+      {
+       "title": [
+        "처음 열 나이대 정하기",
+        "Choose the first age group"
+       ],
+       "why": [
+        "세 과정을 한꺼번에 열면 교사와 돈이 세 배로 필요해요.",
+        "Opening three levels at once triples staff and money."
+       ],
+       "request": [
+        "초·중·고 가운데 무엇부터 열지 비교표를 만들어 줘.\n- 필요한 교사, 공간, 학력 문제, 모집 가능성, 위험\n- 관심 가정의 아이 나이 분포\n- 1순위와 이유, 다음 과정을 여는 기준\n- 3년 동안 늘어나는 모습",
+        "Compare which level to open first.\n- Teachers, space, credentials, demand and risk for each\n- Ages of children in interested families\n- First choice, reason, and the rule for opening the next\n- How it grows over 3 years"
+       ]
+      },
+      {
+       "title": [
+        "사례와 제도 조사",
+        "Cases and legal options"
+       ],
+       "why": [
+        "인가, 등록, 모임 가운데 무엇인지에 따라 할 일이 완전히 달라요.",
+        "Accredited, registered or informal: the to-do list differs completely."
+       ],
+       "request": [
+        "학교 형태 비교 보고서를 만들어 줘.\n- 인가 학교, 등록 대안교육기관, 방과 후 모임, 온라인 과정\n- 학력 인정, 시설 기준, 걸리는 시간, 돈, 지원금\n- 형태별 실제 학교 2곳과 어려웠던 점\n- 우리에게 맞는 길과 공식 문의처",
+        "Compare legal forms of a school.\n- Accredited, registered alternative, after-school group, online program\n- Credential, facility rules, time, cost, public support\n- 2 real schools for each and their difficulties\n- The best path for us and official contacts"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "배움과 시범 운영",
+      "Learning design and pilot"
+     ],
+     "done_when": [
+      "2주 시범 학교를 열어 봤고 아이와 부모의 의견으로 과정을 고쳤어요.",
+      "You ran a 2-week pilot and changed the program from feedback."
+     ],
+     "steps": [
+      {
+       "title": [
+        "12년 배움 지도",
+        "K-12 learning map"
+       ],
+       "why": [
+        "과정이 이어지지 않으면 학년이 바뀔 때 많이 떠나요.",
+        "If levels do not connect, families leave at transitions."
+       ],
+       "request": [
+        "초·중·고로 이어지는 배움 지도를 만들어 줘.\n- 졸업할 때의 모습에서 거꾸로 내려오기\n- 과정마다 꼭 할 수 있어야 하는 것 6가지와 확인 방법\n- 초등은 관계와 기초, 중등은 나 찾기, 고등은 세상과 연결\n- 국가 과정으로 돌아갈 때 필요한 것",
+        "Create a connected K-12 learning map.\n- Start from the graduate and work backward\n- 6 must-haves per level and how to check them\n- Elementary: relationships and basics, middle: identity, high: the world\n- What is needed to return to the national system"
+       ]
+      },
+      {
+       "title": [
+        "2주 시범 학교",
+        "Two-week pilot"
+       ],
+       "why": [
+        "건물을 빌리기 전에 작은 시범으로 큰 실수를 찾아요.",
+        "A small pilot finds big mistakes before you rent."
+       ],
+       "request": [
+        "방학 2주 시범 학교 계획을 만들어 줘.\n- 학생 8~12명, 교사 2명, 날마다 일정과 준비물\n- 확인하고 싶은 질문 5개\n- 아이, 부모, 교사 돌아보기 양식\n- 비용, 안전, 필요한 신고가 있는지 물을 곳",
+        "Plan a 2-week holiday pilot.\n- 8 to 12 students, 2 teachers, daily schedule and materials\n- 5 questions to answer\n- Reflection forms for child, parent and teacher\n- Cost, safety, and whom to ask about permits"
+       ]
+      },
+      {
+       "title": [
+        "평가와 성장 기록",
+        "Assessment and records"
+       ],
+       "why": [
+        "나중에 학교를 옮길 때 아이를 증명할 기록이 필요해요.",
+        "Children need records when they change schools."
+       ],
+       "request": [
+        "초·중·고가 함께 쓰는 성장 기록을 만들어 줘.\n- 교사 관찰, 작품, 자기 평가, 발표\n- 과정마다 쓰는 말과 질문 다르게\n- 보호자에게 보낼 학기 편지 예시\n- 개인정보를 지키는 보관 규칙",
+        "Create growth records shared across levels.\n- Teacher notes, work, self-assessment, presentations\n- Wording suited to each level\n- Sample term letter to guardians\n- Storage rules that protect privacy"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "학교 세우기",
+      "Set up the school"
+     ],
+     "done_when": [
+      "건물 답변을 문서로 받았고 등록 서류와 첫해 돈이 준비됐어요.",
+      "You have the building answer in writing, plus registration papers and first-year money."
+     ],
+     "steps": [
+      {
+       "title": [
+        "5년 학교 살림 계산",
+        "Five-year school budget"
+       ],
+       "why": [
+        "학생 수가 계획보다 적을 때 버틸 수 있어야 아이들이 학교를 잃지 않아요.",
+        "If you survive low enrollment, children do not lose their school."
+       ],
+       "request": [
+        "5년 학교 예산표를 만들어 줘.\n- 학생 수, 학비, 교사 수, 교사 월급, 건물비를 바꾸면 결과가 바뀌게\n- 학생이 계획의 100%, 70%, 50%일 때 비교\n- 예상 밖 비용 20%를 따로 넣기\n- 손해가 나지 않는 최소 학생 수와 버틸 수 있는 달 수",
+        "Create a 5-year school budget.\n- Results change with students, tuition, teachers, pay and building cost\n- Compare 100%, 70% and 50% of planned enrollment\n- Add 20% for surprises\n- Minimum students to break even and months of reserve"
+       ]
+      },
+      {
+       "title": [
+        "공간 후보 비교",
+        "Compare spaces"
+       ],
+       "why": [
+        "건물 문제는 학교를 닫게 하는 가장 흔한 이유 중 하나예요.",
+        "Buildings are one of the common reasons schools close."
+       ],
+       "request": [
+        "학교 공간 후보 비교표를 만들어 줘.\n- 면적, 월세, 계약 기간, 건물 용도, 소방, 화장실, 바깥 놀이 공간\n- 구청·교육청·소방서에 각각 물을 질문\n- 답을 문서로 받기 위한 문의 글\n- 하나라도 안 되면 포기할 조건",
+        "Compare candidate spaces.\n- Size, rent, lease length, building use, fire safety, toilets, outdoor space\n- Questions for the building, education and fire offices\n- An inquiry letter that asks for a written answer\n- Deal-breakers"
+       ]
+      },
+      {
+       "title": [
+        "등록 서류 묶음",
+        "Registration pack"
+       ],
+       "why": [
+        "서류가 하나 빠지면 다음 접수까지 몇 달을 기다릴 수 있어요.",
+        "One missing paper can mean waiting months."
+       ],
+       "request": [
+        "학교 등록 서류 초안을 만들어 줘.\n- 학칙, 교육과정 운영계획서, 교직원 배치계획서, 돈과 유지 방법, 시설 현황\n- 관할 교육청이 정한 양식 이름과 받을 곳 확인\n- 서류끼리 숫자가 맞는지 비교표\n- 사람이 직접 떼야 하는 서류 목록",
+        "Draft the registration documents.\n- School rules, curriculum plan, staffing plan, finances, facilities\n- Confirm the forms the local office requires and where to get them\n- A table checking that numbers match across papers\n- Papers a person must obtain"
+       ]
+      },
+      {
+       "title": [
+        "안전과 생활 약속",
+        "Safety and community rules"
+       ],
+       "why": [
+        "사고와 다툼은 언젠가 생기고, 미리 정한 순서가 아이를 지켜요.",
+        "Accidents and conflicts will happen, and set steps protect children."
+       ],
+       "request": [
+        "학교 안전 규칙과 생활 약속 초안을 만들어 줘.\n- 다침, 실종, 따돌림, 학대 의심 때 할 일을 순서대로\n- 어른이 아이와 단둘이 있을 때의 규칙\n- 아이들과 함께 정할 약속 회의 진행안\n- 보호자에게 언제 어떻게 알릴지",
+        "Draft safety rules and community agreements.\n- Ordered steps for injury, missing child, bullying and suspected abuse\n- Rules for adults alone with a child\n- A meeting plan to set agreements with students\n- When and how to inform guardians"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "가정과 교사 모으기",
+      "Families and teachers"
+     ],
+     "done_when": [
+      "본전이 되는 학생 수가 계약했고 교사 모두 확인과 연수를 마쳤어요.",
+      "Break-even enrollment is signed and all teachers are checked and trained."
+     ],
+     "steps": [
+      {
+       "title": [
+        "입학 설명회 준비",
+        "Admissions info session"
+       ],
+       "why": [
+        "부모는 철학보다 '우리 아이의 하루'와 '그다음 길'을 먼저 궁금해해요.",
+        "Parents first ask what a day looks like and what comes next."
+       ],
+       "request": [
+        "입학 설명회 자료를 만들어 줘.\n- 하루 모습, 배우는 것, 교사 소개, 학비 전체\n- 학력 인정 여부와 졸업 뒤 길을 솔직하게\n- 어려운 질문 15개와 답\n- 관심 가정, 상담, 체험, 입학까지 단계별 연락 표",
+        "Prepare the admissions session.\n- A typical day, what is learned, teachers, full cost\n- Honest facts on credentials and what follows graduation\n- 15 hard questions with answers\n- A follow-up table from interest to visit, trial and enrollment"
+       ]
+      },
+      {
+       "title": [
+        "교사 뽑기와 연수",
+        "Hire and train teachers"
+       ],
+       "why": [
+        "철학이 다른 교사 한 명이 작은 학교를 흔들 수 있어요.",
+        "One mismatched teacher can shake a small school."
+       ],
+       "request": [
+        "교사 채용과 연수 계획을 만들어 줘.\n- 공고, 시범 수업, 면접 질문, 평가표\n- 월급, 쉬는 날, 맡는 일의 솔직한 설명\n- 열기 전 2주 연수 시간표\n- 교사가 지치지 않게 하는 약속",
+        "Plan teacher hiring and training.\n- Ad, trial lesson, interview questions, rubric\n- Honest pay, days off and duties\n- A 2-week schedule before opening\n- Promises that prevent burnout"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "운영하고 이어 가기",
+      "Run and extend"
+     ],
+     "done_when": [
+      "한 해를 흑자나 계획한 적자로 마쳤고 다음 과정을 열지 숫자로 정했어요.",
+      "You ended the year on plan and decided on the next level with numbers."
+     ],
+     "steps": [
+      {
+       "title": [
+        "매달 학교 점검 회의",
+        "Monthly school review"
+       ],
+       "why": [
+        "작은 불만을 늦게 알면 여러 가정이 한꺼번에 떠나요.",
+        "If small complaints surface late, several families leave at once."
+       ],
+       "request": [
+        "매달 쓸 학교 점검표와 회의 순서를 만들어 줘.\n- 출석, 배움 기록, 보호자 의견, 교사 피로, 현금\n- 신호등 색으로 위험 표시하는 기준\n- 회의 60분 순서\n- 결정한 일의 담당과 날짜 적는 칸",
+        "Create a monthly school review sheet and agenda.\n- Attendance, learning records, guardian feedback, teacher fatigue, cash\n- Rules for red, yellow, green\n- A 60-minute agenda\n- Owner and date for each decision"
+       ]
+      },
+      {
+       "title": [
+        "첫해 보고서와 다음 해",
+        "Year report and next year"
+       ],
+       "why": [
+        "숫자와 이야기를 함께 보여야 다시 등록하고 새 가정도 믿어요.",
+        "Numbers plus stories earn re-enrollment and new families."
+       ],
+       "request": [
+        "한 해 보고서와 다음 해 계획을 만들어 줘.\n- 아이들이 자란 점을 기록과 작품으로\n- 안 된 일 3가지와 바꿀 점\n- 수입과 지출을 쉽게 보여 주는 표\n- 다음 해 학생 수, 교사, 학비 제안과 이유",
+        "Write the year report and next-year plan.\n- Growth shown through records and work\n- 3 things that failed and what changes\n- Simple income and spending table\n- Proposed enrollment, staffing and tuition with reasons"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "교육청 등록 요건 확인",
+      "Check registration rules (Korea)"
+     ],
+     "why": [
+      "한국은 등록 접수 기간이 따로 있고 조건부 등록이 없어서 시설과 서류가 다 갖춰져야 해요.",
+      "Korea accepts registration only in set periods and has no conditional approval."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 시·도교육청 대안교육 담당 / 해외: 그 나라 교육 당국",
+      "Korea: provincial education office / elsewhere: education authority"
+     ],
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": [
+      "건물 용도를 문서로 확인",
+      "Get building use in writing"
+     ],
+     "why": [
+      "용도가 맞지 않아 이행강제금 8,600만 원을 받은 학교가 있어요. 말로 들은 답은 증거가 되기 어려워요.",
+      "One school was charged 86 million won over building use. Verbal answers are weak evidence."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 구청 건축과와 교육청 / 해외: 시청 용도 부서",
+      "Korea: district building office and education office / elsewhere: zoning office"
+     ],
+     "url": "https://weekly.khan.co.kr/article/202601120600041"
+    },
+    {
+     "title": [
+      "학력 인정 여부 알리기",
+      "Tell parents about credentials"
+     ],
+     "why": [
+      "등록 기관은 졸업해도 학력이 인정되지 않아 검정고시가 필요해요. 미리 말하지 않으면 큰 다툼이 돼요.",
+      "Registered institutions in Korea do not grant recognized diplomas, so exams are needed. Say it early."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 입학 설명회와 계약서 / 해외: 그 나라 인가 규정",
+      "Korea: info session and contract / elsewhere: accreditation rules"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/4-1-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "학적과 취학 유예 절차",
+      "Settle compulsory schooling"
+     ],
+     "why": [
+      "초·중학생은 의무교육이에요. 한국은 교육청에 등록된 기관에 다니면 유예 대상이 되니 등록 여부가 중요해요.",
+      "Elementary and middle school are compulsory. In Korea, attending a registered institution can qualify for deferral."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "한국: 다니던 학교와 교육지원청 / 해외: 그 나라 교육 당국",
+      "Korea: current school and local education office / elsewhere: education authority"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/02/23c460f6-fbdd-443a-8adc-4468f91f55c3.pdf"
+    },
+    {
+     "title": [
+      "일할 사람 범죄경력 확인",
+      "Background checks for all adults"
+     ],
+     "why": [
+      "아이를 만나는 사람은 일하기 전에 확인해야 해요. 본인 동의가 필요해요.",
+      "Anyone working with children must be checked first, with consent."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 경찰서 또는 범죄경력회보서 발급 서비스 / 해외: 그 나라 경찰",
+      "Korea: police / elsewhere: local police"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1121/4-2-1-10/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "학생 보험 가입하기",
+      "Insure students"
+     ],
+     "why": [
+      "다쳤을 때 치료비와 책임을 감당할 수 있어야 해요. 한국 등록 기관은 등록증을 받고 14일 안에 증권을 내요.",
+      "It covers injuries and liability. Registered schools in Korea submit proof within 14 days."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "보험사 또는 공제회",
+      "Insurer or mutual fund"
+     ],
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": [
+      "아동학대 신고 교육 받기",
+      "Child abuse reporting training"
+     ],
+     "why": [
+      "아이를 돌보는 기관은 신고 의무가 있을 수 있어 모든 어른이 방법을 알아야 해요.",
+      "Adults caring for children may have a duty to report, so all must know how."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "한국: 교육청 안내 / 해외: 아동 보호 기관",
+      "Korea: education office guidance / elsewhere: child protection agency"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/42de0414-9ecf-464d-8faf-a8c1de5c907d.pdf"
+    },
+    {
+     "title": [
+      "통학차 규칙 확인",
+      "School bus rules"
+     ],
+     "why": [
+      "13세 미만 아이를 태우면 한국은 경찰서 신고와 함께 타는 어른이 필요해요.",
+      "In Korea, carrying children under 13 needs police registration and an adult escort."
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "한국: 관할 경찰서",
+      "Korea: local police"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/631/2-2-5-17/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "학비·환불 규칙 서면으로",
+      "Tuition and refund in writing"
+     ],
+     "why": [
+      "중간에 그만두는 가정은 꼭 생겨요. 글로 정하지 않으면 관계가 깨져요.",
+      "Some families will leave midyear. Unwritten rules break trust."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "입학 계약서, 필요하면 변호사",
+      "Enrollment contract, lawyer if needed"
+     ],
+     "url": "https://www.the74million.org/article/we-launched-a-microschool-loan-program-and-were-surprised-by-what-we-learned/"
+    },
+    {
+     "title": [
+      "후원금·지원금 규칙 확인",
+      "Rules for donations and grants"
+     ],
+     "why": [
+      "통장과 영수증을 개인 돈과 섞으면 신뢰와 자격을 잃어요.",
+      "Mixing money with personal accounts loses trust and eligibility."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 세무서, 교육청 지원 담당 / 해외: 비영리 담당 기관",
+      "Korea: tax office and education office / elsewhere: nonprofit regulator"
+     ],
+     "url": "https://m.go.seoul.co.kr/news/2026/03/11/20260311019006"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "정원 채운 비율",
+      "Seats filled"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "본전 학생 수와 비교해요. 낮으면 홍보보다 설명회 뒤 연락이 끊긴 이유부터 물어요.",
+      "Compare with break-even enrollment. If low, first ask why families went quiet after the session."
+     ],
+     "low": [
+      "입학생이 적은 이유 분석을 만들어 줘.\n- 관심, 상담, 체험, 입학 단계별 수\n- 멈춘 가정에게 보낼 짧은 질문\n- 다음 4주 모집 일정\n- 학생이 적을 때 줄일 비용",
+      "Analyze low enrollment.\n- Counts at interest, visit, trial and enrollment\n- Short questions for families who stopped\n- A 4-week recruiting schedule\n- Costs to cut if numbers stay low"
+     ]
+    },
+    {
+     "name": [
+      "출석률",
+      "Attendance"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 아이의 출석이 갑자기 줄면 성적보다 관계와 마음을 먼저 살펴요.",
+      "If one child's attendance drops, look at relationships and feelings before grades."
+     ],
+     "low": [
+      "출석이 줄어든 학생 돕기 계획을 만들어 줘.\n- 요일과 활동별로 빠진 때\n- 아이와 보호자에게 물을 따뜻한 질문\n- 일주일 안에 할 작은 도움 3가지\n- 전문 상담이 필요한 신호",
+      "Plan support for falling attendance.\n- Absences by day and activity\n- Warm questions for child and guardian\n- 3 small helps within a week\n- Signs that need a professional"
+     ]
+    },
+    {
+     "name": [
+      "다시 등록한 비율",
+      "Re-enrollment"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "학기 끝나기 두세 달 전부터 뜻을 물어요. 낮으면 배움보다 소통 부족이 이유일 때가 많아요.",
+      "Ask 2 or 3 months before term end. Low numbers often come from poor communication."
+     ],
+     "low": [
+      "재등록을 높이는 계획을 만들어 줘.\n- 떠난 가정에게 물을 질문\n- 떠날 것 같은 신호와 미리 할 대화\n- 보호자에게 아이의 성장을 보여 줄 방법\n- 다음 학기 바뀌는 점 안내문",
+      "Plan to raise re-enrollment.\n- Questions for families who left\n- Warning signs and early conversations\n- Ways to show growth to guardians\n- Notice of changes next term"
+     ]
+    },
+    {
+     "name": [
+      "버틸 수 있는 달 수",
+      "Months of cash left"
+     ],
+     "unit": [
+      "개월",
+      "months"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "가진 돈을 한 달 비용으로 나눈 값이에요. 석 달보다 적으면 새로 쓰는 일을 멈추고 대책을 세워요.",
+      "Cash divided by monthly cost. Under 3 months, pause new spending and plan."
+     ],
+     "low": [
+      "학교 현금 대책을 만들어 줘.\n- 다음 6개월 들어올 돈과 나갈 돈\n- 밀린 학비와 부드러운 안내 글\n- 아이에게 영향이 적은 순서로 줄일 비용\n- 후원·지원금 후보와 마감",
+      "Create a school cash plan.\n- Money in and out for 6 months\n- Late tuition and a gentle message\n- Cuts ordered by least impact on children\n- Grants and donors with deadlines"
+     ]
+    },
+    {
+     "name": [
+      "교사가 떠난 비율",
+      "Teacher turnover"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "down",
+     "every": "month",
+     "guide": [
+      "교사가 바뀌면 아이들이 가장 먼저 흔들려요. 늘면 월급보다 쉬는 시간과 회의 양부터 물어요.",
+      "Children feel it first. If rising, ask about rest and meetings before pay."
+     ],
+     "low": [
+      "교사를 지키는 계획을 만들어 줘.\n- 한 주에 실제로 쓰는 시간 조사표\n- 줄일 일과 없앨 회의\n- 한 사람씩 나눌 대화 질문\n- 다음 학기 약속 3가지",
+      "Plan to keep teachers.\n- A survey of real weekly hours\n- Work to cut and meetings to drop\n- Questions for one-to-one talks\n- 3 promises for next term"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "30가족이 등록했는데 실제로 온 학생은 8명이던 학교도 있어요. 약속보다 낸 등록금으로 세세요.",
+     "One school had 30 families signed up and 8 students show up. Count deposits, not promises."
+    ],
+    [
+     "교육청 등록과 건물의 합법 여부는 따로예요. 두 곳의 답을 모두 문서로 받으세요.",
+     "Education registration and building legality are separate. Get both answers in writing."
+    ],
+    [
+     "미국에서 첫해에 닫은 학교의 가장 흔한 이유는 학생 부족과 밀린 돈이었어요.",
+     "Among US schools closing in year one, low enrollment and unpaid bills were the most common causes."
+    ],
+    [
+     "한국의 등록 대안교육기관은 외국어 학습이나 해외 대학 입학이 주된 목적이면 등록할 수 없어요.",
+     "In Korea, institutions mainly for foreign language or overseas college entry cannot register."
+    ],
+    [
+     "컨테이너 같은 임시 건물은 학생이 쓰는 시설로 등록이 안 될 수 있어요.",
+     "Temporary structures such as containers may not be accepted for student use."
+    ],
+    [
+     "교육청 지원금은 지역마다 있거나 없어요. 받는다고 생각하고 예산을 짜지 마세요.",
+     "Public support varies by region. Do not budget as if it is certain."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "어느 나이대부터 열고 싶어요?",
+      "Which age group first?"
+     ],
+     "why": [
+      "한 과정부터 여는 게 가장 안전해요.",
+      "Starting with one level is safest."
+     ],
+     "c": [
+      [
+       "초등",
+       "Elementary"
+      ],
+      [
+       "중등",
+       "Middle"
+      ],
+      [
+       "고등",
+       "High"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "어떤 배움을 하고 싶어요?",
+      "What kind of learning?"
+     ],
+     "why": [
+      "교사, 공간, 하루 일과가 여기서 정해져요.",
+      "It decides teachers, space and schedule."
+     ],
+     "c": [
+      [
+       "프로젝트",
+       "Projects"
+      ],
+      [
+       "자연과 생활",
+       "Nature and daily life"
+      ],
+      [
+       "마음 회복",
+       "Healing and care"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "정식으로 등록할 계획이에요?",
+      "Will you register officially?"
+     ],
+     "why": [
+      "준비 기간과 시설 기준이 달라져요.",
+      "Timeline and facility rules change."
+     ],
+     "c": [
+      [
+       "등록할게요",
+       "Yes"
+      ],
+      [
+       "작은 모임부터",
+       "Start as a small group"
+      ],
+      [
+       "잘 몰라요",
+       "Not sure"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "함께할 어른이 몇 명이에요?",
+      "How many adults are with you?"
+     ],
+     "why": [
+      "혼자 하면 1년 안에 지쳐요.",
+      "Alone, you burn out within a year."
+     ],
+     "c": [
+      [
+       "혼자예요",
+       "Just me"
+      ],
+      [
+       "2~3명",
+       "2 or 3"
+      ],
+      [
+       "4명 이상",
+       "4 or more"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "첫해에 쓸 돈은 어디서 나와요?",
+      "Where does first-year money come from?"
+     ],
+     "why": [
+      "학비만으로는 첫 학기를 넘기기 어려워요.",
+      "Tuition alone rarely covers the first term."
+     ],
+     "c": [
+      [
+       "학비",
+       "Tuition"
+      ],
+      [
+       "모은 돈·후원",
+       "Savings or donors"
+      ],
+      [
+       "아직 없어요",
+       "Nothing yet"
+      ]
+     ],
+     "pick": 1
+    }
+   ],
+   "sources": [
+    {
+     "title": "경기도교육청 대안교육기관 등록 안내 자료집",
+     "url": "https://www.goe.go.kr/resource/old/BBSMSTR_000000030138/BBS_202204220123522270.pdf"
+    },
+    {
+     "title": "전자신문: 대안교육기관 건축물 용도 신설 (2026-07)",
+     "url": "https://m.etnews.com/20260729000158"
+    },
+    {
+     "title": "주간경향: 학교는 하루아침에 불법이 됐다 (2026-01)",
+     "url": "https://weekly.khan.co.kr/article/202601120600041"
+    },
+    {
+     "title": "찾기쉬운 생활법령: 대안학교",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/746/4-1-1-5/parsed/content.view.html"
+    },
+    {
+     "title": "Wildflower Schools: How to start a school",
+     "url": "https://www.wildflowerschools.org/post/how-to-start-a-school-a-step-by-step-guide-for-educators-and-community-leaders"
+    },
+    {
+     "title": "The 74: Microschool loan program lessons",
+     "url": "https://www.the74million.org/article/we-launched-a-microschool-loan-program-and-were-surprised-by-what-we-learned/"
+    },
+    {
+     "title": "NACSA: First-year closures",
+     "url": "https://qualitycharters.org/wp-content/uploads/2015/10/QualityOpenings_FirstYearClosures_Handout.pdf"
+    },
+    {
+     "title": "The 74: 7 things to know about microschools in 2026",
+     "url": "https://www.the74million.org/article/exclusive-7-things-to-know-about-microschools-in-2026/"
+    }
+   ]
+  },
+  {
+   "id": "bootcamp",
+   "name": [
+    "부트캠프 (짧고 집중된 직업 교육)",
+    "Bootcamp"
+   ],
+   "match": [
+    "부트캠프",
+    "부트 캠프",
+    "코딩 교육",
+    "취업 교육",
+    "직업 교육",
+    "집중 과정",
+    "국비 교육",
+    "bootcamp",
+    "boot camp",
+    "coding course",
+    "career training"
+   ],
+   "summary": [
+    "무엇을 가르치는지보다 '끝나면 무엇을 할 수 있고 그걸 누가 인정하는지'가 중요해요. 결과를 정직하게 계산하고 보여 주는 곳이 오래 남아요.",
+    "What graduates can do, and who recognizes it, matters more than the syllabus. Programs that measure and publish honest outcomes last."
+   ],
+   "stages": [
+    {
+     "name": [
+      "수요 확인하기",
+      "Check demand"
+     ],
+     "done_when": [
+      "채용하는 사람 5명과 배우려는 사람 10명을 만났고 목표 역할 하나를 정했어요.",
+      "You talked to 5 hirers and 10 learners and chose one target role."
+     ],
+     "steps": [
+      {
+       "title": [
+        "채용 공고 분석",
+        "Analyze job ads"
+       ],
+       "why": [
+        "사라지는 일을 가르치면 아무리 잘 가르쳐도 소용이 없어요.",
+        "Teaching for vanishing jobs helps no one."
+       ],
+       "request": [
+        "목표 직무의 채용 공고 분석표를 만들어 줘.\n- 최근 3개월 공고 50개에서 자주 나오는 능력 순위\n- 신입을 뽑는 비율과 월급 범위\n- AI 도구 때문에 줄거나 늘어난 일\n- 우리가 가르칠 역할 하나와 이유, 출처",
+        "Analyze job ads for the target role.\n- Rank skills in 50 ads from the last 3 months\n- Share hiring beginners, and pay range\n- Work shrinking or growing because of AI tools\n- One role to teach, why, and sources"
+       ]
+      },
+      {
+       "title": [
+        "채용 담당자 질문지",
+        "Hiring manager interview"
+       ],
+       "why": [
+        "뽑는 사람이 보는 것과 우리가 가르치고 싶은 것은 자주 달라요.",
+        "What hirers look for often differs from what we want to teach."
+       ],
+       "request": [
+        "채용 담당자 인터뷰 질문지를 만들어 줘.\n- 최근에 뽑은 신입이 잘한 점과 부족한 점\n- 면접에서 보는 결과물과 탈락 이유\n- 부탁 메일과 15분 대화 순서\n- 함께 과제를 만들어 줄지 묻는 문장",
+        "Create a hiring manager interview.\n- What recent juniors did well and lacked\n- Work reviewed in interviews and reasons for rejection\n- Request email and a 15-minute flow\n- A line asking them to co-create a task"
+       ]
+      },
+      {
+       "title": [
+        "다른 과정과 비교",
+        "Compare rival programs"
+       ],
+       "why": [
+        "값과 약속만 비슷하면 이름난 곳을 고르게 돼요.",
+        "If price and promise look the same, people pick the known name."
+       ],
+       "request": [
+        "경쟁 과정 비교표를 만들어 줘.\n- 8곳의 기간, 값, 방식, 취업 결과와 계산 방법\n- 후기에서 나온 불만 5가지\n- 우리가 이길 수 있는 좁은 대상 3개\n- 결과 숫자가 스스로 말한 것인지 확인된 것인지 표시",
+        "Compare rival programs.\n- 8 programs: length, price, format, outcomes and how counted\n- 5 complaints in reviews\n- 3 narrow groups we can win\n- Mark outcomes as self-reported or verified"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "과정 설계하기",
+      "Design the program"
+     ],
+     "done_when": [
+      "마지막 과제에서 거꾸로 만든 과정이 있고, 채용하는 사람이 과제를 보고 고쳤어요.",
+      "The program is built back from the final task, reviewed by a hirer."
+     ],
+     "steps": [
+      {
+       "title": [
+        "마지막 과제 먼저 만들기",
+        "Design the final task first"
+       ],
+       "why": [
+        "끝을 먼저 정해야 필요 없는 수업을 뺄 수 있어요.",
+        "Starting from the end removes needless lessons."
+       ],
+       "request": [
+        "마지막 과제와 채점표를 만들어 줘.\n- 실제 회사 일과 비슷한 과제 1개\n- 합격, 잘함, 아주 잘함의 구체적인 모습\n- 이 과제를 하려면 꼭 필요한 능력 10가지\n- AI 도구를 써도 되는 범위와 확인 방법",
+        "Design the final task and rubric.\n- One task close to real company work\n- Concrete picture of pass, good and excellent\n- 10 skills it requires\n- Where AI tools are allowed and how we check"
+       ]
+      },
+      {
+       "title": [
+        "주별 과정표",
+        "Weekly syllabus"
+       ],
+       "why": [
+        "처음 두 주가 너무 어려우면 많이 그만둬요.",
+        "If the first two weeks are too hard, many quit."
+       ],
+       "request": [
+        "주별 과정표를 만들어 줘.\n- 주마다 목표, 수업, 실습, 확인 과제\n- 실습 시간이 듣는 시간보다 길게\n- 뒤처진 학생이 따라잡는 시간\n- 3주마다 결과물을 보여 주는 날",
+        "Create a weekly syllabus.\n- Goal, lesson, practice and check task per week\n- More practice than listening\n- Catch-up time for those behind\n- A demo day every 3 weeks"
+       ]
+      },
+      {
+       "title": [
+        "입학 전 준비 과정",
+        "Pre-course"
+       ],
+       "why": [
+        "맞지 않는 사람을 미리 알려 주는 것이 서로에게 좋아요.",
+        "Spotting a poor fit early is kinder for both sides."
+       ],
+       "request": [
+        "2주 준비 과정과 입학 확인 과제를 만들어 줘.\n- 하루 1시간으로 끝나는 기초 10개\n- 끝까지 하는 힘을 보는 작은 과제\n- 합격, 준비 더 필요, 맞지 않음 기준\n- 결과별 안내 메일",
+        "Create a 2-week pre-course and entry task.\n- 10 basics at 1 hour a day\n- A small task that shows persistence\n- Rules for accept, prepare more, not a fit\n- An email for each result"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "시범 기수 열기",
+      "Run a pilot cohort"
+     ],
+     "done_when": [
+      "5~10명이 돈을 내고 끝까지 했고, 바꿀 점 두 가지를 알아요.",
+      "5 to 10 paying learners finished and you know the top two fixes."
+     ],
+     "steps": [
+      {
+       "title": [
+        "모집 페이지와 상담",
+        "Landing page and calls"
+       ],
+       "why": [
+        "'누구나 취업'이라는 말은 믿음을 잃게 하고 문제가 돼요.",
+        "\"Anyone gets a job\" destroys trust and invites trouble."
+       ],
+       "request": [
+        "시범 기수 모집 페이지와 상담 대본을 만들어 줘.\n- 누구에게 맞고 누구에게 맞지 않는지\n- 하루 일정, 값, 환불, 필요한 준비물\n- 시범이라 값을 낮추는 이유와 대신 부탁할 의견\n- 보장하지 않는 것도 분명히 쓰기",
+        "Create a pilot landing page and call script.\n- Who fits and who does not\n- Daily schedule, price, refund, equipment\n- Why the pilot costs less and the feedback we ask\n- State clearly what is not guaranteed"
+       ]
+      },
+      {
+       "title": [
+        "학생 돌봄 운영표",
+        "Learner support plan"
+       ],
+       "why": [
+        "그만두는 사람은 갑자기가 아니라 첫 주부터 신호를 보내요.",
+        "People who quit show signs from week one."
+       ],
+       "request": [
+        "학생 돌봄 운영표를 만들어 줘.\n- 날마다 볼 출석, 제출, 질문 신호\n- 하루, 사흘, 일주일 멈췄을 때 할 연락과 글\n- 3~4명 모둠과 짝 정하는 방법\n- 강사와 조교가 할 일과 시간",
+        "Create a learner support plan.\n- Daily signs: attendance, submissions, questions\n- Contact and message after 1 day, 3 days, 1 week of silence\n- How to form groups of 3 or 4 and pairs\n- Duties and hours for teachers and assistants"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "취업까지 돕기",
+      "Support into work"
+     ],
+     "done_when": [
+      "모든 졸업생의 6개월 결과를 같은 방법으로 세어 공개했어요.",
+      "You counted every graduate at 6 months the same way and published it."
+     ],
+     "steps": [
+      {
+       "title": [
+        "취업 준비 묶음",
+        "Job search pack"
+       ],
+       "why": [
+        "배우는 것과 뽑히는 것은 다른 능력이에요.",
+        "Learning and getting hired are different skills."
+       ],
+       "request": [
+        "취업 준비 묶음을 만들어 줘.\n- 이력서와 포트폴리오 점검표\n- 모의 면접 질문 20개와 채점표\n- 주마다 지원, 답장, 면접 수를 적는 표\n- 졸업 뒤 6개월 돌봄 일정",
+        "Create a job search pack.\n- Resume and portfolio checklist\n- 20 mock interview questions with rubric\n- Weekly log of applications, replies, interviews\n- 6-month support schedule after graduation"
+       ]
+      },
+      {
+       "title": [
+        "결과 보고서 만들기",
+        "Outcomes report"
+       ],
+       "why": [
+        "숫자를 유리하게 빼고 계산한 학교가 벌금과 소송으로 무너졌어요.",
+        "A school that dropped inconvenient cases faced fines and lawsuits."
+       ],
+       "request": [
+        "취업 결과 보고서 틀을 만들어 줘.\n- 시작한 사람 모두를 바탕으로 졸업률 계산\n- 관련 일, 다른 일, 찾는 중, 연락 안 됨으로 나누기\n- 90일과 180일 때 각각 보기\n- 조사 방법과 한계를 쉽게 설명",
+        "Create an outcomes report template.\n- Graduation rate based on everyone who started\n- Split: in-field job, other job, searching, no reply\n- Show at 90 and 180 days\n- Explain method and limits simply"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "키우기",
+      "Grow"
+     ],
+     "done_when": [
+      "두 기수 이어서 결과가 좋고 한 기수의 손익이 플러스예요.",
+      "Two cohorts in a row had good results and each makes money."
+     ],
+     "steps": [
+      {
+       "title": [
+        "기수별 손익표",
+        "Cohort profit sheet"
+       ],
+       "why": [
+        "학생이 늘면 강사와 돌봄 비용도 같이 늘어요.",
+        "More students also means more teaching and support cost."
+       ],
+       "request": [
+        "한 기수 손익 계산표를 만들어 줘.\n- 모집 광고, 강사, 조교, 장소, 도구, 환불 비용\n- 본전이 되는 학생 수\n- 10명, 20명, 30명일 때 비교\n- 질을 떨어뜨리지 않고 줄일 비용",
+        "Create a per-cohort profit sheet.\n- Ads, teachers, assistants, space, tools, refunds\n- Students needed to break even\n- Compare 10, 20 and 30 students\n- Costs to cut without hurting quality"
+       ]
+      },
+      {
+       "title": [
+        "회사 협력 제안서",
+        "Employer partnership proposal"
+       ],
+       "why": [
+        "회사가 돈을 내거나 뽑아 주면 모집비가 크게 줄어요.",
+        "When employers pay or hire, recruiting gets cheaper."
+       ],
+       "request": [
+        "회사 협력 제안서를 만들어 줘.\n- 회사가 얻는 것 3가지\n- 함께할 방법: 과제, 멘토, 채용의 날, 직원 교육\n- 1쪽 소개와 첫 메일\n- 먼저 연락할 회사 30곳의 조건",
+        "Write an employer partnership proposal.\n- 3 benefits for the company\n- Ways to join: task, mentor, hiring day, staff training\n- One-page intro and first email\n- Criteria for the first 30 companies"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "교육 시설 등록·신고 확인",
+      "Check education licensing"
+     ],
+     "why": [
+      "온라인인지, 장소가 있는지, 몇 시간인지에 따라 한국은 학원이나 평생교육시설 신고 대상이 될 수 있어요.",
+      "Depending on format, place and hours, Korea may require registration as an academy or lifelong education facility."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 관할 교육지원청 / 해외: 주·시 교육 허가 기관",
+      "Korea: local education office / elsewhere: state or city licensing"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/42de0414-9ecf-464d-8faf-a8c1de5c907d.pdf"
+    },
+    {
+     "title": [
+      "환불 규칙 법에 맞추기",
+      "Follow refund law"
+     ],
+     "why": [
+      "한국 학원은 진행한 만큼에 따라 돌려줄 금액이 정해져 있어요.",
+      "Korean academies must refund by legal ratios based on progress."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 교육지원청 교습비 반환 기준",
+      "Korea: tuition refund standard"
+     ],
+     "url": "https://www.gne.go.kr/www/information/hakwon/hakwon02/hakwon02_05.jsp"
+    },
+    {
+     "title": [
+      "취업 광고 문장 검토",
+      "Review job claims in ads"
+     ],
+     "why": [
+      "사실과 다른 취업률 광고는 벌금과 환불로 이어질 수 있어요.",
+      "False placement claims can lead to fines and refunds."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 공정거래위원회 표시광고 안내 / 해외: 소비자 보호 기관",
+      "Korea: Fair Trade Commission / elsewhere: consumer agency"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Bloom_Institute_of_Technology"
+    },
+    {
+     "title": [
+      "나중에 내는 학비 계약 주의",
+      "Be careful with pay-later tuition"
+     ],
+     "why": [
+      "취업 뒤 갚는 계약은 대출로 볼 수 있어 전문가 확인이 꼭 필요해요.",
+      "Income-based deals may be treated as loans, so get legal advice."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "변호사, 금융 감독 기관",
+      "Lawyer and financial regulator"
+     ],
+     "url": "https://en.wikipedia.org/wiki/Bloom_Institute_of_Technology"
+    },
+    {
+     "title": [
+      "국비 과정 조건 확인",
+      "Check state-funded training rules"
+     ],
+     "why": [
+      "심사와 출석 기준이 까다롭고 신규 기관은 바로 못 할 수 있어요. 2026년부터 배우는 사람 부담금도 생겼다는 보도가 있어요.",
+      "Rules are strict and new providers may not qualify at once. A learner copay from 2026 has been reported."
+     ],
+     "stage": 4,
+     "must": false,
+     "where": [
+      "한국: 고용24, 직업능력심사평가원",
+      "Korea: Work24 and the training evaluation agency"
+     ],
+     "url": "https://magazine.hankyung.com/business/article/202512243774b"
+    },
+    {
+     "title": [
+      "강사 계약과 자료 권리",
+      "Teacher contracts and content rights"
+     ],
+     "why": [
+      "강사가 떠날 때 수업 자료를 누가 쓰는지 다툼이 생겨요.",
+      "Disputes arise over who may use materials when a teacher leaves."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "계약서로 직접",
+      "In the contract"
+     ],
+     "url": "https://toss.im/tossfeed/article/well-contract-07"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "끝까지 한 비율",
+      "Completion rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "시작한 사람 모두를 기준으로 세요. 첫 2주에 많이 떨어지면 난이도와 입학 기준을 먼저 의심해요.",
+      "Count everyone who started. A drop in the first 2 weeks points to difficulty or admissions."
+     ],
+     "low": [
+      "그만두는 학생 줄이기 계획을 만들어 줘.\n- 떠난 때와 이유\n- 지금 위험한 학생과 오늘 할 연락\n- 첫 2주 과정에서 뺄 것과 나눌 것\n- 다음 주에 볼 숫자",
+      "Plan to cut dropouts.\n- When and why people left\n- Who is at risk now and today's contact\n- What to remove or split in the first 2 weeks\n- Numbers for next week"
+     ]
+    },
+    {
+     "name": [
+      "6개월 안 관련 일 취업률",
+      "In-field jobs within 6 months"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "스스로 발표한 숫자가 많아 다른 곳과 바로 비교하면 안 돼요. 계산 방법부터 같게 해요.",
+      "Many published rates are self-reported, so match the method before comparing."
+     ],
+     "low": [
+      "취업률을 올리는 계획을 만들어 줘.\n- 지원, 답장, 면접, 합격 가운데 막힌 곳\n- 졸업생별 이번 주 할 일\n- 연락할 회사와 소개 글\n- 과정에서 바꿀 내용",
+      "Plan to raise job placement.\n- Which step fails: apply, reply, interview, offer\n- This week's action per graduate\n- Companies to contact and intro message\n- Changes to the program"
+     ]
+    },
+    {
+     "name": [
+      "한 명 모집 비용",
+      "Cost to recruit one learner"
+     ],
+     "unit": [
+      "원",
+      "KRW"
+     ],
+     "better": "down",
+     "every": "month",
+     "guide": [
+      "한 명이 남기는 돈보다 크면 학생이 늘수록 손해예요.",
+      "If it exceeds profit per learner, growth loses money."
+     ],
+     "low": [
+      "모집 비용을 낮추는 안을 만들어 줘.\n- 곳마다 쓴 돈과 등록한 수\n- 설명회, 졸업생 소개, 회사 추천 비교\n- 멈출 광고와 늘릴 활동\n- 4주 실험 계획",
+      "Plan to lower recruiting cost.\n- Spend and enrollment by channel\n- Compare info sessions, alumni referral, employers\n- Ads to stop and activities to grow\n- A 4-week experiment"
+     ]
+    },
+    {
+     "name": [
+      "추천하겠다는 학생",
+      "Learners who would recommend us"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "주마다 짧게 물어요. 갑자기 떨어지면 강사보다 과제 양과 답변 속도를 먼저 봐요.",
+      "Ask briefly each week. If it drops, check workload and response time first."
+     ],
+     "low": [
+      "만족도를 되살리는 계획을 만들어 줘.\n- 낮게 준 학생에게 물을 질문\n- 불만을 과제, 속도, 답변, 분위기로 나누기\n- 이번 주 고칠 2가지\n- 학생에게 알릴 글",
+      "Plan to restore satisfaction.\n- Questions for low scorers\n- Sort into workload, pace, response, mood\n- 2 fixes this week\n- A message to learners"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "큰 부트캠프들도 문을 닫았어요. 신입 채용이 줄고 AI가 기초 코딩을 하게 된 것이 이유로 꼽혀요.",
+     "Even large bootcamps closed, with weaker junior hiring and AI doing basic coding cited as reasons."
+    ],
+    [
+     "취업률은 누구를 빼고 계산했는지에 따라 크게 달라져요.",
+     "Placement rates change a lot depending on who is left out."
+    ],
+    [
+     "강사가 좋아도 질문에 하루 넘게 답이 없으면 학생은 떠나요.",
+     "Even with good teachers, learners leave when questions wait over a day."
+    ],
+    [
+     "배우는 사람의 수준 차이가 크면 모두가 불만이에요. 입학 확인이 필요해요.",
+     "Wide skill gaps frustrate everyone. Check readiness at entry."
+    ],
+    [
+     "값이 싼 시범 기수라도 돈을 받아야 진짜 의견과 완주가 나와요.",
+     "Charge something even for a pilot, or feedback and completion are not real."
+    ],
+    [
+     "졸업 뒤 취업까지 3~6개월은 걸린다고 보고 돌봄 계획을 세우세요.",
+     "Assume 3 to 6 months to find work and plan support for it."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "배우는 사람이 끝나고 무엇을 하길 바라요?",
+      "What should learners do afterward?"
+     ],
+     "why": [
+      "취업, 창업, 지금 일 잘하기에 따라 과정이 달라져요.",
+      "A job, a startup and doing current work better need different programs."
+     ],
+     "c": [
+      [
+       "새 직업 얻기",
+       "Get a new job"
+      ],
+      [
+       "지금 일 더 잘하기",
+       "Do current work better"
+      ],
+      [
+       "창업하기",
+       "Start a business"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "가르칠 사람이 있나요?",
+      "Do you have teachers?"
+     ],
+     "why": [
+      "현장에서 일한 사람이 있어야 믿음이 생겨요.",
+      "Real work experience builds trust."
+     ],
+     "c": [
+      [
+       "제가 직접",
+       "I will teach"
+      ],
+      [
+       "구해 뒀어요",
+       "Already found"
+      ],
+      [
+       "없어요",
+       "Not yet"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "온라인과 오프라인 중 무엇이에요?",
+      "Online or in person?"
+     ],
+     "why": [
+      "신고와 비용, 돌봄 방법이 달라져요.",
+      "Permits, cost and support differ."
+     ],
+     "c": [
+      [
+       "온라인 실시간",
+       "Live online"
+      ],
+      [
+       "오프라인",
+       "In person"
+      ],
+      [
+       "섞어서",
+       "Mixed"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "기간은 얼마나 생각해요?",
+      "How long will it be?"
+     ],
+     "why": [
+      "짧을수록 목표를 하나로 좁혀야 해요.",
+      "The shorter it is, the narrower the goal."
+     ],
+     "c": [
+      [
+       "4주 이하",
+       "Up to 4 weeks"
+      ],
+      [
+       "8~12주",
+       "8 to 12 weeks"
+      ],
+      [
+       "6개월",
+       "6 months"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "돈은 누가 내요?",
+      "Who pays?"
+     ],
+     "why": [
+      "학생, 회사, 정부마다 약속할 결과가 달라요.",
+      "Learners, employers and government expect different results."
+     ],
+     "c": [
+      [
+       "배우는 사람",
+       "Learners"
+      ],
+      [
+       "회사",
+       "Employers"
+      ],
+      [
+       "정부 지원",
+       "Government"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "Scrimba: Best Coding Bootcamps in 2026",
+     "url": "https://scrimba.com/articles/best-coding-bootcamps-in-2026-costs-job-rates-and-how-to-choose/"
+    },
+    {
+     "title": "Hakia: The Bootcamp Shakeout",
+     "url": "https://hakia.com/news/bootcamp-shakeout-2026/"
+    },
+    {
+     "title": "Bloom Institute of Technology (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Bloom_Institute_of_Technology"
+    },
+    {
+     "title": "CIRR: Our standards",
+     "url": "https://cirr.org/our-standards"
+    },
+    {
+     "title": "Backward Design (Toronto)",
+     "url": "https://ocw.utoronto.ca/backward-design/"
+    },
+    {
+     "title": "한경: 국비 훈련 자부담 (2025-12)",
+     "url": "https://magazine.hankyung.com/business/article/202512243774b"
+    },
+    {
+     "title": "교습비 반환 기준 (경남교육청)",
+     "url": "https://www.gne.go.kr/www/information/hakwon/hakwon02/hakwon02_05.jsp"
+    },
+    {
+     "title": "Ruzuku: Pilot course playbook",
+     "url": "https://www.ruzuku.com/learn/articles/pilot-course-playbook"
+    }
+   ]
+  },
+  {
+   "id": "tutoring",
+   "name": [
+    "과외·공부방·학원",
+    "Tutoring or academy"
+   ],
+   "match": [
+    "과외",
+    "공부방",
+    "학원",
+    "교습소",
+    "보습",
+    "영어 교실",
+    "수학 교실",
+    "피아노 교실",
+    "tutoring",
+    "tutor",
+    "academy",
+    "after-school class",
+    "language school"
+   ],
+   "summary": [
+    "새 학생을 모으는 것보다 다니는 학생이 남는 것이 더 중요해요. 처음 수준을 정확히 보고, 자주 만나고, 자란 것을 부모에게 보여 주는 곳이 이겨요.",
+    "Keeping students matters more than recruiting them. Winners diagnose level well, meet often and show parents the growth."
+   ],
+   "stages": [
+    {
+     "name": [
+      "누구를 도울지 정하기",
+      "Choose who you help"
+     ],
+     "done_when": [
+      "과목, 학년, 어려움이 한 문장으로 좁혀졌고 부모 8명의 이야기를 들었어요.",
+      "Subject, grade and problem fit one sentence, and you heard 8 parents."
+     ],
+     "steps": [
+      {
+       "title": [
+        "동네 수요 조사",
+        "Study local demand"
+       ],
+       "why": [
+        "동네마다 부족한 과목과 나이가 달라요.",
+        "Each area lacks different subjects and ages."
+       ],
+       "request": [
+        "우리 동네 과외·학원 조사표를 만들어 줘.\n- 걸어서 15분 안 10곳의 과목, 학년, 값, 반 크기\n- 가까운 학교와 학생 수 흐름\n- 부모 모임 글에 자주 나오는 고민 5가지\n- 비어 있는 자리 3곳과 근거",
+        "Survey local tutoring.\n- 10 places within 15 minutes' walk: subject, grade, price, class size\n- Nearby schools and enrollment trend\n- 5 common worries in parent communities\n- 3 gaps with evidence"
+       ]
+      },
+      {
+       "title": [
+        "수업 약속 정하기",
+        "Define your promise"
+       ],
+       "why": [
+        "'성적 올려 드려요'는 모두가 하는 말이라 기억나지 않아요.",
+        "Everyone says \"better grades\", so no one remembers it."
+       ],
+       "request": [
+        "우리 수업 소개 한 장을 만들어 줘.\n- 어떤 학생의 어떤 어려움을 몇 주에 어떻게 바꾸는지\n- 하는 일과 하지 않는 일\n- 점수를 보장하지 않으면서 믿음을 주는 문장\n- 부모가 물을 질문 10개와 답",
+        "Write a one-page class promise.\n- Which student, which problem, changed how in how many weeks\n- What we do and do not do\n- Trustworthy wording without guaranteeing scores\n- 10 parent questions with answers"
+       ]
+      },
+      {
+       "title": [
+        "과외·교습소·학원 비교",
+        "Compare legal forms"
+       ],
+       "why": [
+        "한국은 동시에 가르치는 수와 장소에 따라 신고 종류가 달라요.",
+        "In Korea the filing depends on place and number taught at once."
+       ],
+       "request": [
+        "시작 형태 비교표를 만들어 줘.\n- 개인과외, 교습소, 학원의 인원, 장소, 자격, 신고 방법, 강사를 쓸 수 있는지\n- 드는 돈과 준비 기간\n- 지금 우리에게 맞는 것과 다음 단계로 옮길 때\n- 관할 교육지원청에 확인할 질문",
+        "Compare ways to start.\n- Private tutoring, small class, academy: number, place, qualification, filing, whether staff may be hired\n- Cost and preparation time\n- Best fit now and when to move up\n- Questions for the local education office"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "수업 만들기",
+      "Build the teaching"
+     ],
+     "done_when": [
+      "학생 3명에게 4주 시범 수업을 했고 처음과 끝을 비교했어요.",
+      "You taught 3 students for 4 weeks and compared start and end."
+     ],
+     "steps": [
+      {
+       "title": [
+        "처음 수준 확인지",
+        "Level check"
+       ],
+       "why": [
+        "어디서 막혔는지 모르면 아는 것만 다시 가르치게 돼요.",
+        "Without finding the gap you reteach what they know."
+       ],
+       "request": [
+        "처음 수준 확인지를 만들어 줘.\n- 20분 안에 끝나는 문제와 말로 설명하기\n- 틀린 이유를 개념, 읽기, 실수, 자신감으로 나누는 표\n- 부모에게 보낼 한 장 결과지\n- 아이가 시험처럼 겁먹지 않는 말",
+        "Create a level check.\n- Under 20 minutes, with problems and explaining aloud\n- Sort errors into concept, reading, slip, confidence\n- A one-page result for parents\n- Words that keep children from feeling tested"
+       ]
+      },
+      {
+       "title": [
+        "12주 수업 계획",
+        "12-week plan"
+       ],
+       "why": [
+        "자주 만나고 양이 충분해야 효과가 나요.",
+        "Frequent, sufficient sessions make the difference."
+       ],
+       "request": [
+        "12주 수업 계획을 만들어 줘.\n- 주 3회를 기준으로, 어려우면 주 2회와 짧은 온라인 확인\n- 지금 학년 공부에 바로 필요한 구멍부터 메우기\n- 수업마다 되짚기, 새것, 혼자 해 보기, 확인 순서\n- 4주마다 성장 확인",
+        "Create a 12-week plan.\n- 3 sessions a week, or 2 plus a short online check\n- Fix gaps needed for the current grade first\n- Each lesson: review, new, solo try, check\n- Growth check every 4 weeks"
+       ]
+      },
+      {
+       "title": [
+        "수업 자료 묶음",
+        "Lesson materials"
+       ],
+       "why": [
+        "매번 새로 만들면 지치고 질이 들쭉날쭉해져요.",
+        "Making it fresh each time is tiring and uneven."
+       ],
+       "request": [
+        "첫 4주 수업 자료를 만들어 줘.\n- 수업마다 설명, 예시, 연습문제 쉬움·보통·어려움\n- 정답과 자주 틀리는 이유\n- 10분 숙제와 부모 도움 한 줄\n- 저작권 걱정이 없는 새 문제로",
+        "Create materials for the first 4 weeks.\n- Explanation, example, easy, medium and hard practice per lesson\n- Answers and common errors\n- 10-minute homework with one line for parents\n- Original problems with no copyright concern"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "문 열 준비",
+      "Prepare to open"
+     ],
+     "done_when": [
+      "신고를 마쳤고 값, 환불, 안전 규칙을 글로 써서 붙였어요.",
+      "Filing is done, and price, refund and safety rules are posted."
+     ],
+     "steps": [
+      {
+       "title": [
+        "값과 시간표 정하기",
+        "Price and timetable"
+       ],
+       "why": [
+        "수업 준비 시간을 빼먹으면 시간당 버는 돈이 아주 적어져요.",
+        "Forgetting prep time makes hourly pay tiny."
+       ],
+       "request": [
+        "값과 시간표 계산표를 만들어 줘.\n- 수업, 준비, 부모 연락, 이동 시간을 모두 넣은 시간당 수입\n- 월세, 교재, 세금, 빈자리까지 넣은 본전 학생 수\n- 1:1, 3명, 6명 반 비교\n- 방학과 시험 기간 시간표",
+        "Create a price and timetable sheet.\n- Hourly income including prep, parent contact and travel\n- Break-even students with rent, books, tax and empty seats\n- Compare 1:1, 3 and 6 per class\n- Holiday and exam timetables"
+       ]
+      },
+      {
+       "title": [
+        "안내문과 규칙",
+        "Notices and rules"
+       ],
+       "why": [
+        "환불과 결석 보충은 가장 흔한 다툼이에요.",
+        "Refunds and make-up lessons cause the most disputes."
+       ],
+       "request": [
+        "학부모 안내문 묶음을 만들어 줘.\n- 값, 환불, 결석·보충, 방학, 사진 동의\n- 한국이면 교육지원청 환불 기준에 맞추기\n- 다쳤을 때 연락 순서\n- 읽기 쉬운 한 장과 자세한 문서 따로",
+        "Create a parent information pack.\n- Price, refund, absence and make-up, holidays, photo consent\n- Match the legal refund standard if in Korea\n- Contact order in case of injury\n- One easy page plus a detailed version"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "첫 학생 모으기",
+      "Get first students"
+     ],
+     "done_when": [
+      "무료 상담에서 등록까지 과정이 돌아가고 본전 학생 수의 절반을 넘었어요.",
+      "The path from consultation to enrollment works and you passed half of break-even."
+     ],
+     "steps": [
+      {
+       "title": [
+        "동네 홍보 계획",
+        "Local promotion plan"
+       ],
+       "why": [
+        "부모는 광고보다 아는 부모의 말을 믿어요.",
+        "Parents trust other parents over ads."
+       ],
+       "request": [
+        "한 달 동네 홍보 계획을 만들어 줘.\n- 무료 공부법 모임, 학교 앞, 부모 모임, 지도 등록\n- 블로그 글 8개 주제(부모 고민에 답하는 글)\n- 소개해 준 가정에 고마움을 전하는 방법\n- 주마다 상담 수 목표",
+        "Plan a month of local promotion.\n- Free study-skills session, near schools, parent groups, map listing\n- 8 blog topics answering parent worries\n- A way to thank families who refer\n- Weekly consultation goal"
+       ]
+      },
+      {
+       "title": [
+        "상담 대본과 연락표",
+        "Consultation script"
+       ],
+       "why": [
+        "상담 뒤 연락을 잊어서 놓치는 학생이 많아요.",
+        "Many are lost simply because nobody followed up."
+       ],
+       "request": [
+        "상담 대본과 뒤 연락표를 만들어 줘.\n- 먼저 아이 이야기를 듣는 질문 8개\n- 우리와 맞지 않을 때 다른 곳을 알려 주는 말\n- 상담, 수준 확인, 결과, 등록 단계별 다음 연락 날\n- 보낼 짧은 메시지 5개",
+        "Create a consultation script and follow-up table.\n- 8 questions that listen to the child's story first\n- What to say when we are not a fit\n- Next contact date at each step\n- 5 short messages"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "남게 하고 키우기",
+      "Retain and grow"
+     ],
+     "done_when": [
+      "석 달 넘게 다닌 학생이 대부분이고 다른 사람이 가르쳐도 질이 같아요.",
+      "Most students stay past 3 months and quality holds with other teachers."
+     ],
+     "steps": [
+      {
+       "title": [
+        "월간 성장 편지",
+        "Monthly growth letter"
+       ],
+       "why": [
+        "부모가 변화를 못 보면 아이가 잘해도 그만둬요.",
+        "If parents do not see change, they quit even when it works."
+       ],
+       "request": [
+        "학부모에게 보낼 월간 성장 편지 틀을 만들어 줘.\n- 할 수 있게 된 것, 아직 어려운 것, 다음 달 목표\n- 문제나 글의 전과 후를 나란히\n- 집에서 5분 할 일 하나\n- 걱정되는 소식을 전하는 문장 예시",
+        "Create a monthly growth letter.\n- What the child can now do, what is hard, next goal\n- Before and after work side by side\n- One 5-minute thing at home\n- Sample wording for difficult news"
+       ]
+      },
+      {
+       "title": [
+        "강사 채용과 교육",
+        "Hire and train tutors"
+       ],
+       "why": [
+        "원장만 잘 가르치면 늘릴 수 없어요.",
+        "If only you teach well, you cannot grow."
+       ],
+       "request": [
+        "강사 채용과 교육 안내서를 만들어 줘.\n- 공고, 시범 수업 평가표, 확인할 서류\n- 첫 2주 교육과 수업 보기 일정\n- 수업 질을 보는 점검표 10개\n- 학생이 강사만 따라 떠나지 않게 하는 방법",
+        "Create a tutor hiring and training guide.\n- Ad, trial rubric, papers to verify\n- First 2 weeks of training and observation\n- 10-point lesson quality checklist\n- How to keep families loyal to the school, not one tutor"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "개인과외·교습소·학원 신고",
+      "File the right license (Korea)"
+     ],
+     "why": [
+      "형태마다 신고가 다르고 인원 기준을 넘으면 불법 운영이 될 수 있어요.",
+      "Each form has its own filing, and exceeding the limit can be illegal."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 관할 교육지원청 / 해외: 지역 사업·교육 허가 기관",
+      "Korea: local education office / elsewhere: local licensing"
+     ],
+     "url": "https://www.sen.go.kr/resources/www/data/minwonservice_3.pdf"
+    },
+    {
+     "title": [
+      "건물 용도와 유해업소 확인",
+      "Check building and surroundings"
+     ],
+     "why": [
+      "용도가 맞지 않거나 같은 건물에 유해업소가 있으면 등록이 안 될 수 있어요.",
+      "Wrong use or a harmful business in the building can block registration."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 건축물대장, 교육지원청",
+      "Korea: building register and education office"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1140/2-1-2-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "값과 환불 기준 붙이기",
+      "Post prices and refund rules"
+     ],
+     "why": [
+      "한국 학원은 안과 밖 정해진 곳에 붙여야 해요. 신고한 값보다 더 받으면 안 돼요.",
+      "Korean academies must post them inside and outside, and not charge beyond the reported price."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 교육지원청 안내",
+      "Korea: education office guidance"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/ordin/2098/1-1-2-2/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "책임보험 가입",
+      "Buy liability insurance"
+     ],
+     "why": [
+      "다친 학생의 치료비를 혼자 감당하게 될 수 있어요. 지역 조례마다 한도와 기한이 있어요.",
+      "You could face injury costs alone. Local rules set limits and deadlines."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 보험사, 지역 조례 확인",
+      "Korea: insurer, check local ordinance"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/ordin/2098/1-1-2-2/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "강사 범죄경력 확인",
+      "Check tutors' records"
+     ],
+     "why": [
+      "아이를 가르치는 사람은 일하기 전에 확인해야 해요.",
+      "Anyone teaching children must be checked before starting."
+     ],
+     "stage": 4,
+     "must": true,
+     "where": [
+      "한국: 경찰서, 본인 동의 필요",
+      "Korea: police, with consent"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1121/4-2-1-10/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "강사 등록과 해임 알리기",
+      "Report hiring and leaving"
+     ],
+     "why": [
+      "한국 학원은 강사를 쓰거나 그만두면 정해진 날 안에 알려야 해요. 지역 예시로는 15일이에요.",
+      "Korean academies must report staff changes in time, for example within 15 days."
+     ],
+     "stage": 4,
+     "must": true,
+     "where": [
+      "한국: 교육지원청",
+      "Korea: education office"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/ordin/2098/1-1-2-2/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "통학차 규칙 확인",
+      "School bus rules"
+     ],
+     "why": [
+      "13세 미만을 태우면 신고와 함께 타는 어른이 필요해요.",
+      "Carrying under-13s needs registration and an escort in Korea."
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "한국: 관할 경찰서",
+      "Korea: local police"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/631/2-2-5-17/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "늦은 시간 수업 제한 확인",
+      "Check late-hour limits"
+     ],
+     "why": [
+      "학생을 가르칠 수 있는 시간이 지역마다 정해져 있어요. 밤 10시까지인 곳이 있어요.",
+      "Local rules limit teaching hours for students, 10 pm in some areas."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 시·도 조례",
+      "Korea: provincial ordinance"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/ordin/2098/1-1-2-2/parsed/content.view.html"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "계속 다니는 비율",
+      "Monthly retention"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "지난달 학생 가운데 이번 달도 다니는 비율이에요. 떨어지면 부모에게 성장을 보여 줬는지부터 봐요.",
+      "Share of last month's students who stayed. If it drops, check whether parents see growth."
+     ],
+     "low": [
+      "그만두는 학생 줄이기 계획을 만들어 줘.\n- 떠난 학생의 이유와 다닌 기간\n- 지금 위험해 보이는 학생과 신호\n- 이번 주 부모에게 할 연락\n- 수업에서 바꿀 2가지",
+      "Plan to cut dropouts.\n- Reasons and length of stay for those who left\n- Students at risk and the signs\n- Parent contacts this week\n- 2 changes in teaching"
+     ]
+    },
+    {
+     "name": [
+      "상담 뒤 등록률",
+      "Consultation to enrollment"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "낮으면 값보다 상담 뒤 연락이 없었는지 먼저 확인해요.",
+      "If low, check follow-up before price."
+     ],
+     "low": [
+      "상담 등록률을 올리는 안을 만들어 줘.\n- 단계별로 멈춘 수\n- 등록하지 않은 부모에게 물을 질문\n- 다시 보낼 메시지 3개\n- 시범 수업 바꿀 점",
+      "Plan to raise enrollment after consultation.\n- Where people stop\n- Questions for parents who did not enroll\n- 3 follow-up messages\n- Changes to the trial lesson"
+     ]
+    },
+    {
+     "name": [
+      "수업 빠진 비율",
+      "Missed sessions"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "down",
+     "every": "week",
+     "guide": [
+      "자주 만나는 것이 효과의 핵심이에요. 늘면 시간표가 아이에게 맞는지 물어요.",
+      "Frequent contact drives results. If rising, ask whether the time suits the child."
+     ],
+     "low": [
+      "결석 줄이기 계획을 만들어 줘.\n- 요일·시간별 결석\n- 보충 방법 비교\n- 부모와 아이에게 보낼 글\n- 시간표 바꾸는 안",
+      "Plan to reduce missed sessions.\n- Absences by day and time\n- Compare make-up options\n- Messages to parent and child\n- Timetable changes"
+     ]
+    },
+    {
+     "name": [
+      "4주 성장 확인",
+      "4-week growth check"
+     ],
+     "unit": [
+      "점",
+      "points"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "처음 확인지와 같은 수준의 문제로 비교해요. 안 오르면 양과 방법을 바꿔요.",
+      "Compare with problems at the same level as the first check. If flat, change dose or method."
+     ],
+     "low": [
+      "성장이 멈춘 학생 계획을 만들어 줘.\n- 막힌 개념과 증거\n- 수업 횟수와 반 크기 조정\n- 다른 설명 방법 3가지\n- 부모에게 솔직히 알리는 글",
+      "Plan for students who stalled.\n- The blocked concept with evidence\n- Adjust frequency and group size\n- 3 other ways to explain\n- An honest note to parents"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "한 번에 3명 이하, 일주일에 3번 이상 만날 때 효과가 가장 잘 나왔다는 연구가 많아요.",
+     "Research favors groups of 3 or fewer meeting 3+ times a week."
+    ],
+    [
+     "낮은 학년 내용만 다시 풀게 하면 더 뒤처질 수 있어요. 지금 배우는 것과 이어 주세요.",
+     "Only redoing lower-grade work can leave students further behind. Link it to current lessons."
+    ],
+    [
+     "학생이 원할 때만 도와주는 방식은 정작 필요한 학생이 잘 쓰지 않아요.",
+     "On-demand help is used least by those who need it most."
+    ],
+    [
+     "학원을 넘겨받으면 전 원장의 행정처분까지 따라올 수 있어요.",
+     "Taking over an academy can bring the previous owner's penalties."
+    ],
+    [
+     "교재비나 보충비를 따로 받는 것이 안 될 수 있어요. 교습비에 넣는 항목을 확인하세요.",
+     "Charging separately for books or make-ups may not be allowed. Check what tuition must include."
+    ],
+    [
+     "시험 뒤와 방학 앞에 많이 그만둬요. 한 달 전에 다음 계획을 보여 주세요.",
+     "Many leave after exams and before holidays. Show the next plan a month early."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "누구를 가르치고 싶어요?",
+      "Whom do you want to teach?"
+     ],
+     "why": [
+      "나이에 따라 시간표와 말투가 달라져요.",
+      "Timetable and tone depend on age."
+     ],
+     "c": [
+      [
+       "초등",
+       "Elementary"
+      ],
+      [
+       "중·고등",
+       "Middle and high"
+      ],
+      [
+       "어른",
+       "Adults"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "어디서 가르쳐요?",
+      "Where will you teach?"
+     ],
+     "why": [
+      "장소가 신고 종류를 정해요.",
+      "Place decides the filing."
+     ],
+     "c": [
+      [
+       "집이나 학생 집",
+       "Home"
+      ],
+      [
+       "빌린 공간",
+       "Rented space"
+      ],
+      [
+       "온라인",
+       "Online"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "한 반에 몇 명을 생각해요?",
+      "How many per class?"
+     ],
+     "why": [
+      "적을수록 효과가 좋지만 값이 올라가요.",
+      "Smaller works better but costs more."
+     ],
+     "c": [
+      [
+       "1명",
+       "1"
+      ],
+      [
+       "2~4명",
+       "2 to 4"
+      ],
+      [
+       "5명 이상",
+       "5 or more"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "가르쳐 본 경험이 있어요?",
+      "Teaching experience?"
+     ],
+     "why": [
+      "처음이면 시범 학생 3명부터 시작해요.",
+      "If new, start with 3 trial students."
+     ],
+     "c": [
+      [
+       "처음이에요",
+       "New"
+      ],
+      [
+       "1~2년",
+       "1 to 2 years"
+      ],
+      [
+       "3년 이상",
+       "3+ years"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "한 달에 얼마를 벌어야 해요?",
+      "How much must you earn monthly?"
+     ],
+     "why": [
+      "필요한 학생 수가 바로 나와요.",
+      "It gives the number of students needed."
+     ],
+     "c": [
+      [
+       "용돈 정도",
+       "Side income"
+      ],
+      [
+       "생활비",
+       "A living"
+      ],
+      [
+       "직원 월급까지",
+       "Staff salaries too"
+      ]
+     ],
+     "pick": 1
+    }
+   ],
+   "sources": [
+    {
+     "title": "EdResearch: High-Impact Tutoring",
+     "url": "https://nssa.stanford.edu/sites/default/files/EdResearch%20Accelerating%20Student%20Learning%20With%20High-Impact%20Tutoring.pdf"
+    },
+    {
+     "title": "서울시교육청: 과외·교습소·학원 민원 안내",
+     "url": "https://www.sen.go.kr/resources/www/data/minwonservice_3.pdf"
+    },
+    {
+     "title": "경남교육청: 학원·교습소·개인과외 기준",
+     "url": "https://www.gne.go.kr/www/information/hakwon/hakwon02/hakwon02_01.jsp"
+    },
+    {
+     "title": "경남교육청: 교습비 반환 기준",
+     "url": "https://www.gne.go.kr/www/information/hakwon/hakwon02/hakwon02_05.jsp"
+    },
+    {
+     "title": "찾기쉬운 생활법령: 학원 시설",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1140/2-1-2-5/parsed/content.view.html"
+    },
+    {
+     "title": "학원 운영자 준수사항 (조례)",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/ordin/2098/1-1-2-2/parsed/content.view.html"
+    },
+    {
+     "title": "경기도 학원 업무 사례집 (2025)",
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_1937/2025/05/032e093a-e43f-4cd8-bf6a-f06174289323.pdf"
+    }
+   ]
+  },
+  {
+   "id": "online-course",
+   "name": [
+    "온라인 강의",
+    "Online course"
+   ],
+   "match": [
+    "온라인 강의",
+    "온라인 클래스",
+    "온라인 수업",
+    "온라인 교육",
+    "인터넷 강의",
+    "인강",
+    "클래스101",
+    "전자 강의",
+    "online course",
+    "online class",
+    "e-learning",
+    "cohort course",
+    "webinar"
+   ],
+   "summary": [
+    "영상을 다 찍고 나서 파는 순서가 가장 흔한 실패예요. 먼저 소수에게 직접 가르치며 돈을 받아 보고, 그 내용을 강의로 만드는 편이 안전해요.",
+    "The most common failure is recording everything and then trying to sell. Teach a few paying people live first, then turn it into a course."
+   ],
+   "stages": [
+    {
+     "name": [
+      "주제 확인하기",
+      "Validate the topic"
+     ],
+     "done_when": [
+      "실제로 10명이 이 문제로 고생한다고 말했고 바뀐 모습이 한 문장이에요.",
+      "10 people described struggling with this, and the change fits one sentence."
+     ],
+     "steps": [
+      {
+       "title": [
+        "배울 사람 인터뷰",
+        "Interview learners"
+       ],
+       "why": [
+        "'들을래요?'에는 다 좋다고 해요. 이미 써 본 방법을 물어야 진짜예요.",
+        "Everyone says yes to \"would you take it?\" Ask what they already tried."
+       ],
+       "request": [
+        "배울 사람 인터뷰 질문지를 만들어 줘.\n- 마지막으로 이 문제 때문에 힘들었던 날의 이야기\n- 이미 쓴 돈과 시간, 그만둔 이유\n- 사도 되는지 묻지 않기\n- 10명 답을 정리하는 표",
+        "Create learner interview questions.\n- The last day this problem hurt\n- Money and time already spent, and why they stopped\n- Never ask \"would you buy it?\"\n- A table for 10 answers"
+       ]
+      },
+      {
+       "title": [
+        "비슷한 강의 조사",
+        "Study similar courses"
+       ],
+       "why": [
+        "비슷한 강의가 있다는 건 사는 사람이 있다는 뜻이기도 해요.",
+        "Existing courses also prove that buyers exist."
+       ],
+       "request": [
+        "비슷한 강의 비교표를 만들어 줘.\n- 10개의 값, 길이, 방식, 수강생 수, 후기\n- 별점 낮은 후기의 불만 묶음\n- 우리만 할 수 있는 약속 하나\n- 링크와 확인 날짜",
+        "Compare similar courses.\n- 10 courses: price, length, format, learners, reviews\n- Grouped complaints from low ratings\n- One promise only we can make\n- Links and date checked"
+       ]
+      },
+      {
+       "title": [
+        "강의 약속 한 문장",
+        "One-sentence promise"
+       ],
+       "why": [
+        "많이 담은 강의보다 하나를 끝내 주는 강의가 팔려요.",
+        "A course that finishes one thing sells better than one that covers all."
+       ],
+       "request": [
+        "강의 약속과 목차를 만들어 줘.\n- '누가, 몇 주 뒤, 무엇을 할 수 있다' 한 문장\n- 끝나면 손에 남는 결과물\n- 꼭 필요한 단계 5~7개만\n- 뺀 내용과 이유",
+        "Write the course promise and outline.\n- One sentence: who can do what after how many weeks\n- What they hold in their hands at the end\n- Only the 5 to 7 necessary steps\n- What we left out and why"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "먼저 팔아 보기",
+      "Sell before building"
+     ],
+     "done_when": [
+      "2주 안에 10명이 미리 돈을 냈거나 30명이 기다리기에 등록했어요.",
+      "Within 2 weeks 10 people prepaid or 30 joined the waitlist."
+     ],
+     "steps": [
+      {
+       "title": [
+        "판매 페이지 먼저 쓰기",
+        "Write the sales page first"
+       ],
+       "why": [
+        "판매 글이 안 써지면 강의가 아직 뚜렷하지 않은 거예요.",
+        "If the sales page is hard to write, the course is unclear."
+       ],
+       "request": [
+        "판매 페이지 글을 만들어 줘.\n- 문제, 바뀐 모습, 배우는 순서, 강사, 값, 환불, 질문\n- 맞는 사람과 맞지 않는 사람\n- 미리 신청하는 사람에게 주는 것과 시작 날짜\n- 거짓 마감이나 과장된 수입 약속 금지",
+        "Write the sales page.\n- Problem, change, steps, teacher, price, refund, questions\n- Who fits and who does not\n- What early buyers get, and the start date\n- No fake deadlines or income promises"
+       ]
+      },
+      {
+       "title": [
+        "알리기 4주 계획",
+        "4-week audience plan"
+       ],
+       "why": [
+        "들을 사람이 없는 날 문을 열면 좋은 강의도 조용해요.",
+        "Even a good course is silent when launched to no one."
+       ],
+       "request": [
+        "4주 알리기 계획을 만들어 줘.\n- 한 곳만 골라 깊게 하기와 고른 이유\n- 도움이 되는 무료 글·영상 주제 8개\n- 메일이나 채팅방에 모으는 방법\n- 신청자 수에 따른 계속, 고치기, 멈추기 기준",
+        "Create a 4-week audience plan.\n- One channel, and why\n- 8 helpful free post or video topics\n- How to gather an email list or chat group\n- Rules for go, fix or stop by sign-ups"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "시범 수업 하기",
+      "Teach a live pilot"
+     ],
+     "done_when": [
+      "5~10명과 실시간으로 끝까지 했고 막히는 두 곳을 고쳤어요.",
+      "You finished live with 5 to 10 people and fixed the top 2 sticking points."
+     ],
+     "steps": [
+      {
+       "title": [
+        "시범 수업 진행안",
+        "Pilot lesson plans"
+       ],
+       "why": [
+        "실시간으로 하면 어디서 표정이 굳는지 보여요.",
+        "Live teaching shows exactly where people get lost."
+       ],
+       "request": [
+        "주별 시범 수업 진행안을 만들어 줘.\n- 60분 순서: 되짚기, 설명 15분, 직접 해 보기, 질문\n- 주마다 작은 과제와 의견 주는 방법\n- 첫 주에 꼭 하나를 끝내게 하는 활동\n- 수업 뒤 1분 설문",
+        "Create weekly pilot lesson plans.\n- 60 minutes: review, 15-minute talk, practice, questions\n- A small weekly task and how feedback is given\n- An activity that guarantees one win in week one\n- A 1-minute survey after class"
+       ]
+      },
+      {
+       "title": [
+        "완주 돕는 장치",
+        "Completion support"
+       ],
+       "why": [
+        "혼자 듣는 강의는 대부분 끝까지 듣지 않아요.",
+        "Most people never finish courses alone."
+       ],
+       "request": [
+        "끝까지 듣게 하는 계획을 만들어 줘.\n- 시작할 때 스스로 약속을 쓰는 카드\n- 함께 시작하고 함께 끝나는 날짜\n- 3일, 7일 멈춘 사람에게 보낼 글\n- 과제를 서로 봐 주는 짝 정하기",
+        "Create a completion plan.\n- A commitment card written at the start\n- Shared start and end dates\n- Messages after 3 and 7 days of silence\n- Pairs who review each other's work"
+       ]
+      },
+      {
+       "title": [
+        "후기와 결과 모으기",
+        "Collect results"
+       ],
+       "why": [
+        "말뿐인 칭찬보다 전과 후의 결과물이 믿음을 줘요.",
+        "Before and after work convinces more than praise."
+       ],
+       "request": [
+        "결과와 후기를 모으는 양식을 만들어 줘.\n- 처음과 끝의 결과물 비교\n- 솔직한 질문 5개(아쉬운 점 포함)\n- 공개해도 되는지 묻는 동의서\n- 결과에서 고칠 점 2가지 뽑기",
+        "Create a form to collect results.\n- Work before and after\n- 5 honest questions including what was missing\n- Consent to publish\n- 2 fixes drawn from results"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "강의로 만들기",
+      "Produce the course"
+     ],
+     "done_when": [
+      "강의, 자료, 환불, 문의 답변이 준비됐고 낯선 사람 3명이 막힘없이 들었어요.",
+      "Lessons, materials, refunds and support are ready, and 3 strangers got through without help."
+     ],
+     "steps": [
+      {
+       "title": [
+        "촬영 대본과 목록",
+        "Scripts and shot list"
+       ],
+       "why": [
+        "짧게 나눈 영상이 고치기도 쉽고 끝까지 보기도 쉬워요.",
+        "Short lessons are easier to fix and to finish."
+       ],
+       "request": [
+        "촬영 대본과 목록을 만들어 줘.\n- 한 편 5~10분, 한 편에 하나만\n- 첫 30초에 오늘 할 수 있게 되는 것\n- 화면, 말, 자막, 준비물\n- 소리와 자막 확인표",
+        "Create scripts and a shot list.\n- 5 to 10 minutes each, one idea each\n- What they will be able to do, in the first 30 seconds\n- Screen, speech, captions, props\n- Sound and caption checklist"
+       ]
+      },
+      {
+       "title": [
+        "연습지와 확인 문제",
+        "Worksheets and checks"
+       ],
+       "why": [
+        "보기만 하면 안다고 착각하기 쉬워요.",
+        "Watching alone creates a false sense of knowing."
+       ],
+       "request": [
+        "강의별 연습지를 만들어 줘.\n- 직접 해 보는 과제 하나와 잘한 예\n- 이해했는지 보는 문제 3개와 풀이\n- 자주 하는 실수와 고치는 방법\n- 휴대폰에서도 쓰기 쉬운 모양",
+        "Create worksheets for each lesson.\n- One hands-on task and a good example\n- 3 check questions with explanations\n- Common mistakes and fixes\n- Easy to use on a phone"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "출시하고 이어 팔기",
+      "Launch and keep selling"
+     ],
+     "done_when": [
+      "한 번의 출시를 되돌아봤고 다음 판매 방법을 숫자로 정했어요.",
+      "You reviewed one launch and chose the next sales method with numbers."
+     ],
+     "steps": [
+      {
+       "title": [
+        "출시 주간 메시지",
+        "Launch week messages"
+       ],
+       "why": [
+        "대부분은 첫날과 마지막 날에 사요. 가운데가 조용해도 정상이에요.",
+        "Most buy on the first and last days. A quiet middle is normal."
+       ],
+       "request": [
+        "5~7일 출시 메시지를 만들어 줘.\n- 알림 1개, 중간 3개, 마지막 2개\n- 진짜 마감과 이유\n- 망설이는 이유별 답변\n- 날마다 볼 숫자와 바꿀 것",
+        "Write messages for a 5 to 7 day launch.\n- 1 announcement, 3 middle, 2 final\n- A real deadline and reason\n- Answers for each hesitation\n- Daily numbers and what to change"
+       ]
+      },
+      {
+       "title": [
+        "출시 돌아보기",
+        "Launch review"
+       ],
+       "why": [
+        "돌아보지 않으면 다음에도 같은 돈을 버려요.",
+        "Without a review you waste the same money again."
+       ],
+       "request": [
+        "출시 돌아보기 보고서를 만들어 줘.\n- 본 사람, 신청, 구매, 환불, 완주 수\n- 산 이유와 안 산 이유\n- 늘 팔기와 기수로 팔기 비교\n- 다음에 바꿀 3가지",
+        "Write a launch review.\n- Views, sign-ups, sales, refunds, completions\n- Why people bought or did not\n- Compare always-on sales and cohorts\n- 3 changes for next time"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "평생교육시설 신고 대상 확인",
+      "Check lifelong education filing (Korea)"
+     ],
+     "why": [
+      "한국은 돈을 받고 10명 이상에게 30시간 이상 온라인으로 가르치면 신고 대상이 될 수 있어요.",
+      "In Korea, paid online teaching to 10+ people for 30+ hours may need filing."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "한국: 관할 교육지원청 / 해외: 지역 교육 허가 기관",
+      "Korea: local education office / elsewhere: local authority"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/42de0414-9ecf-464d-8faf-a8c1de5c907d.pdf"
+    },
+    {
+     "title": [
+      "사업자등록과 통신판매 신고",
+      "Business and online seller filing"
+     ],
+     "why": [
+      "계속 돈을 받고 팔면 사업이에요. 플랫폼에서 팔아도 확인이 필요해요.",
+      "Selling regularly is a business, even on a platform."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "한국: 세무서, 정부24 / 해외: 세무 기관",
+      "Korea: tax office, Gov24 / elsewhere: tax agency"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/2985/2-2-1-2/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "환불 규칙 미리 쓰기",
+      "State refund rules first"
+     ],
+     "why": [
+      "들은 만큼 빼고 돌려주는 기준이 없으면 다툼이 나요.",
+      "Without a pro-rated rule, disputes follow."
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "판매 페이지와 결제 화면",
+      "Sales page and checkout"
+     ],
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/42de0414-9ecf-464d-8faf-a8c1de5c907d.pdf"
+    },
+    {
+     "title": [
+      "음악·그림·글꼴 권리 확인",
+      "Check rights to music, images, fonts"
+     ],
+     "why": [
+      "남의 자료가 들어가면 강의 전체를 내려야 할 수 있어요.",
+      "One unlicensed item can take the whole course down."
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "각 자료의 사용 조건 페이지",
+      "License page of each asset"
+     ],
+     "url": "https://toss.im/tossfeed/article/well-contract-07"
+    },
+    {
+     "title": [
+      "수강생 얼굴·글 사용 동의",
+      "Consent to use learner content"
+     ],
+     "why": [
+      "시범 수업 녹화와 후기를 쓰려면 미리 동의를 받아야 해요.",
+      "Recording pilots and using reviews needs prior consent."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "신청서에 동의 칸 넣기",
+      "Consent box on the sign-up form"
+     ],
+     "url": "https://braindetox.kr/posts/web_service_launch_legal_checklist_2026.html"
+    },
+    {
+     "title": [
+      "플랫폼 계약 조건 읽기",
+      "Read platform terms"
+     ],
+     "why": [
+      "다른 곳에서 팔 수 없거나 값을 마음대로 못 정하는 조건이 있을 수 있어요.",
+      "Terms may forbid selling elsewhere or setting your price."
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "판매 플랫폼 계약서",
+      "Platform contract"
+     ],
+     "url": "https://toss.im/tossfeed/article/well-contract-07"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "첫 주에 한 강을 끝낸 비율",
+      "Finished a lesson in week one"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "첫 주에 하나를 끝낸 사람이 끝까지 갈 가능성이 훨씬 높아요. 낮으면 첫 강을 더 짧고 쉽게 해요.",
+      "Those who finish one lesson in week one are far more likely to complete. If low, shorten the first lesson."
+     ],
+     "low": [
+      "첫 주 참여를 올리는 계획을 만들어 줘.\n- 첫 강에서 멈춘 때\n- 10분 안에 끝나는 새 첫 과제\n- 1일, 3일째 보낼 글\n- 일주일 뒤 비교할 숫자",
+      "Plan to lift week-one activity.\n- Where people stop in lesson one\n- A new first task under 10 minutes\n- Messages for day 1 and day 3\n- Numbers to compare in a week"
+     ]
+    },
+    {
+     "name": [
+      "끝까지 들은 비율",
+      "Completion rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "무료 공개 강의는 한 자릿수가 흔하고, 날짜가 정해진 과정이 더 높아요. 낮으면 길이부터 줄여요.",
+      "Free open courses often see single digits, and fixed-date courses do better. If low, shorten first."
+     ],
+     "low": [
+      "완주율을 올리는 안을 만들어 줘.\n- 강의별로 떠나는 곳\n- 뺄 강의와 나눌 강의\n- 함께 듣는 기간과 짝 제도\n- 끝낸 사람에게 줄 것",
+      "Plan to raise completion.\n- Where people leave, by lesson\n- Lessons to cut or split\n- Shared periods and pairs\n- Something for finishers"
+     ]
+    },
+    {
+     "name": [
+      "판매 페이지 구매율",
+      "Sales page conversion"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "본 사람 가운데 산 비율이에요. 낮으면 디자인보다 약속 문장과 증거를 먼저 바꿔요.",
+      "Share of viewers who buy. If low, change the promise and proof before the design."
+     ],
+     "low": [
+      "판매 페이지 개선안을 만들어 줘.\n- 첫 문장 3가지 새로 쓰기\n- 빠진 증거와 질문\n- 값과 환불이 잘 보이는지\n- 한 번에 하나씩 바꾸는 실험",
+      "Plan to improve the sales page.\n- 3 new opening lines\n- Missing proof and questions\n- Whether price and refund are clear\n- Experiments, one change at a time"
+     ]
+    },
+    {
+     "name": [
+      "환불률",
+      "Refund rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "down",
+     "every": "month",
+     "guide": [
+      "오르면 강의가 나쁜 것보다 약속과 내용이 다른 경우가 많아요.",
+      "A rise often means the promise and content differ."
+     ],
+     "low": [
+      "환불 줄이기 계획을 만들어 줘.\n- 이유별 묶음\n- 판매 글에서 고칠 문장\n- 첫 주 도움\n- 환불한 사람에게 보낼 정중한 질문",
+      "Plan to reduce refunds.\n- Reasons grouped\n- Sales wording to fix\n- Week-one help\n- A polite question for those who left"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "무료 공개 강의를 끝까지 들은 사람은 중간값이 약 6.5%였어요. 녹화 영상만으로는 부족해요.",
+     "Median completion of free open courses was about 6.5%. Recorded video alone is not enough."
+    ],
+    [
+     "첫 주에 한 강을 끝낸 사람은 78%가 완주했고 아닌 사람은 17%였다는 자료가 있어요.",
+     "One platform saw 78% completion among those who finished a lesson in week one, against 17% for others."
+    ],
+    [
+     "팔로워 수보다 메일이나 채팅방에서 답해 주는 100명이 더 잘 사요.",
+     "A hundred people who reply beat thousands of followers."
+    ],
+    [
+     "장비에 돈을 쓰기 전에 소리만 또렷하게 하세요. 화면보다 소리가 나쁘면 떠나요.",
+     "Fix the sound before buying gear. Bad audio drives people away faster than bad video."
+    ],
+    [
+     "강의 하나로 오래 벌기는 어려워요. 다음 강의나 모임으로 이어지는 길을 생각해 두세요.",
+     "One course rarely lasts. Plan the next course or community."
+    ],
+    [
+     "돈을 벌게 해 준다는 약속은 특히 위험해요. 할 수 있게 되는 일을 약속하세요.",
+     "Income promises are risky. Promise a skill instead."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "이 주제로 누군가를 가르쳐 본 적 있어요?",
+      "Have you taught this to anyone?"
+     ],
+     "why": [
+      "없으면 시범 수업부터 해야 해요.",
+      "If not, start with a live pilot."
+     ],
+     "c": [
+      [
+       "없어요",
+       "No"
+      ],
+      [
+       "몇 명에게",
+       "A few people"
+      ],
+      [
+       "많이요",
+       "Many"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "이미 내 글을 보는 사람이 있어요?",
+      "Do you have an audience?"
+     ],
+     "why": [
+      "없으면 알리는 기간을 60~90일 잡아요.",
+      "If not, allow 60 to 90 days to build one."
+     ],
+     "c": [
+      [
+       "없어요",
+       "None"
+      ],
+      [
+       "100명쯤",
+       "About 100"
+      ],
+      [
+       "1,000명 이상",
+       "1,000+"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "어떤 방식이 좋아요?",
+      "Which format?"
+     ],
+     "why": [
+      "함께 듣는 방식은 완주가 높고, 녹화는 손이 덜 가요.",
+      "Live groups finish more, recordings take less time."
+     ],
+     "c": [
+      [
+       "실시간 모임",
+       "Live group"
+      ],
+      [
+       "녹화 강의",
+       "Recorded"
+      ],
+      [
+       "섞어서",
+       "Mixed"
+      ]
+     ],
+     "pick": 2
+    },
+    {
+     "q": [
+      "어디서 팔고 싶어요?",
+      "Where will you sell?"
+     ],
+     "why": [
+      "플랫폼은 손님이 있고 수수료가 높아요.",
+      "Platforms bring buyers but take larger fees."
+     ],
+     "c": [
+      [
+       "강의 플랫폼",
+       "Course platform"
+      ],
+      [
+       "내 사이트",
+       "My own site"
+      ],
+      [
+       "아직 몰라요",
+       "Not sure"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "일주일에 몇 시간 쓸 수 있어요?",
+      "Hours per week?"
+     ],
+     "why": [
+      "시범 수업은 수업 시간의 몇 배로 준비가 들어요.",
+      "A pilot needs several times the class hours in preparation."
+     ],
+     "c": [
+      [
+       "5시간 이하",
+       "Up to 5"
+      ],
+      [
+       "5~15시간",
+       "5 to 15"
+      ],
+      [
+       "그 이상",
+       "More"
+      ]
+     ],
+     "pick": 1
+    }
+   ],
+   "sources": [
+    {
+     "title": "Ruzuku: Pilot course playbook",
+     "url": "https://www.ruzuku.com/learn/articles/pilot-course-playbook"
+    },
+    {
+     "title": "Themeisle: Online course launch checklist",
+     "url": "https://themeisle.com/blog/online-course-launch-checklist/"
+    },
+    {
+     "title": "Rework: Course completion rates",
+     "url": "https://resources.rework.com/libraries/edtech-growth/course-completion-rates"
+    },
+    {
+     "title": "EDUCAUSE: MOOC completion and student intent",
+     "url": "https://er.educause.edu/articles/2014/12/MOOC-completion-and-retention-in-the-context-of-student-intent"
+    },
+    {
+     "title": "PLOS One 2025: MOOC pass rates",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11849841"
+    },
+    {
+     "title": "경기도교육청: 원격 평생교육시설 신고 안내 (2026)",
+     "url": "https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/04/42de0414-9ecf-464d-8faf-a8c1de5c907d.pdf"
+    }
+   ]
+  },
+  {
+   "id": "corporate-training",
+   "name": [
+    "기업 교육·워크숍",
+    "Company training or workshop"
+   ],
+   "match": [
+    "기업 교육",
+    "기업교육",
+    "직원 교육",
+    "사내 교육",
+    "워크숍",
+    "워크샵",
+    "강연",
+    "리더십 교육",
+    "corporate training",
+    "workshop",
+    "staff training",
+    "employee training",
+    "seminar"
+   ],
+   "summary": [
+    "재미있었다는 말보다 '일하는 모습이 바뀌었는지'가 다시 불러 주는 이유예요. 의뢰한 회사가 바꾸고 싶은 숫자에서 거꾸로 교육을 만들어요.",
+    "Being invited back depends on changed work, not on fun. Design backward from the number the client wants to move."
+   ],
+   "stages": [
+    {
+     "name": [
+      "회사 문제 알기",
+      "Understand the client problem"
+     ],
+     "done_when": [
+      "의뢰한 사람과 실제 배울 사람 모두를 만났고 바꿀 행동이 3개 이하로 정해졌어요.",
+      "You met both the buyer and learners, and agreed on 3 or fewer behaviors to change."
+     ],
+     "steps": [
+      {
+       "title": [
+        "의뢰 질문지",
+        "Discovery questions"
+       ],
+       "why": [
+        "교육으로 풀 수 없는 문제에 교육을 팔면 실망만 남아요.",
+        "Selling training for a problem it cannot solve only disappoints."
+       ],
+       "request": [
+        "의뢰 회사에 물을 질문지를 만들어 줘.\n- 교육 뒤 달라져야 할 숫자와 지금 값\n- 그러려면 직원이 다르게 해야 할 행동\n- 전에 한 교육과 안 된 이유\n- 교육 말고 제도나 도구가 문제인지 가리는 질문",
+        "Create discovery questions for the client.\n- The number that should change and its current value\n- What staff must do differently for that\n- Past training and why it failed\n- Questions that reveal if tools or rules are the real problem"
+       ]
+      },
+      {
+       "title": [
+        "배울 사람 사전 조사",
+        "Learner pre-survey"
+       ],
+       "why": [
+        "윗사람이 말한 문제와 직원이 겪는 문제는 자주 달라요.",
+        "What managers report and what staff face often differ."
+       ],
+       "request": [
+        "참가자 사전 설문을 만들어 줘.\n- 3분 안에 끝나는 질문 8개\n- 최근에 어려웠던 실제 상황\n- 수준과 기대, 걱정\n- 결과를 교육에 반영하는 표",
+        "Create a participant pre-survey.\n- 8 questions in 3 minutes\n- A recent real difficulty\n- Level, hopes, worries\n- A table that turns results into design choices"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "교육 설계하기",
+      "Design the training"
+     ],
+     "done_when": [
+      "실제 일 상황으로 연습하는 시간이 설명보다 길어요.",
+      "Practice with real cases takes more time than lecture."
+     ],
+     "steps": [
+      {
+       "title": [
+        "거꾸로 설계표",
+        "Backward design sheet"
+       ],
+       "why": [
+        "결과, 행동, 배움, 분위기 순서로 정해야 빠지는 것이 없어요.",
+        "Going from results to behavior to learning leaves no gaps."
+       ],
+       "request": [
+        "교육 설계표를 만들어 줘.\n- 회사 결과, 바뀔 행동, 필요한 능력, 활동 순서로\n- 능력마다 확인할 방법\n- 꼭 넣을 것과 뺄 것\n- 끝난 뒤 30일 동안 할 일",
+        "Create a backward design sheet.\n- Company result, behavior, skill, activity, in that order\n- How each skill is checked\n- What to include and drop\n- Tasks for the 30 days after"
+       ]
+      },
+      {
+       "title": [
+        "진행 대본과 활동",
+        "Facilitation plan"
+       ],
+       "why": [
+        "시간이 밀리면 가장 중요한 연습이 먼저 잘려요.",
+        "When time slips, the key practice gets cut first."
+       ],
+       "request": [
+        "분 단위 진행표와 활동 안내를 만들어 줘.\n- 처음 10분, 활동, 쉬는 시간, 마무리\n- 활동마다 목적, 설명 말, 준비물, 돌아보기 질문\n- 말이 없는 조와 말이 많은 사람 대처\n- 시간이 30분 모자랄 때 뺄 것",
+        "Create a minute-by-minute plan with activities.\n- Opening 10 minutes, activities, breaks, close\n- Purpose, instructions, materials and debrief for each\n- Handling silent groups and dominant voices\n- What to cut if 30 minutes are lost"
+       ]
+      },
+      {
+       "title": [
+        "자료와 연습지",
+        "Slides and workbook"
+       ],
+       "why": [
+        "읽어 주는 자료는 사람을 재우고, 쓰는 자료는 남아요.",
+        "Slides you read aloud put people to sleep. Workbooks stay."
+       ],
+       "request": [
+        "발표 자료와 연습지를 만들어 줘.\n- 한 장에 한 가지 생각\n- 이 회사의 실제 상황으로 만든 예 3개(비밀은 가리기)\n- 책상에 붙일 한 장 요약\n- 멀리서도 읽히는 글자 크기",
+        "Create slides and a workbook.\n- One idea per slide\n- 3 examples from this company's real situations, confidential parts hidden\n- A one-page desk summary\n- Readable from the back of the room"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "제안하고 계약하기",
+      "Propose and contract"
+     ],
+     "done_when": [
+      "범위, 값, 취소, 자료 권리가 글로 정해졌어요.",
+      "Scope, price, cancellation and content rights are in writing."
+     ],
+     "steps": [
+      {
+       "title": [
+        "제안서와 값",
+        "Proposal and price"
+       ],
+       "why": [
+        "하루 값만 말하면 준비와 뒤 관리가 공짜가 돼요.",
+        "A day rate alone gives away preparation and follow-up."
+       ],
+       "request": [
+        "회사에 보낼 제안서를 만들어 줘.\n- 문제, 바뀔 모습, 진행 방법, 일정, 값\n- 기본, 추천, 확장 3가지 묶음\n- 준비, 진행, 뒤 관리 시간을 넣은 값 계산\n- 담당자가 윗사람에게 보여 줄 한 장",
+        "Write a proposal.\n- Problem, change, approach, schedule, price\n- 3 packages: basic, recommended, extended\n- Price including preparation, delivery and follow-up time\n- One page the contact can show their boss"
+       ]
+      },
+      {
+       "title": [
+        "작은 시범 교육",
+        "Small pilot"
+       ],
+       "why": [
+        "한 팀에서 먼저 해 보면 큰 실수를 싸게 찾아요.",
+        "One team first finds mistakes cheaply."
+       ],
+       "request": [
+        "시범 교육 계획을 만들어 줘.\n- 10~15명, 2시간 구성\n- 볼 것과 물을 것\n- 전체 교육으로 넓힐 기준\n- 담당자에게 보낼 결과 요약 양식",
+        "Plan a pilot session.\n- 10 to 15 people, 2 hours\n- What to observe and ask\n- Criteria to expand to everyone\n- A result summary for the client"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "진행하고 확인하기",
+      "Deliver and check"
+     ],
+     "done_when": [
+      "한 달 뒤 실제 일에서 바뀐 행동을 확인하고 보고했어요.",
+      "A month later you checked real behavior change and reported it."
+     ],
+     "steps": [
+      {
+       "title": [
+        "당일 점검표",
+        "Day-of checklist"
+       ],
+       "why": [
+        "화면이나 소리 문제로 첫 30분을 잃으면 되돌리기 어려워요.",
+        "Losing the first 30 minutes to tech is hard to recover."
+       ],
+       "request": [
+        "교육 당일 점검표를 만들어 줘.\n- 하루 전, 두 시간 전, 시작 직전, 끝난 뒤\n- 장비, 자리 배치, 이름표, 간식, 연락처\n- 온라인일 때 따로 확인할 것\n- 문제가 생겼을 때 두 번째 방법",
+        "Create a day-of checklist.\n- Day before, 2 hours before, just before, after\n- Equipment, seating, name tags, snacks, contacts\n- Extra checks for online sessions\n- A backup for each problem"
+       ]
+      },
+      {
+       "title": [
+        "30일 실천 돕기",
+        "30-day follow-up"
+       ],
+       "why": [
+        "교육장을 나가면 하루 만에 예전 습관으로 돌아가요.",
+        "Old habits return the day after training."
+       ],
+       "request": [
+        "교육 뒤 30일 실천 계획을 만들어 줘.\n- 참가자가 고른 행동 하나와 첫날 할 일\n- 주마다 보낼 짧은 질문\n- 팀장이 해 줄 대화 5분 안내\n- 30일째 확인 설문과 관찰표",
+        "Create a 30-day follow-up plan.\n- One behavior each person picks and the first action\n- A short weekly question\n- A 5-minute conversation guide for managers\n- Day-30 survey and observation sheet"
+       ]
+      },
+      {
+       "title": [
+        "결과 보고서",
+        "Impact report"
+       ],
+       "why": [
+        "좋은 보고서 한 장이 다음 계약을 만들어요.",
+        "One good report wins the next contract."
+       ],
+       "request": [
+        "교육 결과 보고서를 만들어 줘.\n- 반응, 배움, 행동, 회사 결과 네 단계로\n- 숫자와 실제 바뀐 이야기\n- 교육만의 효과라고 말할 수 없는 부분 솔직히\n- 다음에 하면 좋은 일 2가지",
+        "Write the training impact report.\n- 4 levels: reaction, learning, behavior, results\n- Numbers and real stories\n- Be honest about what cannot be credited to training alone\n- 2 next steps"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "계약서에 취소와 권리 쓰기",
+      "Put cancellation and rights in the contract"
+     ],
+     "why": [
+      "전날 취소되거나 자료를 마음대로 다시 쓰는 일이 생겨요.",
+      "Last-minute cancellation and reuse of materials happen."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "의뢰 회사와 직접",
+      "Directly with the client"
+     ],
+     "url": "https://toss.im/tossfeed/article/well-contract-07"
+    },
+    {
+     "title": [
+      "촬영·녹화 동의 정하기",
+      "Agree on recording"
+     ],
+     "why": [
+      "허락 없이 녹화한 교육이 다른 직원에게 계속 쓰일 수 있어요.",
+      "Unapproved recordings can be reused forever."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "의뢰 회사, 참가자",
+      "Client and participants"
+     ],
+     "url": "https://toss.im/tossfeed/article/well-contract-07"
+    },
+    {
+     "title": [
+      "세금 처리 방법 정하기",
+      "Decide tax handling"
+     ],
+     "why": [
+      "개인으로 받는지 사업자로 받는지에 따라 증빙과 받는 돈이 달라요.",
+      "Paperwork and net pay differ for individuals and businesses."
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "한국: 세무서, 홈택스 / 해외: 세무 기관",
+      "Korea: tax office, Hometax / elsewhere: tax agency"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/706/3-2-1-17/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "회사 비밀 지키는 약속",
+      "Confidentiality agreement"
+     ],
+     "why": [
+      "실제 사례를 쓰려면 어디까지 말해도 되는지 정해야 해요.",
+      "Using real cases requires agreed limits."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "의뢰 회사 담당자",
+      "Client contact"
+     ],
+     "url": "https://toss.im/tossfeed/article/well-contract-07"
+    },
+    {
+     "title": [
+      "법정 의무교육인지 확인",
+      "Check if it is mandatory training"
+     ],
+     "why": [
+      "법으로 정한 교육은 강사 자격과 시간, 기록이 정해져 있을 수 있어요. 확인이 필요해요.",
+      "Legally required training may set trainer, hours and records."
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "한국: 고용노동부, 교육 주제별 담당 기관",
+      "Korea: labor ministry or topic agency"
+     ],
+     "url": "https://www.moel.go.kr"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "일에서 쓰고 있는 비율",
+      "Applying it at work"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "30일 뒤 실제로 해 본 사람의 비율이에요. 낮으면 교육 내용보다 팀장의 도움이 없는지 봐요.",
+      "Share who tried it after 30 days. If low, look at manager support before content."
+     ],
+     "low": [
+      "실천을 늘리는 계획을 만들어 줘.\n- 막힌 이유 묶음\n- 더 작은 첫 행동\n- 팀장에게 부탁할 일 2가지\n- 2주 뒤 다시 확인하는 질문",
+      "Plan to increase application.\n- Blocks grouped by reason\n- A smaller first action\n- 2 requests for managers\n- Questions for a check in 2 weeks"
+     ]
+    },
+    {
+     "name": [
+      "다시 맡긴 회사 비율",
+      "Clients who rebook"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "새 회사를 찾는 것보다 싸요. 낮으면 결과 보고를 했는지부터 확인해요.",
+      "Cheaper than finding new clients. If low, check whether you reported results."
+     ],
+     "low": [
+      "재의뢰를 늘리는 계획을 만들어 줘.\n- 지난 의뢰마다 마지막 연락\n- 결과 한 장과 다음 제안\n- 연락 순서와 메일\n- 소개를 부탁하는 말",
+      "Plan to win repeat work.\n- Last contact for each past client\n- One-page result and next offer\n- Contact order and email\n- Wording to ask for referrals"
+     ]
+    },
+    {
+     "name": [
+      "한 번 진행의 시간당 수입",
+      "Income per hour worked"
+     ],
+     "unit": [
+      "원",
+      "KRW"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "준비와 이동까지 넣어 계산해요. 낮으면 새로 만드는 자료가 너무 많은 거예요.",
+      "Include prep and travel. If low, you are building too much from scratch."
+     ],
+     "low": [
+      "수익을 올리는 계획을 만들어 줘.\n- 일마다 쓴 시간\n- 다시 쓸 수 있는 자료\n- 묶음 값과 최소 값\n- 하지 않을 의뢰의 기준",
+      "Plan to raise income per hour.\n- Time spent by task\n- Reusable materials\n- Packages and minimum fee\n- Rules for declining work"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "만족도 점수가 높아도 일은 안 바뀔 수 있어요. 행동까지 확인하세요.",
+     "High satisfaction does not mean changed work. Check behavior."
+    ],
+    [
+     "결과를 묻는 시간과 돈을 계약에 넣지 않으면 평가 단계는 사라져요.",
+     "If follow-up is not in the contract, evaluation disappears."
+    ],
+    [
+     "한 번에 많은 것을 가르치면 하나도 남지 않아요. 행동 세 개까지만 고르세요.",
+     "Teach too much and nothing stays. Limit to 3 behaviors."
+    ],
+    [
+     "억지로 온 사람이 있다고 생각하고 첫 10분을 만드세요.",
+     "Design the first 10 minutes for people who were made to come."
+    ],
+    [
+     "매출이 올랐다고 교육 덕분이라고만 말하면 믿음을 잃어요. 다른 이유도 함께 적으세요.",
+     "Crediting all sales growth to training loses trust. Name other causes too."
+    ],
+    [
+     "교육 담당자는 '왜 필요한지, 지금 무엇이 문제인지'를 먼저 묻는 강사를 고르라고 권해요.",
+     "Buyers are advised to pick trainers who ask about the problem before showing slides."
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "누가 이 교육을 원해요?",
+      "Who asked for this training?"
+     ],
+     "why": [
+      "돈을 내는 사람과 배우는 사람의 기대가 달라요.",
+      "Payers and learners expect different things."
+     ],
+     "c": [
+      [
+       "대표·임원",
+       "Executives"
+      ],
+      [
+       "인사·교육 담당",
+       "HR"
+      ],
+      [
+       "팀장",
+       "Team leaders"
+      ]
+     ],
+     "pick": -1
+    },
+    {
+     "q": [
+      "교육 뒤 무엇이 달라져야 해요?",
+      "What must change afterward?"
+     ],
+     "why": [
+      "이 답이 교육 전체를 정해요.",
+      "This answer shapes everything."
+     ],
+     "c": [
+      [
+       "일하는 방법",
+       "How they work"
+      ],
+      [
+       "팀 분위기",
+       "Team mood"
+      ],
+      [
+       "새 도구 쓰기",
+       "Using a new tool"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "시간은 얼마나 있어요?",
+      "How much time is there?"
+     ],
+     "why": [
+      "짧으면 목표를 하나로 줄여요.",
+      "Short time means one goal."
+     ],
+     "c": [
+      [
+       "2시간",
+       "2 hours"
+      ],
+      [
+       "하루",
+       "1 day"
+      ],
+      [
+       "여러 번 나눠서",
+       "Several sessions"
+      ]
+     ],
+     "pick": 2
+    },
+    {
+     "q": [
+      "몇 명이 들어요?",
+      "How many people?"
+     ],
+     "why": [
+      "20명이 넘으면 활동 방식과 돕는 사람이 달라져요.",
+      "Over 20 needs different activities and helpers."
+     ],
+     "c": [
+      [
+       "10명 이하",
+       "Up to 10"
+      ],
+      [
+       "10~20명",
+       "10 to 20"
+      ],
+      [
+       "20명 넘게",
+       "Over 20"
+      ]
+     ],
+     "pick": 1
+    }
+   ],
+   "sources": [
+    {
+     "title": "University of San Diego: Kirkpatrick model",
+     "url": "https://onlinedegrees.sandiego.edu/kirkpatrick-training-evaluation-model"
+    },
+    {
+     "title": "Backward Design (Toronto)",
+     "url": "https://ocw.utoronto.ca/backward-design/"
+    },
+    {
+     "title": "토스피드: 외주 계약 핵심 항목",
+     "url": "https://toss.im/tossfeed/article/well-contract-07"
+    },
+    {
+     "title": "Rework: Course completion rates",
+     "url": "https://resources.rework.com/libraries/edtech-growth/course-completion-rates"
+    },
+    {
+     "title": "McKinsey: Getting more from your training programs",
+     "url": "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/getting-more-from-your-training-programs"
+    },
+    {
+     "title": "CLO: Gap Inc. four levels",
+     "url": "https://www.chieflearningofficer.com/?p=27186"
+    },
+    {
+     "title": "한국 기업교육의 7가지 특징",
+     "url": "https://brunch.co.kr/@bizhrd/438"
+    },
+    {
+     "title": "외부 강사 고르는 법",
+     "url": "https://brunch.co.kr/@ftg78/577"
+    }
+   ]
+  }
+ ]
+}

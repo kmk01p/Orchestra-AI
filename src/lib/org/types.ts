@@ -1,4 +1,5 @@
 import { trDeep } from "../i18n";
+import { KIND_IDS, KINDS, type KindId, type KindInfo } from "./kinds";
 import { z } from "zod";
 
 // 조직 설계서 (v1.0): 팀장은 한 명, 그 밑에 분야별 팀원(개발·마케팅·디자인·검수…)이 있다.
@@ -22,7 +23,7 @@ export const LeadSchema = z.object({
 
 export const OrgSchema = z.object({
   org_name: z.string().min(1).max(40),
-  kind: z.enum(["company", "university"]),
+  kind: z.enum(KIND_IDS),
   mission: z.string().max(200).describe("조직 전체의 핵심 목표 한두 문장"),
   lead: LeadSchema,
   members: z.array(MemberSchema).min(2).max(8).describe("분야별 팀원 3~6명. 결과물을 확인할 검수 담당 1명 포함"),
@@ -41,10 +42,8 @@ export const TIER_LABEL: Record<Tier, { short: string; long: string }> = trDeep(
   light: { short: "가볍고 빠름", long: "가볍고 빠른 모델" },
 });
 
-export const WORDS = trDeep({
-  company: { org: "회사", boss: "대표", bossRoom: "대표실", meeting: "회의실", office: "오피스", lead: "팀장", member: "팀원" },
-  university: { org: "학교", boss: "총장", bossRoom: "총장실", meeting: "세미나실", office: "캠퍼스", lead: "학과장", member: "교수진" },
-} as const);
+/** 종류마다 쓰는 자리·장소 이름 (읽을 때마다 지금 언어로) */
+export const WORDS = new Proxy({} as Record<KindId, KindInfo["words"]>, { get: (_, k) => KINDS[(KIND_IDS as readonly string[]).includes(String(k)) ? (k as KindId) : "company"].words });
 
 /** 검수 담당을 알아보는 규칙 (분야나 하는 일에 이 말이 있으면 검수 담당) */
 export const REVIEWER_RE = /QA|검수|리뷰|품질|테스트|평가|채점|review|quality|test|evaluat|grad(e|ing|er)/i;

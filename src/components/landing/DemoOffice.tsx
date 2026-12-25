@@ -2,6 +2,7 @@
 import { trDeep } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Scene3D } from "../office/Scene3D";
+import type { Kind } from "@/lib/org/types";
 import type { Bot, Member, Session } from "../office/Scene";
 
 // 랜딩 화면용: 진짜 서버 없이 '하루 일과'를 자동으로 보여 주는 3D 미리보기
@@ -29,7 +30,7 @@ const BEATS: Beat[] = trDeep<Beat[]>([
   { set: { r: { activity: "offline" } } },
 ]);
 
-export function DemoOffice({ kind = "company" as "company" | "university" }) {
+export function DemoOffice({ kind = "company" as Kind }) {
   const [i, setI] = useState(0);
   useEffect(() => { const t = setInterval(() => setI((x) => (x + 1) % BEATS.length), 3200); return () => clearInterval(t); }, []);
   const beat = BEATS[i];

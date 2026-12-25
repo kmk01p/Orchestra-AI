@@ -2,6 +2,7 @@
 import http from "node:http";
 let failNext = 0; // POST /v1/_fail {n}: 다음 n번은 한도 초과(429)로 답한다
 let calls = 0, embeds = 0, lastSystem = "";
+const texts = []; // POST /v1/_next {match, text} 로 넣어 둔 글 답 (팀원이 쓰는 결과물 흉내)
 const queued = []; // POST /v1/_next 로 넣어 둔 답 (다음 JSON 답에 그대로 씀, 시스템 글에 match가 있으면 그 답만)
 const systems = [];
 const hooks = [];
@@ -79,10 +80,11 @@ http.createServer(async (req, res) => {
     const text = sm ? JSON.stringify(gen(JSON.parse(sm[1]))) : "제미나이 기본 주소로 답했어요";
     return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: "생각 중", thought: true }, { text }], role: "model" }, finishReason: "STOP" }], usageMetadata: { promptTokenCount: 50, candidatesTokenCount: 10 } }));
   }
+  if (req.url.startsWith("/two/") && !req.url.startsWith("/two/v1/")) { res.statusCode = 404; return res.end("{}"); } // /v1을 빼먹은 주소
   if (req.url.endsWith("/_last")) return res.end(JSON.stringify({ system: lastSystem, calls }));
   if (req.url.endsWith("/_systems")) return res.end(JSON.stringify({ systems }));
   if (req.url.endsWith("/_fail")) { failNext = JSON.parse(b).n; return res.end("{}"); }
-  if (req.url.endsWith("/_next")) { queued.push(JSON.parse(b)); return res.end("{}"); }
+  if (req.url.endsWith("/_next")) { const q = JSON.parse(b); (q.text ? texts : queued).push(q); return res.end("{}"); }
   if (req.url.endsWith("/models")) return res.end(JSON.stringify({ data: [{ id: "fake-model" }] }));
   if (req.url.endsWith("/embeddings")) {
     // 가짜 임베딩: 두 글자 조각을 768칸에 흩뿌린 뒤 길이 1로 (비슷한 글이면 비슷한 벡터)
@@ -111,6 +113,7 @@ http.createServer(async (req, res) => {
     content = "```json\n" + JSON.stringify(q.answer) + "\n```";
   }
   else if (m) { content = "물론이죠!\n```json\n" + JSON.stringify(gen(JSON.parse(m[1]))) + "\n```"; }
+  else if (texts.some((q) => sys.includes(q.match))) content = texts.splice(texts.findIndex((q) => sys.includes(q.match)), 1)[0].text;
   else if (/긴 문서를 여러 절로 나눠 쓰는/.test(sys)) {
     const u = j.messages.at(-1).content, name = u.match(/^절: (.+)$/m)?.[1] ?? "절";
     content = `${name} 본문입니다.\n\n| 항목 | 내용 |\n|---|---|\n| 호출 | ${calls} |\n\n` + Array.from({ length: 24 }, (_, i) => `${calls}-${i}번째 문장으로 ${name}의 방법과 절차, 담당, 일정, 산출물을 구체적으로 설명합니다.`).join(" ") + (calls % 5 === 0 ? "\n\n- 실적: [대표 확인 필요: 최근 3년 실적]" : "");

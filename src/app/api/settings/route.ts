@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { defaultLang } from "@/lib/mode";
+import { OFFICE_IDS } from "@/lib/office-ids";
 import { requireTenant } from "@/lib/auth";
 import { withTenant } from "@/lib/db";
 import { body, handle } from "@/lib/http";
@@ -24,6 +26,7 @@ export async function GET() {
 }
 
 const Body = z.object({
+  office_design: z.enum(OFFICE_IDS).optional(),
   owner_profile: z.object({ name: z.string().trim().max(30), role: z.string().trim().max(40), about: z.string().trim().max(500) }).optional(),
   daily_credit_cap: z.number().int().positive().max(1_000_000).nullable().optional(),
   approval_kinds: z.array(z.enum(["code_merge", "production_deploy", "external_email", "payment", "certificate_issue"])).optional(),
@@ -41,6 +44,7 @@ export async function PATCH(req: Request) {
     const s = await requireTenant();
     const b = await body(req, Body);
     return withTenant(s.tenantId, async (db) => {
+      if (b.office_design) await db.query(`UPDATE tenants SET office_design = $1`, [b.office_design]);
       if (b.owner_profile) await db.query(`UPDATE tenants SET owner_profile = $1`, [b.owner_profile]);
       if (b.daily_credit_cap !== undefined) await db.query(`UPDATE org_rules SET daily_credit_cap = $1 WHERE is_active`, [b.daily_credit_cap]);
       if (b.approval_kinds) await db.query(`UPDATE org_rules SET approval_kinds = $1 WHERE is_active`, [b.approval_kinds]);
@@ -51,7 +55,7 @@ export async function PATCH(req: Request) {
       if (b.auto_offduty_minutes !== undefined) await db.query(`UPDATE org_rules SET auto_offduty_minutes = $1 WHERE is_active`, [b.auto_offduty_minutes]);
       if (b.daily_call_cap !== undefined) await db.query(`UPDATE org_rules SET daily_call_cap = $1 WHERE is_active`, [b.daily_call_cap]);
       if (b.language) {
-        const from = (await db.query<{ language: string }>(`SELECT language FROM tenants`)).rows[0]?.language ?? "ko";
+        const from = (await db.query<{ language: string }>(`SELECT language FROM tenants`)).rows[0]?.language ?? defaultLang();
         await db.query(`UPDATE tenants SET language = $1`, [b.language]); clearLangCache(s.tenantId);
         // 이미 만든 팀 정보(분야·하는 일·프로젝트·작업 제목)도 새 언어로
         if (from !== b.language) await enqueue(db, s.tenantId, "org.relang", { from, to: b.language }, 0);

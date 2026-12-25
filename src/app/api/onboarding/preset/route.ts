@@ -3,7 +3,8 @@ import { requireTenant } from "@/lib/auth";
 import { withTenant } from "@/lib/db";
 import { body, handle } from "@/lib/http";
 import { loadOnboarding } from "@/lib/onboarding";
-import { PRESETS } from "@/lib/org/presets";
+import { readGuide } from "@/lib/guide";
+import { presetFor } from "@/lib/org/preset-for";
 import { trOrg } from "@/lib/org/translate";
 
 const Body = z.object({ sessionId: z.uuid() });
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
     const b = await body(req, Body);
     return withTenant(s.tenantId, async (db) => {
       const o = await loadOnboarding(db, b.sessionId);
-      const org = { ...trOrg(structuredClone(PRESETS[o.kind])), org_name: o.name };
+      const org = { ...trOrg(presetFor(o.kind, o.transcript[0]?.content ?? "", (await readGuide(db))?.scope)), org_name: o.name };
       await db.query("UPDATE onboarding_sessions SET proposed_org = $2, status = 'proposed', updated_at = now() WHERE id = $1", [o.id, org]);
       return { org };
     });

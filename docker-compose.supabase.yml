@@ -18,6 +18,8 @@ services:
       APP_DB_PASSWORD: "${APP_DB_PASSWORD:?APP_DB_PASSWORD 를 정해 주세요}"
       DATABASE_SSL: ${DATABASE_SSL:-require}
       DATABASE_POOL_MAX: ${DATABASE_POOL_MAX:-5}
+      AUTH_MODE: "accounts"   # 여러 사람이 접속하는 서버라 가입·로그인을 켠다
+      ORCH_DEFAULT_LANG: "${ORCH_DEFAULT_LANG:-en}"
       APP_SECRET: "${APP_SECRET:?APP_SECRET 를 정해 주세요 (openssl rand -hex 32)}"
       APP_URL: ${APP_URL:-http://localhost:3000}
       SEARXNG_URL: ${SEARXNG_URL:-http://searxng:8080}

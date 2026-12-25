@@ -14,7 +14,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     try {
       await api(signup ? "/api/auth/signup" : "/api/auth/login", "POST", signup ? f : { email: f.email, password: f.password });
       const me = await api<{ workspace: { ready: boolean } | null }>("/api/me");
-      go(me.workspace?.ready ? "/office" : "/start");
+      go(me.workspace?.ready ? "/" : "/start");
     } catch (x) { setErr((x as Error).message); setBusy(false); }
   }
   return (

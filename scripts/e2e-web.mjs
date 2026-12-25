@@ -31,9 +31,10 @@ await until("모두 자리에 앉음", async () => (await api("/api/office/state
 // ───── 설정 ─────
 let w = await api("/api/web");
 check("기본 검색기(SearXNG)로 켜져 있음", w.enabled && w.engine === "searxng" && w.builtin, JSON.stringify(w));
+const used0 = w.used; // 처음 계획을 세울 때 이미 찾아본 만큼
 const hits = (await api("/api/web", "POST", { q: "전기차 보조금" })).hits;
 check("시험 검색 결과 3개", hits.length === 3 && hits[0].url.startsWith(`${FAKE}/page/`));
-check("검색 횟수 기록", (await api("/api/web")).used === 1);
+check("검색 횟수 기록", (await api("/api/web")).used === used0 + 1);
 await api("/api/web", "PUT", { enabled: false });
 check("끄기", (await api("/api/web")).enabled === false);
 const off = await api("/api/web", "POST", { q: "전기차" }, false);

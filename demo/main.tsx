@@ -1,7 +1,9 @@
 import { Icon } from "@/components/Icon";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import Home from "@/app/page";
+import { Landing as Home } from "@/components/landing/Landing";
+import { Projects } from "@/components/projects/Projects";
+import { demoSignedIn } from "./sim";
 import { TopNav } from "@/components/TopNav";
 import { LangRoot } from "@/components/Lang";
 import { tx } from "@/lib/i18n";
@@ -129,6 +131,7 @@ function App() {
   if (p.page === "/signup" || p.page === "/login") {
     return <div key={k}><TopNav /><main className="wrap"><AuthForm mode={p.page === "/signup" ? "signup" : "login"} /></main><Shortcut /></div>;
   }
+  if (demoSignedIn()) return <Projects key={k} />;
   return <div key={k}><Home /><Shortcut /></div>;
 }
 createRoot(document.getElementById("root")!).render(<LangRoot><App /></LangRoot>);

@@ -1,7 +1,11 @@
 "use client";
 import { tx } from "@/lib/i18n";
+import { WORDS, type Kind } from "@/lib/org/types";
+import { ZoomBar } from "./ZoomBar";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { buildDecor, buildFloor, buildWalls, type Kit } from "./decor";
+import { officeTheme, type OfficeTheme } from "./themes";
 import { decodeLook, defaultLook, HAIR as LOOK_HAIR, hasTie, isPhoto, tieOf, SHIRTS as LOOK_SHIRTS, SKIN as LOOK_SKIN } from "@/lib/avatar-look";
 import {
   ATLAS_SEAT, BOSS_SEAT, DOOR, H, MEETING_SEATS, ROOMS, W, Scene2D, memberSeat, pathBetween, podCenter, targetOf,
@@ -16,9 +20,12 @@ import {
  */
 
 type Props = {
-  kind: "company" | "university"; bots: Bot[]; members: Member[]; sessions: Session[];
+  kind: Kind; bots: Bot[]; members: Member[]; sessions: Session[];
   selected?: string | null; onSelect?: (id: string) => void; onBoss?: () => void; bossLabel?: string;
   pendingApprovals?: number; height?: string | number; compact?: boolean;
+  /** 전체 화면으로 크게 보기 */
+  full?: boolean; onFull?: () => void;
+  /** 오피스 디자인 (themes.ts) */ design?: string;
 };
 
 const S = 1 / 50; // 평면도 1px → 3D 0.02m
@@ -27,12 +34,6 @@ const wz = (y: number) => (y - H / 2) * S;
 
 const BOOKS = [0x2f3e5c, 0x5b7fa6, 0x8a4b52, 0xb08d62, 0x3f7276, 0x6b7280, 0xc8b79c, 0x4f6f64]; // 책장 서류철
 const PANTS = [0x2a3040, 0x3a3f4b, 0x23262e, 0x4a4640];
-
-// 회사는 현대적인 사무실(콘크리트 회색 + 원목 + 남색), 학교도 같은 사무실 바탕에 초록빛만 살짝
-const THEMES = {
-  company: { ground: 0xd9dde4, floor: 0xe9ebef, wall: 0xf7f8fa, trim: 0x2b3240, meeting: 0xd5deea, hr: 0xdde5e3, boss: 0xd3d9e6, desk: 0xc7a983, accent: 0x1240e0 },
-  university: { ground: 0xd8dfd9, floor: 0xebeeeb, wall: 0xf8faf8, trim: 0x2d3f38, meeting: 0xd9dfe9, hr: 0xe4e2d8, boss: 0xd5dde0, desk: 0xbf9d74, accent: 0x1240e0 },
-};
 
 const mat = (color: number | string, extra: THREE.MeshStandardMaterialParameters = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...extra });
@@ -144,31 +145,17 @@ function makeChar(n: number, opts: { system?: boolean; worker?: boolean; boss?: 
 }
 
 // ───────── 정적인 건물·가구 ─────────
-function buildOffice(root: THREE.Group, kind: Props["kind"]) {
-  const T = THEMES[kind];
+function buildOffice(root: THREE.Group, T: OfficeTheme) {
   const ground = box(26, 0.3, 18, mat(T.ground), 0, -0.3, 0);
   root.add(ground);
   const floor = box(W * S + 0.4, 0.16, H * S + 0.4, mat(T.floor), 0, -0.08, 0);
   root.add(floor);
-  // 바닥 타일 줄무늬
-  const lineM = mat(0xdcdfe5);
-  for (let x = 1; x < 20; x++) root.add(box(0.012, 0.002, H * S, lineM, wx(x * 50), 0.001, 0));
-  // 뒤쪽·왼쪽 벽 (모형처럼 앞쪽은 열어 둔다) + 창문
-  const wallM = mat(T.wall);
-  const winM = mat(0xbfe3f5, { emissive: 0x2a5d73, emissiveIntensity: 0.15 });
-  root.add(box(W * S + 0.4, 1.4, 0.14, wallM, 0, 0.7, wz(0) - 0.2));
-  root.add(box(0.14, 1.4, H * S + 0.4, wallM, wx(0) - 0.2, 0.7, 0));
-  for (let k = 0; k < 7; k++) root.add(box(1.4, 0.6, 0.02, winM, wx(80 + k * 140), 0.85, wz(0) - 0.12));
-  for (let k = 0; k < 3; k++) root.add(box(0.02, 0.6, 1.6, winM, wx(0) - 0.12, 0.85, wz(130 + k * 170)));
-  root.add(box(W * S + 0.4, 0.06, 0.18, mat(T.trim), 0, 1.42, wz(0) - 0.2));
-  root.add(box(0.18, 0.06, H * S + 0.4, mat(T.trim), wx(0) - 0.2, 1.42, 0));
-
   // 방: 색 바닥 + 낮은 칸막이 벽(아래쪽 가운데는 출입구)
   const room = (r: { x: number; y: number; w: number; h: number }, color: number) => {
     const f = box(r.w * S, 0.02, r.h * S, mat(color), wx(r.x + r.w / 2), 0.011, wz(r.y + r.h / 2));
     f.castShadow = false;
     root.add(f);
-    const pm = mat(0xffffff, { transparent: true, opacity: 0.55 });
+    const pm = mat(T.glass, { transparent: true, opacity: 0.55 });
     const fm = mat(T.trim);
     const hgt = 0.55;
     // 오른쪽·왼쪽 칸막이 (반투명 유리)
@@ -185,7 +172,7 @@ function buildOffice(root: THREE.Group, kind: Props["kind"]) {
   room(ROOMS.boss, T.boss);
 
   const deskM = mat(T.desk);
-  const legM = mat(0x5f5a52);
+  const legM = mat(T.leg);
   const desk = (cx: number, cz: number, w: number, d: number) => {
     const g = new THREE.Group();
     g.add(box(w, 0.05, d, deskM, 0, 0.42, 0));
@@ -209,14 +196,14 @@ function buildOffice(root: THREE.Group, kind: Props["kind"]) {
   for (let k = 0; k < 3; k++) for (let j = 0; j < 4; j++) root.add(box(0.16, 0.22, 0.22, mat(BOOKS[(k * 4 + j) % BOOKS.length]), wx(498) + j * 0.19 - 0.18, 0.22 + k * 0.3, wz(38)));
   // 대표실: 큰 책상 + 러그 + 소파
   root.add(desk(wx(900), wz(78), 2.2, 0.7));
-  const rug = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.015, 32), mat(0x8d99ae, { roughness: 1 }));
+  const rug = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.015, 32), mat(T.rug, { roughness: 1 }));
   rug.position.set(wx(810), 0.02, wz(150));
   rug.receiveShadow = true;
   root.add(rug);
-  root.add(box(1.2, 0.3, 0.45, mat(0x495057), wx(760), 0.15, wz(60)));
-  root.add(box(1.2, 0.35, 0.12, mat(0x495057), wx(760), 0.35, wz(48)));
+  root.add(box(1.2, 0.3, 0.45, mat(T.sofa), wx(760), 0.15, wz(60)));
+  root.add(box(1.2, 0.35, 0.12, mat(T.sofa), wx(760), 0.35, wz(48)));
   // 입구 (노란 문 + 매트)
-  root.add(box(1.4, 0.02, 0.9, mat(0x1240e0), wx(DOOR.x + 10), 0.012, wz(DOOR.y - 10)));
+  root.add(box(1.4, 0.02, 0.9, mat(T.mat), wx(DOOR.x + 10), 0.012, wz(DOOR.y - 10)));
   root.add(box(0.1, 1.1, 0.1, mat(T.trim), wx(DOOR.x - 25), 0.55, wz(H) + 0.1));
   root.add(box(0.1, 1.1, 0.1, mat(T.trim), wx(DOOR.x + 45), 0.55, wz(H) + 0.1));
   root.add(box(1.5, 0.1, 0.1, mat(T.trim), wx(DOOR.x + 10), 1.1, wz(H) + 0.1));
@@ -227,7 +214,7 @@ function buildOffice(root: THREE.Group, kind: Props["kind"]) {
     pot.position.y = 0.11;
     g.add(pot);
     for (const [ox, oy, oz, r] of [[0, 0.42, 0, 0.2], [0.1, 0.55, 0.05, 0.14], [-0.08, 0.5, -0.06, 0.15]]) {
-      const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat(0x51a05a, { flatShading: true }));
+      const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mat(T.leaf, { flatShading: true }));
       leaf.position.set(ox, oy, oz);
       leaf.castShadow = true;
       g.add(leaf);
@@ -242,17 +229,18 @@ function buildOffice(root: THREE.Group, kind: Props["kind"]) {
   const jug = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.3, 12), mat(0x74c0fc, { transparent: true, opacity: 0.7 }));
   jug.position.set(wx(640), 0.95, wz(225));
   root.add(jug);
+  const kit: Kit = { root, T, S, wx, wz, mat, box, plant };
+  buildFloor(kit); buildWalls(kit); buildDecor(kit);
   return { desk };
 }
 
 // ───────── 팀장 책상 묶음(팟) ─────────
 type Pod = { group: THREE.Group; screen: THREE.MeshStandardMaterial; memberScreens: Map<string, THREE.MeshStandardMaterial>; key: string };
-function buildPod(kind: Props["kind"], botId: string, deskIdx: number, mems: Member[]): Pod {
-  const T = THEMES[kind];
+function buildPod(T: OfficeTheme, botId: string, deskIdx: number, mems: Member[]): Pod {
   const g = new THREE.Group();
   const c = podCenter(deskIdx);
   const deskM = mat(T.desk);
-  const legM = mat(0x5f5a52);
+  const legM = mat(T.leg);
   const top = box(2.5, 0.05, 0.62, deskM, wx(c.x), 0.42, wz(c.y - 36));
   top.userData.botId = botId;
   g.add(top);
@@ -267,7 +255,7 @@ function buildPod(kind: Props["kind"], botId: string, deskIdx: number, mems: Mem
   g.add(box(0.36, 0.02, 0.12, mat(0xf1f3f5), wx(c.x) + 0.05, 0.455, wz(c.y - 28))); // 키보드
   g.add(box(0.14, 0.12, 0.14, mat(0xffffff), wx(c.x) - 0.85, 0.5, wz(c.y - 36))); // 머그컵
   // 의자
-  const chairM = mat(0x343a40);
+  const chairM = mat(T.chair);
   g.add(box(0.42, 0.06, 0.42, chairM, wx(c.x), 0.26, wz(c.y + 14)));
   g.add(box(0.42, 0.42, 0.06, chairM, wx(c.x), 0.48, wz(c.y + 26)));
   // 팀원 긴 책상
@@ -308,9 +296,9 @@ export function Scene3D(props: Props) {
   const latest = useRef(props);
   latest.current = props;
   const [fallback, setFallback] = useState(false);
-  const [zoom, setZoom] = useState(1);
-  const zoomRef = useRef(1);
-  zoomRef.current = zoom;
+  const [zoom, setZoom] = useState(1); // 화면에 보여 줄 배율 (진짜 값은 view)
+  const view = useRef({ z: 1, x: 0, y: 0 }); // 배율과 화면을 끌어 옮긴 거리
+  const api = useRef<{ zoomBy: (f: number) => void; reset: () => void } | null>(null);
   const sync = useRef<(() => void) | null>(null);
 
   useEffect(() => {
@@ -330,12 +318,13 @@ export function Scene3D(props: Props) {
     renderer.domElement.style.display = "block";
 
     const scene = new THREE.Scene();
+    const theme = officeTheme(latest.current.design, latest.current.kind);
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
     camera.position.set(14, 15, 15);
     camera.lookAt(0, 0, 0.6);
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xc9ced8, 1.6);
+    const hemi = new THREE.HemisphereLight(...theme.hemi);
     scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xfff8ec, 2.1);
+    const sun = new THREE.DirectionalLight(...theme.sun);
     sun.position.set(7, 14, 9);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
@@ -346,7 +335,7 @@ export function Scene3D(props: Props) {
 
     const root = new THREE.Group();
     scene.add(root);
-    buildOffice(root, latest.current.kind);
+    buildOffice(root, theme);
 
     const chars = new Map<string, Char>();
     const memberChars = new Map<string, Char>();
@@ -376,7 +365,7 @@ export function Scene3D(props: Props) {
 
     // 서버 상태가 바뀔 때마다: 캐릭터·책상 추가/제거, 목표 위치 갱신
     sync.current = () => {
-      const { bots, members, kind } = latest.current;
+      const { bots, members } = latest.current;
       const live = new Set<string>();
       for (const b of bots) {
         live.add(b.id);
@@ -411,7 +400,7 @@ export function Scene3D(props: Props) {
         const old = pods.get(b.id);
         if (!old || old.key !== key) {
           if (old) { root.remove(old.group); disposeTree(old.group); }
-          const pod = buildPod(kind, b.id, b.desk, mems);
+          const pod = buildPod(theme, b.id, b.desk, mems);
           pods.set(b.id, pod);
           root.add(pod.group);
         }
@@ -448,16 +437,36 @@ export function Scene3D(props: Props) {
       renderer.domElement.style.width = `${w}px`;
       renderer.domElement.style.height = `${h}px`;
       const aspect = w / Math.max(h, 1);
-      const viewW = (aspect < 1 ? 17 : 22.5) / zoomRef.current; // 세로 화면(휴대폰)에서는 조금 더 가까이
-      const viewH = Math.max(viewW / aspect, 13.5 / zoomRef.current);
+      const viewW = (aspect < 1 ? 17 : 22.5) / view.current.z; // 세로 화면(휴대폰)에서는 조금 더 가까이
+      const viewH = Math.max(viewW / aspect, 15.5 / view.current.z);
       const vw = viewH * aspect;
-      Object.assign(camera, { left: -vw / 2, right: vw / 2, top: viewH / 2, bottom: -viewH / 2 });
+      // 사무실 밖으로 너무 멀리 끌고 가지 않게: 확대한 만큼만 움직일 수 있다
+      const z = view.current.z, room = Math.max(0, z - 1);
+      const lx = (vw * room) / 2, ly = (viewH * room) / 2;
+      const x = (view.current.x = Math.max(-lx, Math.min(lx, view.current.x)));
+      const y = (view.current.y = Math.max(-ly, Math.min(ly, view.current.y)));
+      Object.assign(camera, { left: x - vw / 2, right: x + vw / 2, top: y + viewH / 2, bottom: y - viewH / 2 });
       camera.updateProjectionMatrix();
+    };
+    /** 배율 바꾸기: 가리킨 곳(at)이 그 자리에 그대로 있게 확대한다. at이 없으면 화면 가운데 기준 */
+    const zoomTo = (z: number, at?: { x: number; y: number }) => {
+      const next = Math.max(0.8, Math.min(5, z));
+      const r = renderer.domElement.getBoundingClientRect();
+      const nx = at ? ((at.x - r.left) / r.width) * 2 - 1 : 0, ny = at ? -((at.y - r.top) / r.height) * 2 + 1 : 0;
+      const w0 = camera.right - camera.left, h0 = camera.top - camera.bottom, k = view.current.z / next;
+      view.current.x += (nx * (w0 - w0 * k)) / 2;
+      view.current.y += (ny * (h0 - h0 * k)) / 2;
+      view.current.z = next;
+      fit();
+      setZoom(next);
+    };
+    api.current = {
+      zoomBy: (f) => zoomTo(view.current.z * f),
+      reset: () => { view.current = { z: 1, x: 0, y: 0 }; fit(); setZoom(1); },
     };
     const ro = new ResizeObserver(fit);
     ro.observe(el);
     fit();
-    (el as HTMLDivElement & { _fit?: () => void })._fit = fit;
 
     // 클릭 → 봇 선택
     const ray = new THREE.Raycaster();
@@ -468,14 +477,52 @@ export function Scene3D(props: Props) {
       const hit = ray.intersectObjects(root.children, true).find((h) => h.object.userData.botId || h.object.userData.boss);
       return hit?.object.userData as { botId?: string; boss?: boolean } | undefined;
     };
-    const onDown = (e: PointerEvent) => { downAt = { x: e.clientX, y: e.clientY }; };
+    // 끌어서 옮기기(손가락 하나·마우스), 두 손가락으로 벌려서 확대. 랜딩의 작은 미리보기에서는 끈다
+    const canMove = !latest.current.compact;
+    const touches = new Map<number, { x: number; y: number }>();
+    let moved = false;
+    const spread = () => { const [a, b] = [...touches.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+    const onDown = (e: PointerEvent) => {
+      if (!touches.size) { downAt = { x: e.clientX, y: e.clientY }; moved = false; } else moved = true;
+      if (canMove) { touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); renderer.domElement.setPointerCapture(e.pointerId); }
+    };
     const onUp = (e: PointerEvent) => {
-      if (!downAt || Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) return;
+      touches.delete(e.pointerId);
+      if (e.type === "pointercancel" || moved || !downAt || Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) return;
       const u = pick(e);
       if (u?.botId) latest.current.onSelect?.(u.botId);
       else if (u?.boss) latest.current.onBoss?.();
     };
-    const onMove = (e: PointerEvent) => { renderer.domElement.style.cursor = pick(e) ? "pointer" : "default"; };
+    const onMove = (e: PointerEvent) => {
+      const before = touches.get(e.pointerId);
+      if (!before) { renderer.domElement.style.cursor = pick(e) ? "pointer" : canMove && view.current.z > 1 ? "grab" : "default"; return; }
+      if (touches.size === 2) {
+        const a = spread();
+        touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const b = spread();
+        pan(b.x - a.x, b.y - a.y);
+        if (a.d > 0) zoomTo(view.current.z * (b.d / a.d), b);
+        return;
+      }
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) moved = true;
+      if (moved) { renderer.domElement.style.cursor = "grabbing"; pan(e.clientX - before.x, e.clientY - before.y); }
+    };
+    const pan = (dx: number, dy: number) => {
+      view.current.x -= (dx / el.clientWidth) * (camera.right - camera.left);
+      view.current.y += (dy / el.clientHeight) * (camera.top - camera.bottom);
+      fit();
+    };
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const px = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      zoomTo(view.current.z * Math.exp(-Math.max(-120, Math.min(120, px)) * (e.ctrlKey ? 0.01 : 0.002)), { x: e.clientX, y: e.clientY });
+    };
+    if (canMove) {
+      renderer.domElement.style.touchAction = "none";
+      renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
+      renderer.domElement.addEventListener("pointercancel", onUp);
+    }
     renderer.domElement.addEventListener("pointerdown", onDown);
     renderer.domElement.addEventListener("pointerup", onUp);
     renderer.domElement.addEventListener("pointermove", onMove);
@@ -579,9 +626,9 @@ export function Scene3D(props: Props) {
         c.arms[1].rotation.x = typing ? -1.1 - Math.sin(t * 22) * 0.2 : 0;
       }
       // 대표 + 방 이름
-      const words = kind === "university"
-        ? { meeting: tx("세미나실"), hr: tx("교무·인사처"), boss: tx("총장실") } : { meeting: tx("회의실"), hr: tx("인사·인프라실"), boss: tx("대표실") };
-      place(label("me", "lbl name me", bossLabel ?? (kind === "university" ? tx("총장 (나)") : tx("대표 (나)"))), wx(BOSS_SEAT.x), 1.6, wz(BOSS_SEAT.y));
+      const w = WORDS[kind];
+      const words = { meeting: w.meeting, hr: tx("인사·인프라실"), boss: w.bossRoom };
+      place(label("me", "lbl name me", bossLabel ?? tx("{0} (나)", [w.boss])), wx(BOSS_SEAT.x), 1.6, wz(BOSS_SEAT.y));
       if (!compact) {
         place(label("r-m", "lbl room", words.meeting), wx(ROOMS.meeting.x + 60), 0.05, wz(ROOMS.meeting.y + ROOMS.meeting.h - 8));
         place(label("r-h", "lbl room", words.hr), wx(ROOMS.hr.x + 70), 0.05, wz(ROOMS.hr.y + ROOMS.hr.h - 8));
@@ -602,6 +649,9 @@ export function Scene3D(props: Props) {
       renderer.domElement.removeEventListener("pointerdown", onDown);
       renderer.domElement.removeEventListener("pointerup", onUp);
       renderer.domElement.removeEventListener("pointermove", onMove);
+      renderer.domElement.removeEventListener("wheel", onWheel);
+      renderer.domElement.removeEventListener("pointercancel", onUp);
+      api.current = null;
       disposeTree(scene);
       renderer.dispose();
       renderer.domElement.remove();
@@ -610,23 +660,17 @@ export function Scene3D(props: Props) {
     };
     // kind가 바뀌면 건물을 새로 짓는다
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [props.kind]);
+  }, [props.kind, props.design]);
 
   // 서버 상태가 바뀔 때마다 장면 갱신
   useEffect(() => { sync.current?.(); }, [props.bots, props.members]);
-  useEffect(() => { (host.current as (HTMLDivElement & { _fit?: () => void }) | null)?._fit?.(); }, [zoom]);
 
   if (fallback) return <Scene2D {...props} />;
   return (
-    <div className="scene3d" style={{ height: props.height ?? "100%" }}>
+    <div className="scene3d" style={{ height: props.height ?? "100%", background: officeTheme(props.design, props.kind).sky || undefined }}>
       <div ref={host} className="gl" />
       <div ref={labelsHost} className="labels" />
-      {!props.compact && (
-        <div className="zoom">
-          <button className="btn ghost small" onClick={() => setZoom((z) => Math.min(2.2, z + 0.25))} aria-label={tx("확대")}>＋</button>
-          <button className="btn ghost small" onClick={() => setZoom((z) => Math.max(0.8, z - 0.25))} aria-label={tx("축소")}>－</button>
-        </div>
-      )}
+      {!props.compact && <ZoomBar zoom={zoom} onZoom={(f) => api.current?.zoomBy(f)} onReset={() => api.current?.reset()} full={props.full} onFull={props.onFull} />}
     </div>
   );
 }

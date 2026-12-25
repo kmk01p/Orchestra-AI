@@ -1,0 +1,4654 @@
+{
+ "kind": "studio",
+ "types": [
+  {
+   "id": "webnovel",
+   "name": [
+    "웹소설",
+    "Web novel"
+   ],
+   "match": [
+    "웹소설",
+    "웹 소설",
+    "연재소설",
+    "장르소설",
+    "판타지 소설",
+    "로맨스 소설",
+    "로판",
+    "web novel",
+    "webnovel",
+    "serial fiction",
+    "web serial",
+    "litrpg"
+   ],
+   "summary": [
+    "독자가 다음 화를 누르게 만드는 힘이 전부예요. 첫 10화의 완성도, 미리 써 둔 원고, 쉬지 않는 연재가 성패를 갈라요. 첫 작품이 바로 뜨는 일은 드물어서 완결 경험을 쌓는 것이 중요해요.",
+    "Everything rests on making readers tap the next chapter. Strong first 10 chapters, a backlog and steady updates decide it. A first hit is rare, so finishing works is what builds a career."
+   ],
+   "stages": [
+    {
+     "name": [
+      "기획하기",
+      "Plan"
+     ],
+     "done_when": [
+      "장르, 한 줄 소개, 첫 25화 흐름이 정해졌어요",
+      "Genre, one-line pitch and the first 25 chapters are mapped"
+     ],
+     "steps": [
+      {
+       "title": [
+        "장르와 플랫폼 고르기",
+        "Pick genre and platform"
+       ],
+       "why": [
+        "플랫폼마다 좋아하는 장르와 돈 버는 방식이 달라요",
+        "Each platform favours different genres and payment models"
+       ],
+       "request": [
+        "내가 쓰고 싶은 이야기에 맞는 장르와 연재 플랫폼을 비교해 줘.\n- 플랫폼별 인기 장르, 무료에서 유료로 가는 방법, 신인이 시작하기 쉬운 정도, 독점 조건\n- 지금 상위권 작품 10개의 제목, 소개글, 첫 화 특징\n- 결과물: 비교표와 추천 1개\n- 조건은 공식 안내 링크로 확인하고 못 하면 '확인 필요'로",
+        "Compare genres and platforms for the story I want to write.\n- Popular genres, path from free to paid, ease for newcomers, exclusivity\n- Titles, blurbs and first-chapter traits of 10 top works\n- Output: comparison table with 1 pick\n- Confirm terms on official pages or mark 'to check'"
+       ]
+      },
+      {
+       "title": [
+        "한 줄 소개와 제목 짓기",
+        "Write pitch and title"
+       ],
+       "why": [
+        "독자는 제목과 소개글만 보고 누를지 정해요",
+        "Readers decide from the title and blurb alone"
+       ],
+       "request": [
+        "작품의 한 줄 소개, 제목, 소개글을 만들어 줘.\n- 누가, 어떤 특별한 상황에서, 무엇을 얻으려는지\n- 제목 10개와 어떤 독자가 누를지\n- 소개글 3가지 (다섯 줄 이내)\n- 결과물: 후보표와 추천\n- 이미 있는 작품 제목과 겹치는지 확인",
+        "Write the pitch, titles and blurb.\n- Who, in what unusual situation, wants what\n- 10 titles and who would tap each\n- 3 blurbs of 5 lines or fewer\n- Output: options table with a pick\n- Check titles are not already used"
+       ]
+      },
+      {
+       "title": [
+        "인물과 세계 정리하기",
+        "Build characters, world"
+       ],
+       "why": [
+        "설정이 흔들리면 긴 연재에서 앞뒤가 안 맞아요",
+        "Loose settings break in a long serial"
+       ],
+       "request": [
+        "인물과 세계관 설정집을 만들어 줘.\n- 주인공의 바람, 약점, 매력, 성장\n- 주요 인물 관계, 세계의 규칙 5개\n- 결과물: 연재하면서 계속 고칠 수 있는 설정집",
+        "Make a character and world guide.\n- The lead's desire, flaw, charm and growth\n- Key relationships and 5 world rules\n- Output: a guide we can update during the serial"
+       ]
+      },
+      {
+       "title": [
+        "첫 25화 흐름 짜기",
+        "Map 25 chapters"
+       ],
+       "why": [
+        "주인공이 안 나오거나 지루한 화가 이어지면 독자가 떠나요",
+        "Readers leave after dull stretches or chapters without the lead"
+       ],
+       "request": [
+        "첫 25화의 흐름표를 만들어 줘.\n- 화마다 사건, 주인공이 얻는 것, 마지막 장면의 궁금증\n- 3화 안에 이야기의 재미를 보여주기\n- 답답한 전개가 3화 넘게 이어지지 않게\n- 결과물: 화별 표",
+        "Map the first 25 chapters.\n- Event, what the lead gains, and the hook at the end of each\n- Show the core fun within 3 chapters\n- No frustrating stretch over 3 chapters\n- Output: chapter table"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "미리 쓰기",
+      "Build a backlog"
+     ],
+     "done_when": [
+      "10화 넘게 써 두었고 1화를 다른 사람이 읽어 봤어요",
+      "Over 10 chapters are stocked and someone else has read chapter 1"
+     ],
+     "steps": [
+      {
+       "title": [
+        "1화 다듬기",
+        "Polish chapter 1"
+       ],
+       "why": [
+        "1화에서 가장 많은 독자가 떠나요",
+        "Chapter 1 is where most readers leave"
+       ],
+       "request": [
+        "1화를 독자처럼 읽고 고쳐 줘.\n- 첫 다섯 줄, 설명이 긴 곳, 마지막 궁금증 점검\n- 다른 방식의 첫 장면 3가지\n- 결과물: 고친 원고와 이유\n- 내 말투는 바꾸지 마",
+        "Read chapter 1 as a reader and improve it.\n- First five lines, long explanations, final hook\n- 3 alternative openings\n- Output: revised text with reasons\n- Keep my voice"
+       ]
+      },
+      {
+       "title": [
+        "비축분 쓰기",
+        "Write the backlog"
+       ],
+       "why": [
+        "미리 써 둔 원고가 없으면 아플 때 바로 휴재예요",
+        "With no backlog, one sick day means a break"
+       ],
+       "request": [
+        "다음 5화의 초안을 도와줘.\n- 흐름표 기준으로 장면 순서, 대사 초안, 끝나는 장면\n- 플랫폼의 한 화 분량에 맞추기 (한국 유료 연재는 약 5천 자가 흔해요)\n- 결과물: 화별 초안\n- 설정집과 어긋나는 곳 표시",
+        "Help draft the next 5 chapters.\n- Scene order, dialogue and ending from the map\n- Fit the platform's chapter length (about 5,000 characters is common for paid serials in Korea)\n- Output: draft per chapter\n- Flag clashes with the guide"
+       ]
+      },
+      {
+       "title": [
+        "맞춤법과 흐름 점검",
+        "Edit for flow"
+       ],
+       "why": [
+        "오타와 비문이 많으면 유료로 바꿀 때 약점이 돼요",
+        "Errors hurt most when you go paid"
+       ],
+       "request": [
+        "써 둔 원고를 교정해 줘.\n- 맞춤법, 어색한 문장, 반복되는 말, 앞뒤 안 맞는 설정\n- 결과물: 고친 원고와 자주 틀리는 것 목록",
+        "Proofread the stocked chapters.\n- Spelling, awkward lines, repetition, continuity\n- Output: corrected text and my common errors"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "무료 연재",
+      "Serialise free"
+     ],
+     "done_when": [
+      "정한 요일을 지키며 25화 이상 올렸어요",
+      "You kept the schedule for 25+ chapters"
+     ],
+     "steps": [
+      {
+       "title": [
+        "연재 일정 정하기",
+        "Set the schedule"
+       ],
+       "why": [
+        "독자는 정해진 시간에 돌아와요",
+        "Readers return at a fixed time"
+       ],
+       "request": [
+        "연재 일정표를 만들어 줘.\n- 내가 쓸 수 있는 시간에 맞춘 요일과 시간, 시작 주에는 더 자주\n- 비축분이 줄 때의 대책\n- 결과물: 8주 일정표와 공지 글",
+        "Make the release schedule.\n- Days and times that fit my life, more often in launch week\n- What to do when the backlog shrinks\n- Output: 8-week calendar and notice text"
+       ]
+      },
+      {
+       "title": [
+        "독자 이탈 분석하기",
+        "Find where readers leave"
+       ],
+       "why": [
+        "어느 화에서 떠나는지 알면 고칠 곳이 보여요",
+        "Knowing the chapter where they leave shows what to fix"
+       ],
+       "request": [
+        "화별 조회수를 분석해 줘.\n- 앞 화를 본 사람 중 다음 화를 본 비율\n- 크게 떨어진 화 3개와 이유 짐작, 고치는 방법\n- 결과물: 그래프와 수정 제안\n- 조회수는 내가 붙여 넣을게",
+        "Analyse views per chapter.\n- Share of readers who go on to the next chapter\n- 3 biggest drops, likely reasons, fixes\n- Output: chart and suggestions\n- I will paste the numbers"
+       ]
+      },
+      {
+       "title": [
+        "표지와 홍보 글 만들기",
+        "Cover and promotion"
+       ],
+       "why": [
+        "같은 글도 표지와 제목을 바꾸면 들어오는 사람이 달라져요",
+        "The same story draws different numbers with a new cover"
+       ],
+       "request": [
+        "표지 방향과 홍보 글을 만들어 줘.\n- 장르 독자가 바로 알아볼 표지 설명 3가지\n- SNS와 커뮤니티 규칙에 맞는 소개 글 5개\n- 결과물: 표지 요청서와 홍보 글",
+        "Plan the cover and promotion.\n- 3 cover directions genre readers recognise at once\n- 5 posts that respect community rules\n- Output: cover brief and posts"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "돈 벌기",
+      "Earn"
+     ],
+     "done_when": [
+      "계약 조건을 이해했고 유료로 바꿀지 정했어요",
+      "You understand contract terms and have decided on going paid"
+     ],
+     "steps": [
+      {
+       "title": [
+        "유료 전환 판단하기",
+        "Decide on going paid"
+       ],
+       "why": [
+        "너무 일찍 바꾸면 독자가 한꺼번에 떠나요",
+        "Going paid too early loses readers at once"
+       ],
+       "request": [
+        "유료로 바꿀지 판단할 자료를 만들어 줘.\n- 최신 화 조회수, 다음 화로 가는 비율, 비슷한 작품과 비교\n- 직접 유료화, 출판사 계약, 후원의 장단점\n- 결과물: 비교표와 추천\n- 예상 수입은 낮게, 보통, 높게로",
+        "Build the case for or against going paid.\n- Latest-chapter views, read-through, comparison with similar works\n- Self-paid, publisher deal or patronage: pros and cons\n- Output: comparison with a pick\n- Low, mid and high income estimates"
+       ]
+      },
+      {
+       "title": [
+        "계약서 쉽게 풀기",
+        "Explain the contract"
+       ],
+       "why": [
+        "2차 저작권과 자동 연장 조항에서 문제가 많이 생겨요",
+        "Adaptation rights and auto-renewal cause most disputes"
+       ],
+       "request": [
+        "받은 계약서를 쉬운 말로 풀어 줘.\n- 기간, 자동 연장, 수익 나누는 비율, 선인세, 2차 저작권, 해지와 위약금\n- 정부 표준계약서와 다른 점\n- 결과물: 조항별 표와 출판사에 물어볼 질문\n- 마지막 판단은 전문가에게 받아야 한다고 표시해 줘",
+        "Explain the contract in plain words.\n- Term, auto-renewal, revenue split, advance, adaptation rights, termination\n- Differences from the government standard contract\n- Output: clause table and questions for the publisher\n- Note that a professional should give the final view"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "완결과 다음 작품",
+      "Finish and go on"
+     ],
+     "done_when": [
+      "완결했고 다음 작품 계획이 있어요",
+      "The work is complete and the next is planned"
+     ],
+     "steps": [
+      {
+       "title": [
+        "완결까지 계획하기",
+        "Plan to the end"
+       ],
+       "why": [
+        "완결작이 있어야 다음 계약과 독자가 따라와요",
+        "A finished work brings the next deal and readers"
+       ],
+       "request": [
+        "남은 이야기를 완결까지 정리해 줘.\n- 풀어야 할 떡밥 목록, 마지막 사건, 화수\n- 늘어지는 곳 줄이기\n- 결과물: 완결까지 화별 표",
+        "Plan the rest to the ending.\n- Open threads, final event, chapter count\n- Trim slow parts\n- Output: chapter table to the end"
+       ]
+      },
+      {
+       "title": [
+        "다음 작품 준비하기",
+        "Prepare the next work"
+       ],
+       "why": [
+        "안정된 수입은 여러 작품이 쌓여야 생겨요",
+        "Stable income usually comes from several works"
+       ],
+       "request": [
+        "이번 작품의 기록으로 다음 작품을 기획해 줘.\n- 독자가 좋아한 점, 떠난 이유\n- 새 작품 소개 5개와 추천\n- 결과물: 돌아보기 한 장과 기획안",
+        "Plan the next work from this one's record.\n- What readers loved, why they left\n- 5 new pitches with a pick\n- Output: one-page review and proposal"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "2차 저작권 조항 확인",
+      "Check adaptation rights"
+     ],
+     "why": [
+      "영화나 웹툰으로 만들 권리를 통째로 넘기면 되돌리기 어려워요",
+      "Handing over all film or comic rights is hard to undo"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "계약서와 표준계약서 비교 (한국)",
+      "Compare with the Korean standard contract"
+     ],
+     "url": "https://m.etnews.com/20250320000153"
+    },
+    {
+     "title": [
+      "자동 연장 조항 확인",
+      "Check auto-renewal"
+     ],
+     "why": [
+      "해지 방법이 없으면 작품이 묶여요",
+      "Without an exit your work can be locked in"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "계약서의 기간·해지 조항",
+      "Term and termination clauses"
+     ]
+    },
+    {
+     "title": [
+      "플랫폼의 독점 조건 확인",
+      "Check exclusivity"
+     ],
+     "why": [
+      "다른 곳에 올린 글 때문에 계약을 못 할 수 있어요",
+      "Posting elsewhere can block a deal"
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "연재 플랫폼 이용약관",
+      "Platform terms"
+     ]
+    },
+    {
+     "title": [
+      "플랫폼의 AI 사용 규칙 확인",
+      "Check AI rules"
+     ],
+     "why": [
+      "AI로 쓴 글을 받지 않거나 표시를 요구하는 곳이 있어요. 확인이 필요해요",
+      "Some places refuse AI text or require a label. Please check"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "연재 플랫폼 공지, 공모전 요강",
+      "Platform notice or contest brief"
+     ]
+    },
+    {
+     "title": [
+      "표지 그림 권리 확인",
+      "Check cover rights"
+     ],
+     "why": [
+      "남의 그림이나 캐릭터를 쓰면 내려갈 수 있어요",
+      "Using someone's art can get the work removed"
+     ],
+     "stage": 2,
+     "must": true
+    },
+    {
+     "title": [
+      "수익이 나면 사업자등록",
+      "Register once you earn"
+     ],
+     "why": [
+      "계속 만들어 돈을 벌면 등록과 세금 신고가 필요해요. 직원이나 작업실이 있는지에 따라 종류가 달라요",
+      "Regular income needs registration and tax filing. The type depends on staff or a studio"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "홈택스 또는 세무서 (한국)",
+      "Hometax or a tax office (Korea)"
+     ],
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    },
+    {
+     "title": [
+      "원고 따로 보관하기",
+      "Back up manuscripts"
+     ],
+     "why": [
+      "플랫폼 문제나 고장으로 원고를 잃을 수 있어요",
+      "A platform or laptop failure can erase your work"
+     ],
+     "stage": 1,
+     "must": false
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "다음 화로 가는 비율",
+      "Read-through"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "1화에서 크게 줄고 뒤로 갈수록 완만해지는 게 보통이에요. 특정 화에서 뚝 떨어지면 그 화의 전개를 의심하세요",
+      "A big drop after chapter 1 is normal, then it flattens. A sudden cliff points to that chapter"
+     ],
+     "low": [
+      "많이 떠난 화를 고쳐 줘.\n- 앞뒤 화 비교, 늘어지는 곳, 끝 장면\n- 결과물: 고친 화와 이유",
+      "Fix the chapter where readers leave.\n- Compare neighbours, slow parts, ending\n- Output: revised chapter with reasons"
+     ]
+    },
+    {
+     "name": [
+      "비축한 화수",
+      "Chapters in stock"
+     ],
+     "unit": [
+      "화",
+      "chapters"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "10화 넘게 두면 안심이에요. 5화 아래면 연재 횟수를 조절하세요 (경험 기준)",
+      "Over 10 is comfortable. Under 5, slow the schedule (rule of thumb)"
+     ],
+     "low": [
+      "비축분을 빨리 늘릴 계획을 세워 줘.\n- 다음 5화의 장면표와 초안\n- 결과물: 초안과 쓰기 일정",
+      "Help me rebuild the backlog.\n- Scene list and drafts for the next 5\n- Output: drafts and writing schedule"
+     ]
+    },
+    {
+     "name": [
+      "관심 등록 수",
+      "Followers"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "10~15화가 쌓이기 전에는 숫자에 흔들리지 마세요. 안 늘면 제목, 표지, 소개글부터요",
+      "Ignore numbers before 10 to 15 chapters. If flat, change title, cover and blurb first"
+     ],
+     "low": [
+      "제목, 소개글, 표지 방향을 새로 제안해 줘.\n- 지금 문제와 비교안 3개\n- 결과물: 바꿀 순서",
+      "Suggest a new title, blurb and cover.\n- What is wrong now and 3 options\n- Output: order of changes"
+     ]
+    },
+    {
+     "name": [
+      "이번 주 올린 화",
+      "Chapters this week"
+     ],
+     "unit": [
+      "화",
+      "chapters"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "많이보다 약속한 만큼 올리는 게 중요해요",
+      "Keeping the promise matters more than volume"
+     ],
+     "low": [
+      "밀린 이유에 맞춰 현실적인 연재 일정으로 바꿔 줘.\n- 독자 공지 글 포함\n- 결과물: 새 일정과 공지",
+      "Reset to a realistic schedule.\n- Include a notice to readers\n- Output: new schedule and notice"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "2024년 한국 조사에서 작가 열 명 중 일곱은 작품 하나에 500만 원보다 적게 받았어요. 생활비는 따로 마련하고 시작하세요",
+     "In a 2024 Korean survey, 7 in 10 authors earned under 5 million won per work. Keep another income at first"
+    ],
+    [
+     "정산은 두세 달 늦게 들어와요",
+     "Payment often arrives two to three months late"
+    ],
+    [
+     "선인세는 공짜 돈이 아니라 나중 수입에서 먼저 빼는 돈이에요",
+     "An advance is not free money. It is deducted from later income"
+    ],
+    [
+     "한 작가는 100화 완결까지 꼬박 1년이 걸렸고 출판사 투고는 모두 떨어졌어요. 그래도 다섯 작품을 끝냈어요",
+     "One author took a full year to finish 100 chapters and was rejected by every publisher, yet completed five works"
+    ],
+    [
+     "영어권 연재는 미리 읽기 후원(월 3~10달러)으로 버는 작가가 많아요. 상위 몇 명만 크게 벌어요",
+     "Many English-language serial authors earn from advance chapters at 3 to 10 dollars a month. Only a few earn a lot"
+    ],
+    [
+     "마션은 작가 누리집에 한 화씩 올린 글에서 시작했고, 그 전에 10년 넘게 모은 독자 메일 3천 개가 있었어요",
+     "The Martian began as free chapters on the author's site, after 10+ years of building a 3,000-person mailing list"
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "어떤 장르예요?",
+      "Which genre?"
+     ],
+     "why": [
+      "맞는 플랫폼이 달라요",
+      "It decides the platform"
+     ],
+     "c": [
+      [
+       "판타지·무협·현대물",
+       "Fantasy or action"
+      ],
+      [
+       "로맨스·로판",
+       "Romance or romantasy"
+      ],
+      [
+       "아직 몰라요",
+       "Not sure yet"
+      ]
+     ],
+     "pick": 2
+    },
+    {
+     "q": [
+      "일주일에 몇 화 쓸 수 있어요?",
+      "Chapters per week?"
+     ],
+     "why": [
+      "지킬 수 있는 일정을 짜요",
+      "So the schedule is realistic"
+     ],
+     "c": [
+      [
+       "1~2화",
+       "1 to 2"
+      ],
+      [
+       "3~4화",
+       "3 to 4"
+      ],
+      [
+       "5화 이상",
+       "5 or more"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "어디서 읽힐 글이에요?",
+      "Where will it be read?"
+     ],
+     "why": [
+      "길이와 돈 버는 법이 달라요",
+      "Length and income model differ"
+     ],
+     "c": [
+      [
+       "한국 플랫폼",
+       "Korean platforms"
+      ],
+      [
+       "영어권 플랫폼",
+       "English platforms"
+      ],
+      [
+       "둘 다",
+       "Both"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "글은 누가 써요?",
+      "Who writes the text?"
+     ],
+     "why": [
+      "팀이 도울 범위를 정해요",
+      "Sets how the team helps"
+     ],
+     "c": [
+      [
+       "내가 쓰고 팀은 점검",
+       "I write, team reviews"
+      ],
+      [
+       "같이 초안을 만들어요",
+       "We draft together"
+      ],
+      [
+       "플랫폼 규칙부터 확인",
+       "Check platform rules first"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "2024 웹소설 산업 현황 실태조사 (이코노미스트)",
+     "url": "https://economist.co.kr/article/view/ecn202504160028"
+    },
+    {
+     "title": "웹소설 표준계약서 3종 고시 (전자신문)",
+     "url": "https://m.etnews.com/20250320000153"
+    },
+    {
+     "title": "웹툰·웹소설 작가가 챙길 계약 조항 (로톡)",
+     "url": "https://www.lawtalk.co.kr/posts/116918"
+    },
+    {
+     "title": "웹소설 작가 수입 구조 (토스피드)",
+     "url": "https://toss.im/tossfeed/article/tinyquestions-copyright-2"
+    },
+    {
+     "title": "How to become a successful author on Royal Road",
+     "url": "https://medium.com/@mespery/how-to-become-a-successful-author-on-royal-road-d7087902c85e"
+    },
+    {
+     "title": "웹소설 완결 경험 (브런치)",
+     "url": "https://brunch.co.kr/@roh222/539"
+    },
+    {
+     "title": "Andy Weir and the digital revolution in publishing",
+     "url": "https://www.pw.org/content/andy_weir_and_the_digital_revolution_in_publishing"
+    },
+    {
+     "title": "웹소설 연재 조언 모음 (위키독스)",
+     "url": "https://wikidocs.net/326122"
+    }
+   ]
+  },
+  {
+   "id": "webtoon",
+   "name": [
+    "웹툰·인스타툰",
+    "Webtoon or Instagram comic"
+   ],
+   "match": [
+    "웹툰",
+    "인스타툰",
+    "만화 연재",
+    "4컷 만화",
+    "이모티콘",
+    "캐릭터 사업",
+    "webtoon",
+    "insta comic",
+    "web comic",
+    "webcomic",
+    "emoticon",
+    "sticker pack"
+   ],
+   "summary": [
+    "그림 실력보다 공감되는 이야기와 오래 그릴 수 있는 방식이 먼저예요. 정식 연재, 공모전, SNS, 회사와 함께하기처럼 길이 여러 개라서 한 길만 고집하지 않는 게 좋아요.",
+    "Relatable stories and a pace you can keep matter more than drawing skill. There are several routes (platform series, contests, social media, studios), so do not rely on one."
+   ],
+   "stages": [
+    {
+     "name": [
+      "기획하기",
+      "Plan"
+     ],
+     "done_when": [
+      "독자, 캐릭터, 올릴 곳이 정해졌어요",
+      "Audience, character and channel are set"
+     ],
+     "steps": [
+      {
+       "title": [
+        "올릴 곳과 길 정하기",
+        "Choose the route"
+       ],
+       "why": [
+        "공모전만 1년 준비하다 다른 길로 데뷔한 작가도 있어요",
+        "One artist spent a year on contests only, then debuted another way"
+       ],
+       "request": [
+        "나에게 맞는 연재 방법을 비교해 줘.\n- 웹툰 플랫폼 승격, 공모전, SNS 연재, 회사와 계약\n- 필요한 원고 양, 걸리는 시간, 수입, 신인에게 쉬운 정도\n- 결과물: 비교표와 두 갈래 추천\n- 규격은 공식 안내로 확인",
+        "Compare publishing routes for me.\n- Platform promotion, contests, social media, studio contracts\n- Pages needed, time, income, ease for newcomers\n- Output: comparison table with two routes to run together\n- Confirm specs on official pages"
+       ]
+      },
+      {
+       "title": [
+        "이야기와 캐릭터 만들기",
+        "Create story, character"
+       ],
+       "why": [
+        "내 경험에서 나온 이야기가 공감을 얻기 쉬워요",
+        "Stories from your own life connect most easily"
+       ],
+       "request": [
+        "캐릭터와 이야기 소재를 정리해 줘.\n- 내 경험, 감정, 계획을 소재 지도로\n- 캐릭터의 말투, 특징, 못 참는 것\n- 첫 10화 소재\n- 결과물: 캐릭터 소개와 소재표\n- 내 경험은 먼저 질문해서 모아 줘",
+        "Organise the character and topics.\n- Map my experiences, feelings and plans into topics\n- Character voice, traits, pet peeves\n- Topics for the first 10 episodes\n- Output: character sheet and topic table\n- Ask me about my life first"
+       ]
+      },
+      {
+       "title": [
+        "비슷한 작품 분석하기",
+        "Study similar comics"
+       ],
+       "why": [
+        "독자가 무엇에 반응하는지 먼저 보여요",
+        "Shows what readers respond to"
+       ],
+       "request": [
+        "비슷한 웹툰이나 인스타툰 10개를 분석해 줘.\n- 소재, 컷 수, 첫 컷, 올리는 횟수, 반응 좋은 화, 버는 방법\n- 결과물: 비교표와 빈틈 3가지",
+        "Analyse 10 similar comics.\n- Topic, panels, first panel, frequency, best episodes, income\n- Output: comparison table and 3 gaps"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "원고 준비",
+      "Prepare pages"
+     ],
+     "done_when": [
+      "3화 이상 완성했고 한 화에 걸리는 시간을 알아요",
+      "3+ episodes done and you know the time per episode"
+     ],
+     "steps": [
+      {
+       "title": [
+        "콘티 짜기",
+        "Write the storyboard"
+       ],
+       "why": [
+        "그리기 전에 고치면 시간을 크게 아껴요",
+        "Fixing before drawing saves the most time"
+       ],
+       "request": [
+        "첫 3화의 콘티를 만들어 줘.\n- 컷마다 장면, 대사, 표정, 크기\n- 첫 컷에서 멈추게, 마지막 컷은 공감이나 궁금증\n- 결과물: 컷별 표",
+        "Storyboard the first 3 episodes.\n- Scene, dialogue, expression and size per panel\n- First panel stops the scroll, last leaves a feeling or question\n- Output: panel table"
+       ]
+      },
+      {
+       "title": [
+        "작업 방식 줄이기",
+        "Simplify the workflow"
+       ],
+       "why": [
+        "오래 그리려면 한 화 시간을 줄여야 해요",
+        "To last, cut the time per episode"
+       ],
+       "request": [
+        "한 화 만드는 순서와 시간을 줄일 방법을 정리해 줘.\n- 배경, 색, 글자, 자주 쓰는 표정의 재사용\n- 요일별 작업표\n- 결과물: 작업 안내서",
+        "Reduce the steps and time per episode.\n- Reuse backgrounds, colours, lettering, common faces\n- Weekly work plan\n- Output: workflow guide"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "연재하기",
+      "Publish"
+     ],
+     "done_when": [
+      "정한 횟수로 20화 넘게 올렸어요",
+      "20+ episodes at the promised pace"
+     ],
+     "steps": [
+      {
+       "title": [
+        "연재 일정과 소개 글",
+        "Schedule and captions"
+       ],
+       "why": [
+        "완벽하게 그리다 멈추는 것보다 꾸준함이 나아요",
+        "Steady beats perfect then stopping"
+       ],
+       "request": [
+        "8주 연재 일정과 화별 소개 글을 만들어 줘.\n- 지킬 수 있는 횟수, 쉬는 주 미리 넣기\n- 제목, 소개 글, 해시태그\n- 결과물: 일정표와 글",
+        "Make an 8-week plan with captions.\n- A pace I can keep, with planned breaks\n- Title, caption, hashtags\n- Output: calendar and texts"
+       ]
+      },
+      {
+       "title": [
+        "반응 분석하기",
+        "Read the reaction"
+       ],
+       "why": [
+        "저장과 공유가 많은 화가 다음 방향을 알려줘요",
+        "Saves and shares show where to go next"
+       ],
+       "request": [
+        "화별 반응을 분석해 줘.\n- 저장, 공유, 댓글이 많은 화의 공통점\n- 계속할 것, 그만할 것, 새로 해 볼 것\n- 결과물: 표와 다음 5화 소재\n- 숫자는 내가 붙여 넣을게",
+        "Analyse reactions per episode.\n- What high-save, high-share episodes share\n- Keep, stop, try\n- Output: table and next 5 topics\n- I will paste the numbers"
+       ]
+      },
+      {
+       "title": [
+        "공모전 원고 준비하기",
+        "Prepare a contest entry"
+       ],
+       "why": [
+        "SNS 연재와 공모전을 함께하면 기회가 늘어요",
+        "Running both adds chances"
+       ],
+       "request": [
+        "낼 만한 웹툰 공모전과 준비물을 정리해 줘.\n- 마감, 분량, 규격, 상, 권리 조건, 공식 링크\n- 우리 작품과 맞는 정도\n- 결과물: 표와 시놉시스 초안",
+        "List webtoon contests and what they need.\n- Deadline, pages, specs, prizes, rights, official link\n- Fit with our work\n- Output: table and synopsis draft"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "돈 벌기",
+      "Earn"
+     ],
+     "done_when": [
+      "가격표나 상품이 있고 첫 수입이 생겼어요",
+      "You have a rate sheet or product and first income"
+     ],
+     "steps": [
+      {
+       "title": [
+        "협업 단가표 만들기",
+        "Make a rate sheet"
+       ],
+       "why": [
+        "정해진 시세가 없어서 기준이 없으면 싸게 부르게 돼요",
+        "There is no standard rate, so without one you undersell"
+       ],
+       "request": [
+        "광고 만화와 협업 단가표를 만들어 줘.\n- 화수, 수정 횟수, 사용 기간, 2차 사용별 가격 칸\n- 비슷한 작가의 공개된 가격 조사 (출처 표시)\n- 답장 문구\n- 결과물: 단가표와 소개서",
+        "Make a rate sheet for sponsored comics.\n- Price cells by episodes, revisions, usage period, reuse\n- Research public rates with sources\n- Reply template\n- Output: rate sheet and media kit"
+       ]
+      },
+      {
+       "title": [
+        "상품 시험 판매하기",
+        "Test a product"
+       ],
+       "why": [
+        "많이 만들었다가 안 팔리면 손해가 커요",
+        "Large stock that does not sell hurts"
+       ],
+       "request": [
+        "처음 팔아 볼 상품을 골라 줘.\n- 스티커, 이모티콘, 전자책, 그림 파일의 비용과 이익\n- 미리 주문받는 방법\n- 결과물: 비교표, 상품 소개 글, 알림 글",
+        "Choose a first product to test.\n- Stickers, emoticons, e-book, files: cost and margin\n- How to take pre-orders\n- Output: comparison, product page text, announcement"
+       ]
+      },
+      {
+       "title": [
+        "다음 넓히기 계획",
+        "Plan the next step"
+       ],
+       "why": [
+        "캐릭터가 알려지면 기관이나 기업 일도 생겨요",
+        "A known character can bring public and company work"
+       ],
+       "request": [
+        "다음 6개월 성장 계획을 만들어 줘.\n- 전시, 지원 사업, 책, 기업 협업 중 순서\n- 필요한 준비물과 마감\n- 결과물: 월별 계획과 제안서 초안",
+        "Plan the next 6 months.\n- Order of fairs, grants, books, company work\n- Prep and deadlines\n- Output: monthly plan and pitch draft"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "협찬·광고 표시하기",
+      "Label sponsored content"
+     ],
+     "why": [
+      "표시를 빼면 뒷광고로 문제가 돼요. '더보기' 안이나 댓글에만 쓰면 부족해요",
+      "Hidden ads cause trouble. A note only in comments or behind 'see more' is not enough"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "제목이나 첫 부분에 '광고', '협찬'이라고 쓰기 (한국 공정위 기준)",
+      "Say 'ad' or 'sponsored' in the audience's language in the title or opening (Korea FTC rules)"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "수익이 나면 사업자등록",
+      "Register once you earn"
+     ],
+     "why": [
+      "계속 만들어 돈을 벌면 등록과 세금 신고가 필요해요. 직원이나 작업실이 있는지에 따라 종류가 달라요",
+      "Regular income needs registration and tax filing. The type depends on staff or a studio"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "홈택스 또는 세무서 (한국)",
+      "Hometax or a tax office (Korea)"
+     ],
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    },
+    {
+     "title": [
+      "온라인 판매 신고 확인",
+      "Check online-seller filing"
+     ],
+     "why": [
+      "직접 팔면 통신판매업 신고가 필요할 수 있어요. 간이과세자이거나 한 해 거래가 50회 미만이면 면제돼요",
+      "Selling directly may need a filing in Korea. Simplified taxpayers or under 50 sales a year are exempt"
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "정부24 (한국)",
+      "Gov.kr (Korea)"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/2985/1-2-2-1/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "음악·글꼴·사진 권리 확인",
+      "Check music, font, photo rights"
+     ],
+     "why": [
+      "권리가 없으면 수익이 다른 사람에게 가거나 내려갈 수 있어요",
+      "Without rights, income can go to someone else or the piece can be taken down"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "각 배포처의 이용 조건",
+      "The licence terms where you got them"
+     ]
+    },
+    {
+     "title": [
+      "플랫폼 원고 규격 확인",
+      "Check page specs"
+     ],
+     "why": [
+      "크기가 다르면 다시 그려야 해요",
+      "Wrong size means redrawing"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "올릴 플랫폼의 공식 안내",
+      "The platform's official guide"
+     ]
+    },
+    {
+     "title": [
+      "계약의 2차 사용 확인",
+      "Check reuse in contracts"
+     ],
+     "why": [
+      "한 번 그린 광고 만화가 계속 쓰일 수 있어요",
+      "A one-off ad comic can be reused for years"
+     ],
+     "stage": 3,
+     "must": true
+    },
+    {
+     "title": [
+      "실제 인물 허락 받기",
+      "Ask real people first"
+     ],
+     "why": [
+      "친구나 가족 이야기도 알아볼 수 있으면 문제가 돼요",
+      "Recognisable friends or family may object"
+     ],
+     "stage": 2,
+     "must": false
+    },
+    {
+     "title": [
+      "손목 쉬는 날 정하기",
+      "Plan rest for your hands"
+     ],
+     "why": [
+      "무리하면 연재가 길게 끊겨요",
+      "Overwork causes long breaks"
+     ],
+     "stage": 2,
+     "must": false
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "이번 주 올린 화",
+      "Episodes this week"
+     ],
+     "unit": [
+      "화",
+      "episodes"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "약속한 횟수를 지키는지 보세요. 밀리면 컷 수를 줄이세요",
+      "Check you kept the promise. If late, cut panels"
+     ],
+     "low": [
+      "한 화를 더 짧게 만드는 방법을 제안해 줘.\n- 컷 줄인 콘티 2개\n- 결과물: 콘티와 새 일정",
+      "Suggest shorter episodes.\n- 2 storyboards with fewer panels\n- Output: storyboards and new plan"
+     ]
+    },
+    {
+     "name": [
+      "저장·공유 비율",
+      "Save and share rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "내 지난 10화 평균과 비교하세요. 낮으면 마지막 컷과 소재를 의심하세요",
+      "Compare with your last 10. If low, suspect the last panel and topic"
+     ],
+     "low": [
+      "저장하고 싶은 화로 바꿀 소재 5개를 제안해 줘.\n- 첫 컷과 마지막 컷 포함\n- 결과물: 소재표",
+      "Suggest 5 save-worthy topics.\n- With first and last panel\n- Output: topic table"
+     ]
+    },
+    {
+     "name": [
+      "새 팔로워·관심",
+      "New followers"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "오랫동안 조용하다가 한 화로 크게 느는 일이 흔해요",
+      "Long quiet spells before one breakout are common"
+     ],
+     "low": [
+      "새 독자가 들어올 소개용 화를 기획해 줘.\n- 처음 보는 사람도 이해되는 이야기 3개\n- 결과물: 콘티 요약",
+      "Plan an entry episode for new readers.\n- 3 stories that need no background\n- Output: short storyboards"
+     ]
+    },
+    {
+     "name": [
+      "한 화 작업 시간",
+      "Hours per episode"
+     ],
+     "unit": [
+      "시간",
+      "hours"
+     ],
+     "better": "down",
+     "every": "week",
+     "guide": [
+      "늘고 있으면 지치기 전에 방식을 바꾸세요",
+      "If it grows, change the workflow before burning out"
+     ],
+     "low": [
+      "작업 순서에서 줄일 곳을 찾아 줘.\n- 결과물: 전후 비교표",
+      "Find steps to cut.\n- Output: before and after table"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "한 인스타툰 작가는 직장을 다니며 5년을 그렸고, 그중 4년 반은 거의 알려지지 않았대요",
+     "One Instagram comic artist drew for 5 years beside a job and was little known for 4.5 of them"
+    ],
+    [
+     "정식 연재 작가도 데뷔 전에 상을 두 번 받고 3년을 더 준비한 경우가 있어요",
+     "One platform artist won two awards and still needed 3 more years to debut"
+    ],
+    [
+     "2024년 조사에서 웹툰 작가의 한 해 수입 가운데값은 3,400만 원이었고, 평균은 전년보다 줄었어요 (한국)",
+     "In a 2024 Korean survey the median artist income was 34 million won a year, and the average had fallen"
+    ],
+    [
+     "낙서처럼 올린 만화가 회사 눈에 띄어 데뷔한 사례도 있어요. 완성작이 아니어도 공개하세요",
+     "A comic posted as a doodle led to one debut. Publish even before it is perfect"
+    ],
+    [
+     "창작 지원금은 도움이 되지만 신청과 정산에 시간이 많이 들어요",
+     "Grants help, but applying and reporting take a lot of time"
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "어디에 올릴 건가요?",
+      "Where will you publish?"
+     ],
+     "why": [
+      "컷 모양과 길이가 달라요",
+      "Format and length differ"
+     ],
+     "c": [
+      [
+       "인스타그램 같은 SNS",
+       "Instagram or social"
+      ],
+      [
+       "웹툰 플랫폼",
+       "Webtoon platform"
+      ],
+      [
+       "아직 몰라요",
+       "Not sure"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "일주일에 쓸 수 있는 시간은요?",
+      "Hours per week?"
+     ],
+     "why": [
+      "지킬 수 있는 횟수를 정해요",
+      "Sets a pace you can keep"
+     ],
+     "c": [
+      [
+       "5시간 이하",
+       "5 or less"
+      ],
+      [
+       "5~15시간",
+       "5 to 15"
+      ],
+      [
+       "15시간 이상",
+       "15 or more"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "그림은 누가 그려요?",
+      "Who draws?"
+     ],
+     "why": [
+      "팀은 이야기, 콘티, 글을 주로 도와요",
+      "The team mostly helps with story and text"
+     ],
+     "c": [
+      [
+       "내가 그려요",
+       "I draw"
+      ],
+      [
+       "그림 작가가 있어요",
+       "I have an artist"
+      ],
+      [
+       "찾아야 해요",
+       "Need one"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "목표는요?",
+      "What is the goal?"
+     ],
+     "why": [
+      "길이 달라져요",
+      "It changes the route"
+     ],
+     "c": [
+      [
+       "정식 연재",
+       "Platform series"
+      ],
+      [
+       "캐릭터·상품",
+       "Character and goods"
+      ],
+      [
+       "내 이야기 나누기",
+       "Sharing my story"
+      ]
+     ],
+     "pick": 2
+    }
+   ],
+   "sources": [
+    {
+     "title": "인스타툰·캐릭터 창작자 인터뷰 (한국콘텐츠진흥원 웹진)",
+     "url": "https://www.kocca.kr/n_content/2026/kocca_vol41/sub_2_2.html"
+    },
+    {
+     "title": "김뱁새 작가 사례",
+     "url": "https://maily.so/honjokking/posts/b4ebdadf"
+    },
+    {
+     "title": "공모전 N수생에서 웹툰 작가로 (머니투데이)",
+     "url": "https://www.mt.co.kr/tech/2024/09/12/2024080215185927552"
+    },
+    {
+     "title": "고백어택 늠개 작가 인터뷰 (노컷뉴스)",
+     "url": "https://nocutnews.co.kr/news/6047781"
+    },
+    {
+     "title": "2024 웹툰산업 실태조사 (뉴시스)",
+     "url": "https://www.newsis.com/view/NISX20250102_0003018986"
+    },
+    {
+     "title": "2025 웹툰산업 매출 조사 (ZDNet Korea)",
+     "url": "https://zdnet.co.kr/view?no=20261215131847"
+    },
+    {
+     "title": "웹툰·웹소설 계약 조항 (로톡)",
+     "url": "https://www.lawtalk.co.kr/posts/116918"
+    }
+   ]
+  },
+  {
+   "id": "short-video",
+   "name": [
+    "쇼츠·릴스·틱톡",
+    "Shorts, Reels or TikTok"
+   ],
+   "match": [
+    "쇼츠",
+    "숏츠",
+    "숏폼",
+    "릴스",
+    "틱톡",
+    "youtube shorts",
+    "shorts channel",
+    "tiktok",
+    "instagram reels",
+    "short-form",
+    "short form video"
+   ],
+   "summary": [
+    "첫 1~3초에 넘기지 않게 만드는 것과 끝까지 보게 하는 것이 전부예요. 조회수는 잘 나와도 돈과 단골로 이어지기 어려워서, 어디로 데려갈지 처음부터 정해야 해요.",
+    "It is all about the first 1 to 3 seconds and being watched to the end. Views alone rarely bring income or regulars, so decide early where you want to lead people."
+   ],
+   "stages": [
+    {
+     "name": [
+      "방향 정하기",
+      "Set direction"
+     ],
+     "done_when": [
+      "누구에게 어떤 영상을 줄지와 시리즈 하나가 정해졌어요",
+      "Audience and one repeatable series are set"
+     ],
+     "steps": [
+      {
+       "title": [
+        "채널 한 줄 정하기",
+        "Define the channel"
+       ],
+       "why": [
+        "주제가 섞이면 누구에게 보여줄지 플랫폼도 헷갈려요",
+        "Mixed topics confuse the platform about who to show it to"
+       ],
+       "request": [
+        "내 짧은 영상 채널의 방향을 정해 줘.\n- 대상, 주제, 보고 나서 얻는 것, 나만 할 수 있는 이유\n- 최종으로 데려갈 곳 (긴 영상, 상품, 뉴스레터, 가게)\n- 결과물: 한 장 소개와 채널 이름 후보 5개",
+        "Define my short-video channel.\n- Audience, topic, what viewers get, why me\n- Where it leads (long videos, product, newsletter, shop)\n- Output: one-page brief and 5 names"
+       ]
+      },
+      {
+       "title": [
+        "잘된 영상 뜯어보기",
+        "Study what works"
+       ],
+       "why": [
+        "잘된 영상의 첫 문장과 구성은 배울 수 있어요",
+        "You can learn openings and structure from hits"
+       ],
+       "request": [
+        "같은 주제의 잘된 짧은 영상 20개를 분석해 줘.\n- 첫 3초의 말과 화면, 길이, 구성, 마지막 장면, 채널 평균보다 몇 배 잘됐는지\n- 결과물: 표와 쓸 수 있는 틀 5개\n- 그대로 베끼지 말고 구조만 가져오기",
+        "Analyse 20 strong shorts on the topic.\n- First 3 seconds, length, structure, ending, times above channel average\n- Output: table and 5 usable templates\n- Borrow structure, never copy"
+       ]
+      },
+      {
+       "title": [
+        "시리즈 기획하기",
+        "Design a series"
+       ],
+       "why": [
+        "매번 새로 생각하면 한 달 안에 지쳐요",
+        "Starting fresh each time burns you out in a month"
+       ],
+       "request": [
+        "반복해서 만들 시리즈 3개를 기획해 줘.\n- 이름, 고정된 시작, 화마다 바뀌는 것, 소재 10개\n- 만드는 시간이 짧은 순서\n- 결과물: 시리즈 표와 추천 1개",
+        "Design 3 repeatable series.\n- Name, fixed opening, what changes, 10 topics\n- Order by speed to make\n- Output: series table with 1 pick"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "첫 10개 만들기",
+      "Make the first 10"
+     ],
+     "done_when": [
+      "10개를 올렸고 만드는 순서가 손에 익었어요",
+      "10 are posted and the workflow feels natural"
+     ],
+     "steps": [
+      {
+       "title": [
+        "대본 10개 쓰기",
+        "Write 10 scripts"
+       ],
+       "why": [
+        "한꺼번에 써 두면 찍는 날이 편해요",
+        "Writing in batches makes filming easy"
+       ],
+       "request": [
+        "짧은 영상 대본 10개를 써 줘.\n- 첫 문장은 궁금증이나 결과부터, 인사말 없이\n- 문장마다 화면 설명과 자막\n- 다 전하는 데 필요한 가장 짧은 길이\n- 결과물: 대본 표",
+        "Write 10 short scripts.\n- Open with the result or a question, no greetings\n- Visual and caption for each line\n- As short as the idea allows\n- Output: script table"
+       ]
+      },
+      {
+       "title": [
+        "촬영·편집 순서 만들기",
+        "Set the workflow"
+       ],
+       "why": [
+        "한 개에 몇 시간씩 걸리면 오래 못 가요",
+        "Hours per clip will not last"
+       ],
+       "request": [
+        "하루에 5개를 찍고 편집하는 순서를 짜 줘.\n- 준비물, 장소, 자막 틀, 저장 이름 규칙\n- 단계별 시간\n- 결과물: 작업 안내서",
+        "Plan a day that films and edits 5 clips.\n- Gear, place, caption template, file names\n- Time per step\n- Output: workflow guide"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "반응 보고 고치기",
+      "Learn and adjust"
+     ],
+     "done_when": [
+      "잘되는 틀을 하나 찾았어요",
+      "You found one format that works"
+     ],
+     "steps": [
+      {
+       "title": [
+        "넘긴 비율 분석하기",
+        "Analyse swipes"
+       ],
+       "why": [
+        "첫 화면과 뒷부분 중 어디가 문제인지 알아야 고쳐요",
+        "You need to know if the opening or the middle fails"
+       ],
+       "request": [
+        "내 영상 성적을 비교해 줘.\n- 안 넘기고 본 비율, 평균 시청 비율, 구독 수\n- 비슷한 길이끼리 비교, 상위 3개와 하위 3개의 차이\n- 결과물: 표와 다음에 바꿀 것 하나\n- 숫자는 내가 붙여 넣을게",
+        "Compare my clips.\n- Chose to view, average % viewed, subscribers\n- Compare similar lengths, top 3 versus bottom 3\n- Output: table and one thing to change\n- I will paste the numbers"
+       ]
+      },
+      {
+       "title": [
+        "첫 문장 바꿔 시험하기",
+        "Test new openings"
+       ],
+       "why": [
+        "같은 내용도 시작만 바꾸면 결과가 달라져요",
+        "The same content can perform differently with a new start"
+       ],
+       "request": [
+        "잘된 주제로 첫 문장을 바꾼 대본 5개를 써 줘.\n- 질문, 결과 먼저, 숫자, 실수, 반대 의견\n- 다른 부분은 그대로\n- 결과물: 대본과 비교 기록표",
+        "Write 5 versions of a good topic with new openings.\n- Question, result first, number, mistake, contrary view\n- Keep the rest the same\n- Output: scripts and test log"
+       ]
+      },
+      {
+       "title": [
+        "다음 달 소재 뽑기",
+        "Plan next month"
+       ],
+       "why": [
+        "댓글이 다음 소재를 알려줘요",
+        "Comments tell you the next topic"
+       ],
+       "request": [
+        "잘된 틀로 다음 달 소재 20개를 만들어 줘.\n- 댓글 질문, 검색되는 말, 계절 소식\n- 결과물: 올릴 날짜가 있는 표",
+        "Create 20 topics for next month in the winning format.\n- Comment questions, search terms, seasonal events\n- Output: table with dates"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "이어주고 돈 벌기",
+      "Connect and earn"
+     ],
+     "done_when": [
+      "영상 밖으로 이어지는 길과 첫 수입 방법이 있어요",
+      "There is a path beyond the clip and a first income source"
+     ],
+     "steps": [
+      {
+       "title": [
+        "데려갈 곳 만들기",
+        "Build the destination"
+       ],
+       "why": [
+        "짧은 영상 시청자는 금방 잊어요",
+        "Short-video viewers forget quickly"
+       ],
+       "request": [
+        "영상에서 데려갈 페이지를 만들어 줘.\n- 한 화면 소개, 받을 것 하나, 버튼 하나\n- 영상 마지막 문장 5개와 프로필 글\n- 결과물: 페이지와 문구",
+        "Build the page my clips lead to.\n- One-screen intro, one offer, one button\n- 5 closing lines and profile text\n- Output: page and copy"
+       ]
+      },
+      {
+       "title": [
+        "수입 방법 비교하기",
+        "Compare income options"
+       ],
+       "why": [
+        "광고 수익만 바라보면 오래 걸려요",
+        "Waiting only for ad revenue takes long"
+       ],
+       "request": [
+        "내 채널에 맞는 수입 방법을 비교해 줘.\n- 광고 수익, 협찬, 제휴 링크, 내 상품, 강의\n- 필요한 규모, 걸리는 시간, 지켜야 할 표시\n- 결과물: 비교표와 첫 90일 계획",
+        "Compare income options for my channel.\n- Ad share, sponsorship, affiliate, own product, class\n- Size needed, time, disclosure rules\n- Output: comparison and 90-day plan"
+       ]
+      },
+      {
+       "title": [
+        "협찬 제안서 만들기",
+        "Make a media kit"
+       ],
+       "why": [
+        "먼저 보낼 자료가 있어야 제안을 받아요",
+        "You need something to send first"
+       ],
+       "request": [
+        "협찬 제안서를 만들어 줘.\n- 시청자, 대표 영상 3개, 숫자, 할 수 있는 것, 가격 칸\n- 보낼 만한 곳 10곳과 첫 메일\n- 결과물: 한 장 제안서와 메일\n- 숫자는 실제 값만",
+        "Make a sponsorship kit.\n- Audience, 3 top clips, numbers, offers, price cells\n- 10 brands to contact and a first email\n- Output: one-page kit and email\n- Real numbers only"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "수익 조건 바뀌는 날 확인",
+      "Note the new monetization bar"
+     ],
+     "why": [
+      "2027년 2월 1일부터 새로 신청하는 채널의 광고 수익 기준이 두 배가 돼요",
+      "From 1 Feb 2027 the ad-revenue bar doubles for new applicants"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "유튜브 파트너 프로그램 안내",
+      "YouTube Partner Program page"
+     ],
+     "url": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/"
+    },
+    {
+     "title": [
+      "AI로 만든 장면 표시하기",
+      "Disclose AI-made scenes"
+     ],
+     "why": [
+      "진짜처럼 보이는 AI 장면을 숨기면 삭제되거나 수익이 막힐 수 있어요",
+      "Hiding realistic AI scenes can lead to removal or lost monetization"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "유튜브에 올릴 때 '변경되거나 합성된 콘텐츠' 항목",
+      "The altered or synthetic content setting when uploading"
+     ],
+     "url": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "title": [
+      "협찬·광고 표시하기",
+      "Label sponsored content"
+     ],
+     "why": [
+      "표시를 빼면 뒷광고로 문제가 돼요. '더보기' 안이나 댓글에만 쓰면 부족해요",
+      "Hidden ads cause trouble. A note only in comments or behind 'see more' is not enough"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "제목이나 첫 부분에 '광고', '협찬'이라고 쓰기 (한국 공정위 기준)",
+      "Say 'ad' or 'sponsored' in the audience's language in the title or opening (Korea FTC rules)"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "음악·글꼴·사진 권리 확인",
+      "Check music, font, photo rights"
+     ],
+     "why": [
+      "권리가 없으면 수익이 다른 사람에게 가거나 내려갈 수 있어요",
+      "Without rights, income can go to someone else or the piece can be taken down"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "각 배포처의 이용 조건",
+      "The licence terms where you got them"
+     ]
+    },
+    {
+     "title": [
+      "수익이 나면 사업자등록",
+      "Register once you earn"
+     ],
+     "why": [
+      "계속 만들어 돈을 벌면 등록과 세금 신고가 필요해요. 직원이나 작업실이 있는지에 따라 종류가 달라요",
+      "Regular income needs registration and tax filing. The type depends on staff or a studio"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "홈택스 또는 세무서 (한국)",
+      "Hometax or a tax office (Korea)"
+     ],
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    },
+    {
+     "title": [
+      "찍힌 사람 허락받기",
+      "Get consent on camera"
+     ],
+     "why": [
+      "얼굴이 나온 사람이 내려 달라고 할 수 있어요",
+      "People shown can ask you to take it down"
+     ],
+     "stage": 1,
+     "must": true
+    },
+    {
+     "title": [
+      "채널 계정 보호하기",
+      "Secure the account"
+     ],
+     "why": [
+      "해킹되면 채널을 통째로 잃을 수 있어요",
+      "A hack can cost you the whole channel"
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "2단계 인증 켜기",
+      "Turn on 2-step verification"
+     ]
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "안 넘기고 본 비율",
+      "Chose to view"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "유튜브가 정한 합격선은 없어요. 비슷한 길이의 내 영상 평균과 비교하고, 낮으면 첫 화면과 첫 문장을 바꾸세요",
+      "There is no official pass mark. Compare with your own similar clips. If low, change the first frame and line"
+     ],
+     "low": [
+      "첫 3초를 다시 만들어 줘.\n- 다른 첫 화면과 첫 문장 5개\n- 결과물: 바꾼 대본",
+      "Rework the first 3 seconds.\n- 5 new first frames and lines\n- Output: revised scripts"
+     ]
+    },
+    {
+     "name": [
+      "평균 시청 비율",
+      "Average % viewed"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "낮으면 이야기에 필요 없는 중간을 잘라내세요",
+      "If low, cut the middle that adds nothing"
+     ],
+     "low": [
+      "대본에서 없어도 되는 부분을 잘라 줘.\n- 결과물: 짧아진 대본과 자른 이유",
+      "Cut what the script does not need.\n- Output: shorter script with reasons"
+     ]
+    },
+    {
+     "name": [
+      "이번 주 올린 영상",
+      "Clips this week"
+     ],
+     "unit": [
+      "개",
+      "clips"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "지킬 수 있는 횟수가 정답이에요. 줄면 한 번에 몰아 찍어 보세요",
+      "The right number is one you can keep. If it drops, batch film"
+     ],
+     "low": [
+      "다음 주에 찍을 대본 5개와 촬영 순서를 만들어 줘.\n- 결과물: 대본과 순서표",
+      "Prepare 5 scripts and a filming order for next week.\n- Output: scripts and run sheet"
+     ]
+    },
+    {
+     "name": [
+      "새 구독자",
+      "New subscribers"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "조회수만 늘고 구독이 안 늘면 채널 주제가 안 보이는 거예요",
+      "Views without subscribers mean the channel's topic is unclear"
+     ],
+     "low": [
+      "구독할 이유가 보이게 채널을 고쳐 줘.\n- 소개, 고정 영상, 마지막 문장\n- 결과물: 바꿀 문구",
+      "Make the reason to subscribe clear.\n- Bio, pinned clip, closing line\n- Output: new copy"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "유튜브 쇼츠 조회수는 재생이 시작만 돼도 올라가요. 수익 심사는 '참여 조회수'로 따로 세요",
+     "A Shorts view counts as soon as it plays. Monetization uses 'engaged views' instead"
+    ],
+    [
+     "2027년 2월부터 쇼츠로 유튜브 광고 수익을 신청하려면 90일 동안 2천만 조회가 필요해요. 지금은 1천만이에요",
+     "From Feb 2027 new channels need 20 million Shorts views in 90 days for ad revenue, up from 10 million"
+    ],
+    [
+     "여러 영상을 이어 붙이거나 틀만 찍어낸 영상은 수익이 막힐 수 있어요",
+     "Copy-paste or template-only videos can lose monetization"
+    ],
+    [
+     "인사와 자기소개는 첫 문장에서 빼세요",
+     "Leave greetings and introductions out of the first line"
+    ],
+    [
+     "한 채널에 여러 주제를 올리기보다 시리즈 하나를 먼저 키우세요",
+     "Grow one series first instead of mixing topics"
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "얼굴이나 목소리가 나와도 되나요?",
+      "Will you show your face or voice?"
+     ],
+     "why": [
+      "만드는 방식이 달라요",
+      "It decides the format"
+     ],
+     "c": [
+      [
+       "얼굴도 괜찮아요",
+       "Face is fine"
+      ],
+      [
+       "목소리만",
+       "Voice only"
+      ],
+      [
+       "둘 다 싫어요",
+       "Neither"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "왜 하려고 해요?",
+      "Why are you doing this?"
+     ],
+     "why": [
+      "데려갈 곳을 정해요",
+      "Sets the destination"
+     ],
+     "c": [
+      [
+       "내 가게·상품 알리기",
+       "Promote my shop or product"
+      ],
+      [
+       "채널로 돈 벌기",
+       "Earn from the channel"
+      ],
+      [
+       "취미·기록",
+       "Hobby or diary"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "일주일에 몇 개 만들 수 있나요?",
+      "Clips per week?"
+     ],
+     "why": [
+      "지킬 수 있는 계획을 짜요",
+      "For a plan you can keep"
+     ],
+     "c": [
+      [
+       "1~2개",
+       "1 to 2"
+      ],
+      [
+       "3~5개",
+       "3 to 5"
+      ],
+      [
+       "매일",
+       "Daily"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "어디에 올려요?",
+      "Which platform?"
+     ],
+     "why": [
+      "길이와 규칙이 달라요",
+      "Length and rules differ"
+     ],
+     "c": [
+      [
+       "유튜브 쇼츠",
+       "YouTube Shorts"
+      ],
+      [
+       "인스타 릴스·틱톡",
+       "Reels or TikTok"
+      ],
+      [
+       "모두",
+       "All"
+      ]
+     ],
+     "pick": 2
+    }
+   ],
+   "sources": [
+    {
+     "title": "YouTube Partner Program updates 2027 (YouTube)",
+     "url": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/"
+    },
+    {
+     "title": "How does the YouTube Shorts algorithm work? (vidIQ)",
+     "url": "https://vidiq.com/blog/post/youtube-shorts-algorithm/"
+    },
+    {
+     "title": "YouTube Shorts retention benchmarks (Bytecap)",
+     "url": "https://www.bytecap.io/research/youtube-shorts-retention-benchmarks"
+    },
+    {
+     "title": "Disclosing altered or synthetic content (YouTube)",
+     "url": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "title": "YouTube rules on inauthentic content, July 2026",
+     "url": "https://www.androidheadlines.com/2026/07/youtube-monetization-rules-ai-slop-inauthentic-content.html"
+    },
+    {
+     "title": "경제적 이해관계 표시 (찾기쉬운 생활법령)",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html"
+    },
+    {
+     "title": "1인 미디어 창작자 세금 (국세청)",
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    }
+   ]
+  },
+  {
+   "id": "youtube",
+   "name": [
+    "유튜브 채널",
+    "YouTube channel"
+   ],
+   "match": [
+    "유튜브",
+    "유튜버",
+    "영상 채널",
+    "브이로그",
+    "youtube",
+    "youtube channel",
+    "youtuber",
+    "vlog"
+   ],
+   "summary": [
+    "제목과 썸네일이 약속이고, 영상은 그 약속을 지키는 일이에요. 한 사람을 위한 좁은 주제로 시작해 꾸준히 올리며 고치는 채널이 살아남아요.",
+    "The title and thumbnail make a promise and the video keeps it. Channels that start narrow, for one kind of person, and keep improving are the ones that survive."
+   ],
+   "stages": [
+    {
+     "name": [
+      "채널 기획하기",
+      "Plan the channel"
+     ],
+     "done_when": [
+      "누가 왜 구독할지 한 문장으로 말할 수 있어요",
+      "You can say in one line who subscribes and why"
+     ],
+     "steps": [
+      {
+       "title": [
+        "주제와 시청자 좁히기",
+        "Narrow topic and viewer"
+       ],
+       "why": [
+        "알리 압달도 시험 한 과목 영상으로 시작해 넓혀 갔어요",
+        "Ali Abdaal began with one exam, then broadened"
+       ],
+       "request": [
+        "내 채널 주제 후보 5개를 비교해 줘.\n- 구체적인 시청자, 자주 찾는 것, 내가 잘 아는 정도, 100개까지 만들 소재가 있는지, 돈 버는 길\n- 결과물: 점수표와 추천 1개, 채널 소개 한 줄",
+        "Compare 5 channel topics.\n- Specific viewer, what they search, my expertise, enough ideas for 100 videos, income paths\n- Output: score table, 1 pick and a one-line channel promise"
+       ]
+      },
+      {
+       "title": [
+        "비슷한 채널 분석하기",
+        "Study similar channels"
+       ],
+       "why": [
+        "채널 평균보다 크게 잘된 영상이 수요를 보여줘요",
+        "Videos far above a channel's average reveal demand"
+       ],
+       "request": [
+        "비슷한 채널 10개에서 평균보다 3배 넘게 잘된 영상을 찾아 줘.\n- 제목, 썸네일 특징, 주제, 길이, 채널 크기, 링크\n- 반복되는 주제 5가지와 빈틈\n- 결과물: 표",
+        "Find videos with 3x the usual views on 10 similar channels.\n- Title, thumbnail traits, topic, length, channel size, link\n- 5 recurring topics and gaps\n- Output: table"
+       ]
+      },
+      {
+       "title": [
+        "첫 10개 기획하기",
+        "Plan the first 10"
+       ],
+       "why": [
+        "첫 영상 하나에 다 걸면 오래 못 가요",
+        "Betting on one video does not last"
+       ],
+       "request": [
+        "첫 영상 10개를 기획해 줘.\n- 검색되는 주제 6개, 이야기 2개, 새로운 시도 2개\n- 영상마다 제목 3개, 썸네일 설명, 보는 사람이 얻는 것\n- 결과물: 기획표",
+        "Plan the first 10 videos.\n- 6 searchable, 2 stories, 2 experiments\n- 3 titles, thumbnail idea and payoff for each\n- Output: planning table"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "첫 영상 만들기",
+      "Make the first videos"
+     ],
+     "done_when": [
+      "3개를 올렸고 만드는 데 걸리는 시간을 알아요",
+      "3 are live and you know how long each takes"
+     ],
+     "steps": [
+      {
+       "title": [
+        "제목과 썸네일 먼저",
+        "Title and thumbnail first"
+       ],
+       "why": [
+        "누르지 않으면 영상이 좋아도 아무도 못 봐요",
+        "No click means no one sees it"
+       ],
+       "request": [
+        "이번 영상의 제목 10개와 썸네일 안 3개를 만들어 줘.\n- 약속이 분명하고 영상이 지킬 수 있는 것만\n- 썸네일 글자는 네 단어 이내, 작은 화면에서도 보이게\n- 결과물: 추천 조합과 이유",
+        "Give 10 titles and 3 thumbnail ideas for this video.\n- Clear promises the video really keeps\n- 4 words or fewer on the thumbnail, readable when small\n- Output: best pairing with reasons"
+       ]
+      },
+      {
+       "title": [
+        "대본 쓰기",
+        "Write the script"
+       ],
+       "why": [
+        "처음 30초에 약속을 확인해 줘야 남아요",
+        "The first 30 seconds must confirm the promise"
+       ],
+       "request": [
+        "영상 대본을 써 줘.\n- 0~30초: 제목의 약속을 바로 확인, 긴 인사 없이\n- 중간마다 다음이 궁금해지는 문장\n- 화면과 자막 설명, 마지막에 다음 영상으로 연결\n- 결과물: 시간별 대본\n- 사실에는 출처",
+        "Write the script.\n- 0 to 30s: confirm the title's promise, no long greeting\n- Lines that open the next question\n- Visual and caption notes, end by leading to another video\n- Output: timed script\n- Sources for facts"
+       ]
+      },
+      {
+       "title": [
+        "촬영과 편집 준비하기",
+        "Prepare shoot and edit"
+       ],
+       "why": [
+        "장비보다 소리와 순서가 완성도를 정해요",
+        "Sound and order matter more than gear"
+       ],
+       "request": [
+        "촬영 목록과 편집 지시서를 만들어 줘.\n- 장면 목록, 준비물, 소리 점검\n- 자를 곳, 넣을 자료 화면, 자막\n- 결과물: 체크리스트 두 장",
+        "Make a shot list and edit notes.\n- Scenes, gear, sound check\n- Cuts, inserts, captions\n- Output: two checklists"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "키우기",
+      "Grow"
+     ],
+     "done_when": [
+      "잘되는 주제를 알고 정한 간격으로 올려요",
+      "You know what works and post on schedule"
+     ],
+     "steps": [
+      {
+       "title": [
+        "시청 그래프 읽기",
+        "Read the retention graph"
+       ],
+       "why": [
+        "떠나는 순간을 알면 다음 영상이 좋아져요",
+        "Knowing when they leave improves the next one"
+       ],
+       "request": [
+        "영상 성적을 분석해 줘.\n- 클릭률, 처음 30초 유지, 평균 시청 시간, 들어온 길\n- 최근 비슷한 길이의 영상 10개와 비교\n- 떨어진 곳과 다시 본 곳의 이유\n- 결과물: 진단표와 다음 영상에서 바꿀 것 3가지",
+        "Analyse video results.\n- Click rate, 30-second retention, watch time, traffic source\n- Compare with 10 recent videos of similar length\n- Why dips and spikes happen\n- Output: diagnosis and 3 changes"
+       ]
+      },
+      {
+       "title": [
+        "이어서 볼 영상 만들기",
+        "Build a series"
+       ],
+       "why": [
+        "한 편을 본 사람이 다음 편을 봐야 채널이 커요",
+        "Channels grow when one view leads to another"
+       ],
+       "request": [
+        "가장 잘된 영상에서 이어질 영상 5개를 기획해 줘.\n- 재생목록 순서와 끝 화면 문장\n- 결과물: 시리즈 기획표",
+        "Plan 5 follow-ups to the best video.\n- Playlist order and end-screen lines\n- Output: series plan"
+       ]
+      },
+      {
+       "title": [
+        "제작 시간 줄이기",
+        "Cut production time"
+       ],
+       "why": [
+        "주 1개를 1년 하려면 지치지 않아야 해요",
+        "One a week for a year needs a light process"
+       ],
+       "request": [
+        "한 편 만드는 순서를 줄여 줘.\n- 단계별 시간, 틀로 만들 것, 맡길 것\n- 짧은 영상과 글로 다시 쓰는 방법\n- 결과물: 새 작업 순서와 주간표",
+        "Slim down the process.\n- Time per step, what to template, what to hand off\n- How to reuse as shorts and posts\n- Output: new workflow and weekly plan"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "돈 벌기",
+      "Earn"
+     ],
+     "done_when": [
+      "광고 말고도 수입 길이 하나 있어요",
+      "There is an income source besides ads"
+     ],
+     "steps": [
+      {
+       "title": [
+        "수익 계획 세우기",
+        "Plan income"
+       ],
+       "why": [
+        "새 광고 수익 기준은 더 멀어졌어요",
+        "The new ad bar is further away"
+       ],
+       "request": [
+        "내 채널의 수입 계획을 세워 줘.\n- 후원·멤버십, 협찬, 제휴, 내 상품, 광고 수익\n- 각각 필요한 규모와 지금 할 수 있는 것\n- 유튜브 기준은 공식 안내 링크로 확인\n- 결과물: 6개월 계획표",
+        "Plan income for my channel.\n- Fan funding, sponsors, affiliate, own product, ads\n- Size needed and what I can do now\n- Confirm YouTube rules on the official page\n- Output: 6-month plan"
+       ]
+      },
+      {
+       "title": [
+        "협찬 제안서 만들기",
+        "Make a media kit"
+       ],
+       "why": [
+        "작은 채널도 주제가 뚜렷하면 협찬을 받을 수 있어요",
+        "Small but focused channels can win sponsors"
+       ],
+       "request": [
+        "협찬 제안서와 답장 글을 만들어 줘.\n- 시청자, 대표 영상, 실제 숫자, 가능한 형식, 가격 칸\n- 광고 표시와 거절할 기준\n- 결과물: 제안서와 메일 3가지",
+        "Make a sponsorship kit and replies.\n- Audience, top videos, real numbers, formats, price cells\n- Ad disclosure and when to say no\n- Output: kit and 3 emails"
+       ]
+      },
+      {
+       "title": [
+        "독자 명단 만들기",
+        "Build a mailing list"
+       ],
+       "why": [
+        "알고리즘이 바뀌어도 만날 수 있는 길이 필요해요",
+        "You need a way to reach people if the algorithm changes"
+       ],
+       "request": [
+        "메일이나 커뮤니티로 이어지는 선물을 기획해 줘.\n- 체크리스트나 자료 하나, 신청 페이지, 첫 메일 3통\n- 결과물: 페이지 글과 메일",
+        "Plan a free gift that leads to my list.\n- One checklist or file, sign-up page, first 3 emails\n- Output: page text and emails"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "수익 조건 바뀌는 날 확인",
+      "Note the new monetization bar"
+     ],
+     "why": [
+      "2027년 2월 1일부터 새로 신청하는 채널의 광고 수익 기준이 두 배가 돼요",
+      "From 1 Feb 2027 the ad-revenue bar doubles for new applicants"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "유튜브 파트너 프로그램 안내",
+      "YouTube Partner Program page"
+     ],
+     "url": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/"
+    },
+    {
+     "title": [
+      "AI로 만든 장면 표시하기",
+      "Disclose AI-made scenes"
+     ],
+     "why": [
+      "진짜처럼 보이는 AI 장면을 숨기면 삭제되거나 수익이 막힐 수 있어요",
+      "Hiding realistic AI scenes can lead to removal or lost monetization"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "유튜브에 올릴 때 '변경되거나 합성된 콘텐츠' 항목",
+      "The altered or synthetic content setting when uploading"
+     ],
+     "url": "https://support.google.com/youtube/answer/14328491"
+    },
+    {
+     "title": [
+      "협찬·광고 표시하기",
+      "Label sponsored content"
+     ],
+     "why": [
+      "표시를 빼면 뒷광고로 문제가 돼요. '더보기' 안이나 댓글에만 쓰면 부족해요",
+      "Hidden ads cause trouble. A note only in comments or behind 'see more' is not enough"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "제목이나 첫 부분에 '광고', '협찬'이라고 쓰기 (한국 공정위 기준)",
+      "Say 'ad' or 'sponsored' in the audience's language in the title or opening (Korea FTC rules)"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "음악·글꼴·사진 권리 확인",
+      "Check music, font, photo rights"
+     ],
+     "why": [
+      "권리가 없으면 수익이 다른 사람에게 가거나 내려갈 수 있어요",
+      "Without rights, income can go to someone else or the piece can be taken down"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "각 배포처의 이용 조건",
+      "The licence terms where you got them"
+     ]
+    },
+    {
+     "title": [
+      "수익이 나면 사업자등록",
+      "Register once you earn"
+     ],
+     "why": [
+      "계속 만들어 돈을 벌면 등록과 세금 신고가 필요해요. 직원이나 작업실이 있는지에 따라 종류가 달라요",
+      "Regular income needs registration and tax filing. The type depends on staff or a studio"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "홈택스 또는 세무서 (한국)",
+      "Hometax or a tax office (Korea)"
+     ],
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    },
+    {
+     "title": [
+      "계정 2단계 인증 켜기",
+      "Turn on 2-step login"
+     ],
+     "why": [
+      "수익 신청에도 필요하고 해킹도 막아요",
+      "Needed for monetization and stops hacks"
+     ],
+     "stage": 0,
+     "must": true,
+     "where": [
+      "구글 계정 보안",
+      "Google Account security"
+     ],
+     "url": "https://support.google.com/youtube/answer/72851"
+    },
+    {
+     "title": [
+      "어린이 영상 여부 표시",
+      "Set the made-for-kids label"
+     ],
+     "why": [
+      "잘못 고르면 댓글과 광고에 제한이 생겨요. 자세한 기준은 확인이 필요해요",
+      "A wrong choice affects comments and ads. Check the details"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "유튜브 업로드 설정",
+      "YouTube upload settings"
+     ]
+    },
+    {
+     "title": [
+      "찍힌 사람 허락받기",
+      "Get consent on camera"
+     ],
+     "why": [
+      "나중에 영상을 내려야 할 수 있어요",
+      "You may have to remove the video later"
+     ],
+     "stage": 1,
+     "must": true
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "노출 클릭률",
+      "Click-through rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "유튜브 채널과 영상의 절반은 2~10% 사이예요. 많이 노출될수록 낮아지니 내 영상끼리 비교하세요",
+      "Half of channels and videos fall between 2% and 10%. It drops as reach grows, so compare with your own"
+     ],
+     "low": [
+      "클릭률이 낮은 영상의 제목과 썸네일을 새로 제안해 줘.\n- 지금 문제, 새 조합 3개\n- 영상 내용과 맞는지 확인\n- 결과물: 비교표",
+      "Suggest new titles and thumbnails for low-click videos.\n- Current problem, 3 new pairings\n- Must match the content\n- Output: comparison table"
+     ]
+    },
+    {
+     "name": [
+      "30초 유지율",
+      "30-second retention"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "내 최근 10개와 비교하세요. 낮으면 시작이 제목의 약속과 다른 거예요",
+      "Compare with your last 10. If low, the start does not match the title"
+     ],
+     "low": [
+      "영상의 처음 30초를 다시 써 줘.\n- 새 시작 3가지\n- 결과물: 대본",
+      "Rewrite the first 30 seconds.\n- 3 new openings\n- Output: script"
+     ]
+    },
+    {
+     "name": [
+      "이번 주 올린 영상",
+      "Videos this week"
+     ],
+     "unit": [
+      "개",
+      "videos"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "1년에 52개 넘게 영상을 늘린 작은 채널은 약 31%가 구독자 1천 명을 넘었어요. 꾸준한 채널끼리의 비교라 보장은 아니에요",
+      "About 31% of small channels that added 52+ videos in a year passed 1,000 subscribers. This is a pattern, not a guarantee"
+     ],
+     "low": [
+      "이번 주에 올릴 수 있게 가장 쉬운 영상 하나를 기획해 줘.\n- 하루 안에 찍는 형식\n- 결과물: 제목, 대본, 촬영 목록",
+      "Plan the easiest video to post this week.\n- Filmed within a day\n- Output: title, script, shot list"
+     ]
+    },
+    {
+     "name": [
+      "시청 시간",
+      "Watch hours"
+     ],
+     "unit": [
+      "시간",
+      "hours"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "광고 수익 신청에는 구독자 1천 명과 1년 4천 시간이 필요하고, 2027년 2월 1일부터는 8천 시간이에요",
+      "Ad revenue needs 1,000 subscribers and 4,000 hours in a year, rising to 8,000 from 1 Feb 2027"
+     ],
+     "low": [
+      "시청 시간을 늘릴 방법을 찾아 줘.\n- 오래 본 영상의 공통점, 재생목록, 이어질 영상 3개\n- 결과물: 실행 계획",
+      "Find ways to raise watch time.\n- What long-watched videos share, playlists, 3 follow-ups\n- Output: action plan"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "2027년 2월 1일부터 새로 신청하는 채널은 두 배로 높아진 기준을 만나요. 급하게 맞추기보다 다른 수입을 같이 준비하세요",
+     "From 1 Feb 2027 new applicants face doubled thresholds. Prepare other income rather than rushing"
+    ],
+    [
+     "구독자 500명, 90일 안 영상 3개, 시청 3천 시간(또는 쇼츠 3백만 조회)이면 후원과 멤버십을 먼저 쓸 수 있어요. 한국도 포함돼요",
+     "With 500 subscribers, 3 uploads in 90 days and 3,000 hours (or 3 million Shorts views), fan funding opens first. South Korea is included"
+    ],
+    [
+     "클릭률은 높은데 금방 나가면 유튜브가 덜 추천해요",
+     "High clicks with quick exits lead to fewer recommendations"
+    ],
+    [
+     "미스터비스트 팀도 첫 1분에 6천만 명 중 2천1백만 명이 떠난 걸 '꽤 좋은 편'으로 봤어요",
+     "Even MrBeast's team called losing 21 of 60 million viewers in minute one fairly good"
+    ],
+    [
+     "AI 진행자가 건강, 돈, 법률을 조언하는 채널은 2026년 7월부터 수익을 받을 수 없어요",
+     "Since July 2026, AI hosts giving health, money or legal advice cannot be monetized"
+    ],
+    [
+     "첫 영상 화질을 걱정하기보다 주 1개처럼 지킬 수 있는 기준을 먼저 세우세요",
+     "Set a pace you can keep, such as one a week, before worrying about picture quality"
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "무엇에 대한 채널이에요?",
+      "What is it about?"
+     ],
+     "why": [
+      "주제가 좁을수록 시작이 쉬워요",
+      "Narrow is easier to start"
+     ],
+     "c": [
+      [
+       "내 일·전문 지식",
+       "My work or expertise"
+      ],
+      [
+       "취미·일상",
+       "Hobby or daily life"
+      ],
+      [
+       "아직 못 정했어요",
+       "Not decided"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "얼굴이 나와도 괜찮아요?",
+      "OK to show your face?"
+     ],
+     "why": [
+      "형식을 정해요",
+      "Sets the format"
+     ],
+     "c": [
+      [
+       "네",
+       "Yes"
+      ],
+      [
+       "목소리만",
+       "Voice only"
+      ],
+      [
+       "둘 다 싫어요",
+       "Neither"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "일주일에 쓸 수 있는 시간은요?",
+      "Hours per week?"
+     ],
+     "why": [
+      "지킬 수 있는 횟수를 정해요",
+      "Sets a sustainable pace"
+     ],
+     "c": [
+      [
+       "5시간 이하",
+       "5 or less"
+      ],
+      [
+       "5~10시간",
+       "5 to 10"
+      ],
+      [
+       "10시간 이상",
+       "10 or more"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "가장 원하는 것은요?",
+      "Main goal?"
+     ],
+     "why": [
+      "수입 계획이 달라요",
+      "Changes the income plan"
+     ],
+     "c": [
+      [
+       "수입",
+       "Income"
+      ],
+      [
+       "내 사업 알리기",
+       "Promote my business"
+      ],
+      [
+       "기록과 재미",
+       "Fun and record"
+      ]
+     ],
+     "pick": 1
+    }
+   ],
+   "sources": [
+    {
+     "title": "YouTube Partner Program updates 2027 (YouTube)",
+     "url": "https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/"
+    },
+    {
+     "title": "YouTube Partner Program eligibility (YouTube Help)",
+     "url": "https://support.google.com/youtube/answer/72851"
+    },
+    {
+     "title": "Impressions and click-through rate FAQ (YouTube Help)",
+     "url": "https://support.google.com/youtube/answer/7628154"
+    },
+    {
+     "title": "Audience retention (YouTube Help)",
+     "url": "https://support.google.com/youtube/answer/9314415"
+    },
+    {
+     "title": "Uploads and reaching 1,000 subscribers: 32.9M channels (vidIQ)",
+     "url": "https://vidiq.com/research/youtube-uploads-1000-subscribers/"
+    },
+    {
+     "title": "How to succeed in MrBeast production (Simon Willison)",
+     "url": "https://simonwillison.net/2024/Sep/15/how-to-succeed-in-mrbeast-production/"
+    },
+    {
+     "title": "Expanded YouTube Partner Program, 500 subscribers (YouTube Help)",
+     "url": "https://support.google.com/youtube/answer/13429240?hl=en"
+    },
+    {
+     "title": "유튜브 크리에이터와의 대화 (유튜브 한국 블로그)",
+     "url": "https://blog.youtube/intl/ko-kr/news-and-events/2021_11_meet-the-yt-creators-25/"
+    }
+   ]
+  },
+  {
+   "id": "podcast",
+   "name": [
+    "팟캐스트",
+    "Podcast"
+   ],
+   "match": [
+    "팟캐스트",
+    "오디오 방송",
+    "오디오 콘텐츠",
+    "라디오 방송",
+    "podcast",
+    "podcasting",
+    "audio show"
+   ],
+   "summary": [
+    "분명한 주제와 깨끗한 소리, 그리고 멈추지 않는 것이 핵심이에요. 청취자는 천천히 늘어서 다른 방송에 나가고 짧은 영상으로 알리는 일을 함께해야 해요.",
+    "Clear topic, clean sound and not stopping are the core. Audiences grow slowly, so appear on other shows and share short clips."
+   ],
+   "stages": [
+    {
+     "name": [
+      "기획하기",
+      "Plan"
+     ],
+     "done_when": [
+      "누가 왜 듣는지와 첫 10회 주제가 있어요",
+      "You know who listens and why, plus 10 topics"
+     ],
+     "steps": [
+      {
+       "title": [
+        "방송의 정체 정하기",
+        "Define the show"
+       ],
+       "why": [
+        "무엇이 아닌지까지 정해야 흔들리지 않아요",
+        "Knowing what it is not keeps it steady"
+       ],
+       "request": [
+        "팟캐스트 기획서를 써 줘.\n- 듣는 사람, 듣는 순간, 얻는 것, 이 방송이 아닌 것\n- 비슷한 방송 10개와 다른 점\n- 이름 5개와 설명 글\n- 결과물: 한 장 기획서",
+        "Write the podcast brief.\n- Listener, listening moment, payoff, what it is not\n- How it differs from 10 similar shows\n- 5 names and a description\n- Output: one-page brief"
+       ]
+      },
+      {
+       "title": [
+        "첫 10회 정하기",
+        "Plan 10 episodes"
+       ],
+       "why": [
+        "일곱 회쯤에서 멈추는 방송이 많다고 해요",
+        "Many shows are said to stop around episode 7"
+       ],
+       "request": [
+        "첫 10회의 주제와 구성을 짜 줘.\n- 혼자, 둘이, 초대 손님 형식 섞기\n- 회마다 제목, 핵심 질문, 길이\n- 결과물: 회차표",
+        "Plan the first 10 episodes.\n- Mix solo, co-host and guest\n- Title, core question, length\n- Output: episode table"
+       ]
+      },
+      {
+       "title": [
+        "손님 찾기",
+        "Find guests"
+       ],
+       "why": [
+        "유명한 사람보다 이야기가 분명한 사람이 나을 때가 많아요",
+        "A clear story often beats a famous name"
+       ],
+       "request": [
+        "초대할 손님 15명을 찾아 줘.\n- 분명한 이야기나 비법이 있는 사람, 이유, 연락 방법\n- 초대 메일과 사전 질문\n- 결과물: 목록과 메일",
+        "Find 15 guests.\n- People with a clear story or method, why, contact\n- Invitation and pre-questions\n- Output: list and emails"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "녹음하기",
+      "Record"
+     ],
+     "done_when": [
+      "3회를 미리 녹음했고 소리가 깨끗해요",
+      "3 episodes recorded with clean sound"
+     ],
+     "steps": [
+      {
+       "title": [
+        "대본과 질문 쓰기",
+        "Script and questions"
+       ],
+       "why": [
+        "첫 30초에 듣는 이유를 말해야 해요",
+        "Say why to listen in the first 30 seconds"
+       ],
+       "request": [
+        "다음 회 대본을 써 줘.\n- 첫 30초 문장, 흐름, 질문 10개, 마무리\n- 읽는 티가 안 나게 말하는 말투\n- 결과물: 진행표",
+        "Write the next episode's script.\n- First 30 seconds, flow, 10 questions, close\n- Natural spoken tone\n- Output: run sheet"
+       ]
+      },
+      {
+       "title": [
+        "녹음·편집 순서 만들기",
+        "Record and edit plan"
+       ],
+       "why": [
+        "비싼 마이크보다 조용한 방이 먼저예요",
+        "A quiet room matters more than a costly mic"
+       ],
+       "request": [
+        "집에서 녹음하고 편집하는 순서를 정리해 줘.\n- 준비물 두 가지 예산, 방 소리 줄이기, 점검표\n- 편집에서 자를 것\n- 결과물: 안내서",
+        "Set a home recording and editing process.\n- Gear at two budgets, room treatment, checklist\n- What to cut\n- Output: guide"
+       ]
+      },
+      {
+       "title": [
+        "표지와 소개 만들기",
+        "Cover and trailer"
+       ],
+       "why": [
+        "작은 화면에서 읽히는 표지가 필요해요",
+        "The cover must be readable when tiny"
+       ],
+       "request": [
+        "표지 요청서와 1분 예고편 대본을 써 줘.\n- 표지 글자는 짧게, 색과 분위기 3가지\n- 결과물: 요청서와 대본",
+        "Write a cover brief and 1-minute trailer.\n- Few words, 3 colour directions\n- Output: brief and script"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "공개하고 알리기",
+      "Launch and promote"
+     ],
+     "done_when": [
+      "여러 앱에 올렸고 10회를 넘겼어요",
+      "Live on several apps and past episode 10"
+     ],
+     "steps": [
+      {
+       "title": [
+        "여러 곳에 올리기",
+        "Publish widely"
+       ],
+       "why": [
+        "듣는 앱이 사람마다 달라요",
+        "People use different apps"
+       ],
+       "request": [
+        "올릴 곳과 등록 글을 정리해 줘.\n- 앱별 등록 방법, 제목에 넣을 찾는 말, 회차 설명 틀\n- 지금 운영 중인 서비스인지 확인\n- 결과물: 체크리스트와 글",
+        "List where to publish and the texts.\n- Steps per app, search words, show-notes template\n- Confirm each service is still running\n- Output: checklist and texts"
+       ]
+      },
+      {
+       "title": [
+        "짧은 영상으로 알리기",
+        "Promote with clips"
+       ],
+       "why": [
+        "영상 팟캐스트를 보는 사람이 크게 늘었어요",
+        "Video podcasts have grown strongly"
+       ],
+       "request": [
+        "이번 회에서 짧은 영상 5개를 뽑아 줘.\n- 시작과 끝 문장, 자막, 제목\n- 결과물: 편집 지시표",
+        "Pick 5 clips from this episode.\n- Start and end lines, captions, titles\n- Output: edit sheet"
+       ]
+      },
+      {
+       "title": [
+        "다른 방송에 나가기",
+        "Appear on other shows"
+       ],
+       "why": [
+        "이미 듣는 사람을 만나는 가장 빠른 길이에요",
+        "The fastest way to reach people who already listen"
+       ],
+       "request": [
+        "나갈 만한 방송 10개와 제안 메일을 만들어 줘.\n- 그 방송에 줄 수 있는 주제, 예고편 교환 제안\n- 결과물: 목록과 메일",
+        "Find 10 shows to appear on and write pitches.\n- Topic to offer, trailer swap\n- Output: list and emails"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "이어가기",
+      "Sustain"
+     ],
+     "done_when": [
+      "계속할 방식과 첫 수입 방법을 정했어요",
+      "You have a lasting format and first income idea"
+     ],
+     "steps": [
+      {
+       "title": [
+        "청취 기록 돌아보기",
+        "Review the numbers"
+       ],
+       "why": [
+        "조금 듣는 시기에 멈출지 고칠지 정해야 해요",
+        "Decide whether to adjust while numbers are small"
+       ],
+       "request": [
+        "회차별 기록을 분석해 줘.\n- 7일 재생, 끝까지 들은 비율, 잘된 회의 공통점\n- 결과물: 표와 다음 5회 제안\n- 숫자는 내가 붙여 넣을게",
+        "Analyse episode results.\n- 7-day plays, completion, what the best share\n- Output: table and next 5 ideas\n- I will paste the numbers"
+       ]
+      },
+      {
+       "title": [
+        "수입 방법 시험하기",
+        "Test income"
+       ],
+       "why": [
+        "청취자가 적어도 내 일과 연결하면 수입이 돼요",
+        "Small shows can earn by linking to your work"
+       ],
+       "request": [
+        "내 방송의 수입 방법을 비교해 줘.\n- 후원, 광고, 회원, 내 상품·강연\n- 필요한 규모와 첫 실험\n- 결과물: 비교표와 제안서 초안",
+        "Compare income for my show.\n- Donations, ads, membership, own service\n- Size needed and first test\n- Output: comparison and pitch draft"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "음악·글꼴·사진 권리 확인",
+      "Check music, font, photo rights"
+     ],
+     "why": [
+      "권리가 없으면 수익이 다른 사람에게 가거나 내려갈 수 있어요",
+      "Without rights, income can go to someone else or the piece can be taken down"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "각 배포처의 이용 조건",
+      "The licence terms where you got them"
+     ]
+    },
+    {
+     "title": [
+      "협찬·광고 표시하기",
+      "Label sponsored content"
+     ],
+     "why": [
+      "표시를 빼면 뒷광고로 문제가 돼요. '더보기' 안이나 댓글에만 쓰면 부족해요",
+      "Hidden ads cause trouble. A note only in comments or behind 'see more' is not enough"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "제목이나 첫 부분에 '광고', '협찬'이라고 쓰기 (한국 공정위 기준)",
+      "Say 'ad' or 'sponsored' in the audience's language in the title or opening (Korea FTC rules)"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "수익이 나면 사업자등록",
+      "Register once you earn"
+     ],
+     "why": [
+      "계속 만들어 돈을 벌면 등록과 세금 신고가 필요해요. 직원이나 작업실이 있는지에 따라 종류가 달라요",
+      "Regular income needs registration and tax filing. The type depends on staff or a studio"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "홈택스 또는 세무서 (한국)",
+      "Hometax or a tax office (Korea)"
+     ],
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    },
+    {
+     "title": [
+      "손님 출연 동의 받기",
+      "Get guest consent"
+     ],
+     "why": [
+      "편집과 재사용 범위를 정하지 않으면 회차를 내려야 할 수 있어요",
+      "Without agreed editing and reuse you may have to pull an episode"
+     ],
+     "stage": 1,
+     "must": true
+    },
+    {
+     "title": [
+      "녹음 원본 두 곳에 저장",
+      "Save raw files twice"
+     ],
+     "why": [
+      "다시 녹음할 수 없는 대화예요",
+      "You cannot record that talk again"
+     ],
+     "stage": 1,
+     "must": true
+    },
+    {
+     "title": [
+      "올릴 서비스 종료 여부 확인",
+      "Check services are running"
+     ],
+     "why": [
+      "네이버 오디오클립은 2025년에 종료 소식이 나왔어요. 옛 안내 글을 따라 하면 헛수고할 수 있어요",
+      "Naver Audioclip's closure was reported in 2025, so old guides may send you to dead services"
+     ],
+     "stage": 2,
+     "must": false,
+     "where": [
+      "각 서비스 공지",
+      "Each service's notices"
+     ]
+    },
+    {
+     "title": [
+      "책 읽어 주기 허락 확인",
+      "Check rights to read books"
+     ],
+     "why": [
+      "책이나 기사를 그대로 읽으면 저작권 문제가 될 수 있어요",
+      "Reading books or articles aloud can break copyright"
+     ],
+     "stage": 0,
+     "must": true
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "7일 안에 들은 수",
+      "Plays in 7 days"
+     ],
+     "unit": [
+      "회",
+      "plays"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 서비스에서는 절반의 회차가 25회 이하였어요 (2026년 11월). 97회를 넘으면 상위 25%예요",
+      "On one host half of episodes get 25 or fewer (Nov 2026). Over 97 is the top 25%"
+     ],
+     "low": [
+      "가장 많이 들은 회처럼 다음 회를 기획해 줘.\n- 제목 5개와 알릴 글\n- 결과물: 기획서",
+      "Plan the next episode like the best one.\n- 5 titles and promo text\n- Output: plan"
+     ]
+    },
+    {
+     "name": [
+      "올린 회차 수",
+      "Episodes published"
+     ],
+     "unit": [
+      "회",
+      "episodes"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "첫 10회를 넘기는 게 첫 목표예요",
+      "Passing 10 is the first goal"
+     ],
+     "low": [
+      "30분 안에 녹음할 수 있는 간단한 회차를 만들어 줘.\n- 결과물: 진행표",
+      "Make a simple episode that records in 30 minutes.\n- Output: run sheet"
+     ]
+    },
+    {
+     "name": [
+      "끝까지 들은 비율",
+      "Completion"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "내 지난 회와 비교하세요. 초반에 떨어지면 인사를 줄이세요",
+      "Compare with your own. Early drop means shorten the intro"
+     ],
+     "low": [
+      "첫 2분을 다시 구성해 줘.\n- 결과물: 새 시작 대본",
+      "Rework the first 2 minutes.\n- Output: new opening"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "한 방송은 56회로 첫해 3만 6천 회를 들려줬는데, 광고보다 다른 방송 출연과 꾸준함이 효과였대요",
+     "One show reached 36,000 downloads in year one with 56 episodes, crediting guesting and consistency over ads"
+    ],
+    [
+     "유료 광고는 돈을 멈추면 효과도 멈춰요",
+     "Paid ads stop working when you stop paying"
+    ],
+    [
+     "가장 많은 방송이 한 주에 한 번 올려요",
+     "Weekly is the most common pace"
+    ],
+    [
+     "인터뷰 한 편에 20시간이 드는 방송도 있어요. 가벼운 형식을 섞으세요",
+     "One show spends 20 hours per interview. Mix in lighter formats"
+    ],
+    [
+     "마이크 앞에서는 평소보다 조금 더 힘 있게 말해야 자연스럽게 들려요",
+     "Mics flatten energy, so speak a little livelier than normal"
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "혼자 하나요?",
+      "Solo or together?"
+     ],
+     "why": [
+      "진행 방식을 정해요",
+      "Sets the format"
+     ],
+     "c": [
+      [
+       "혼자",
+       "Solo"
+      ],
+      [
+       "둘 이상",
+       "Two or more"
+      ],
+      [
+       "손님 초대",
+       "With guests"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "영상도 찍나요?",
+      "Video too?"
+     ],
+     "why": [
+      "장비와 알리는 곳이 달라요",
+      "Changes gear and channels"
+     ],
+     "c": [
+      [
+       "소리만",
+       "Audio only"
+      ],
+      [
+       "영상도",
+       "Video too"
+      ],
+      [
+       "나중에",
+       "Later"
+      ]
+     ],
+     "pick": 2
+    },
+    {
+     "q": [
+      "목적은요?",
+      "Purpose?"
+     ],
+     "why": [
+      "성공 기준이 달라요",
+      "Changes what success means"
+     ],
+     "c": [
+      [
+       "내 일 알리기",
+       "Promote my work"
+      ],
+      [
+       "좋아하는 이야기",
+       "Talk about what I love"
+      ],
+      [
+       "수입",
+       "Income"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "얼마나 자주 할 수 있나요?",
+      "How often?"
+     ],
+     "why": [
+      "지킬 수 있는 간격이 중요해요",
+      "A pace you can keep"
+     ],
+     "c": [
+      [
+       "매주",
+       "Weekly"
+      ],
+      [
+       "2주에 한 번",
+       "Every 2 weeks"
+      ],
+      [
+       "시즌으로 묶어서",
+       "In seasons"
+      ]
+     ],
+     "pick": 1
+    }
+   ],
+   "sources": [
+    {
+     "title": "Buzzsprout platform stats",
+     "url": "https://buzzsprout.com/stats"
+    },
+    {
+     "title": "30 lessons growing a podcast to 36,000 downloads",
+     "url": "https://www.buzzsprout.com/2066782/episodes/13906440-30-lessons-i-learned-growing-my-podcast-to-36-000-downloads-during-my-first-year"
+    },
+    {
+     "title": "How to grow a podcast: lessons from 8 million downloads",
+     "url": "https://www.sparringmind.com/grow-podcast/"
+    },
+    {
+     "title": "How to get your first 1,000 podcast downloads (RSS.com)",
+     "url": "https://rss.com/blog/how-to-get-your-first-1000-podcast-downloads-and-what-to-do-when-you-get-there/"
+    },
+    {
+     "title": "비디오 팟캐스트 흐름 (헤럴드경제)",
+     "url": "https://www.heraldk.com/article/2026052814241868273"
+    }
+   ]
+  },
+  {
+   "id": "newsletter",
+   "name": [
+    "뉴스레터",
+    "Newsletter"
+   ],
+   "match": [
+    "뉴스레터",
+    "메일 구독",
+    "이메일 구독",
+    "유료 구독",
+    "newsletter",
+    "substack",
+    "email newsletter",
+    "paid newsletter"
+   ],
+   "summary": [
+    "매번 열어 볼 이유 하나가 분명해야 해요. 무료 글로 믿음을 먼저 쌓고, 다른 사람의 독자를 빌려 키운 뒤, 유료는 나중에 여는 순서가 안전해요.",
+    "Give one clear reason to open every issue. Build trust with free issues, grow by borrowing other people's audiences, and add paid plans later."
+   ],
+   "stages": [
+    {
+     "name": [
+      "기획하기",
+      "Plan"
+     ],
+     "done_when": [
+      "독자와 매호의 약속이 한 문장으로 정해졌어요",
+      "Reader and promise fit one line"
+     ],
+     "steps": [
+      {
+       "title": [
+        "독자와 약속 정하기",
+        "Set reader and promise"
+       ],
+       "why": [
+        "좋은 정보가 아니라 구체적인 쓸모가 구독을 만들어요",
+        "Specific usefulness earns sign-ups, not general information"
+       ],
+       "request": [
+        "내 뉴스레터를 기획해 줘.\n- 독자, 매번 얻는 것, 읽는 데 걸리는 시간, 보내는 요일\n- 비슷한 뉴스레터 10개와 다른 점\n- 이름 후보 5개\n- 결과물: 한 장 기획서",
+        "Plan my newsletter.\n- Reader, what each issue gives, reading time, send day\n- How it differs from 10 similar ones\n- 5 names\n- Output: one-page plan"
+       ]
+      },
+      {
+       "title": [
+        "틀과 첫 5호 정하기",
+        "Template and 5 issues"
+       ],
+       "why": [
+        "틀이 있어야 매주 보낼 수 있어요",
+        "A template makes weekly sending possible"
+       ],
+       "request": [
+        "뉴스레터 틀과 첫 5호의 내용을 정해 줘.\n- 고정 코너 2~3개, 분량, 제목 방식\n- 호마다 주제와 자료\n- 결과물: 틀과 발행표",
+        "Set the template and first 5 issues.\n- 2 to 3 fixed sections, length, subject style\n- Topic and sources per issue\n- Output: template and calendar"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "첫 독자 모으기",
+      "First readers"
+     ],
+     "done_when": [
+      "100명에게 3호까지 보냈어요",
+      "3 issues sent to 100 people"
+     ],
+     "steps": [
+      {
+       "title": [
+        "구독 페이지 만들기",
+        "Make the sign-up page"
+       ],
+       "why": [
+        "무엇을 받는지 안 보이면 아무도 신청하지 않아요",
+        "No one signs up without seeing what they get"
+       ],
+       "request": [
+        "구독 신청 페이지를 만들어 줘.\n- 한 문장 약속, 지난 호 미리보기, 보내는 주기, 신청 칸 하나\n- 개인정보 안내와 동의 문구\n- 결과물: 페이지와 환영 메일",
+        "Build the sign-up page.\n- One-line promise, sample issue, frequency, one field\n- Privacy notice and consent text\n- Output: page and welcome email"
+       ]
+      },
+      {
+       "title": [
+        "첫 호 쓰기",
+        "Write the first issue"
+       ],
+       "why": [
+        "완벽한 첫 호보다 보낸 첫 호가 나아요",
+        "A sent issue beats a perfect one"
+       ],
+       "request": [
+        "첫 호를 써 줘.\n- 제목 5개, 핵심 하나, 바로 쓸 수 있는 것 하나, 답장하고 싶은 질문\n- 결과물: 보낼 수 있는 메일\n- 사실마다 출처",
+        "Write the first issue.\n- 5 subject lines, one main idea, one usable tip, one question to reply to\n- Output: ready-to-send email\n- Source for each fact"
+       ]
+      },
+      {
+       "title": [
+        "지인에게 권하는 글",
+        "Invite people you know"
+       ],
+       "why": [
+        "처음 100명은 직접 부탁해서 모으는 경우가 많아요",
+        "The first 100 often come from asking directly"
+       ],
+       "request": [
+        "아는 사람과 모임에 보낼 초대 글을 써 줘.\n- 관계별 3가지, 부담 없이 거절할 수 있게\n- 결과물: 초대 글과 보낼 곳 목록 양식",
+        "Write invites for people and groups I know.\n- 3 versions, easy to decline\n- Output: invites and a list template"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "키우기",
+      "Grow"
+     ],
+     "done_when": [
+      "어디서 독자가 오는지 알고 매주 보내요",
+      "You know where readers come from and send on time"
+     ],
+     "steps": [
+      {
+       "title": [
+        "다른 곳에 글 쓰기",
+        "Write for others"
+       ],
+       "why": [
+        "레니 라치츠키는 초대 글 몇 편으로 1천 명, 3천 명으로 커졌어요",
+        "Guest posts took Lenny Rachitsky to 1,000 and then 3,000"
+       ],
+       "request": [
+        "글을 기고하거나 서로 추천할 곳을 찾아 줘.\n- 독자가 겹치는 뉴스레터, 블로그, 커뮤니티 15곳\n- 제안할 주제와 첫 메일\n- 결과물: 목록과 메일",
+        "Find places for guest posts and swaps.\n- 15 newsletters, blogs or communities with similar readers\n- Topic to offer and first email\n- Output: list and emails"
+       ]
+      },
+      {
+       "title": [
+        "대표 글 만들기",
+        "Create a flagship piece"
+       ],
+       "why": [
+        "한두 편의 뛰어난 글이 성장의 절반을 만들기도 해요",
+        "One or two great pieces can bring half the growth"
+       ],
+       "request": [
+        "널리 공유될 대표 글을 기획해 줘.\n- 아무도 정리하지 않은 주제 5개, 조사할 사람과 자료\n- 결과물: 추천 1개의 개요와 조사 계획",
+        "Plan a flagship piece people will share.\n- 5 topics no one has covered well, people and data to use\n- Output: outline and research plan for the best"
+       ]
+      },
+      {
+       "title": [
+        "열어 본 비율 고치기",
+        "Improve opens"
+       ],
+       "why": [
+        "안 열리면 내용은 소용없어요",
+        "Unopened issues do nothing"
+       ],
+       "request": [
+        "제목과 보내는 시간을 분석해 줘.\n- 잘 열린 제목의 공통점, 시험할 제목 10개\n- 오래 안 연 독자에게 보낼 메일\n- 결과물: 분석표와 문구\n- 숫자는 내가 붙여 넣을게",
+        "Analyse subjects and send times.\n- What good subjects share, 10 to test\n- Email for inactive readers\n- Output: table and copy\n- I will paste the numbers"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "돈 벌기",
+      "Earn"
+     ],
+     "done_when": [
+      "첫 수입 방법을 시험했고 무료 독자를 지켰어요",
+      "First income tested and free readers kept"
+     ],
+     "steps": [
+      {
+       "title": [
+        "유료화 준비하기",
+        "Prepare paid plans"
+       ],
+       "why": [
+        "무료로 믿음을 쌓은 뒤에 여는 게 안전해요",
+        "Open paid plans after trust is built"
+       ],
+       "request": [
+        "유료 구독을 열 계획을 세워 줘.\n- 무료와 유료에서 받는 것, 가격, 첫 주 할인, 알리는 순서\n- 낮게, 보통, 높게 예상\n- 결과물: 계획서와 알림 메일 3통",
+        "Plan the paid launch.\n- Free versus paid, price, launch discount, announcement order\n- Low, mid and high forecast\n- Output: plan and 3 emails"
+       ]
+      },
+      {
+       "title": [
+        "광고 소개서 만들기",
+        "Make a sponsor kit"
+       ],
+       "why": [
+        "유료 구독보다 광고나 내 상품이 빠를 때가 많아요",
+        "Ads or your own product can be faster than subscriptions"
+       ],
+       "request": [
+        "뉴스레터 광고 소개서를 만들어 줘.\n- 독자 특징, 열어 본 비율, 광고 자리, 가격 칸, 표시 방법\n- 보낼 곳 10곳\n- 결과물: 소개서와 제안 메일",
+        "Make a newsletter sponsor kit.\n- Reader profile, open rate, slots, price cells, labels\n- 10 companies to contact\n- Output: kit and pitch email"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "광고 메일 규칙 지키기",
+      "Follow ad-email rules"
+     ],
+     "why": [
+      "광고가 든 메일은 미리 동의를 받고 보내는 사람과 수신 거부 방법을 적어야 해요 (한국)",
+      "In Korea, emails with ads need prior consent, sender details and an easy opt-out"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "정보통신망법 제50조, 한국인터넷진흥원 안내서",
+      "Network Act Article 50 and the KISA guide"
+     ],
+     "url": "https://www.kisa.or.kr/402/form?postSeq=2577"
+    },
+    {
+     "title": [
+      "개인정보 안내 쓰기",
+      "Write a privacy notice"
+     ],
+     "why": [
+      "메일 주소도 개인정보예요",
+      "Email addresses are personal data"
+     ],
+     "stage": 1,
+     "must": true
+    },
+    {
+     "title": [
+      "명단 사지 않기",
+      "Never buy lists"
+     ],
+     "why": [
+      "동의 없는 명단은 스팸이 되고 메일이 막혀요",
+      "Bought lists mean spam and blocked email"
+     ],
+     "stage": 1,
+     "must": true
+    },
+    {
+     "title": [
+      "협찬·광고 표시하기",
+      "Label sponsored content"
+     ],
+     "why": [
+      "표시를 빼면 뒷광고로 문제가 돼요. '더보기' 안이나 댓글에만 쓰면 부족해요",
+      "Hidden ads cause trouble. A note only in comments or behind 'see more' is not enough"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "제목이나 첫 부분에 '광고', '협찬'이라고 쓰기 (한국 공정위 기준)",
+      "Say 'ad' or 'sponsored' in the audience's language in the title or opening (Korea FTC rules)"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "수익이 나면 사업자등록",
+      "Register once you earn"
+     ],
+     "why": [
+      "계속 만들어 돈을 벌면 등록과 세금 신고가 필요해요. 직원이나 작업실이 있는지에 따라 종류가 달라요",
+      "Regular income needs registration and tax filing. The type depends on staff or a studio"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "홈택스 또는 세무서 (한국)",
+      "Hometax or a tax office (Korea)"
+     ],
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    },
+    {
+     "title": [
+      "음악·글꼴·사진 권리 확인",
+      "Check music, font, photo rights"
+     ],
+     "why": [
+      "권리가 없으면 수익이 다른 사람에게 가거나 내려갈 수 있어요",
+      "Without rights, income can go to someone else or the piece can be taken down"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "각 배포처의 이용 조건",
+      "The licence terms where you got them"
+     ]
+    },
+    {
+     "title": [
+      "구독자 명단 보관하기",
+      "Back up your list"
+     ],
+     "why": [
+      "서비스가 바뀌어도 독자와 이어질 수 있어요",
+      "You keep your readers if a service closes"
+     ],
+     "stage": 2,
+     "must": true
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "구독자 수",
+      "Subscribers"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 서비스의 2025년 새 뉴스레터는 첫 달 가운데값이 482명이었어요. 이미 독자가 있던 곳도 섞여 있으니 참고만 하세요",
+      "On one platform the 2025 median was 482 in month one. Many had audiences already, so use it only as a reference"
+     ],
+     "low": [
+      "이번 주에 새 독자를 데려올 방법 3가지를 실행 가능하게 만들어 줘.\n- 결과물: 보낼 글과 순서",
+      "Give 3 ready-to-run ways to gain readers this week.\n- Output: messages and order"
+     ]
+    },
+    {
+     "name": [
+      "열어 본 비율",
+      "Open rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 서비스의 평균은 41%였어요. 자동으로 열린 것도 세어져서 클릭과 답장을 같이 보세요",
+      "One platform averages 41%. Automatic opens inflate it, so watch clicks and replies"
+     ],
+     "low": [
+      "다음 호의 제목 10개를 만들어 줘.\n- 잘 열린 제목 참고\n- 결과물: 추천 2개와 이유",
+      "Write 10 subjects for the next issue.\n- Based on past winners\n- Output: top 2 with reasons"
+     ]
+    },
+    {
+     "name": [
+      "클릭 비율",
+      "Click rate"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 서비스의 평균은 3%쯤이에요. 낮으면 링크가 너무 많은지 보세요",
+      "About 3% on one platform. If low, check for too many links"
+     ],
+     "low": [
+      "본문을 눌러 볼 것 하나에 집중하게 고쳐 줘.\n- 결과물: 고친 메일",
+      "Refocus the issue on one action.\n- Output: revised email"
+     ]
+    },
+    {
+     "name": [
+      "구독 취소",
+      "Unsubscribes"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "down",
+     "every": "week",
+     "guide": [
+      "보낸 뒤 조금은 자연스러워요. 갑자기 늘면 약속과 다른 내용인지 보세요",
+      "A few per issue is normal. A spike means the issue broke the promise"
+     ],
+     "low": [
+      "취소가 늘어난 이유를 찾아 줘.\n- 최근 5호 비교, 짧은 질문 메일\n- 결과물: 원인과 바꿀 점",
+      "Find why people left.\n- Compare the last 5 issues, short question email\n- Output: causes and changes"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "유료로 바꾸는 독자는 생각보다 적어요. 한 조사에서 가운데값은 1천 명 중 6명쯤이었어요",
+     "Few readers pay. One dataset puts the median near 6 in 1,000"
+    ],
+    [
+     "레니 라치츠키는 10개월 동안 무료로 쓰고 나서 유료를 열었고, 유료 독자의 절반이 첫 주에 들어왔어요",
+     "Lenny Rachitsky wrote free for 10 months first. Half of his paid readers joined in launch week"
+    ],
+    [
+     "유료를 연 뒤에도 무료 글이 좋아야 계속 커요",
+     "Free issues must stay strong after you add paid ones"
+    ],
+    [
+     "구독자는 플랫폼이 아니라 내 명단으로 갖고 있어야 안전해요",
+     "Own your list rather than relying on a platform"
+    ],
+    [
+     "밤 9시부터 아침 8시 사이 광고 전송은 따로 동의가 필요해요. 매체별 예외가 있으니 확인하세요 (한국)",
+     "In Korea, ads sent 9pm to 8am need separate consent, with exceptions by medium. Please check"
+    ],
+    [
+     "크게 성장한 뒤 레니의 새 독자 80%쯤은 다른 뉴스레터의 추천에서 왔대요. 서로 추천할 짝을 일찍 만드세요",
+     "Once large, Lenny got about 80% of new readers from other newsletters' recommendations. Find swap partners early"
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "무엇에 대해 써요?",
+      "What will you write about?"
+     ],
+     "why": [
+      "독자를 정해요",
+      "Sets the reader"
+     ],
+     "c": [
+      [
+       "내 일의 전문 지식",
+       "My professional field"
+      ],
+      [
+       "골라 주는 소식",
+       "Curated news"
+      ],
+      [
+       "내 이야기·에세이",
+       "Personal essays"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "이미 아는 독자가 있나요?",
+      "Do you have an audience?"
+     ],
+     "why": [
+      "첫 100명을 모으는 법이 달라요",
+      "Changes how to find the first 100"
+     ],
+     "c": [
+      [
+       "없어요",
+       "No"
+      ],
+      [
+       "SNS에 조금",
+       "A little on social"
+      ],
+      [
+       "고객·회원이 있어요",
+       "Customers or members"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "얼마나 자주 보낼 수 있어요?",
+      "How often?"
+     ],
+     "why": [
+      "지킬 수 있어야 해요",
+      "It must be sustainable"
+     ],
+     "c": [
+      [
+       "매주",
+       "Weekly"
+      ],
+      [
+       "2주에 한 번",
+       "Every 2 weeks"
+      ],
+      [
+       "한 달에 한 번",
+       "Monthly"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "수입을 원해요?",
+      "Do you want income?"
+     ],
+     "why": [
+      "유료 준비 시점을 정해요",
+      "Sets when to go paid"
+     ],
+     "c": [
+      [
+       "나중에",
+       "Later"
+      ],
+      [
+       "빨리",
+       "Soon"
+      ],
+      [
+       "아니요",
+       "No"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "The state of newsletters 2026 (beehiiv)",
+     "url": "https://www.beehiiv.com/blog/the-state-of-newsletters-2026.md"
+    },
+    {
+     "title": "How Lenny Rachitsky earned $65,000 (Substack)",
+     "url": "https://on.substack.com/p/how-lenny-rachitsky-earned-65000"
+    },
+    {
+     "title": "Newsletters 2026: prices, retention, churn (Press Gazette)",
+     "url": "https://pressgazette.co.uk/newsletters/newsletters-2026-prices-retention-churn/"
+    },
+    {
+     "title": "정보통신망법 제50조 (IT위키)",
+     "url": "https://www.itwiki.kr/w/정보통신망법_제50조"
+    },
+    {
+     "title": "불법스팸 방지 안내서 개정 (바이라인네트워크)",
+     "url": "https://byline.network/2026/11/30-628/"
+    },
+    {
+     "title": "How Lenny grew to 300,000+ (Entrepreneur)",
+     "url": "https://www.entrepreneur.com/starting-a-business/how-this-newsletter-writer-got-more-than-300000/447172"
+    }
+   ]
+  },
+  {
+   "id": "ebook",
+   "name": [
+    "전자책·책 출간",
+    "E-book or self-publishing"
+   ],
+   "match": [
+    "전자책",
+    "책 출간",
+    "책 쓰기",
+    "독립출판",
+    "자가출판",
+    "자비출판",
+    "에세이 출간",
+    "pdf 판매",
+    "ebook",
+    "e-book",
+    "self-publish",
+    "self-publishing",
+    "write a book"
+   ],
+   "summary": [
+    "쓰기보다 팔기가 더 어려워요. 누가 어떤 문제를 풀려고 사는지 먼저 정하고, 다 쓰기 전에 살 사람이 있는지 확인한 뒤, 독자 명단과 다음 책으로 이어가야 해요.",
+    "Selling is harder than writing. Decide who buys it and why, check demand before finishing, then build a reader list and a next book."
+   ],
+   "stages": [
+    {
+     "name": [
+      "기획하기",
+      "Plan"
+     ],
+     "done_when": [
+      "살 사람과 약속이 정해졌고 관심을 확인했어요",
+      "Buyer, promise and interest are confirmed"
+     ],
+     "steps": [
+      {
+       "title": [
+        "책의 약속 정하기",
+        "Define the promise"
+       ],
+       "why": [
+        "쓰고 싶은 책과 사고 싶은 책은 다를 수 있어요",
+        "The book you want to write may not be the one people buy"
+       ],
+       "request": [
+        "내 책의 기획을 도와줘.\n- 읽는 사람, 읽고 나서 달라지는 점, 내가 쓸 자격\n- 비슷한 책 10권의 가격, 좋은 후기와 나쁜 후기\n- 결과물: 한 장 기획서와 빈틈",
+        "Help plan my book.\n- Reader, change after reading, why me\n- 10 similar books: price, good and bad reviews\n- Output: one-page plan and gaps"
+       ]
+      },
+      {
+       "title": [
+        "살 사람 미리 확인하기",
+        "Test demand"
+       ],
+       "why": [
+        "다 쓴 뒤에 아무도 안 사는 게 가장 큰 손해예요",
+        "The worst loss is finishing a book no one wants"
+       ],
+       "request": [
+        "쓰기 전에 관심을 확인할 방법을 만들어 줘.\n- 소개 글 하나, 신청 페이지, 무료 앞부분, 멈출 기준 숫자\n- 결과물: 페이지와 알릴 글",
+        "Create a demand test before writing.\n- Short pitch, sign-up page, free sample, stop number\n- Output: page and posts"
+       ]
+      },
+      {
+       "title": [
+        "파는 길 고르기",
+        "Choose where to sell"
+       ],
+       "why": [
+        "직접 팔기, 서점, 펀딩은 돈과 일이 달라요",
+        "Direct sale, bookstores and crowdfunding differ in cost and work"
+       ],
+       "request": [
+        "출간 방법을 비교해 줘.\n- PDF 직접 판매, 전자책 서점, 주문 인쇄, 펀딩, 출판사 투고\n- 비용, 수수료, 걸리는 시간, 필요한 서류\n- 결과물: 비교표와 추천\n- 수수료는 공식 안내로 확인",
+        "Compare ways to publish.\n- Direct PDF, e-book stores, print on demand, crowdfunding, publisher\n- Cost, fees, time, paperwork\n- Output: comparison with a pick\n- Confirm fees on official pages"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "쓰기",
+      "Write"
+     ],
+     "done_when": [
+      "끝까지 쓴 초고를 세 사람이 읽었어요",
+      "Three people have read a full draft"
+     ],
+     "steps": [
+      {
+       "title": [
+        "목차 만들기",
+        "Build the outline"
+       ],
+       "why": [
+        "목차가 약속을 지키는 순서여야 해요",
+        "The outline should deliver the promise in order"
+       ],
+       "request": [
+        "책의 목차를 만들어 줘.\n- 장마다 독자의 질문, 답, 예시, 직접 해 볼 것\n- 분량과 쓰는 순서\n- 결과물: 목차표",
+        "Build the outline.\n- Reader question, answer, example, exercise per chapter\n- Length and writing order\n- Output: outline table"
+       ]
+      },
+      {
+       "title": [
+        "장별 초안 쓰기",
+        "Draft each chapter"
+       ],
+       "why": [
+        "매일 조금씩 써야 끝나요",
+        "A little each day gets it finished"
+       ],
+       "request": [
+        "다음 장의 초안을 도와줘.\n- 내 경험을 묻는 질문부터 하고 답으로 쓰기\n- 결과물: 초안과 확인할 사실 목록\n- 경험을 지어내지 마",
+        "Help draft the next chapter.\n- Ask about my experience first, then write from it\n- Output: draft and facts to check\n- Never invent experience"
+       ]
+      },
+      {
+       "title": [
+        "미리 읽을 사람 질문지",
+        "Beta-reader sheet"
+       ],
+       "why": [
+        "쓴 사람은 어려운 곳을 못 봐요",
+        "Authors cannot see the hard parts"
+       ],
+       "request": [
+        "미리 읽을 사람에게 줄 질문지를 만들어 줘.\n- 멈춘 곳, 지루한 곳, 도움 된 곳, 추천할지\n- 결과물: 질문지와 고칠 기준",
+        "Make a beta-reader sheet.\n- Where they stopped, got bored, found help, would recommend\n- Output: questions and fixing rules"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "책 만들기",
+      "Produce"
+     ],
+     "done_when": [
+      "표지, 본문, 판매 글이 준비됐어요",
+      "Cover, interior and sales text are ready"
+     ],
+     "steps": [
+      {
+       "title": [
+        "교정과 본문 꾸미기",
+        "Edit and lay out"
+       ],
+       "why": [
+        "오타가 많으면 나쁜 후기로 남아요",
+        "Typos end up in bad reviews"
+       ],
+       "request": [
+        "원고를 교정하고 본문 모양을 잡아 줘.\n- 맞춤법, 겹치는 말, 사실 확인, 휴대폰에서 읽기 편한지\n- 결과물: 고친 원고와 파일",
+        "Edit and lay out the manuscript.\n- Spelling, repetition, facts, readable on a phone\n- Output: edited text and file"
+       ]
+      },
+      {
+       "title": [
+        "표지와 제목 만들기",
+        "Cover and title"
+       ],
+       "why": [
+        "작은 그림으로도 무슨 책인지 보여야 해요",
+        "Even tiny, it must show what the book is"
+       ],
+       "request": [
+        "제목 10개와 표지 요청서를 만들어 줘.\n- 같은 분야 잘 팔리는 표지의 공통점\n- 결과물: 추천 3개와 요청서",
+        "Create 10 titles and a cover brief.\n- What bestselling covers in the field share\n- Output: top 3 and brief"
+       ]
+      },
+      {
+       "title": [
+        "판매 페이지 쓰기",
+        "Write the sales page"
+       ],
+       "why": [
+        "목차보다 읽고 나서의 변화가 사게 만들어요",
+        "The change after reading sells more than a contents list"
+       ],
+       "request": [
+        "판매 페이지 글을 써 줘.\n- 누구의 어떤 문제, 달라지는 점, 미리보기, 자주 묻는 질문, 환불 안내\n- 결과물: 페이지 글\n- 확인 안 된 효과나 수입은 약속하지 마",
+        "Write the sales page.\n- Whose problem, the change, sample, FAQ, refund policy\n- Output: page text\n- Do not promise unproven results or income"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "팔고 이어가기",
+      "Sell and continue"
+     ],
+     "done_when": [
+      "첫 후기를 받았고 다음 책 계획이 있어요",
+      "First reviews are in and the next book is planned"
+     ],
+     "steps": [
+      {
+       "title": [
+        "출간 알림 계획하기",
+        "Plan the launch"
+       ],
+       "why": [
+        "첫 주에 알릴 사람이 있어야 후기가 쌓여요",
+        "You need people to tell in week one to gather reviews"
+       ],
+       "request": [
+        "출간 앞뒤 4주 계획을 짜 줘.\n- 알릴 곳, 메일 3통, 미리 읽은 사람 후기, 처음 가격\n- 결과물: 날짜표와 글",
+        "Plan 4 weeks around launch.\n- Channels, 3 emails, early reviews, launch price\n- Output: calendar and copy"
+       ]
+      },
+      {
+       "title": [
+        "다음 책으로 잇기",
+        "Lead to the next book"
+       ],
+       "why": [
+        "오래 버는 작가는 책이 여러 권이에요",
+        "Lasting income comes from several books"
+       ],
+       "request": [
+        "후기와 질문으로 다음 책이나 상품을 기획해 줘.\n- 이어질 주제 5개, 독자 명단 모으는 선물\n- 결과물: 기획안과 책 끝에 넣을 글",
+        "Plan the next book or product from reviews.\n- 5 follow-ups, a gift to build a reader list\n- Output: proposal and end-of-book text"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "온라인 판매 신고 확인",
+      "Check online-seller filing"
+     ],
+     "why": [
+      "직접 팔면 통신판매업 신고가 필요할 수 있어요. 간이과세자이거나 한 해 거래가 50회 미만이면 면제돼요",
+      "Selling directly may need a filing in Korea. Simplified taxpayers or under 50 sales a year are exempt"
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "정부24 (한국)",
+      "Gov.kr (Korea)"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/2985/1-2-2-1/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "수익이 나면 사업자등록",
+      "Register once you earn"
+     ],
+     "why": [
+      "계속 만들어 돈을 벌면 등록과 세금 신고가 필요해요. 직원이나 작업실이 있는지에 따라 종류가 달라요",
+      "Regular income needs registration and tax filing. The type depends on staff or a studio"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "홈택스 또는 세무서 (한국)",
+      "Hometax or a tax office (Korea)"
+     ],
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    },
+    {
+     "title": [
+      "음악·글꼴·사진 권리 확인",
+      "Check music, font, photo rights"
+     ],
+     "why": [
+      "권리가 없으면 수익이 다른 사람에게 가거나 내려갈 수 있어요",
+      "Without rights, income can go to someone else or the piece can be taken down"
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "각 배포처의 이용 조건",
+      "The licence terms where you got them"
+     ]
+    },
+    {
+     "title": [
+      "책 번호(ISBN) 필요한지 확인",
+      "Check if you need an ISBN"
+     ],
+     "why": [
+      "서점에 넣으려면 필요할 수 있어요. 한국에서는 발행자번호를 받고 담당자가 교육을 들어야 해요",
+      "Bookstores may need one. In Korea you need a publisher number and must complete a short training"
+     ],
+     "stage": 2,
+     "must": false,
+     "where": [
+      "국립중앙도서관 서지정보유통지원시스템 (한국)",
+      "National Library of Korea ISBN service"
+     ],
+     "url": "https://nl.go.kr/seoji/contents/S20101040100.do"
+    },
+    {
+     "title": [
+      "인용과 사진 허락받기",
+      "Clear quotes and photos"
+     ],
+     "why": [
+      "노래 가사나 사진은 짧아도 허락이 필요할 수 있어요",
+      "Even short lyrics or photos may need permission"
+     ],
+     "stage": 1,
+     "must": true
+    },
+    {
+     "title": [
+      "실제 인물 이야기 확인",
+      "Check stories of real people"
+     ],
+     "why": [
+      "알아볼 수 있으면 사생활 문제가 될 수 있어요",
+      "Recognisable people may raise privacy issues"
+     ],
+     "stage": 1,
+     "must": true
+    },
+    {
+     "title": [
+      "환불 규칙 정하기",
+      "Set a refund policy"
+     ],
+     "why": [
+      "전자책은 제공이 시작되면 환불을 제한할 수 있지만, 그 사실을 분명히 알려야 해요 (한국)",
+      "In Korea refunds can be limited once delivery starts, but you must state this clearly"
+     ],
+     "stage": 2,
+     "must": true,
+     "where": [
+      "판매 페이지의 환불 안내",
+      "Refund notice on the sales page"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/2985/2-3-1-1/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "전자책 납본 확인하기",
+      "Check legal deposit"
+     ],
+     "why": [
+      "ISBN을 받은 전자책은 국립중앙도서관에 파일을 내는 대상이에요. 기한은 확인이 필요해요",
+      "E-books with an ISBN fall under deposit at the National Library of Korea. Check the deadline"
+     ],
+     "stage": 3,
+     "must": false,
+     "where": [
+      "국립중앙도서관 납본 안내 (한국)",
+      "National Library of Korea deposit guide"
+     ],
+     "url": "https://nl.go.kr/seoji/contents/S50102010000.do"
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "쓴 분량",
+      "Words written"
+     ],
+     "unit": [
+      "%",
+      "%"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "한 주에 5~10%면 두세 달에 초고가 나와요 (경험 기준)",
+      "5 to 10% a week gives a draft in 2 to 3 months (rule of thumb)"
+     ],
+     "low": [
+      "이번 주에 쓸 부분을 30분씩 나눠 줘.\n- 결과물: 날마다 답할 질문 5개",
+      "Split this week's writing into 30-minute parts.\n- Output: 5 daily questions to answer"
+     ]
+    },
+    {
+     "name": [
+      "관심 명단",
+      "Interested readers"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "출간 전에 살 만한 사람을 모으세요. 안 늘면 소개 글의 약속을 바꾸세요",
+      "Gather likely buyers before launch. If flat, change the promise"
+     ],
+     "low": [
+      "소개 글 3가지를 새로 써 줘.\n- 다른 독자, 다른 약속\n- 결과물: 비교할 글",
+      "Write 3 new pitches.\n- Different readers and promises\n- Output: versions to compare"
+     ]
+    },
+    {
+     "name": [
+      "팔린 권수",
+      "Copies sold"
+     ],
+     "unit": [
+      "권",
+      "copies"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "본 사람은 있는데 안 사면 판매 글, 본 사람이 없으면 알리는 곳이 문제예요",
+      "Views without sales: fix the page. No views: fix promotion"
+     ],
+     "low": [
+      "안 팔리는 이유를 찾아 줘.\n- 제목, 표지, 미리보기, 가격, 들어온 길\n- 결과물: 바꿀 순서와 새 문구",
+      "Find why it is not selling.\n- Title, cover, sample, price, traffic\n- Output: order of changes and new copy"
+     ]
+    },
+    {
+     "name": [
+      "후기 수",
+      "Reviews"
+     ],
+     "unit": [
+      "개",
+      "reviews"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "처음 10개가 가장 중요해요 (경험 기준)",
+      "The first 10 matter most (rule of thumb)"
+     ],
+     "low": [
+      "산 사람에게 보낼 후기 부탁 메일을 써 줘.\n- 대가로 좋은 후기를 부탁하지 않기\n- 결과물: 메일 2통",
+      "Write review requests to buyers.\n- Never trade rewards for good reviews\n- Output: 2 emails"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "한 전자책 작가는 첫 달에 한 권도 못 팔았고, 제목과 판매 글을 바꾼 뒤 넉 달째부터 팔렸다고 해요 (본인 이야기)",
+     "One author reports zero sales in month one and first real sales in month four after changing title and page (self-reported)"
+    ],
+    [
+     "너무 싼 가격은 품질을 의심하게 할 수 있어요",
+     "Too low a price can make buyers doubt quality"
+    ],
+    [
+     "독자 메일 명단이 있는 작가의 수입 가운데값이 한 달 1천 달러, 없는 작가는 25달러였다는 해외 조사가 있어요",
+     "In one survey, business-minded indie authors with an email list earned a median $1,000 a month versus $25 without"
+    ],
+    [
+     "작가 셋 중 하나 가까이는 표지를 직접 만들지만, 많이 버는 작가는 전문가에게 더 맡겨요",
+     "Nearly a third of indie authors design their own covers, but higher earners hire professionals more"
+    ],
+    [
+     "'월 천만 원' 같은 수입을 약속하는 책은 환불과 신고로 이어지기 쉬워요",
+     "Books promising big income invite refunds and complaints"
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "어떤 책이에요?",
+      "What kind of book?"
+     ],
+     "why": [
+      "파는 곳과 길이가 달라요",
+      "Changes channel and length"
+     ],
+     "c": [
+      [
+       "방법·노하우",
+       "How-to"
+      ],
+      [
+       "에세이·이야기",
+       "Essay or story"
+      ],
+      [
+       "아이 책·그림책",
+       "Children's or picture book"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "왜 내고 싶어요?",
+      "Why publish?"
+     ],
+     "why": [
+      "성공 기준이 달라요",
+      "Changes the goal"
+     ],
+     "c": [
+      [
+       "수입",
+       "Income"
+      ],
+      [
+       "전문가로 알려지기",
+       "Be known as an expert"
+      ],
+      [
+       "내 책 갖기",
+       "To have my own book"
+      ]
+     ],
+     "pick": 1
+    },
+    {
+     "q": [
+      "원고가 얼마나 있어요?",
+      "How much is written?"
+     ],
+     "why": [
+      "시작할 단계를 정해요",
+      "Sets where to begin"
+     ],
+     "c": [
+      [
+       "아직 없어요",
+       "Nothing yet"
+      ],
+      [
+       "조금",
+       "Some"
+      ],
+      [
+       "거의 다",
+       "Almost all"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "종이책도 원해요?",
+      "Print too?"
+     ],
+     "why": [
+      "비용과 서류가 늘어요",
+      "Adds cost and paperwork"
+     ],
+     "c": [
+      [
+       "전자책만",
+       "E-book only"
+      ],
+      [
+       "종이책도",
+       "Print too"
+      ],
+      [
+       "모르겠어요",
+       "Not sure"
+      ]
+     ],
+     "pick": 0
+    }
+   ],
+   "sources": [
+    {
+     "title": "2026 indie author survey (Written Word Media)",
+     "url": "https://www.writtenwordmedia.com/2026-indie-author-survey/"
+    },
+    {
+     "title": "전자책 판매 경험담 1 (브런치)",
+     "url": "https://brunch.co.kr/@mingzi93/144"
+    },
+    {
+     "title": "전자책 판매 경험담 2 (브런치)",
+     "url": "https://brunch.co.kr/@mingzi93/154"
+    },
+    {
+     "title": "Andy Weir and the digital revolution in publishing",
+     "url": "https://www.pw.org/content/andy_weir_and_the_digital_revolution_in_publishing"
+    },
+    {
+     "title": "통신판매업 신고 (찾기쉬운 생활법령)",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/2985/1-2-2-1/parsed/content.view.html"
+    }
+   ]
+  },
+  {
+   "id": "blog",
+   "name": [
+    "블로그",
+    "Blog"
+   ],
+   "match": [
+    "블로그",
+    "티스토리",
+    "네이버 블로그",
+    "워드프레스",
+    "애드센스",
+    "애드포스트",
+    "blog",
+    "blogging",
+    "wordpress",
+    "adsense"
+   ],
+   "summary": [
+    "사람들이 실제로 찾는 질문에, 직접 해 본 경험으로 답하는 글이 오래 읽혀요. 검색에서 자리 잡기까지 시간이 걸려서 처음 몇 달은 숫자보다 글 수와 주제의 일관성을 봐야 해요.",
+    "Posts that answer real questions from first-hand experience last longest. Search takes time, so for the first months watch consistency of topic and number of posts, not traffic."
+   ],
+   "stages": [
+    {
+     "name": [
+      "방향 정하기",
+      "Set direction"
+     ],
+     "done_when": [
+      "주제 하나와 첫 30개 제목이 있어요",
+      "One topic and 30 titles are ready"
+     ],
+     "steps": [
+      {
+       "title": [
+        "주제와 플랫폼 고르기",
+        "Pick topic and platform"
+       ],
+       "why": [
+        "플랫폼마다 광고 방식과 검색되는 곳이 달라요",
+        "Platforms differ in ads and where they get found"
+       ],
+       "request": [
+        "내 블로그 주제와 플랫폼을 정해 줘.\n- 내가 직접 겪은 것 중심의 주제 5개 비교\n- 네이버 블로그, 티스토리, 워드프레스 등의 장단점과 수입 방식\n- 결과물: 점수표와 추천, 소개 글\n- 광고 승인 조건은 공식 안내로 확인",
+        "Decide my topic and platform.\n- 5 topics from my own experience\n- Pros, cons and income of each platform\n- Output: score table, pick and intro text\n- Confirm ad approval rules on official pages"
+       ]
+      },
+      {
+       "title": [
+        "찾는 말 조사하기",
+        "Research search terms"
+       ],
+       "why": [
+        "쓰고 싶은 글과 찾는 글은 달라요",
+        "What you want to write is not always what people search"
+       ],
+       "request": [
+        "사람들이 찾는 질문 50개를 모아 줘.\n- 검색 자동완성, 질문 게시판, 댓글에서\n- 궁금한 이유, 이미 나온 글의 부족한 점, 쓰기 쉬운 정도\n- 결과물: 표와 먼저 쓸 10개",
+        "Collect 50 questions people search.\n- From autocomplete, Q&A sites, comments\n- Intent, gaps in existing posts, ease\n- Output: table and first 10 to write"
+       ]
+      },
+      {
+       "title": [
+        "첫 30개 글 계획하기",
+        "Plan 30 posts"
+       ],
+       "why": [
+        "주제가 모여 있어야 전문 블로그로 보여요",
+        "Connected posts make the blog look expert"
+       ],
+       "request": [
+        "첫 30개 글의 지도를 만들어 줘.\n- 큰 글 3개와 거기에 이어지는 작은 글들\n- 제목, 찾는 말, 내 경험으로 넣을 것, 올릴 날짜\n- 결과물: 계획표",
+        "Map the first 30 posts.\n- 3 main guides with linked smaller posts\n- Title, search term, personal experience to add, date\n- Output: plan"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "글쓰기",
+      "Write"
+     ],
+     "done_when": [
+      "10개를 올렸고 글 틀이 있어요",
+      "10 posts are live with a template"
+     ],
+     "steps": [
+      {
+       "title": [
+        "글 틀 만들기",
+        "Make a template"
+       ],
+       "why": [
+        "틀이 있으면 쓰는 시간이 줄어요",
+        "A template saves hours"
+       ],
+       "request": [
+        "내 블로그의 글 틀 3가지를 만들어 줘.\n- 경험 후기, 방법 안내, 비교\n- 답을 먼저, 소제목, 사진 위치, 마지막 안내\n- 결과물: 틀과 예시 글 1개",
+        "Make 3 post templates.\n- Review, how-to, comparison\n- Answer first, subheads, photo spots, closing\n- Output: templates and 1 sample post"
+       ]
+      },
+      {
+       "title": [
+        "글 하나 완성하기",
+        "Finish one post"
+       ],
+       "why": [
+        "정성 들인 한 편이 대충 쓴 열 편보다 오래가요",
+        "One careful post outlasts ten quick ones"
+       ],
+       "request": [
+        "다음 글의 초안을 써 줘.\n- 첫 세 줄에 답, 소제목 3~5개, 표나 그림 2~3개 자리\n- 내 경험을 넣을 곳은 질문으로 표시\n- 결과물: 초안과 제목 5개\n- 해 보지 않은 일을 해 본 것처럼 쓰지 마",
+        "Draft the next post.\n- Answer in the first 3 lines, 3 to 5 subheads, spots for 2 to 3 visuals\n- Mark with questions where my experience goes\n- Output: draft and 5 titles\n- Never claim experience I do not have"
+       ]
+      },
+      {
+       "title": [
+        "편집자처럼 고치기",
+        "Edit like an editor"
+       ],
+       "why": [
+        "사람이 다듬은 글이 성과가 더 좋다는 조사가 있어요",
+        "Surveys link human editing with better results"
+       ],
+       "request": [
+        "초안을 편집자 눈으로 고쳐 줘.\n- 뺄 문장, 확인할 사실, 어려운 말\n- 다른 글과 이어 줄 곳\n- 결과물: 고친 글과 이유",
+        "Edit the draft like an editor.\n- Lines to cut, facts to check, hard words\n- Where to link other posts\n- Output: revised post with reasons"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "키우기",
+      "Grow"
+     ],
+     "done_when": [
+      "어떤 글이 읽히는지 알고 옛 글을 고치고 있어요",
+      "You know what gets read and update old posts"
+     ],
+     "steps": [
+      {
+       "title": [
+        "성적 보고 고치기",
+        "Review and update"
+       ],
+       "why": [
+        "새 글만 쓰는 것보다 될 것 같은 글을 고치는 게 빨라요",
+        "Updating a promising post can beat writing a new one"
+       ],
+       "request": [
+        "글별 성적을 보고 고칠 글 5개를 골라 줘.\n- 많이 보이는데 안 눌리는 글, 눌러도 금방 나가는 글\n- 제목, 첫 문단, 빠진 내용\n- 결과물: 고칠 순서와 새 문장\n- 숫자는 내가 붙여 넣을게",
+        "Pick 5 posts to improve from the numbers.\n- Seen but not clicked, clicked but left fast\n- Title, opening, missing parts\n- Output: order and new text\n- I will paste the numbers"
+       ]
+      },
+      {
+       "title": [
+        "나만의 자료 만들기",
+        "Make original data"
+       ],
+       "why": [
+        "직접 모은 자료는 다른 글이 인용해요",
+        "Others cite data only you have"
+       ],
+       "request": [
+        "우리 블로그만의 작은 조사를 기획해 줘.\n- 직접 비교, 가격 조사, 독자 설문 중 추천\n- 방법, 기록표, 글 구성\n- 결과물: 조사 계획서",
+        "Plan a small original study.\n- Hands-on test, price check or reader survey\n- Method, record sheet, post outline\n- Output: study plan"
+       ]
+      },
+      {
+       "title": [
+        "다른 곳에 나누기",
+        "Share elsewhere"
+       ],
+       "why": [
+        "검색만 기다리면 처음 몇 달이 외로워요",
+        "Waiting only for search makes the first months lonely"
+       ],
+       "request": [
+        "글 하나를 여러 곳에 맞게 바꿔 줘.\n- 짧은 글, 카드, 메일, 커뮤니티 글\n- 각 곳의 규칙 확인\n- 결과물: 올릴 글 모음",
+        "Adapt one post for other places.\n- Short post, cards, email, community post\n- Check each place's rules\n- Output: ready-to-post set"
+       ]
+      }
+     ]
+    },
+    {
+     "name": [
+      "돈 벌기",
+      "Earn"
+     ],
+     "done_when": [
+      "수입 방법 하나를 시험했어요",
+      "You have tested one income source"
+     ],
+     "steps": [
+      {
+       "title": [
+        "수입 방법 고르기",
+        "Choose income"
+       ],
+       "why": [
+        "광고만으로는 많은 방문자가 필요해요",
+        "Ads alone need a lot of visitors"
+       ],
+       "request": [
+        "내 블로그의 수입 방법을 비교해 줘.\n- 광고, 제휴, 협찬, 내 상품·상담\n- 필요한 방문자, 걸리는 시간, 표시 의무\n- 결과물: 비교표와 3개월 계획",
+        "Compare income for my blog.\n- Ads, affiliate, sponsored, own product or service\n- Visitors needed, time, disclosure duty\n- Output: comparison and 3-month plan"
+       ]
+      },
+      {
+       "title": [
+        "광고 신청 점검하기",
+        "Prepare for ad review"
+       ],
+       "why": [
+        "준비 없이 신청하면 다시 기다려야 해요",
+        "A weak application means waiting again"
+       ],
+       "request": [
+        "광고 신청 전에 블로그를 점검해 줘.\n- 소개, 연락처, 개인정보 안내, 베낀 글, 깨진 링크\n- 공식 기준과 떠도는 이야기를 나눠서\n- 결과물: 고칠 목록",
+        "Check the blog before applying for ads.\n- About, contact, privacy page, copied text, broken links\n- Separate official rules from rumours\n- Output: fix list"
+       ]
+      }
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "title": [
+      "협찬·광고 표시하기",
+      "Label sponsored content"
+     ],
+     "why": [
+      "표시를 빼면 뒷광고로 문제가 돼요. '더보기' 안이나 댓글에만 쓰면 부족해요",
+      "Hidden ads cause trouble. A note only in comments or behind 'see more' is not enough"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "제목이나 첫 부분에 '광고', '협찬'이라고 쓰기 (한국 공정위 기준)",
+      "Say 'ad' or 'sponsored' in the audience's language in the title or opening (Korea FTC rules)"
+     ],
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html"
+    },
+    {
+     "title": [
+      "수익이 나면 사업자등록",
+      "Register once you earn"
+     ],
+     "why": [
+      "계속 만들어 돈을 벌면 등록과 세금 신고가 필요해요. 직원이나 작업실이 있는지에 따라 종류가 달라요",
+      "Regular income needs registration and tax filing. The type depends on staff or a studio"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "홈택스 또는 세무서 (한국)",
+      "Hometax or a tax office (Korea)"
+     ],
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    },
+    {
+     "title": [
+      "음악·글꼴·사진 권리 확인",
+      "Check music, font, photo rights"
+     ],
+     "why": [
+      "권리가 없으면 수익이 다른 사람에게 가거나 내려갈 수 있어요",
+      "Without rights, income can go to someone else or the piece can be taken down"
+     ],
+     "stage": 1,
+     "must": true,
+     "where": [
+      "각 배포처의 이용 조건",
+      "The licence terms where you got them"
+     ]
+    },
+    {
+     "title": [
+      "광고 승인 조건 확인",
+      "Check ad approval rules"
+     ],
+     "why": [
+      "인터넷에 떠도는 글 개수 기준은 공식이 아니에요. 확인이 필요해요",
+      "Post-count rules you read online are not official. Please check"
+     ],
+     "stage": 3,
+     "must": true,
+     "where": [
+      "애드포스트나 애드센스 고객센터",
+      "AdPost or AdSense help centre"
+     ]
+    },
+    {
+     "title": [
+      "협찬 글 거절 기준 정하기",
+      "Set limits for paid posts"
+     ],
+     "why": [
+      "써 보지 않은 후기를 쓰면 믿음과 법 모두 문제가 돼요",
+      "Reviews of things you never used risk trust and the law"
+     ],
+     "stage": 3,
+     "must": true
+    },
+    {
+     "title": [
+      "블로그 임대 제안 거절하기",
+      "Refuse rental offers"
+     ],
+     "why": [
+      "계정을 빌려주면 블로그가 망가지거나 계정을 잃을 수 있어요",
+      "Lending your account can ruin or lose the blog"
+     ],
+     "stage": 2,
+     "must": true
+    },
+    {
+     "title": [
+      "글 따로 보관하기",
+      "Back up posts"
+     ],
+     "why": [
+      "플랫폼이 닫히거나 막히면 글을 잃어요",
+      "You can lose posts if a platform closes"
+     ],
+     "stage": 1,
+     "must": false
+    }
+   ],
+   "metrics": [
+    {
+     "name": [
+      "이번 주 올린 글",
+      "Posts this week"
+     ],
+     "unit": [
+      "개",
+      "posts"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "주 1~3개라도 꾸준하면 돼요 (경험 기준). 줄면 글감보다 쓰는 시간이 문제인지 보세요",
+      "1 to 3 a week is fine if steady (rule of thumb). If it drops, check writing time"
+     ],
+     "low": [
+      "이번 주에 쓸 가장 쉬운 글 2개를 초안까지 만들어 줘.\n- 결과물: 초안과 내가 채울 질문",
+      "Draft the 2 easiest posts for this week.\n- Output: drafts and questions for me"
+     ]
+    },
+    {
+     "name": [
+      "검색으로 온 방문",
+      "Visits from search"
+     ],
+     "unit": [
+      "명",
+      "people"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "새 글이 바로 상위에 오르는 일은 드물어요. 석 달째 0에 가까우면 찾는 사람이 있는 주제인지 보세요",
+      "New posts rarely rank at once. If near zero after 3 months, check that people search the topic"
+     ],
+     "low": [
+      "검색 방문이 적은 이유를 찾아 줘.\n- 주제 수요, 제목, 경쟁 글\n- 결과물: 진단과 바꿀 글 5개",
+      "Find why search visits are low.\n- Demand, titles, rivals\n- Output: diagnosis and 5 posts to change"
+     ]
+    },
+    {
+     "name": [
+      "글당 머문 시간",
+      "Time on post"
+     ],
+     "unit": [
+      "분",
+      "min"
+     ],
+     "better": "up",
+     "every": "week",
+     "guide": [
+      "짧으면 첫 문단에 답이 없거나 읽기 어려운 거예요",
+      "If short, the opening lacks the answer or it is hard to read"
+     ],
+     "low": [
+      "많이 나가는 글의 첫 부분을 다시 써 줘.\n- 결과물: 새 첫 문단 3가지",
+      "Rewrite the opening of posts people leave.\n- Output: 3 new openings"
+     ]
+    },
+    {
+     "name": [
+      "한 달 수입",
+      "Monthly income"
+     ],
+     "unit": [
+      "원",
+      "KRW"
+     ],
+     "better": "up",
+     "every": "month",
+     "guide": [
+      "처음 몇 달은 0에 가까운 게 보통이에요. 방문이 있는데 수입이 없으면 방법을 바꾸세요",
+      "Near zero is normal at first. With visits but no income, change the method"
+     ],
+     "low": [
+      "지금 방문자에게 맞는 다른 수입 방법을 제안해 줘.\n- 결과물: 비교표와 첫 실험",
+      "Suggest another income method for current readers.\n- Output: comparison and first test"
+     ]
+    }
+   ],
+   "know": [
+    [
+     "새 글이 1년 안에 구글 첫 화면에 오른 비율은 2%가 안 됐다는 조사가 있어요. 오른 글은 열 중 넷이 한 달 안에 올랐어요",
+     "One study found under 2% of new pages reach Google's top 10 in a year. Of those, 4 in 10 did it within a month"
+    ],
+    [
+     "2026년 조사에서 글 하나에 평균 3시간 20분이 걸렸고, 강한 성과를 냈다는 사람은 14%였어요",
+     "In a 2026 survey a post took 3h20m on average and 14% reported strong results"
+    ],
+    [
+     "AI를 썼는지는 성과와 관계가 없었고, 사람이 편집한 글이 더 좋았어요",
+     "AI use did not predict results, but human editing did"
+    ],
+    [
+     "'2천 자 넘게 20개' 같은 광고 승인 기준은 경험담이지 공식이 아니에요",
+     "Rules such as '20 posts of 2,000 characters' for ad approval are anecdotes, not official"
+    ],
+    [
+     "협찬 표시는 '더보기'를 눌러야 보이면 안 돼요 (한국)",
+     "In Korea, sponsorship notes must not be hidden behind 'see more'"
+    ]
+   ],
+   "questions": [
+    {
+     "q": [
+      "왜 블로그를 해요?",
+      "Why a blog?"
+     ],
+     "why": [
+      "글 주제와 수입 방법이 달라요",
+      "Changes topics and income"
+     ],
+     "c": [
+      [
+       "부수입",
+       "Side income"
+      ],
+      [
+       "내 일 알리기",
+       "Promote my work"
+      ],
+      [
+       "기록",
+       "Keep a record"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "직접 겪어 본 것이 뭐예요?",
+      "What do you know first-hand?"
+     ],
+     "why": [
+      "경험이 있는 글이 이겨요",
+      "Experience wins"
+     ],
+     "c": [
+      [
+       "직업",
+       "My job"
+      ],
+      [
+       "취미·육아·여행",
+       "Hobby, parenting, travel"
+      ],
+      [
+       "배우는 중인 것",
+       "Something I am learning"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "독자는 어디에 있어요?",
+      "Where are your readers?"
+     ],
+     "why": [
+      "플랫폼을 정해요",
+      "Sets the platform"
+     ],
+     "c": [
+      [
+       "한국",
+       "Korea"
+      ],
+      [
+       "해외",
+       "Abroad"
+      ],
+      [
+       "모르겠어요",
+       "Not sure"
+      ]
+     ],
+     "pick": 0
+    },
+    {
+     "q": [
+      "일주일에 몇 개 쓸 수 있어요?",
+      "Posts per week?"
+     ],
+     "why": [
+      "지킬 수 있는 계획을 짜요",
+      "For a plan you can keep"
+     ],
+     "c": [
+      [
+       "1개",
+       "1"
+      ],
+      [
+       "2~3개",
+       "2 to 3"
+      ],
+      [
+       "4개 이상",
+       "4 or more"
+      ]
+     ],
+     "pick": 1
+    }
+   ],
+   "sources": [
+    {
+     "title": "Blogging statistics 2026 (Orbit Media)",
+     "url": "https://www.orbitmedia.com/blog/blogger-trends/"
+    },
+    {
+     "title": "How long does it take to rank in Google? (Ahrefs)",
+     "url": "https://ahrefs.com/blog/how-long-does-it-take-to-rank/"
+    },
+    {
+     "title": "애드센스 승인 조건 정리 (크몽)",
+     "url": "https://kmong.com/article/3429"
+    },
+    {
+     "title": "네이버 블로그 노출 전략 (브런치)",
+     "url": "https://brunch.co.kr/@chatsapiens/9"
+    },
+    {
+     "title": "경제적 이해관계 표시 (찾기쉬운 생활법령)",
+     "url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1575/2-3-1-5/parsed/content.view.html"
+    },
+    {
+     "title": "1인 미디어 창작자 세금 (국세청)",
+     "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7802"
+    }
+   ]
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import { createHash, randomBytes, scrypt as _scrypt, timingSafeEqual } from "nod
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
 import { pool } from "./db";
+import { isLocal } from "./mode";
 import { HttpError } from "./http";
 
 const scrypt = promisify(_scrypt) as (pw: string, salt: Buffer, len: number) => Promise<Buffer>;
@@ -44,7 +45,20 @@ export async function endSession() {
 
 export type Session = { userId: string; tenantId: string | null; email: string; name: string | null; tokenHash: string };
 
+/**
+ * 로그인 없는 설치형: 이 컴퓨터의 주인 한 명을 바로 연다.
+ * 열쇠 자리에 "local-owner"를 그대로 쓴다. 로그인 열쇠는 늘 sha256(64글자)이라, 나중에 로그인판으로 바꿔도 이 값으로는 들어올 수 없다.
+ */
+const LOCAL = "local-owner";
+async function localSession(): Promise<Session> {
+  const read = async () => (await pool.query("SELECT * FROM auth_session($1)", [LOCAL])).rows[0];
+  let r = await read();
+  if (!r) { await pool.query("SELECT local_open($1)", [LOCAL]); r = await read(); }
+  return { userId: r.user_id, tenantId: r.tenant_id, email: r.email, name: r.display_name, tokenHash: LOCAL };
+}
+
 export async function getSession(): Promise<Session | null> {
+  if (isLocal()) return localSession();
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;
   const tokenHash = sha(t);

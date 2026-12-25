@@ -76,7 +76,6 @@ export function FilePreview({ id, onClose, toast }: { id: string; onClose: () =>
             <span className="ficon"><Icon name="file" size={18} /></span>
             <b style={{ overflowWrap: "anywhere", flex: "1 1 180px" }}>{f.name}<br /><small className="muted">{fileSize(f.size)}{f.chars ? ` · ${tx("글자 {0}자", [f.chars.toLocaleString()])}` : ""}</small></b>
             <button type="button" className="btn ghost small" onClick={() => downloadFile(f, toast)}><Icon name="download" size={15} />{tx("원본 받기")}</button>
-            <button type="button" className="btn ghost small" onClick={onClose}>{tx("닫기")}</button>
           </div>
           {f.chars > 0 && (
             <div className="sumbox">

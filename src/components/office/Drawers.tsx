@@ -1,8 +1,11 @@
 "use client";
+import { KINDS } from "@/lib/org/kinds";
 import { tx } from "@/lib/i18n";
-import { useEffect, useState } from "react";
+import { readSite } from "@/lib/preview/files";
+import { useEffect, useMemo, useState } from "react";
 import { Avatar } from "../Avatar";
 import { Icon } from "../Icon";
+import { SitePreview } from "./SitePreview";
 import { api, CopyButton, Drawer, go, Markdown, Modal } from "../ui";
 import { BUDGETS, CustomRules } from "../RulesEditor";
 import { planRecipe, recipesFor } from "@/lib/org/recipes";
@@ -16,20 +19,27 @@ import {
 export function DocViewer({ id, onClose }: { id: string; onClose: () => void }) {
   const [doc, setDoc] = useState<{ title: string; content: string; version: number } | null>(null);
   const [dl, setDl] = useState(false);
-  const [busy, setBusy] = useState<ExportKind | "pdf" | "">("");
+  const [busy, setBusy] = useState<ExportKind | "pdf" | "zip" | "">("");
   const [err, setErr] = useState("");
+  const site = useMemo(() => (doc ? readSite(doc.content) : null), [doc]);
+  const files = site?.files ?? [], runs = !!site?.pages.length;
+  // 완성된 웹페이지면 코드보다 실행 화면을 먼저 보여 준다
+  const [pick, setPick] = useState<"run" | "text" | null>(null);
+  const [big, setBig] = useState(false);
+  const view = !runs ? "text" : pick ?? (site!.full ? "run" : "text");
   const EXPORTS: [ExportKind | "pdf", string][] = [["docx", tx("워드")], ["hwpx", tx("한글")], ["pptx", tx("PPT")], ["xlsx", tx("엑셀")], ["pdf", "PDF"], ["md", tx("글 그대로")]];
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { api<{ title: string; content: string; version: number }>(`/api/deliverables/${id}`).then(setDoc).catch(() => onClose()); }, [id]);
   return (
-    <Modal wide onClose={onClose}>
+    <Modal wide={!(view === "run")} cls={view === "run" ? `site ${big ? "big" : ""}` : ""} onClose={onClose}>
       {!doc ? <p className="muted">{tx("불러오는 중…")}</p> : (
         <>
           <div className="row">
-            <span className="pill">v{doc.version}</span><span className="spacer" />
+            <span className="pill">v{doc.version}</span>
+            {runs && <div className="seg"><button className={view === "run" ? "on" : ""} aria-pressed={view === "run"} onClick={() => setPick("run")}>{tx("실행 화면")}</button><button className={view === "text" ? "on" : ""} aria-pressed={view === "text"} onClick={() => setPick("text")}>{tx("코드와 설명")}</button></div>}
+            <span className="spacer" />
             <CopyButton text={doc.content} md />
             <button className={`btn small ${dl ? "" : "ghost"}`} aria-expanded={dl} onClick={() => setDl(!dl)}><Icon name="download" size={15} />{tx("내려받기")}</button>
-            <button className="btn ghost small" onClick={onClose}>{tx("닫기")}</button>
           </div>
           {dl && (
             <div className="exportbar">
@@ -47,11 +57,18 @@ export function DocViewer({ id, onClose }: { id: string; onClose: () => void }) 
                     setBusy("");
                   }}><b>{label}</b><small>{k === "pdf" ? tx("인쇄 창에서 저장") : `.${k}`}</small>{busy === k && <span className="spin" aria-hidden />}</button>
                 ))}
+                {files.length > 0 && <button className="chip" disabled={!!busy} onClick={async () => {
+                  setBusy("zip"); setErr("");
+                  try { const { zipFiles, saveFile, safeName } = await import("@/lib/export-doc"); await saveFile(`${safeName(doc.title)}.zip`, await zipFiles(files)); }
+                  catch (e) { setErr((e as Error).message || tx("파일을 만들지 못했어요. 잠시 뒤 다시 해 보세요.")); }
+                  setBusy("");
+                }}><b>{tx("코드 파일 {0}개", [files.length])}</b><small>.zip</small>{busy === "zip" && <span className="spin" aria-hidden />}</button>}
               </div>
               {err && <p className="error" style={{ margin: 0 }}>{err}</p>}
             </div>
           )}
-          <Markdown text={doc.content} />
+          {site?.needsBuild && <div className="notice">{tx("이 결과물은 따로 설치해야 도는 코드(Vue·Svelte 등)라 여기서 바로 실행해 보여 드릴 수 없어요. 팀장에게 “바로 열리는 웹페이지로 만들어 줘”라고 부탁하면 실행 화면을 볼 수 있어요.")}</div>}
+          {view === "run" ? <SitePreview site={site!} title={doc.title} big={big} onBig={() => setBig(!big)} /> : <Markdown text={doc.content} />}
         </>
       )}
     </Modal>
@@ -105,6 +122,19 @@ export function ApprovalsDrawer({ st, boss, onClose, onDone }: { st: OfficeState
   );
 }
 
+/** 결재하기 전에, 플러그인에 정확히 무엇을 보내는지 펼쳐 볼 수 있게 */
+export function PluginPlan({ actions }: { actions: { plugin: string; tool: string; args: Record<string, unknown>; summary: string }[] }) {
+  return (
+    <details className="plan">
+      <summary>{tx("무엇을 하는지 자세히 보기")}</summary>
+      {actions.map((x, i) => (
+        <div key={i}><b>{x.plugin} › {x.tool}</b>
+          <dl>{Object.entries(x.args).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{(typeof v === "string" ? v : JSON.stringify(v)).replaceAll("{{결과물}}", tx("(결과물 전체 글)")).slice(0, 600)}</dd></div>)}</dl></div>
+      ))}
+    </details>
+  );
+}
+
 export function ApprovalCard({ a, onDone }: { a: Approval; onDone: (m: string) => void }) {
   const [note, setNote] = useState("");
   const [rejecting, setRejecting] = useState(false);
@@ -115,7 +145,7 @@ export function ApprovalCard({ a, onDone }: { a: Approval; onDone: (m: string) =
     setBusy(true);
     try {
       await api(`/api/approvals/${a.id}`, "POST", { approve, note: note.trim() || undefined, ...(approve ? sp.body : {}) });
-      onDone(approve ? tx("승인했어요. 팀이 마무리할게요.") : note.trim() ? tx("반려했어요. 의견을 반영해서 다시 해 올게요.") : tx("반려했어요. 이 일은 여기서 멈춰요."));
+      onDone(approve ? tx("승인했어요. 팀이 마무리할게요.") : note.trim() ? tx("반려했어요. 의견을 반영해서 다시 해 올게요.") : a.kind === "plugin_action" ? tx("알겠어요. 바깥 도구에는 아무것도 하지 않아요.") : tx("반려했어요. 이 일은 여기서 멈춰요."));
     } catch (e) { onDone((e as Error).message); setBusy(false); }
   }
   return (
@@ -123,6 +153,7 @@ export function ApprovalCard({ a, onDone }: { a: Approval; onDone: (m: string) =
       <div className="row"><span className="pill yellow">{APPROVAL_LABEL[a.kind] ?? a.kind}</span><span className="muted" style={{ fontSize: 14 }}>{tx("{0} 요청 · {1}", [a.requester, timeAgo(a.created_at)])}</span></div>
       <b style={{ fontSize: 18 }}>{a.summary}</b>
       {a.payload?.review && <div className="notice">{a.payload.reviewer ? tx("{0}의 검수: ", [a.payload.reviewer]) : tx("검수: ")}{String(a.payload.review)}</div>}
+      {a.payload?.actions?.length ? <PluginPlan actions={a.payload.actions} /> : null}
       {a.payload?.deliverableId && <button className="btn ghost small" style={{ justifySelf: "start" }} onClick={() => setDoc(String(a.payload.deliverableId))}><Icon name="book" size={15} />{tx("결과물 먼저 보기")}</button>}
       {!rejecting && sp.ui}
       {rejecting && <input className="input" autoFocus placeholder={tx("무엇을 고치면 될까요? (비우면 여기서 멈춰요)")} value={note} maxLength={500} onChange={(e) => setNote(e.target.value)} />}
@@ -190,12 +221,12 @@ export function MeetingModal({ st, onClose, onStarted }: { st: OfficeState; onCl
   const [critic, setCritic] = useState<string | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
-  const uni = st.tenant.kind === "university";
-  const topics = uni ? [tx("다음 학기 커리큘럼"), tx("학생 만족도 올리기"), tx("신입생 모집 계획")] : [tx("다음 달 신제품 출시"), tx("고객 불만 줄이기"), tx("비용 아끼는 방법")];
+  const k = KINDS[st.tenant.kind];
+  const topics = k.topics;
   const toggle = (id: string) => { setPick((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length < 4 ? [...p, id] : p)); if (critic === id) setCritic(null); };
   return (
     <Modal onClose={onClose}>
-      <h2>{tx("{0} 열기", [uni ? tx("세미나") : tx("회의")])}</h2>
+      <h2>{tx("팀 회의 열기")}</h2>
       <p className="muted" style={{ margin: 0 }}>{tx("팀원들이 회의실에 모여 이야기하고, 팀장이 회의록과 후속 할 일을 정리해 대화방으로 보고해요.")}</p>
       <div className="field">{tx("누가 참석하나요?")}{" "}<small>{tx("2~4명 · 퇴근한 팀원은 불러와요")}</small>
         <div className="chips">{staff.map((b) => <button key={b.id} className={`chip ${pick.includes(b.id) ? "on" : ""}`} disabled={!["idle", "offline", "arriving"].includes(b.activity)} onClick={() => toggle(b.id)}>{b.name} · {b.field}</button>)}</div>
@@ -206,7 +237,7 @@ export function MeetingModal({ st, onClose, onStarted }: { st: OfficeState; onCl
       </div>
       <label className="field">{tx("회의 목표")}{" "}<small>{tx("선택 · 예: 할 일 3개 정하기")}</small><input className="input" value={goal} maxLength={300} onChange={(e) => setGoal(e.target.value)} /></label>
       <div className="field">{tx("한 사람당 몇 번 말할까요?")}{" "}<small>{tx("많을수록 깊지만 AI를 더 써요")}</small>
-        <div className="chips">{[1, 2, 3].map((n) => <button key={n} className={`chip ${rounds === n ? "on" : ""}`} onClick={() => setRounds(n)}>{tx("{0}번", [n])}</button>)}</div>
+        <div className="chips">{[1, 2, 3].map((n) => <button key={n} className={`chip ${rounds === n ? "on" : ""}`} onClick={() => setRounds(n)}>{n === 1 ? tx("한 번") : tx("{0}번", [n])}</button>)}</div>
       </div>
       {pick.length >= 2 && (
         <div className="field">{tx("반대 의견 담당")}{" "}<small>{tx("일부러 약점을 짚어 줘요 (선택)")}</small>
@@ -255,7 +286,6 @@ export function MeetingRoom({ id, onClose, onBoard }: { id: string; onClose: () 
         <span className={`pill ${m.status === "running" ? "dark" : m.status === "paused" ? "warn" : m.status === "done" ? "ok" : ""}`}>
           {{ running: tx("진행 중"), paused: tx("일시정지"), summarizing: tx("회의록 쓰는 중"), done: tx("완료"), cancelled: tx("취소됨") }[m.status] ?? m.status}
         </span>
-        <button className="btn ghost small" onClick={onClose}>{tx("닫기")}</button>
       </div>
       {m.goal && <p className="muted" style={{ margin: 0 }}>{tx("목표: {0}", [m.goal])}</p>}
       <div className="progress"><i style={{ width: `${Math.min(100, (m.turn / Math.max(1, total)) * 100)}%` }} /></div>
@@ -312,9 +342,7 @@ export function RoutinesModal({ st, onClose, toast }: { st: OfficeState; onClose
   const [f, setF] = useState<{ botId: string; text: string; at: string; days: number[]; monthDay: number | null }>({ botId: lead?.id ?? "", text: "", at: "09:00", days: [1, 2, 3, 4, 5], monthDay: null });
   const load = () => api<{ routines: Routine[] }>("/api/routines").then((r) => setList(r.routines)).catch(() => {});
   useEffect(() => { load(); }, []);
-  const PRESET = st.tenant.kind === "university"
-    ? [tx("오늘 수업 준비물 정리해줘"), tx("어제 학생 질문 모아서 답변 초안 써줘"), tx("이번 주 출석 현황 정리해줘")]
-    : [tx("오늘 할 일 브리핑해줘"), tx("어제 업무 정리 보고서 써줘"), tx("이번 주 주간업무 보고서 써줘"), tx("이번 주 경쟁사 소식 조사해줘")];
+  const PRESET = [tx("오늘 할 일을 중요한 순서로 5줄로 정리해줘. 기한이 지난 일은 맨 위에 적어줘"), tx("어제 끝난 일, 진행 중인 일, 막힌 일을 표로 정리하고 내가 결정할 일을 따로 적어줘"), tx("이번 주 보고서를 한 장으로 써줘. 한 일, 결과, 다음 주 할 일 3가지를 넣어줘"), tx("우리 분야의 새 소식 5개를 찾아 두 줄로 요약하고 출처 링크를 붙여줘")];
   const DAYSETS: [string, number[]][] = [[tx("평일"), [1, 2, 3, 4, 5]], [tx("매일"), [0, 1, 2, 3, 4, 5, 6]]];
   const act = async (fn: () => Promise<unknown>, ok: string) => { try { await fn(); toast(ok); load(); } catch (e) { toast((e as Error).message); } };
   return (
@@ -373,7 +401,6 @@ export function SettingsModal({ onClose, toast, start = "me" }: { onClose: () =>
       <div className="tabs" style={{ padding: 0 }}>
         <button className={tab === "me" ? "on" : ""} onClick={() => setTab("me")}>{tx("내 정보")}</button>
         <button className={tab === "safety" ? "on" : ""} onClick={() => setTab("safety")}>{tx("비용·안전")}</button>
-        <span className="spacer" /><button className="btn ghost small" onClick={onClose}>{tx("닫기")}</button>
       </div>
       {tab === "me" ? (
         <form style={{ display: "grid", gap: 12 }} onSubmit={(e) => { e.preventDefault(); save({ owner_profile: me }, tx("저장했어요. 이제 팀이 대표님을 알고 일해요")); }}>
@@ -445,6 +472,9 @@ export function SettingsModal({ onClose, toast, start = "me" }: { onClose: () =>
 function DeleteAccount({ toast }: { toast: (m: string) => void }) {
   const [pw, setPw] = useState("");
   const [busy, setBusy] = useState(false);
+  const [local, setLocal] = useState(true); // 로그인 없는 설치형에는 계정이 없다 (지우기는 프로젝트 목록에서)
+  useEffect(() => { api<{ local: boolean }>("/api/me").then((m) => setLocal(m.local)).catch(() => {}); }, []);
+  if (local) return null;
   return (
     <details className="card danger-zone">
       <summary>{tx("계정 지우기")}</summary>

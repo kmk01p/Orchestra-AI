@@ -2,6 +2,7 @@ import { z } from "zod";
 import { cookies } from "next/headers";
 import { getSession, requireUser, verifyPassword } from "@/lib/auth";
 import { pool, withTenant } from "@/lib/db";
+import { isLocal } from "@/lib/mode";
 import { limit, record } from "@/lib/guard";
 import { body, handle, HttpError } from "@/lib/http";
 
@@ -9,16 +10,16 @@ import { body, handle, HttpError } from "@/lib/http";
 export async function GET() {
   return handle(async () => {
     const s = await getSession();
-    if (!s) return { user: null };
+    if (!s) return { user: null, local: false };
     let workspace = null;
     if (s.tenantId) {
       workspace = await withTenant(s.tenantId, async (db) => {
-        const t = await db.query("SELECT name, kind FROM tenants");
+        const t = await db.query("SELECT id, name, kind, goal FROM tenants");
         const n = await db.query("SELECT count(*)::int n FROM manager_bots WHERE status = 'active' AND role = 'lead'");
         return { ...t.rows[0], ready: n.rows[0].n > 0 };
       });
     }
-    return { user: { email: s.email, name: s.name }, workspace };
+    return { user: { email: s.email, name: s.name }, workspace, local: isLocal() };
   });
 }
 
@@ -27,6 +28,7 @@ const Del = z.object({ password: z.string().min(1).max(100) });
 // 계정 지우기: 비밀번호를 한 번 더 확인하고, 내 회사(혼자 쓰는 곳)와 그 안의 모든 데이터를 지운다. 되돌릴 수 없다.
 export async function DELETE(req: Request) {
   return handle(async () => {
+    if (isLocal()) throw new HttpError(404, "로그인 없는 설치형에는 계정이 없어요. 프로젝트 목록에서 프로젝트를 지울 수 있어요.");
     const s = await requireUser();
     const b = await body(req, Del);
     const key = `delete:${s.userId}`;

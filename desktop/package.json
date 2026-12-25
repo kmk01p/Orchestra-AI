@@ -1,0 +1,37 @@
+{
+  "name": "orchestra-desktop",
+  "version": "2.2.2",
+  "private": true,
+  "description": "Orchestra: one team lead and an AI team, on your own computer",
+  "author": "Orchestra",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-server": "node prepare.mjs",
+    "start": "node prepare.mjs && electron .",
+    "mac": "node prepare.mjs && electron-builder --mac --arm64 --x64 --publish never",
+    "win": "node prepare.mjs && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.orchestra.desktop",
+    "productName": "Orchestra",
+    "artifactName": "Orchestra-${version}-${os}-${arch}.${ext}",
+    "publish": null,
+    "npmRebuild": false,
+    "afterPack": "sign.cjs",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.cjs", "loading.html", "icon.png", "package.json"],
+    "extraResources": [
+      { "from": "build/server", "to": "server", "filter": ["**/*"] },
+      { "from": "build/server/node_modules", "to": "server/node_modules", "filter": ["**/*"] }
+    ],
+    "electronLanguages": ["en", "ko"],
+    "mac": { "category": "public.app-category.productivity", "target": ["zip"], "icon": "build/icon.png", "identity": null,
+      "extendInfo": { "NSMicrophoneUsageDescription": "Orchestra uses the microphone when you call your team lead." } },
+    "win": { "target": ["nsis"], "icon": "build/icon.png" },
+    "nsis": { "oneClick": true, "perMachine": false, "deleteAppDataOnUninstall": false, "shortcutName": "Orchestra" }
+  }
+}

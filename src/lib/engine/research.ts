@@ -21,7 +21,7 @@ export async function research(db: PoolClient, tenantId: string, task: { id: str
   const ask = `${task.title}\n${task.brief}`;
   if (!needsWeb(ask)) return null;
   const s = await webSettings(db);
-  if (!s.enabled || !engineOf(s)) return null;
+  if (!s.enabled) return null;
   const say = (text: string) => db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`, [tenantId, session, { text }]);
   if ((await usedToday(db)) >= perDay()) { await say(tx("오늘 웹 검색 횟수를 다 써서 검색 없이 해요")); return null; }
 

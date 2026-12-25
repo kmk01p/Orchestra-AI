@@ -2,6 +2,7 @@
 // 무거운 라이브러리는 버튼을 눌렀을 때만 불러온다 (첫 화면을 가볍게).
 import type { Token, Tokens } from "marked";
 
+import { readSite } from "./preview/files";
 export type ExportKind = "docx" | "xlsx" | "pptx" | "hwpx" | "md";
 export const EXPORT_KINDS: ExportKind[] = ["docx", "xlsx", "pptx", "hwpx", "md"];
 const MIME: Record<ExportKind, string> = {
@@ -257,6 +258,26 @@ export async function exportDoc(kind: ExportKind, title: string, md: string, lab
   if (kind === "md") return { filename, blob: new Blob([md], { type: MIME.md }) };
   const blob = kind === "docx" ? await docx(title, md) : kind === "xlsx" ? await xlsx(title, md, labels.sheet) : kind === "pptx" ? await pptx(title, md, labels.sub) : await hwpx(title, md);
   return { filename, blob };
+}
+
+/** 코드 결과물 안의 파일들을 묶음 하나로 (폴더 모양 그대로) */
+export async function zipFiles(files: { path: string; content: string }[]): Promise<Blob> {
+  const { zipSync, strToU8 } = await import("fflate");
+  return new Blob([zipSync(Object.fromEntries(files.map((f) => [f.path, strToU8(f.content)]))) as BlobPart], { type: "application/zip" });
+}
+/** 결과물 여러 개를 종류별 폴더에 담아 묶음 하나로: 글은 워드, 표는 엑셀, 코드는 파일 그대로 */
+export async function zipDocs(docs: { title: string; content: string; dir: string; kind: string }[]): Promise<Blob> {
+  const { zipSync, strToU8 } = await import("fflate");
+  const out: Record<string, Uint8Array> = {};
+  const put = (path: string, data: Uint8Array) => { let p = path, i = 2; while (out[p]) p = path.replace(/(\.[^./]+)?$/, ` (${i++})$1`); out[p] = data; };
+  for (const d of docs) {
+    const base = `${safeName(d.dir)}/${safeName(d.title)}`, files = d.kind === "code" ? readSite(d.content).files : [];
+    for (const f of files) put(`${base}/${f.path}`, strToU8(f.content));
+    if (d.kind === "code") { put(`${base}/${files.length ? "README" : safeName(d.title)}.md`, strToU8(d.content)); continue; }
+    try { const blob = d.kind === "table" ? await xlsx(d.title, d.content, d.title.slice(0, 28)) : await docx(d.title, d.content); put(`${base}.${d.kind === "table" ? "xlsx" : "docx"}`, new Uint8Array(await blob.arrayBuffer())); }
+    catch { put(`${base}.md`, strToU8(d.content)); }
+  }
+  return new Blob([zipSync(out) as BlobPart], { type: "application/zip" });
 }
 
 /** 파일 저장: 체험판처럼 따로 처리하는 곳(__orchSave)이 있으면 그쪽으로 */

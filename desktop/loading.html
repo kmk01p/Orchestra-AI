@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Orchestra</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<style>
+body{margin:0;height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;background:#f4f5f7;color:#0f1115;font:500 16px system-ui,sans-serif}
+.dot{width:12px;height:12px;border-radius:50%;background:#1240e0;animation:b 1s ease-in-out infinite alternate}
+.row{display:flex;gap:10px}.row :nth-child(2){animation-delay:.2s}.row :nth-child(3){animation-delay:.4s}
+@keyframes b{to{transform:translateY(-10px);opacity:.4}}p{margin:0;color:#5d6472;font-size:14px}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+</style></head>
+<body><div class="row"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><b>Opening Orchestra…</b><p>The first start can take up to a minute.</p></body></html>

@@ -449,7 +449,7 @@ async function reviewRun(taskId: string, delivId: string, authorSession: string)
     task.reviewer_bot_id = reviewer.id;
     await wait(3000);
     if (S.tasks.find((x) => x.id === taskId)?.status !== "in_review") { setAct(reviewer.id, "idle"); return; }
-    const label = `[${clean(reviewer.name)} - ${clean(task.project)} - ${clean(task.title)} 검수]`;
+    const label = `[${clean(reviewer.name)} - ${clean(task.project)} - ${clean(task.title)} ${tx("검수")}]`;
     const s: Sess = { id: uid(), task_id: task.id, manager_bot_id: reviewer.id, member_id: null, label, purpose: "review", status: "running",
       model: MODEL[reviewer.model_tier === "light" ? "coding" : reviewer.model_tier], tokens_used: 0, token_budget: 30000, created_at: now(),
       events: [{ type: "start", content: tx("독립 검수 시작 — 만든 세션({0})과 분리된 새 세션", [authorSession.slice(-4)]), at: now() }] };
@@ -491,7 +491,7 @@ async function reviewRun(taskId: string, delivId: string, authorSession: string)
     Object.assign(task, { status: "awaiting_approval", updated_at: now() });
     setAct(owner.id, "awaiting_approval", task.approval_summary ?? task.title);
     tell(tx("{0} 만들고 {1}. {2} 되돌릴 수 없는 일이라 결재를 부탁드려요.", [josa(owner.name, "이/가"), checker, quoted(task.approval_summary ?? task.title, "은/는")]), task.id);
-    log(tx("결재 요청: {0}", [LABEL[task.approval_kind] ?? task.approval_kind]));
+    log(tx("결재 요청: {0}", [tx(LABEL[task.approval_kind] ?? task.approval_kind)]));
   } else {
     Object.assign(task, { status: "done", updated_at: now() });
     if (!S.tasks.some((x) => x.depends_on === task.id || x.after_ids?.includes(task.id)) && !(task.group_id && S.tasks.some((x) => x.group_id === task.group_id && x.id !== task.id && x.status !== "done"))) tell(tx("\"{0}\" 완료했어요. {1} 만들고 {2}.", [task.title, josa(owner.name, "이/가"), checker]), chainHead(task.id));
@@ -658,7 +658,7 @@ type Body = Record<string, unknown>;
 function route(method: string, path: string, q: URLSearchParams, b: Body): unknown {
   const m = (re: RegExp) => path.match(re);
   let r: RegExpMatchArray | null;
-  if (path === "/api/health") return { ok: true, db: true, stuck_jobs: 0, version: "1.1.0-demo", sandbox: "demo" };
+  if (path === "/api/health") return { ok: true, db: true, stuck_jobs: 0, version: "2.4.0-demo", sandbox: "demo" };
   // 계정 (체험판: 이 브라우저 안에서만)
   if (path === "/api/auth/signup") {
     if (!/^\S+@\S+\.\S+$/.test(String(b.email ?? ""))) throw new HttpErr(400, "입력한 내용을 다시 확인해 주세요.");
@@ -1074,6 +1074,9 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     return { ok: true, id };
   }
   if ((r = m(/^\/api\/calendar\/([^/]+)$/)) && method === "DELETE") { S.events = S.events.filter((e) => e.id !== r![1]); return { ok: true }; }
+  // 설치형에만 있는 것: 내 컴퓨터 AI, 익명 사용 통계
+  if (path === "/api/local-ai") return { available: false };
+  if (path === "/api/usage") return { on: false, consent: null, ask: false, question: null };
   if (path === "/api/files" && method === "GET") return { files: S.files.map(({ blob: _b, ...f }) => f) };
   if ((r = m(/^\/api\/files\/([^/]+)\/(preview|summary)$/))) {
     const f = S.files.find((x) => x.id === r![1]); if (!f) throw new HttpErr(404, "파일을 찾을 수 없어요.");

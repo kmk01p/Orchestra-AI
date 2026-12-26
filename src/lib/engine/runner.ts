@@ -10,6 +10,7 @@ import { rested, waitFor } from "./plan";
 import { relang } from "./relang";
 import { fileSummary } from "./file-summary";
 import { sendUsage } from "../usage";
+import { inTopic } from "./topic";
 
 /**
  * 오케스트레이션 엔진: jobs 테이블에서 쪽지를 하나씩 꺼내 처리한다.
@@ -37,6 +38,7 @@ const HANDLERS: Record<string, (ctx: { db: import("pg").PoolClient; tenantId: st
 };
 
 type Job = { id: string; tenant_id: string; type: string; payload: unknown; attempts: number };
+const topicOf = (job: Job) => (job.payload as { topic?: number } | null)?.topic ?? null;
 
 async function runOne(): Promise<boolean> {
   const claimed = await pool.query<Job>("SELECT * FROM claim_job()");
@@ -51,7 +53,7 @@ async function runOne(): Promise<boolean> {
     await db.query("SELECT set_config('app.tenant_id', $1, false)", [job.tenant_id]);
     const handler = HANDLERS[job.type];
     if (!handler) throw new Error(`unknown job type ${job.type}`);
-    await inLang(db, job.tenant_id, () => handler({ db, tenantId: job.tenant_id, attempt: job.attempts }, job.payload as never));
+    await inLang(db, job.tenant_id, () => inTopic(topicOf(job), () => handler({ db, tenantId: job.tenant_id, attempt: job.attempts }, job.payload as never)));
     await db.query("UPDATE jobs SET status = 'done' WHERE id = $1", [job.id]);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
@@ -62,7 +64,7 @@ async function runOne(): Promise<boolean> {
     await db.query(
       `UPDATE jobs SET status = CASE WHEN $3 THEN 'failed' ELSE 'queued' END,
               run_at = now() + interval '10 seconds', last_error = $2 WHERE id = $1`, [job.id, msg, final]).catch(() => {});
-    if (final) await inLang(db, job.tenant_id, () => tellFailure(db, job, msg)).catch(() => {});
+    if (final) await inLang(db, job.tenant_id, () => inTopic(topicOf(job), () => tellFailure(db, job, msg))).catch(() => {});
   } finally {
     clearInterval(beat);
     await db.query("SELECT set_config('app.tenant_id', '', false)").catch(() => {});

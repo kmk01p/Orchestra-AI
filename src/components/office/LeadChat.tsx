@@ -3,7 +3,7 @@ import { tx } from "@/lib/i18n";
 import { josa } from "@/lib/ko";
 import type { Extra } from "@/lib/guide-text";
 import { KINDS } from "@/lib/org/kinds";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Avatar } from "../Avatar";
 import { FilePreview } from "../FilePreview";
 import { DropHint, FilePicker, useDrop, useFiles, useUpload, type RefFile } from "../Files";
@@ -15,7 +15,12 @@ import { AskCard, StepsCard, type Suggestions } from "./Suggest";
 import { PlanBox, TaskActions, TaskSheet } from "./TaskSheet";
 import { ACTIVITY_LABEL, APPROVAL_LABEL, chainOf, dday, isOpen, stepState, timeAgo, type Approval, type OfficeState, type StateBot, type Task, runState } from "./types";
 
-type Msg = { id: number; author: "user" | "bot" | "system"; content: string; task_id: string | null; file_ids?: string[]; extra?: Extra | null; created_at: string };
+type Msg = { id: number; author: "user" | "bot" | "system"; content: string; task_id: string | null; file_ids?: string[]; extra?: Extra | null; topic?: number | null; created_at: string };
+/** 쓰다 만 글: 대화(주제)마다 따로, 이 컴퓨터에만 남긴다 */
+type Typing = { text: string; files: RefFile[] };
+const readTyping = (k: string): Typing => { try { const d = JSON.parse(localStorage.getItem(k) ?? ""); return { text: String(d.text ?? ""), files: Array.isArray(d.files) ? d.files : [] }; } catch { return { text: "", files: [] }; } };
+const saveTyping = (k: string, d: Typing) => { try { if (d.text || d.files.length) localStorage.setItem(k, JSON.stringify(d)); else localStorage.removeItem(k); } catch { /* 무시 */ } };
+const short = (t: string, n = 60) => { const s = t.replace(/\s+/g, " ").trim(); return s.length > n ? `${s.slice(0, n)}…` : s; };
 
 /**
  * 팀장과의 대화방 (앱의 첫 화면)
@@ -29,17 +34,30 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   sug: { data: Suggestions | null; load: () => void };
 }) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
-  const [text, setText] = useState("");
+  // 답글로 이어 가는 주제 (null이면 큰 대화). 쓰다 만 답글이 있으면 다시 왔을 때 그 주제를 연다
+  const topicKey = `orchestra.topic.${lead.id}`;
+  const [topic, setTopicRaw] = useState<number | null>(() => { try { const t = Number(sessionStorage.getItem(topicKey)) || null; return t && localStorage.getItem(`orchestra.typing.${lead.id}.${t}`) ? t : null; } catch { return null; } });
+  const typingKey = (t: number | null) => `orchestra.typing.${lead.id}.${t ?? "main"}`;
+  const now = useRef<Typing & { key: string }>({ key: "", text: "", files: [] });
+  const [text, setTextRaw] = useState("");
+  const [picked, setPickedRaw] = useState<RefFile[]>([]); // 이번 말과 함께 보낼 파일 (고르지 않은 파일도 팀은 모두 참고해요)
+  const put = (d: Partial<Typing>) => { Object.assign(now.current, d); const { key, text: t, files } = now.current; setTextRaw(t); setPickedRaw(files); if (key) saveTyping(key, { text: t, files }); };
+  const setText = (t: string) => put({ text: t });
+  const setPicked = (f: RefFile[] | ((p: RefFile[]) => RefFile[])) => put({ files: typeof f === "function" ? f(now.current.files) : f });
+  const openTopic = (t: number | null) => {
+    try { if (t) sessionStorage.setItem(topicKey, String(t)); else sessionStorage.removeItem(topicKey); } catch { /* 무시 */ }
+    setTopicRaw(t); atEnd.current = true; setTimeout(() => { toEnd(); if (t) box.current?.focus(); }, 30);
+  };
+  // 화면이 그려지기 전에 되살린다 (쓰던 글이 잠깐 비거나 다른 주제의 글이 보이지 않게)
+  useLayoutEffect(() => { const key = typingKey(topic), d = readTyping(key); now.current = { key, ...d }; setTextRaw(d.text); setPickedRaw(d.files); }, [lead.id, topic]); // eslint-disable-line react-hooks/exhaustive-deps
   const [showEx, setShowEx] = useState(false);
   // 프로젝트 목록에서 미리 적어 둔 일이 있으면 입력칸에 옮겨 놓는다 (보내기는 직접)
-  useEffect(() => { try { const d = sessionStorage.getItem("orchestra.draft"); if (d) { setText(d); sessionStorage.removeItem("orchestra.draft"); setTimeout(() => box.current?.focus(), 50); } } catch { /* 무시 */ } }, []);
+  useEffect(() => { try { const d = sessionStorage.getItem("orchestra.draft"); if (d) { sessionStorage.removeItem("orchestra.draft"); const k = typingKey(null), old = readTyping(k); saveTyping(k, { ...old, text: [old.text, d].filter(Boolean).join("\n\n") }); if (topic) openTopic(null); else put(readTyping(k)); setTimeout(() => box.current?.focus(), 50); } } catch { /* 무시 */ } }, []);
   /** 자세한 예시를 입력칸에 채운다. 바로 보내지 않고, 고쳐서 보낼 수 있게 한다 */
   const fillAsk = (t: string) => { setText(t); setShowEx(false); setTimeout(() => { const el = box.current; if (el) { el.focus(); el.setSelectionRange(0, 0); el.scrollTop = 0; } }, 30); };
   const [sending, setSending] = useState(false);
   const [waiting, setWaiting] = useState(false);
   const [plus, setPlus] = useState(false);
-  // 이번 말과 함께 보낼 파일 (고르지 않은 파일도 팀은 모두 참고해요)
-  const [picked, setPicked] = useState<RefFile[]>([]);
   const [picker, setPicker] = useState(false);
   const { files: allFiles, load: reloadFiles } = useFiles();
   const [view, setView] = useState<string | null>(null);
@@ -104,14 +122,19 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
     const v = t.trim();
     if (!v || sending || up.busy) return;
     setSending(true);
-    try { await api(`/api/bots/${lead.id}/messages`, "POST", { text: v, file_ids: picked.map((f) => f.id) }); setText(""); setPicked([]); setWaiting(true); }
+    const key = now.current.key, typed = v === text.trim(); // 쓰던 글을 보낸 것인지, 버튼으로 보낸 말인지
+    try {
+      await api(`/api/bots/${lead.id}/messages`, "POST", { text: v, file_ids: typed ? picked.map((f) => f.id) : [], ...(topic ? { reply_to: topic } : {}) });
+      if (typed) { if (now.current.key === key) { if (now.current.text.trim() === v) put({ text: "", files: [] }); } else saveTyping(key, { text: "", files: [] }); }
+      setWaiting(true);
+    }
     catch (e) { toast((e as Error).message); }
     finally { setSending(false); }
   }
 
   // 되물은 질문에 답하기 (질문 카드)
   async function reply(id: number, t: string) {
-    try { await api(`/api/bots/${lead.id}/messages`, "POST", { text: t, ask_id: id }); setWaiting(true); } catch (e) { toast((e as Error).message); }
+    try { await api(`/api/bots/${lead.id}/messages`, "POST", { text: t, ask_id: id, ...(topic ? { reply_to: topic } : {}) }); setWaiting(true); } catch (e) { toast((e as Error).message); }
   }
   const lastSteps = msgs.findLastIndex((m) => m.extra?.type === "steps");
   const sugLoad = sug.load;
@@ -120,9 +143,14 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   // 할 일 카드: 말을 걸기 전에는 맨 아래, 대화를 시작한 뒤에는 인사말 바로 밑에 둔다 (팀장의 질문이나 작업 카드를 밀어 올리지 않게)
   const firstSteps = lastSteps < 0 && sug.data && msgs.length < 6 ? <StepsCard data={sug.data} reload={sug.load} toast={toast} onRoad={onRoad} /> : null;
   const talked = msgs.some((m) => m.author === "user");
+  const root = topic ? msgs.find((m) => m.id === topic) : undefined;
+  const list = topic ? msgs.filter((m) => m.id === topic || m.topic === topic) : msgs;
+  const replies = new Map<number, number>();
+  for (const m of msgs) if (m.topic) replies.set(m.topic, (replies.get(m.topic) ?? 0) + 1);
+  const who = (m: Msg) => (m.author === "user" ? tx("나") : lead.name);
   const taskIds = new Set(msgs.map((m) => m.task_id).filter(Boolean));
   const lastCard = new Map<string, number>();
-  msgs.forEach((m, i) => { if (m.author === "bot" && m.task_id) { const c = chainOf(st.tasks, m.task_id); if (c.length) lastCard.set(c[0].id, i); } });
+  list.forEach((m, i) => { if (m.author === "bot" && m.task_id) { const c = chainOf(st.tasks, m.task_id); if (c.length) lastCard.set(c[0].id, i); } });
   // 대화 카드에 안 보이는 결재(예: 팀원 내보내기)는 위에 고정
   const loose = st.approvals.filter((a) => !a.task_id || !taskIds.has(a.task_id));
   const a = ACTIVITY_LABEL[lead.activity] ?? ACTIVITY_LABEL.idle;
@@ -143,6 +171,13 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
         <button className="iconbtn acc" onClick={onCall} aria-label={tx("{0}에게 전화", [lead.name])}><Icon name="phone" /></button>
       </header>
 
+      {topic && (
+        <div className="topicbar">
+          <Icon name="reply" size={17} /><span><b>{tx("이 주제로 이어서 대화하는 중")}</b><small>{root ? `${who(root)}: ${short(root.content, 80)}` : ""}</small></span>
+          <button type="button" className="btn ghost small" onClick={() => openTopic(null)}>{tx("전체 대화로")}</button>
+        </div>
+      )}
+
       {loose.length > 0 && (
         <button className="pinbar" onClick={onApprovals}>
           <Icon name="stamp" size={18} /><span><b>{tx("결재 {0}건", [loose.length])}</b> · {loose[0].summary}</span><Icon name="chevron" size={16} />
@@ -150,7 +185,7 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
       )}
 
       <div className="lbody" ref={log} onPointerDown={() => { touched.current = Date.now(); }} onKeyDown={() => { touched.current = Date.now(); }} onScroll={(e) => { const el = e.currentTarget; atEnd.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60; }}>
-        <div className="lwelcome">
+        {!topic && <><div className="lwelcome">
           <div className="teamfaces">
             <span className="tf lead"><Avatar n={lead.avatar} /></span>
             {team.slice(0, 6).map((m) => <span key={m.id} className="tf"><Avatar n={m.avatar} /></span>)}
@@ -163,30 +198,32 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
             ? tx("안녕하세요, {0}님. {1} {2}. 할 일은 저에게만 말씀해 주세요. 알맞은 팀원에게 나눠 맡기고, {3} 확인한 뒤 결과를 보고드릴게요.", [boss, words.lead, josa(lead.name, "이에요/예요"), josa(reviewer.name, "이/가")])
             : tx("안녕하세요, {0}님. {1} {2}. 할 일은 저에게만 말씀해 주세요. 알맞은 팀원에게 나눠 맡기고, 다른 팀원이 확인한 뒤 결과를 보고드릴게요.", [boss, words.lead, josa(lead.name, "이에요/예요")])}
         </Bubble>
-        {talked && firstSteps}
-        {msgs.map((m, i) => {
+        {talked && firstSteps}</>}
+        {list.map((m, i) => {
           if (m.author === "system") return <div key={m.id} className="sysline">{m.content}</div>;
           const chain = m.author === "bot" && m.task_id ? chainOf(st.tasks, m.task_id) : [];
           // 같은 일의 카드는 가장 최근 보고 아래에 한 번만 보여 준다
           if (chain.length && lastCard.get(chain[0].id) !== i) chain.length = 0;
           return (
             <div key={m.id} className="mgroup">
-              <Bubble who={m.author} lead={lead} at={m.created_at} copy={m.content}>{m.content}</Bubble>
+              {!topic && m.topic && <button type="button" className={`quote ${m.author === "user" ? "me" : ""}`} title={tx("이 주제만 보기")} onClick={() => openTopic(m.topic!)}><Icon name="reply" size={13} /><span>{(() => { const r = msgs.find((x) => x.id === m.topic); return r ? `${who(r)}: ${short(r.content)}` : tx("이 주제만 보기"); })()}</span></button>}
+              <Bubble who={m.author} lead={lead} at={m.created_at} copy={m.content} onReply={topic ? undefined : () => openTopic(m.topic ?? m.id)}>{m.content}</Bubble>
+              {!topic && replies.has(m.id) && <button type="button" className={`rcount ${m.author === "user" ? "me" : ""}`} onClick={() => openTopic(m.id)}><Icon name="chat" size={14} />{tx("답글 {0}개 · 이어서 대화하기", [replies.get(m.id)!])}</button>}
               {!!m.file_ids?.length && <div className="fchips me">{m.file_ids.map((id) => <button type="button" key={id} className="fchip" title={tx("{0} 미리보기", [fname(id)])} onClick={() => setView(id)}><Icon name="file" size={14} /><span>{fname(id)}</span></button>)}</div>}
-              {m.extra?.type === "ask" && <AskCard ask={m.extra} done={msgs.slice(i + 1).some((x) => x.author === "user")} onSend={(t) => reply(m.id, t)} />}
+              {m.extra?.type === "ask" && <AskCard ask={m.extra} done={msgs.some((x) => x.id > m.id && x.author === "user" && (x.topic === m.id || (x.topic ?? null) === (m.topic ?? null)))} onSend={(t) => reply(m.id, t)} />}
               {m.extra?.type === "mail" && <button type="button" className="btn yellow small" style={{ justifySelf: "start", marginLeft: 38 }} onClick={() => setMail(true)}><Icon name="mail" size={15} />{tx("내 이메일 연결하기")}</button>}
-              {sug.data && m.extra?.type === "steps" && i === lastSteps && <StepsCard data={sug.data} reload={sug.load} toast={toast} onRoad={onRoad} />}
+              {sug.data && m.extra?.type === "steps" && m.id === msgs[lastSteps]?.id && <StepsCard data={sug.data} reload={sug.load} toast={toast} onRoad={onRoad} />}
               {sug.data && (m.extra?.type === "next" || m.extra?.type === "week") && <StepsCard only={m.extra.type === "week" ? m.extra.ids : [m.extra.id]} data={sug.data} reload={sug.load} toast={toast} />}
               {chain.length > 0 && <TaskCard chain={chain} st={st} onMember={onMember} toast={toast} />}
             </div>
           );
         })}
-        {!talked && firstSteps}
+        {!topic && !talked && firstSteps}
         {waiting && <div className="typing" aria-label={tx("답장을 쓰는 중")}><i /><i /><i /></div>}
       </div>
 
       <div className="lcomposer">
-        {(msgs.length < 6 || showEx) && !text && (
+        {(showEx || (msgs.length < 6 && !text && !topic)) && (
           <div className="askex">
             <small className="muted">{tx("예시를 누르면 입력칸에 채워져요. 내용을 고친 뒤 보내세요.")}</small>
             <div className="chips scrollx">{kindInfo.asks.map((e) => <button type="button" key={e.t} className="chip" title={e.text} disabled={sending} onClick={() => fillAsk(e.text)}>{e.t}</button>)}</div>
@@ -202,14 +239,14 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
         <form onSubmit={(e) => { e.preventDefault(); send(text); }}>
           <button type="button" className="iconbtn" aria-label={tx("더 많은 기능")} aria-expanded={plus} onClick={() => setPlus((x) => !x)}><Icon name={plus ? "close" : "plus"} /></button>
           <button type="button" className={`iconbtn ${picked.length ? "acc" : ""}`} aria-label={tx("파일 고르기·올리기")} title={tx("파일 고르기·올리기")} onClick={() => setPicker(true)}><Icon name="clip" /></button>
-<textarea ref={box} className="input" rows={1} value={text} onChange={(e) => setText(e.target.value)} onPaste={paste} placeholder={tx("{0}에게 할 일 말하기 · 파일은 끌어다 놓기", [lead.name])} maxLength={20000} enterKeyHint="send"
+<textarea ref={box} className="input" rows={1} value={text} onChange={(e) => setText(e.target.value)} onPaste={paste} placeholder={topic ? tx("이 주제에 답글 쓰기") : tx("{0}에게 할 일 말하기 · 파일은 끌어다 놓기", [lead.name])} maxLength={20000} enterKeyHint="send"
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(text); } }} />
           <button className="btn yellow sendbtn" aria-label={tx("보내기")} disabled={sending || !!up.busy || !text.trim()}><Icon name="send" size={18} /></button>
         </form>
         {picker && <FilePicker selected={picked.map((f) => f.id)} toast={toast} onClose={() => { setPicker(false); reloadFiles(); }} onChange={(_, fs) => setPicked(fs)} />}
         {plus && (
           <div className="plusrow">
-            <button onClick={() => { setPlus(false); setText(""); setShowEx(true); }}><Icon name="spark" size={18} />{tx("예시 보기")}</button>
+            <button onClick={() => { setPlus(false); setShowEx((x) => !x); }}><Icon name="spark" size={18} />{tx("예시 보기")}</button>
             <button onClick={() => { setPlus(false); send(tx("뭐부터 하면 좋을지 추천해 줘")); }}><Icon name="map" size={18} />{tx("할 일 추천받기")}</button>
             <button onClick={() => { setPlus(false); onAction("meeting"); }}><Icon name="users" size={18} />{tx("팀 회의")}</button>
             <button onClick={() => { setPlus(false); onAction("recipes"); }}><Icon name="layers" size={18} />{tx("레시피로 맡기기")}</button>
@@ -221,12 +258,13 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   );
 }
 
-function Bubble({ who, lead, at, copy, children }: { who: "user" | "bot" | "system"; lead: StateBot; at?: string; copy?: string; children: React.ReactNode }) {
-  if (who === "user") return <div className="bub me"><span>{children}</span>{at && <time>{timeAgo(at)}</time>}{copy && <CopyButton bare text={copy} />}</div>;
+function Bubble({ who, lead, at, copy, onReply, children }: { who: "user" | "bot" | "system"; lead: StateBot; at?: string; copy?: string; onReply?: () => void; children: React.ReactNode }) {
+  const tools = <>{onReply && <button type="button" className="copymini replymini" aria-label={tx("답글 달기")} title={tx("답글 달기")} onClick={onReply}><Icon name="reply" size={15} /></button>}{copy && <CopyButton bare text={copy} />}</>;
+  if (who === "user") return <div className="bub me"><span>{children}</span>{at && <time>{timeAgo(at)}</time>}{tools}</div>;
   return (
     <div className="bub them">
       <span className="bface"><Avatar n={lead.avatar} /></span>
-      <span>{children}</span>{at && <time>{timeAgo(at)}</time>}{copy && <CopyButton bare text={copy} />}
+      <span>{children}</span>{at && <time>{timeAgo(at)}</time>}{tools}
     </div>
   );
 }

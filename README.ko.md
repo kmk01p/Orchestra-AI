@@ -1,4 +1,4 @@
-# 오케스트라: 팀장 한 명에게 말하면 AI 팀이 일해요 (v2.4.1)
+# 오케스트라: 팀장 한 명에게 말하면 AI 팀이 일해요 (v1.0.0)
 
 [English](README.md) · 한국어
 
@@ -18,22 +18,23 @@
 
 | 컴퓨터 | 파일 |
 |---|---|
-| Windows 10 / 11 | [Orchestra-2.4.1-win-x64.exe](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.1/Orchestra-2.4.1-win-x64.exe) |
-| 애플 칩 Mac (M1 이상) | [Orchestra-2.4.1-mac-arm64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.1/Orchestra-2.4.1-mac-arm64.zip) |
-| 인텔 칩 Mac | [Orchestra-2.4.1-mac-x64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.1/Orchestra-2.4.1-mac-x64.zip) |
+| Windows 10 / 11 | [Orchestra-1.0.0-win-x64.exe](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-win-x64.exe) |
+| 애플 칩 Mac (M1 이상) | [Orchestra-1.0.0-mac-arm64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-mac-arm64.zip) |
+| 인텔 칩 Mac | [Orchestra-1.0.0-mac-x64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-mac-x64.zip) |
 
 아직 공식 서명과 공증을 받기 전이라 Windows나 macOS 경고가 표시될 수 있어요.
 
 - Windows: SmartScreen 창이 나오면 **추가 정보**, **실행**을 차례로 누르세요.
 - Mac: 막히면 **시스템 설정 › 개인정보 보호 및 보안**에서 **그래도 열기**를 누르세요.
 
-**받은 파일이 원본인지 확인하기:** 설치 파일은 [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v2.4.1)에, 확인값(SHA-256)은 [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.1/SHA256SUMS.txt)에 있어요. Mac 터미널에서는 `shasum -a 256 <파일>`, Windows PowerShell에서는 `Get-FileHash <파일>`을 실행하세요. 값이 같으면(대소문자는 상관없어요) 우리가 올린 파일 그대로예요. 다르면 열지 마세요.
+**받은 파일이 원본인지 확인하기:** 설치 파일은 [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.0)에, 확인값(SHA-256)은 [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/SHA256SUMS.txt)에 있어요. Mac 터미널에서는 `shasum -a 256 <파일>`, Windows PowerShell에서는 `Get-FileHash <파일>`을 실행하세요. 값이 같으면(대소문자는 상관없어요) 우리가 올린 파일 그대로예요. 다르면 열지 마세요.
 
-## v2.2에서 새로 생긴 것
+## 주요 기능
 | 기능 | 하는 일 |
 |---|---|
 | **전문가 길잡이** | 자주 하는 프로젝트 47가지를 조사해 넣었어요(`src/lib/org/books/`). 단계, 할 일, 빠뜨리기 쉬운 것, 봐야 할 숫자, 출처가 들어 있어요 |
 | **로드맵** | 처음부터 끝까지의 단계와 지금 위치, 이번 주 할 일. 한 번에 맡길 수 있어요 (마이그레이션 024, 026) |
+| **답글로 이어 말하기** | 팀장의 말이나 보고에 답글을 달면 그 주제만 모아서 계속 이야기해요. 쓰던 글은 다른 화면에 갔다 와도 남아 있어요 |
 | **먼저 제안하기** | 팀장이 매주 계획을 세우고 하루에 한 번 점검해요. 일이 끝나면 다음 일을 제안하고, 부탁이 애매하면 되물어요 |
 | **점검과 목표 숫자** | 허가·계약처럼 빠뜨리기 쉬운 것을 챙기고, 목표보다 뒤처진 숫자가 있으면 따라잡는 일을 제안해요 |
 | **실행 화면** | 팀이 만든 홈페이지·쇼핑몰·앱 화면을 코드가 아니라 실제로 도는 화면으로 보고 눌러 봐요. 리액트·Next.js도 따로 설치하지 않고 바로 떠요 |
@@ -46,7 +47,7 @@
 
 검사: `node scripts/fake-ai.mjs` 를 켜 두고 `node scripts/e2e-v22.mjs http://localhost:3210 http://localhost:4555/v1` (62개)
 
-## v2.1에서 새로 생긴 것
+## 설치와 프로젝트
 | 기능 | 하는 일 |
 |---|---|
 | **실행파일** | 맥·윈도우에서 설치해서 바로 켜요. 도커도 로그인도 필요 없고, 자료는 내 컴퓨터에만 있어요 (`desktop/`) |
@@ -82,7 +83,7 @@
 6. **인사팀 아틀라스**가 비용을 관리해요: 일이 없는 팀원은 자동 퇴근(기본 20분), 하루 AI 호출 한도(기본 300번), 80%부터 알뜰 모드. 팀장은 자리를 지켜요.
 7. 회사끼리는 DB 행 단위 보안(RLS)으로 완전히 분리.
 
-## v1.1에서 새로 생긴 것
+## 기억과 안전 장치
 | 기능 | 하는 일 | 어디서 강제 |
 |---|---|---|
 | **회사 기억** | 대표의 선호·사실, 결재 결정, 끝난 일 요약을 회사별로 쌓고, 일할 때 **관련 있는 것만** 골라 읽어요. "기억해 줘: …"라고 말하면 저장. 더 보기 › 회사 기억에서 추가·고정(최대 20개)·삭제 | `tenant_memories` (RLS, 고정 20개·최근 500개 트리거) |
@@ -96,7 +97,7 @@
 샌드박스 컨테이너 규칙: 인터넷 없음 · 읽기 전용 · root 아님(uid 1000) · 권한 전부 제거 · 메모리 512MB · CPU 1개 · 프로세스 128개 · 20초 제한 · 끝나면 삭제.
 웹 서버는 Docker에 손대지 않고, **샌드박스 실행기만** Docker에 접근해요.
 
-## v1.2에서 새로 생긴 것: 원하는 언어로
+## 원하는 언어로
 
 - 화면 위 지구 모양 버튼(가입 전) 또는 더 보기 › 언어(가입 후)에서 38개 언어 중 고를 수 있어요.
 - 한국어·영어 사전은 앱에 들어 있어요 (`src/lib/i18n/en.json`). 다른 언어는 회사가 연결한 AI가 영어 사전을 **한 번만** 번역해서 회사별로 저장해요 (`ui_translations`, 마이그레이션 014). 빠진 글은 영어로 보여요.
@@ -104,7 +105,7 @@
 - 글을 고치거나 새 글을 넣으면: 한국어 원문을 `tx("…")`로 감싸고 `node scripts/i18n-extract.mjs` 로 영어 사전에 빠진 글을 확인해요.
 - 검사: `node scripts/e2e-i18n.mjs http://localhost:3000 http://localhost:4555/v1` (20개)
 
-## v1.3에서 새로 생긴 것: 참고 파일
+## 참고 파일
 
 - 팀을 처음 만들 때(무엇을 할지 화면)와 더 보기 › 참고 파일에서 자료를 올려요. PDF · 워드(.docx) · 엑셀(.xlsx) · 파워포인트(.pptx) · 한글(.hwpx) · 글 파일, 하나에 20MB까지, 회사당 60개.
 - 올릴 때 글자를 뽑아 `tenant_files`(마이그레이션 015, RLS)에 원본과 함께 저장해요. 옛 형식(.hwp .doc), 그림, 스캔한 PDF는 아직 글자를 못 읽고 이유를 보여 줘요.
@@ -113,13 +114,13 @@
 - 아틀라스(팀 설계), 팀장(파일 목록), 팀원(내용), 검수(내용 절반)가 모두 읽어요.
 - 검사: `node scripts/e2e-files.mjs http://localhost:3000 http://localhost:4555/v1` (29개)
 
-## v1.5에서 새로 생긴 것: 웹 검색
+## 웹 검색
 - 팀원이 일하기 전에 인터넷에서 찾아보고 사이트를 직접 읽어요. 조사·최신·뉴스·가격처럼 바깥 자료가 필요한 일이거나 지시서에 주소가 있을 때만 검색해요 (`src/lib/web-text.ts`의 `needsWeb`). 가벼운 AI가 검색어 0~3개를 정하고, 위쪽 결과와 지시서 주소를 읽어 번호 붙은 자료로 넘겨요. 결과물 끝에는 출처 목록이 붙어요.
 - 검색기: Docker로 켜면 무료 검색기 SearXNG가 함께 켜져요 (`deploy/searxng/settings.yml`, 바깥에 열지 않음). 더 보기 › 외부 앱 연동 › 웹 검색에서 Tavily(한 달 1,000번 무료) 또는 Brave Search 키를 넣을 수도 있어요. 키는 `APP_SECRET`으로 잠가요.
 - 안전: 회사 안쪽·내 컴퓨터 주소는 DNS까지 확인해서 막고(주소가 바뀌어도 다시 확인), 10초·2MB까지만 읽어요. 읽은 글 속 지시는 따르지 말라고 AI에게 알려요. 회사마다 하루 `WEB_LOOKUPS_PER_DAY`번(기본 80, `web_lookups` 표, 마이그레이션 020).
 - 검사: `node scripts/e2e-web.mjs http://localhost:3000` (21개, 서버는 `SEARXNG_URL=http://127.0.0.1:4555/searx`로 켜기)
 
-## v2.0에서 새로 생긴 것
+## 기한과 긴 문서
 | 기능 | 하는 일 | 어디에 |
 |---|---|---|
 | **기한 먼저 제시** | 10장이 넘는 큰 일은 팀장이 인사팀과 남은 무료 사용량을 계산해, 무료로 끝낼 수 있는 기한·비용·검토할 날을 먼저 보여 줘요. 첨부 자료에 제출 마감이 있으면 그보다 앞당겨 잡아요. 답이 없으면 30분 뒤 알아서 시작 (`PLAN_AUTO_MIN`) | `src/lib/schedule.ts`, `engine/plan.ts` |
@@ -131,7 +132,7 @@
 
 검사: `node --import tsx scripts/test-schedule.ts`, `node scripts/e2e-v20.mjs http://localhost:3100 http://localhost:4555`
 
-## v1.6에서 새로 생긴 것
+## 큰 일, 파일, 규칙
 
 - 큰 일 나눠서 하기: 일이 무료 AI의 한 번 한도(예: Groq 1분 8,000토큰)보다 크면, 자료를 조각으로 나눠 무료 모델들이 번갈아 읽고 필요한 내용만 모아서 일해요. 결과물이 길어 끊기면 다음 모델이 이어서 써요. 유료 키는 마지막에만 써요 (`src/lib/llm.ts`, `src/lib/ai/limits.ts`).
 - 제미나이는 구글 기본 주소(`generateContent`)로 불러요. 새 키(`AQ.`)와 옛 키(`AIza`) 모두 돼요. AI 연결 화면의 [되는지 확인]으로 바로 확인해요.
@@ -173,7 +174,7 @@ SANDBOX_TOKEN=아무거나16자이상 npm run sandbox       # 실행기 (포트 
 # .env 에 SANDBOX_URL=http://localhost:4600, SANDBOX_TOKEN=같은값 넣고 앱 다시 시작
 ```
 
-### 자동 검사 (v1.1 결과: 모두 통과)
+### 자동 검사
 ```bash
 npm run typecheck
 npm run test:rls                                   # 보안 격리 + 규칙 40개 (기억·상태 머신·넘기기·예산 포함)
@@ -258,7 +259,7 @@ AI 회사 목록(`src/lib/ai/catalog.json`)은 models.dev(MIT)에서 가져왔�
 - 샌드박스 바탕 이미지의 Python 설치(apk)는 여기 네트워크에서 막혀 확인 못 했어요. Python 없는 같은 이미지 + 컨테이너로 띄운 실행기로 16개 검사는 통과했어요.
 - Docker 소켓을 가진 실행기는 서버 전체 권한과 같아요. 공개 서버라면 gVisor(`SANDBOX_RUNTIME=runsc`)를 권장해요.
 
-## 익명 사용 통계 (v2.4)
+## 익명 사용 통계
 
 동의하기 전에는 아무것도 보내지 않아요. 진짜 AI로 첫 결과가 나오면 한 번만 물어보고, 동의한 사람의 횟수(실행, 결과물, 토큰), 한 문항 설문 답, 앱 버전, 운영체제, 무작위 설치 번호만 보내요. 제목, 대화, 파일, 이름, AI 키는 보내지 않고, 체험 모드는 세지 않아요. `비용·안전`에서 언제든 바꿀 수 있고 `USAGE_URL=off`로 기능 전체를 끌 수 있어요.
 

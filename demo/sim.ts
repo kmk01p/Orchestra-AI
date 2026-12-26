@@ -39,7 +39,7 @@ type Sess = { id: string; task_id: string; manager_bot_id: string; member_id: nu
 type Task = { id: string; title: string; status: string; round_trips: number; created_at: string; updated_at: string; owner_bot_id: string; project: string;
   brief: string; model_tier: Tier; approval_kind: string | null; approval_summary: string | null; feedback: string | null;
   dispatched: boolean; depends_on: string | null; reviewer_bot_id: string | null; review_note: string | null; source: string;
-  group_id?: string | null; stage?: number; after_ids?: string[]; due_at?: string | null; start_at?: string | null; pages?: number; plan_state?: "proposed" | "accepted" | null; plan?: Plan | null; starred?: boolean; };
+  group_id?: string | null; stage?: number; after_ids?: string[]; due_at?: string | null; start_at?: string | null; pages?: number; plan_state?: "proposed" | "accepted" | null; plan?: Plan | null; starred?: boolean; topic?: number | null; };
 type Line = { who: "bot" | "user" | "system"; name: string; text: string; at: string };
 type Meeting = { id: string; topic: string; goal: string; bot_ids: string[]; critic_id: string | null; rounds: number; turn: number; status: string;
   transcript: Line[]; summary: ReturnType<typeof mockMeetingSummary> | null; task_id: string | null; created_at: string };
@@ -50,7 +50,7 @@ type Appr = { id: string; kind: string; summary: string; payload: Record<string,
 type Mem = { id: number; content: string; kind: MemoryKind; source: MemorySource; pinned: boolean; scope: string; uses: number; task_id: string | null; created_at: string; score?: number };
 type Run = { task_id: string; deliv_id: string; exit_code: number | null; timed_out: boolean; error: string | null; ms: number; stderr: string; stdout: string;
   id?: string; command?: string; files?: { path: string }[]; at?: string; version?: number };
-type Msg = { id: number; bot_id: string; author: string; content: string; task_id: string | null; file_ids?: string[]; extra?: Extra | null; created_at: string };
+type Msg = { id: number; bot_id: string; author: string; content: string; task_id: string | null; file_ids?: string[]; extra?: Extra | null; topic?: number | null; created_at: string };
 type Sug = Step & { id: string; task_id: string | null; started: number; hidden?: boolean };
 type RefF = { id: string; name: string; mime: string; size: number; chars: number; note: string | null; created_at: string; blob: Blob; text?: string; summary?: string | null; summary_state?: string | null };
 
@@ -92,11 +92,12 @@ function setAct(id: string, activity: Act, label: string | null = null, target: 
   const b = S.bots.find((x) => x.id === id); if (b) Object.assign(b, { activity, activity_label: label, activity_target: target });
   S.busyAt[id] = Date.now();
 }
-function say(botId: string, content: string, author = "bot", taskId: string | null = null, extra: Extra | null = null) {
-  S.msgs.push({ id: S.msgs.length + 1, bot_id: botId, author, content, task_id: taskId, extra, created_at: now() });
+function say(botId: string, content: string, author = "bot", taskId: string | null = null, extra: Extra | null = null, topic: number | null = null) {
+  S.msgs.push({ id: S.msgs.length + 1, bot_id: botId, author, content, task_id: taskId, extra, topic: topic ?? S.tasks.find((t) => t.id === taskId)?.topic ?? null, created_at: now() });
 }
 /** 모든 보고는 팀장 대화방으로 */
 function tell(content: string, taskId: string | null = null, author = "bot", extra: Extra | null = null) { const l = lead(); if (l) say(l.id, content, author, taskId, extra); }
+const sayIn = say;
 function log(text: string) { S.feed.unshift({ id: S.feed.length + 1, text, created_at: now() }); S.feed.length = Math.min(S.feed.length, 20); }
 const later = (sec: number, fn: () => unknown) => setTimeout(() => { Promise.resolve(fn()).catch((e) => console.error(e)); }, sec * 1000);
 function settle(id: string, expect?: Act) {
@@ -260,7 +261,8 @@ setInterval(() => {
 }, 30000);
 
 // ───────── 엔진 (src/lib/engine/handlers.ts 체험 모드와 같은 흐름) ─────────
-async function managerHandle(p: { text: string; source?: string; sug?: string; ask?: string }) {
+async function managerHandle(p: { text: string; source?: string; sug?: string; ask?: string; topic?: number | null }) {
+  const say = (id: string, text: string, author = "bot", taskId: string | null = null, extra: Extra | null = null) => sayIn(id, text, author, taskId, extra, p.topic ?? null);
   const l = lead(); if (!l) return;
   const team = members();
   const asked = rememberRequest(p.text);
@@ -316,7 +318,7 @@ async function managerHandle(p: { text: string; source?: string; sug?: string; a
     const after = stage === 0 ? [] : prevStage;
     const task = newTask({ owner_bot_id: owner.id, title, brief: st.brief || text, model_tier: st.tier, approval_kind: approval,
       approval_summary: approval ? (st.approval_summary || `${title} 실행`) : null, project, depends_on: after[0] ?? null, source: p.source === "routine" ? "routine" : "chat",
-      group_id: first, stage, after_ids: after });
+      group_id: first, stage, after_ids: after, topic: p.topic ?? null });
     if (!first) { first = task.id; task.group_id = task.id; }
     curStage.push(task.id); if (stage === 0) starters.push(task.id);
     who.push(owner);
@@ -658,7 +660,7 @@ type Body = Record<string, unknown>;
 function route(method: string, path: string, q: URLSearchParams, b: Body): unknown {
   const m = (re: RegExp) => path.match(re);
   let r: RegExpMatchArray | null;
-  if (path === "/api/health") return { ok: true, db: true, stuck_jobs: 0, version: "2.4.1-demo", sandbox: "demo" };
+  if (path === "/api/health") return { ok: true, db: true, stuck_jobs: 0, version: "1.0.0-demo", sandbox: "demo" };
   // 계정 (체험판: 이 브라우저 안에서만)
   if (path === "/api/auth/signup") {
     if (!/^\S+@\S+\.\S+$/.test(String(b.email ?? ""))) throw new HttpErr(400, "입력한 내용을 다시 확인해 주세요.");
@@ -990,12 +992,16 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     if (method === "GET") { const after = Number(q.get("after") ?? 0); return { messages: S.msgs.filter((x) => x.bot_id === id && x.id > after) }; }
     const x = bot(id); if (!x) throw new HttpErr(404, "대화방을 찾을 수 없어요.");
     if (x.role !== "lead") throw new HttpErr(400, "일은 팀장에게 말씀해 주세요. 팀장이 알맞은 팀원에게 나눠 줘요.");
-    const before = [...S.msgs].reverse().find((y) => (b.ask_id ? y.id === b.ask_id : y.bot_id === id && y.author !== "system")), ask = before?.extra?.type === "ask" ? before.extra : null;
-    say(id, String(b.text), "user");
+    const to = S.msgs.find((y) => y.id === (b.reply_to ?? b.ask_id) && y.bot_id === id && y.author !== "system"); if (b.reply_to && !to) throw new HttpErr(404, "답글을 달 말을 찾을 수 없어요.");
+    const topic = b.reply_to ? to!.topic ?? to!.id : to?.topic ?? null;
+    const before = [...S.msgs].reverse().find((y) => (b.ask_id ? y.id === b.ask_id : y.bot_id === id && y.author !== "system" && ((y.topic ?? null) === topic || y.id === topic)));
+    const answered = !!before && S.msgs.some((y) => y.id > before.id && y.author === "user" && (y.topic === before.id || (y.topic ?? null) === (before.topic ?? null)));
+    const ask = before?.extra?.type === "ask" && (b.ask_id || !answered) ? before.extra : null;
+    say(id, String(b.text), "user", null, null, topic);
     const fids = Array.isArray(b.file_ids) ? (b.file_ids as string[]).filter((f) => S.files.some((x) => x.id === f)) : [];
     if (fids.length) S.msgs[S.msgs.length - 1].file_ids = fids;
-    if (overCalls()) later(0.5, () => say(id, tx("오늘 AI 사용 한도에 닿아서 이 일은 내일 이어서 할게요. 급하면 더 보기 › 비용·안전에서 한도를 올려 주세요.")));
-    else later(0, () => managerHandle({ text: String(b.text), ask: ask?.request }));
+    if (overCalls()) later(0.5, () => say(id, tx("오늘 AI 사용 한도에 닿아서 이 일은 내일 이어서 할게요. 급하면 더 보기 › 비용·안전에서 한도를 올려 주세요."), "bot", null, null, topic));
+    else later(0, () => managerHandle({ text: String(b.text), ask: ask?.request, topic }));
     return { ok: true };
   }
   if ((r = m(/^\/api\/bots\/([^/]+)\/terminal$/))) {

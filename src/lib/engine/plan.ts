@@ -1,3 +1,4 @@
+import { currentTopic } from "./topic";
 import { tx } from "@/lib/i18n";
 import { quoted } from "@/lib/ko";
 import type { PoolClient } from "pg";
@@ -189,7 +190,8 @@ const STOP = /(취소|중단|그만\s*(해|둬|하)|멈춰|하지\s*마|cancel|s
 export async function quickReply({ db, tenantId }: Ctx, leadId: string, text: string): Promise<boolean> {
   const t = text.trim();
   if (t.length > 60) return false;
-  const prop = (await db.query<{ id: string }>(`SELECT id FROM tasks WHERE plan_state = 'proposed' AND status = 'queued' AND id = group_id ORDER BY created_at DESC LIMIT 1`)).rows[0];
+  const prop = (await db.query<{ id: string }>(`SELECT id FROM tasks WHERE plan_state = 'proposed' AND status = 'queued' AND id = group_id
+    ORDER BY ($1::bigint IS NOT NULL AND (topic = $1 OR id = (SELECT task_id FROM bot_messages WHERE id = $1))) DESC, created_at DESC LIMIT 1`, [currentTopic()])).rows[0];
   const stop = STOP.test(t) && !/(취소\s*(규정|정책|환불|수수료|버튼|기능|안내|문구|율)|일정|미팅|회의|약속|예약|반복)/.test(t) && !WORK.test(t);
   if (prop && !stop) {
     const pages = parsePages(t), due = parseDue(t) ?? parseDue(`${t.replace(/(으로|로|에)?\s*(바꿔|변경|늦춰|당겨|미뤄|해)[\s\S]*$/, "").replace(/^기한[은을]?\s*/, "")}까지`);
@@ -200,11 +202,13 @@ export async function quickReply({ db, tenantId }: Ctx, leadId: string, text: st
     if (t.length <= 24 && YES.test(t) && !WORK.test(t)) return acceptPlan(db, tenantId, prop.id);
   }
   if (!stop) return false;
-  const groups = (await db.query<{ id: string; title: string }>(
-    `SELECT DISTINCT ON (COALESCE(group_id, id)) COALESCE(group_id, id) AS id, title FROM tasks WHERE status = ANY($1) AND (dispatched OR plan_state = 'proposed') ORDER BY COALESCE(group_id, id), stage`, [ACTIVE])).rows;
+  const groups = (await db.query<{ id: string; title: string; here: boolean }>(
+    `SELECT DISTINCT ON (COALESCE(group_id, id)) COALESCE(group_id, id) AS id, title,
+            ($2::bigint IS NOT NULL AND (topic = $2 OR COALESCE(group_id, id) = (SELECT COALESCE(x.group_id, x.id) FROM bot_messages m JOIN tasks x ON x.id = m.task_id WHERE m.id = $2))) AS here
+       FROM tasks WHERE status = ANY($1) AND (dispatched OR plan_state = 'proposed') ORDER BY COALESCE(group_id, id), stage`, [ACTIVE, currentTopic()])).rows;
   if (!groups.length) { await say(db, tenantId, leadId, tx("지금 하고 있는 일이 없어서 취소할 것도 없어요.")); return true; }
   const named = groups.filter((g) => g.title.split(/\s+/).some((w) => w.length >= 2 && t.includes(w)));
-  const pick = /(모두|전부|다 취소|싹)/.test(t) ? groups : named.length === 1 ? named : groups.length === 1 ? groups : /^(방금|이거|그거|그 일)/.test(t) && prop ? groups.filter((g) => g.id === prop.id) : [];
+  const pick = /(모두|전부|다 취소|싹)/.test(t) ? groups : named.length === 1 ? named : groups.filter((g) => g.here).length === 1 ? groups.filter((g) => g.here) : groups.length === 1 ? groups : /^(방금|이거|그거|그 일)/.test(t) && prop ? groups.filter((g) => g.id === prop.id) : [];
   if (!pick.length) {
     await say(db, tenantId, leadId, tx("지금 하는 일이 {0}개예요: {1}. 어떤 일을 취소할지 이름을 넣어 말씀해 주시거나, 작업 탭에서 [작업 취소]를 눌러 주세요.", [groups.length, groups.map((g) => `"${g.title}"`).join(", ")]));
     return true;

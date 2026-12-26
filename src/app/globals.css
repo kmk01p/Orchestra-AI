@@ -874,6 +874,18 @@ button.fchip { border: 0; cursor: pointer; font-family: inherit; }
 .copymini { border: 0; background: none; color: var(--muted); padding: 4px; cursor: pointer; opacity: 0; transition: opacity .12s; flex: none; display: inline-grid; }
 .bub:hover .copymini, .copymini:focus-visible { opacity: 1; }
 @media (hover: none) { .copymini { opacity: .6; } }
+/* 답글로 이어 가는 주제 (답글 단추는 찾기 쉽게 늘 보인다) */
+.replymini { opacity: .75; padding: 6px; border-radius: 8px; }
+.replymini:hover { background: var(--soft); color: var(--acc); opacity: 1; }
+.topicbar { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--soft); border-bottom: 1px solid var(--line); color: var(--acc); }
+.topicbar > span { flex: 1; min-width: 0; display: grid; color: var(--ink); font-size: 14px; }
+.topicbar small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topicbar .btn { flex: none; }
+.quote, .rcount { display: inline-flex; align-items: center; gap: 6px; justify-self: start; max-width: min(520px, 86%); margin-left: 38px; border: 0; background: none; font: inherit; font-size: 13px; color: var(--muted); cursor: pointer; padding: 4px 0; text-align: left; }
+.quote > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quote:hover, .rcount { color: var(--acc); }
+.rcount { font-weight: 600; }
+.quote.me, .rcount.me { justify-self: end; margin-left: 0; }
 .sumbox { display: grid; gap: 8px; padding: 14px; border-radius: 14px; background: var(--acc-soft); }
 .sumbox .row b { display: inline-flex; align-items: center; gap: 6px; }
 .pvbody { border: 1px solid var(--line); border-radius: 12px; padding: 14px; max-height: 52vh; overflow: auto; background: #fff; }

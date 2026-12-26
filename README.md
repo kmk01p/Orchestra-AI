@@ -1,4 +1,4 @@
-# Orchestra: talk to one team lead, and an AI team does the work (v2.4.1)
+# Orchestra: talk to one team lead, and an AI team does the work (v1.0.0)
 
 English · [한국어](README.ko.md)
 
@@ -18,13 +18,13 @@ No sign-up, no Docker. Your projects stay on your computer. Text you ask the tea
 
 | Computer | File | First start |
 |---|---|---|
-| Mac with Apple chip (M1 or later) | `Orchestra-2.4.1-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
-| Mac with Intel chip | `Orchestra-2.4.1-mac-x64.zip` | Same as above |
-| Windows 10 / 11 | `Orchestra-2.4.1-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
+| Mac with Apple chip (M1 or later) | `Orchestra-1.0.0-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
+| Mac with Intel chip | `Orchestra-1.0.0-mac-x64.zip` | Same as above |
+| Windows 10 / 11 | `Orchestra-1.0.0-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
 
 The app is not officially signed or notarized yet, so Windows or macOS may show a warning.
 
-**Check your file:** installers are on [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v2.4.1), with their SHA-256 checksums in [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.1/SHA256SUMS.txt). Run `shasum -a 256 <file>` on Mac or `Get-FileHash <file>` in Windows PowerShell. If the value matches (capital letters don't matter), it is the file we uploaded. If not, don't open it.
+**Check your file:** installers are on [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.0), with their SHA-256 checksums in [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/SHA256SUMS.txt). Run `shasum -a 256 <file>` on Mac or `Get-FileHash <file>` in Windows PowerShell. If the value matches (capital letters don't matter), it is the file we uploaded. If not, don't open it.
 
 Data folder: Mac `~/Library/Application Support/Orchestra`, Windows `%APPDATA%\Orchestra`. Keep `data/secret.key` together with your data: it unlocks your saved AI keys.
 

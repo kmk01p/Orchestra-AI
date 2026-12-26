@@ -1,5 +1,6 @@
 import type { PoolClient } from "pg";
 import type { Extra } from "../guide-text";
+import { currentTopic } from "./topic";
 
 export type Activity = "offline" | "arriving" | "idle" | "working" | "visiting" | "meeting" | "awaiting_approval" | "leaving";
 
@@ -11,8 +12,9 @@ export async function setActivity(db: PoolClient, botId: string, activity: Activ
 }
 
 export async function say(db: PoolClient, tenantId: string, botId: string, content: string, taskId: string | null = null, author: "bot" | "system" = "bot", extra: Extra | null = null) {
-  await db.query(`INSERT INTO bot_messages (tenant_id, bot_id, author, content, task_id, extra) VALUES ($1,$2,$3,$4,$5,$6)`,
-    [tenantId, botId, author, content, taskId, extra && JSON.stringify(extra)]);
+  // 답글에서 시작한 일의 보고는 그 주제로 돌아간다
+  await db.query(`INSERT INTO bot_messages (tenant_id, bot_id, author, content, task_id, extra, topic) VALUES ($1,$2,$3,$4,$5,$6, COALESCE($7::bigint, (SELECT topic FROM tasks WHERE id = $5)))`,
+    [tenantId, botId, author, content, taskId, extra && JSON.stringify(extra), currentTopic()]);
 }
 
 /** 대표에게 알리기: 대표는 팀장하고만 대화하므로 모든 보고는 팀장 대화방으로 간다 */

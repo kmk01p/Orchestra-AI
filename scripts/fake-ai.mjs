@@ -1,6 +1,7 @@
 // 가짜 OpenAI 호환 AI (검사용): 스키마를 보고 맞는 JSON을 만들어 준다
 import http from "node:http";
 let failNext = 0; // POST /v1/_fail {n}: 다음 n번은 한도 초과(429)로 답한다
+const users = []; // 받은 사용자 글 (최근 60개)
 let calls = 0, embeds = 0, lastSystem = "";
 const texts = []; // POST /v1/_next {match, text} 로 넣어 둔 글 답 (팀원이 쓰는 결과물 흉내)
 const queued = []; // POST /v1/_next 로 넣어 둔 답 (다음 JSON 답에 그대로 씀, 시스템 글에 match가 있으면 그 답만)
@@ -99,6 +100,7 @@ http.createServer(async (req, res) => {
   }
   if (req.url.startsWith("/two/") && !req.url.startsWith("/two/v1/")) { res.statusCode = 404; return res.end("{}"); } // /v1을 빼먹은 주소
   if (req.url.endsWith("/_last")) return res.end(JSON.stringify({ system: lastSystem, calls }));
+  if (req.url.endsWith("/_users")) return res.end(JSON.stringify({ users }));
   if (req.url.endsWith("/_systems")) return res.end(JSON.stringify({ systems }));
   if (req.url.endsWith("/_fail")) { failNext = JSON.parse(b).n; return res.end("{}"); }
   if (req.url.endsWith("/_next")) { const q = JSON.parse(b); (q.text ? texts : queued).push(q); return res.end("{}"); }
@@ -118,6 +120,7 @@ http.createServer(async (req, res) => {
   const j = JSON.parse(b || "{}");
   const sys = j.messages?.[0]?.content ?? "";
   lastSystem = sys;
+  users.push(String(j.messages?.at(-1)?.content ?? "")); if (users.length > 60) users.shift();
   systems.push(sys); if (systems.length > 60) systems.shift();
   const m = sys.match(/# (?:답 형식|Answer format)[\s\S]*?\n(\{[\s\S]*\})\s*$/);
   let content;

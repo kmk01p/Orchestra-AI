@@ -10,6 +10,7 @@ const P: Record<string, string> = {
   screen: "M4 5h16v11H4zM9 20h6M12 16v4",
   mobile: "M7.5 3h9A1.5 1.5 0 0 1 18 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19.5v-15A1.5 1.5 0 0 1 7.5 3zM11 18h2",
   back: "M15 5l-7 7 7 7",
+  reply: "M9 14 4 9l5-5M4 9h10a6 6 0 0 1 6 6v5",
   close: "M6 6l12 12M18 6 6 18",
   plus: "M12 5v14M5 12h14",
   minus: "M5 12h14",

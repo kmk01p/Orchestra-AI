@@ -23,6 +23,7 @@ import { alive, clean, getTask, isChecker, isReviewer, ownerContext, ownRules, p
 import { mailDraft, wantsMail } from "../mail-text";
 import { docLine, docReview, docStart, isLong, pickText } from "./longdoc";
 import { AUTO_MIN, launch, planFor, planText, quickReply, remindDue, groupOf } from "./plan";
+import { currentTopic } from "./topic";
 import { AskSchema, checkDue, cleanAsks, guideBlock, listSuggestions } from "../guide";
 import { vagueAsk, wantsHelp } from "../guide-text";
 import { namesPlugin, planWrites, pluginBrief, pluginLine, readPlugins, runWrites } from "../plugins/use";
@@ -69,10 +70,10 @@ export const TriageSchema = z.object({
 });
 export type Triage = z.infer<typeof TriageSchema>;
 
-async function history(db: PoolClient, botId: string) {
+async function history(db: PoolClient, botId: string, topic: number | null = null) {
   const { rows } = await db.query<{ author: string; content: string }>(
-    `SELECT author, content FROM (SELECT * FROM bot_messages WHERE bot_id = $1 AND author <> 'system' ORDER BY id DESC LIMIT 12) t ORDER BY id`,
-    [botId]);
+    `SELECT author, content FROM (SELECT * FROM bot_messages WHERE bot_id = $1 AND author <> 'system' AND ($2::bigint IS NULL OR topic = $2 OR id = $2) ORDER BY id DESC LIMIT 12) t ORDER BY id`,
+    [botId, topic]);
   // 역할이 번갈아 나오도록 합치고, 반드시 user로 시작하게 정리
   const out: { role: "user" | "assistant"; content: string }[] = [];
   for (const r of rows) {
@@ -165,7 +166,7 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
   // "뭐부터 해야 할지 모르겠어" → 정리해 둔 할 일 순서를 보여 준다. 없으면 지금 찾아본다 (AI 호출 없음)
   if (!routine && !p.ask && wantsHelp(p.text)) {
     if ((await listSuggestions(db)).some((s) => s.state === "open")) await say(db, tenantId, lead.id, tx("이 순서로 하시면 돼요. 맨 위 것부터 눌러 보세요. 바로 맡겨도 되고, 고쳐서 맡겨도 돼요."), null, "bot", { type: "steps" });
-    else { await say(db, tenantId, lead.id, tx("지금 상황에 맞는 할 일을 찾아볼게요. 잠시만 기다려 주세요.")); await enqueue(db, tenantId, "guide.plan", { refresh: true }, 0); }
+    else { await say(db, tenantId, lead.id, tx("지금 상황에 맞는 할 일을 찾아볼게요. 잠시만 기다려 주세요.")); await enqueue(db, tenantId, "guide.plan", { refresh: true, ...(currentTopic() ? { topic: currentTopic() } : {}) }, 0); }
     await setActivity(db, lead.id, "idle");
     return;
   }
@@ -178,7 +179,9 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
     t = mockTriage(lead, team, text, busy, p.suggestionId ? (await db.query<{ title: string }>(`SELECT title FROM suggestions WHERE id = $1`, [p.suggestionId])).rows[0]?.title : "");
     if (vague) t = { ...t, action: "ask", reply: tx("더 잘 맞는 결과를 드리려고 몇 가지만 여쭤볼게요."), questions: vague };
   } else {
-    const recent = await recentResults(db);
+    const topic = currentTopic();
+    const about = topic ? await topicStart(db, topic) : null;
+    const recent = await recentResults(db, topic);
     const mail = await mailAddress(db);
     const canAsk = !routine && !p.ask && !p.suggestionId && !JUST_DO.test(text);
     const system = `${lead.soul_md}
@@ -204,9 +207,10 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
 - 홈페이지·쇼핑몰 같은 웹 화면을 맡기면 팀원이 업종에 맞는 유명 사이트를 직접 열어 보고 하나를 골라 그 디자인을 따라 만든다. 대표가 참고할 브랜드나 사이트, 원하는 느낌을 말했으면 지시서에 그대로 적고, 말하지 않았으면 되묻지 않는다. 화면을 먼저 디자인 문서로만 만들게 나누지 말고 바로 열리는 화면을 맡긴다.
 - 대표가 워드·엑셀·PPT·한글·PDF 파일을 원하면 팀원에게 '그 파일에 들어갈 완성된 내용'을 맡긴다 (엑셀이면 표로). 파일은 결과물 화면의 [내려받기]로 대표가 바로 받으니 "생성 중", "나중에 전달"이라고 답하지 않는다.
 
-내 팀원: ${team.map((m) => `${m.name}(${m.field}: ${m.mission}, ${m.model_tier}${busy.get(m.id) ? `, 하는 일 ${busy.get(m.id)}개` : ""})`).join(", ") || "없음"}${await ownerContext(db)}${(await memoryBlock(db, text, lead.id)).text}${await fileList(db, fileIds)}${await pluginLine(db)}${recent.length ? `\n\n## 최근 결과물 (이어서 하거나 고쳐 달라고 하면 based_on에 번호)\n${recent.map((r, i) => `${i + 1}. ${r.title} (${r.chars.toLocaleString()}자)`).join("\n")}` : ""}`;
+내 팀원: ${team.map((m) => `${m.name}(${m.field}: ${m.mission}, ${m.model_tier}${busy.get(m.id) ? `, 하는 일 ${busy.get(m.id)}개` : ""})`).join(", ") || "없음"}${await ownerContext(db)}${(await memoryBlock(db, text, lead.id)).text}${await fileList(db, fileIds)}${await pluginLine(db)}${recent.length ? `\n\n## 최근 결과물 (이어서 하거나 고쳐 달라고 하면 based_on에 번호)\n${recent.map((r, i) => `${i + 1}. ${r.title} (${r.chars.toLocaleString()}자)`).join("\n")}` : ""}${about ? `\n\n## 답글로 이어 가는 주제\n대표가 아래 말에 답글을 달아 이 주제만 따로 이야기하고 있다. "이거", "그거"는 이 주제를 가리킨다. 다른 주제로 넘어가지 않는다.\n${about.author === "user" ? "대표" : "나"}: ${about.content.slice(0, 1500)}${about.result ? `\n이 말에서 다룬 결과물: ${about.result}` : ""}` : ""}`;
+    // 답글이면 그 주제의 말만 보고 답한다
     // 예약된 반복 업무는 지난 대화를 따라가지 않고 예약한 일만 한다
-    const msgs = routine ? [{ role: "user" as const, content: tx("예약해 둔 반복 업무예요. 지금 한 번 해 주세요 (다시 예약하지 않기): {0}", [p.text]) }] : await history(db, lead.id);
+    const msgs = routine ? [{ role: "user" as const, content: tx("예약해 둔 반복 업무예요. 지금 한 번 해 주세요 (다시 예약하지 않기): {0}", [p.text]) }] : await history(db, lead.id, topic);
     if (!msgs.length) msgs.push({ role: "user", content: text });
     else if (p.ask && msgs.at(-1)!.role === "user") msgs[msgs.length - 1] = { role: "user", content: text.slice(0, 6000) };
     t = (await callJSON({ db, tier: "light", source: "manager", system, messages: msgs, schema: TriageSchema, maxTokens: 2600 })).data;
@@ -220,8 +224,11 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
       await addRoutine(db, tenantId, lead, p.text, { days: t.repeat.days.length ? [...new Set(t.repeat.days)].sort() : [0, 1, 2, 3, 4, 5, 6], at: t.repeat.at, monthDay: t.repeat.month_day || null });
       return;
     }
-    if (/다시|이어|아까|방금|지난|전에|그거|그걸|보완|더\s|고쳐|수정|늘려|앞에|기존|again|revise|previous|continue|longer/i.test(text)) prior = (t.based_on ?? []).map((n) => recent[n - 1]?.id).filter(Boolean).slice(0, 3);
+    if (topic || /다시|이어|아까|방금|지난|전에|그거|그걸|보완|더\s|고쳐|수정|늘려|앞에|기존|again|revise|previous|continue|longer/i.test(text)) prior = (t.based_on ?? []).map((n) => recent[n - 1]?.id).filter(Boolean).slice(0, 3);
   }
+
+  // 답글로 부탁한 일은 그 주제에서 만든 최근 결과물을 이어받는다
+  if (currentTopic() && !prior.length) prior = (await recentResults(db, currentTopic())).filter((r) => r.here).slice(0, 1).map((r) => r.id);
 
   for (const r of (t.remember ?? []).slice(0, 3)) await remember(db, tenantId, { content: r, kind: "preference", source: "lead" });
   if (t.action === "ask") {
@@ -283,10 +290,10 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
     const after = stage === 0 ? prior : prevStage;
     const size = pages[si] >= LONG_PAGES ? `\n분량: A4 약 ${pages[si]}장` : "";
     const id: string = (await db.query<{ id: string }>(
-      `INSERT INTO tasks (tenant_id, project_id, owner_bot_id, title, brief, model_tier, approval_kind, approval_summary, status, dispatched, depends_on, source, file_ids, group_id, stage, after_ids, pages, due_at, start_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'queued',true,$9,$10,$11,$12,$13,$14,$15,$16,$17) RETURNING id`,
+      `INSERT INTO tasks (tenant_id, project_id, owner_bot_id, title, brief, model_tier, approval_kind, approval_summary, status, dispatched, depends_on, source, file_ids, group_id, stage, after_ids, pages, due_at, start_at, topic)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'queued',true,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18) RETURNING id`,
       [tenantId, pr.rows[0].id, owner.id, title, (st.brief ? st.brief + (st.brief.includes(text) ? "" : original) : text) + size, st.tier, approval, approval ? (st.approval_summary || `${title} 실행`) : null,
-       stage === 0 ? null : after[0] ?? null, routine ? "routine" : "chat", fileIds, first, stage, after, pages[si] >= LONG_PAGES ? pages[si] : 0, askedDue, stage === 0 ? startAt : null])).rows[0].id;
+       stage === 0 ? null : after[0] ?? null, routine ? "routine" : "chat", fileIds, first, stage, after, pages[si] >= LONG_PAGES ? pages[si] : 0, askedDue, stage === 0 ? startAt : null, currentTopic()])).rows[0].id;
     if (!first) { first = id; await db.query(`UPDATE tasks SET group_id = id WHERE id = $1`, [id]); }
     curStage.push(id);
     who.push(owner);
@@ -327,10 +334,19 @@ function fromAi(v: string | undefined) {
   const d = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4] ?? "18"}:${m[5] ?? "00"}:00+09:00`);
   return Number.isFinite(d.getTime()) && d.getTime() > Date.now() + 60000 && d.getTime() < Date.now() + 366 * 86400000 ? d.toISOString() : null;
 }
-async function recentResults(db: PoolClient) {
-  return (await db.query<{ id: string; title: string; chars: number }>(
-    `SELECT t.id, t.title, (SELECT length(content)::int FROM deliverables d WHERE d.task_id = t.id ORDER BY version DESC LIMIT 1) AS chars
-       FROM tasks t WHERE t.status = 'done' AND t.source <> 'meeting' AND EXISTS (SELECT 1 FROM deliverables d WHERE d.task_id = t.id) ORDER BY t.updated_at DESC LIMIT 8`)).rows;
+/** 답글이 시작된 말과, 그 말이 다룬 결과물 앞부분 */
+async function topicStart(db: PoolClient, topic: number) {
+  return (await db.query<{ author: string; content: string; result: string | null }>(
+    `SELECT m.author, m.content, (SELECT t.title || E'\n' || left(d.content, 2500) FROM tasks t JOIN deliverables d ON d.task_id = t.id
+        WHERE t.id = m.task_id OR t.group_id = (SELECT group_id FROM tasks WHERE id = m.task_id) ORDER BY t.stage DESC, d.version DESC LIMIT 1) AS result
+       FROM bot_messages m WHERE m.id = $1`, [topic])).rows[0] ?? null;
+}
+/** 최근 결과물. 답글이면 그 주제에서 다룬 것을 맨 앞에 둔다 */
+async function recentResults(db: PoolClient, topic: number | null = null) {
+  return (await db.query<{ id: string; title: string; chars: number; here: boolean }>(
+    `SELECT t.id, t.title, ($1::bigint IS NOT NULL AND (t.topic = $1 OR COALESCE(t.group_id, t.id) = (SELECT COALESCE(x.group_id, x.id) FROM bot_messages m JOIN tasks x ON x.id = m.task_id WHERE m.id = $1))) AS here, (SELECT length(content)::int FROM deliverables d WHERE d.task_id = t.id ORDER BY version DESC LIMIT 1) AS chars
+       FROM tasks t WHERE t.status = 'done' AND t.source <> 'meeting' AND EXISTS (SELECT 1 FROM deliverables d WHERE d.task_id = t.id)
+      ORDER BY here DESC NULLS LAST, t.updated_at DESC LIMIT 8`, [topic])).rows;
 }
 /** 대화에서 반복 업무 예약 */
 async function addRoutine(db: PoolClient, tenantId: string, lead: BotRow, text: string, r: Repeat) {

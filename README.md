@@ -99,6 +99,10 @@ Postgres 16 + pgvector, or the built-in PGlite in the desktop app
 
 Off until you say yes. After the first real result, the desktop app asks once whether it may send anonymous counts: runs, results, tokens, answers to a one-question survey ("How long would this have taken you by hand?"), app version, operating system and a random install number. Titles, chats, files, names and AI keys are never sent. Practice-mode runs are not counted. Change it any time in **Cost & safety**, or set `USAGE_URL=off` to remove the feature. The code is in `src/lib/usage.ts` and `db/migrations/028_usage.sql`.
 
+## Contact
+
+Questions, bug reports and ideas: [contact.orchestraai@gmail.com](mailto:contact.orchestraai@gmail.com)
+
 ## Third-party data
 
 The AI provider list in `src/lib/ai/catalog.json` comes from [models.dev](https://models.dev) (MIT). See [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -264,3 +264,7 @@ AI 회사 목록(`src/lib/ai/catalog.json`)은 models.dev(MIT)에서 가져왔�
 동의하기 전에는 아무것도 보내지 않아요. 진짜 AI로 첫 결과가 나오면 한 번만 물어보고, 동의한 사람의 횟수(실행, 결과물, 토큰), 한 문항 설문 답, 앱 버전, 운영체제, 무작위 설치 번호만 보내요. 제목, 대화, 파일, 이름, AI 키는 보내지 않고, 체험 모드는 세지 않아요. `비용·안전`에서 언제든 바꿀 수 있고 `USAGE_URL=off`로 기능 전체를 끌 수 있어요.
 
 - 검사: `node scripts/e2e-usage.mjs` (파일 맨 위 설명 참고)
+
+## 문의
+
+질문, 오류 신고, 제안은 [contact.orchestraai@gmail.com](mailto:contact.orchestraai@gmail.com)으로 보내 주세요.

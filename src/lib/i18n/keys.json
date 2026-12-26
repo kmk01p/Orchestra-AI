@@ -1558,6 +1558,7 @@
  "{0}: 처음부터 끝까지(A부터 Z까지) 맡기고 싶어요.\n- 지금 상태: (예: 준비 중)\n- 3개월 목표: (모르면 비워 두세요. 팀이 제안해요)\n- 조건: 돈 쓰기, 계약, 외부 발송은 내가 승인": "src/components/wizard/Wizard.tsx",
  "어떤 분야인가요?": "src/components/wizard/Wizard.tsx",
  "분야 찾기, 없으면 직접 적기 (예: 드론 촬영)": "src/components/wizard/Wizard.tsx",
+ "고른 분야": "src/components/wizard/Wizard.tsx",
  "‘{0}’ 그대로 쓰기": "src/components/wizard/Wizard.tsx",
  "분야 {0}개 모두 보기": "src/components/wizard/Wizard.tsx",
  "팀이 맡을 범위": "src/components/wizard/Wizard.tsx",

@@ -296,19 +296,27 @@ function FieldPicker({ kind, value, onPick }: { kind: Kind; value: string; onPic
   const [q, setQ] = useState("");
   const [all, setAll] = useState(false);
   const groups = INDUSTRIES[kind].map((g) => ({ t: g.t, items: [...g.items].filter((i) => !q.trim() || `${i} ${g.t}`.toLowerCase().includes(q.trim().toLowerCase())) })).filter((g) => g.items.length);
-  const known = INDUSTRIES[kind].some((g) => [...g.items].includes(value));
+  const enter = useRef(false);
+  const pick = (t: string) => { if (t.trim()) { onPick(t.trim()); setQ(""); } };
   const shown = q.trim() || all ? groups : groups.slice(0, 4);
   return (
     <div className="field fieldpick" style={{ fontSize: 18 }}>{tx("어떤 분야인가요?")}
       <input className="input" value={q} maxLength={60} onChange={(e) => setQ(e.target.value)} placeholder={tx("분야 찾기, 없으면 직접 적기 (예: 드론 촬영)")}
-        onKeyDown={(e) => { if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); if (q.trim()) { onPick(q.trim()); setQ(""); } } }} />
-      {value && !known && <div className="chips"><button type="button" className="chip on" onClick={() => onPick("")}>{value} <Icon name="close" size={13} /></button></div>}
+        onKeyDown={(e) => { if (e.key !== "Enter") return; e.preventDefault(); if (e.nativeEvent.isComposing) enter.current = true; else pick(e.currentTarget.value); }}
+        onCompositionEnd={(e) => {
+          // 한글은 마지막 글자를 조합하는 중에 엔터를 눌러도 한 번에 고른다 (일본어·중국어의 엔터는 글자 변환이라 고르지 않는다)
+          const el = e.currentTarget, go = enter.current && /[ㄱ-ㅎㅏ-ㅣ가-힣]$/.test(el.value);
+          enter.current = false;
+          if (go) setTimeout(() => pick(el.value), 0);
+        }} />
+      {/* 고른 분야는 목록이 접혀 있어도 늘 보여 준다 */}
+      {value && <div className="row" role="status"><small className="muted">{tx("고른 분야")}</small><button type="button" className="chip on" aria-label={tx("{0} 빼기", [value])} onClick={() => onPick("")}>{value} <Icon name="close" size={13} /></button></div>}
       {shown.map((g) => (
         <div key={g.t} className="fgroup"><small>{g.t}</small>
           <div className="chips">{g.items.map((i) => <button type="button" key={i} aria-pressed={value === i} className={`chip ${value === i ? "on" : ""}`} onClick={() => { onPick(value === i ? "" : i); setQ(""); }}>{i}</button>)}</div>
         </div>
       ))}
-      {q.trim() && <button type="button" className="btn ghost small" style={{ justifySelf: "start" }} onClick={() => { onPick(q.trim()); setQ(""); }}><Icon name="plus" size={15} />{tx("‘{0}’ 그대로 쓰기", [q.trim()])}</button>}
+      {q.trim() && <button type="button" className="btn ghost small" style={{ justifySelf: "start" }} onClick={() => pick(q)}><Icon name="plus" size={15} />{tx("‘{0}’ 그대로 쓰기", [q.trim()])}</button>}
       {!q.trim() && groups.length > 4 && <button type="button" className="btn plain small" style={{ justifySelf: "start" }} onClick={() => setAll(!all)}>{all ? tx("접기") : tx("분야 {0}개 모두 보기", [groups.reduce((n, g) => n + g.items.length, 0)])}</button>}
     </div>
   );

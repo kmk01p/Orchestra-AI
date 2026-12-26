@@ -2,7 +2,7 @@
 // 쓰는 법: node prepare-engine.mjs darwin-arm64 darwin-x64 win32-x64  (비우면 지금 컴퓨터)
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url)), src = join(here, "engine");
@@ -31,6 +31,12 @@ for (const t of all.length ? all : [`${process.platform}-${process.arch}`]) {
   rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
   for (const f of ["package.json", "package-lock.json", "engine.mjs", "NODE-LICENSE"]) cpSync(join(src, f), join(to, f));
   await nodeProgram(t, to);
+  // 리눅스: Node 가 쓰는 libatomic 이 없는 컴퓨터가 많아서 함께 넣는다 (local-ai.cjs 가 이 폴더를 알려 준다)
+  if (os === "linux") {
+    const lib = ["/usr/lib/x86_64-linux-gnu", "/usr/lib64", "/usr/lib"].map((d) => join(d, "libatomic.so.1")).find((f) => existsSync(f));
+    if (process.platform !== "linux" || !lib) throw new Error("Build the Linux app on Linux with libatomic installed (Ubuntu: apt install libatomic1).");
+    mkdirSync(join(to, "lib")); copyFileSync(lib, join(to, "lib", "libatomic.so.1"));
+  }
   // 설치 때 딸려 오는 프로그램은 실행하지 않는다 (--ignore-scripts). 판 번호와 지문은 package-lock.json 에 고정
   execFileSync(process.platform === "win32" ? "npm.cmd" : "npm", ["ci", "--ignore-scripts", "--omit=dev", "--omit=peer", "--no-audit", "--no-fund", `--os=${os}`, `--cpu=${cpu}`], { cwd: to, stdio: "inherit", shell: process.platform === "win32" });
   const bin = join(to, "node_modules", "@node-llama-cpp");

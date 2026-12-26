@@ -379,6 +379,7 @@ SOFTWARE.
 
 - node-llama-cpp 3.22.5 (MIT, Copyright (c) 2023 Gilad S.) with llama.cpp (MIT, Copyright (c) 2023-2026 The ggml authors). Their license files ship in the app under `engine/node_modules`.
 - Node.js 26.15.1 (MIT and others). The full text ships in the app as `engine/NODE-LICENSE`.
+- Linux app only: libatomic from GCC (GPL-3.0 with the GCC Runtime Library Exception), shipped unmodified as `engine/lib/libatomic.so.1`.
 
 # AI models the app can download (not included in the app)
 

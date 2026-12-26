@@ -12,7 +12,7 @@ The desktop app can run an AI on your own computer: it checks your memory, chip 
 
 ## Get started
 
-### Desktop app (Mac and Windows)
+### Desktop app (Mac, Windows and Linux)
 
 No sign-up, no Docker. Your projects stay on your computer. Text you ask the team to work on goes only to the AI you connect.
 
@@ -21,12 +21,16 @@ No sign-up, no Docker. Your projects stay on your computer. Text you ask the tea
 | Mac with Apple chip (M1 or later) | `Orchestra-1.0.0-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
 | Mac with Intel chip | `Orchestra-1.0.0-mac-x64.zip` | Same as above |
 | Windows 10 / 11 | `Orchestra-1.0.0-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
+| Linux: Ubuntu 22.04 or later, Mint, Debian (64-bit Intel/AMD) | `Orchestra-1.0.0-linux-x64.deb` | Open it with the software installer, or run `sudo apt install ./Orchestra-1.0.0-linux-x64.deb` in the download folder. Then open Orchestra from the app menu |
+| Other Linux (64-bit Intel/AMD) | `Orchestra-1.0.0-linux-x64.AppImage` | Right-click › Properties › allow running as a program, then double-click |
 
 The app is not officially signed or notarized yet, so Windows or macOS may show a warning.
 
-**Check your file:** installers are on [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.0), with their SHA-256 checksums in [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/SHA256SUMS.txt). Run `shasum -a 256 <file>` on Mac or `Get-FileHash <file>` in Windows PowerShell. If the value matches (capital letters don't matter), it is the file we uploaded. If not, don't open it.
+The Linux builds were tested on virtual Ubuntu 22.04 and 24.04, not yet on a real Linux PC or on Debian, Mint or Fedora.
 
-Data folder: Mac `~/Library/Application Support/Orchestra`, Windows `%APPDATA%\Orchestra`. Keep `data/secret.key` together with your data: it unlocks your saved AI keys.
+**Check your file:** installers are on [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.0), with their SHA-256 checksums in [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/SHA256SUMS.txt). Run `shasum -a 256 <file>` on Mac, `sha256sum <file>` on Linux or `Get-FileHash <file>` in Windows PowerShell. If the value matches (capital letters don't matter), it is the file we uploaded. If not, don't open it.
+
+Data folder: Mac `~/Library/Application Support/Orchestra`, Windows `%APPDATA%\Orchestra`, Linux `~/.config/Orchestra`. Keep `data/secret.key` together with your data: it unlocks your saved AI keys.
 
 ### With Docker
 

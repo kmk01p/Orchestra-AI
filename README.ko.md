@@ -14,20 +14,24 @@
 - 📘 [기술 스택](docs/01-tech-stack.md) · 🗂️ [DB 설계 + 보안 격리](docs/02-erd.md) · 🚀 [배포 안내서](docs/05-deploy.md)
 - 🖼️ 화면 미리보기: `docs/screens/v10/`, `docs/screens/v11/` (회사 기억·설명서·코드 실행)
 
-## 설치 파일 받기 (Mac · Windows)
+## 설치 파일 받기 (Mac · Windows · Linux)
 
 | 컴퓨터 | 파일 |
 |---|---|
 | Windows 10 / 11 | [Orchestra-1.0.0-win-x64.exe](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-win-x64.exe) |
 | 애플 칩 Mac (M1 이상) | [Orchestra-1.0.0-mac-arm64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-mac-arm64.zip) |
 | 인텔 칩 Mac | [Orchestra-1.0.0-mac-x64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-mac-x64.zip) |
+| 리눅스: 우분투 22.04 이상, 민트, 데비안 (인텔·AMD 64비트) | [Orchestra-1.0.0-linux-x64.deb](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-linux-x64.deb) |
+| 그 밖의 리눅스 (인텔·AMD 64비트) | [Orchestra-1.0.0-linux-x64.AppImage](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-linux-x64.AppImage) |
 
 아직 공식 서명과 공증을 받기 전이라 Windows나 macOS 경고가 표시될 수 있어요.
 
 - Windows: SmartScreen 창이 나오면 **추가 정보**, **실행**을 차례로 누르세요.
 - Mac: 막히면 **시스템 설정 › 개인정보 보호 및 보안**에서 **그래도 열기**를 누르세요.
+- 리눅스 `.deb`: 소프트웨어 설치 프로그램으로 열거나, 받은 폴더에서 `sudo apt install ./Orchestra-1.0.0-linux-x64.deb`를 실행하고 앱 메뉴에서 Orchestra를 여세요.
+- 리눅스 `.AppImage`: 파일을 오른쪽 클릭해 **속성**에서 **프로그램으로 실행**을 허용한 뒤 두 번 누르세요.
 
-**받은 파일이 원본인지 확인하기:** 설치 파일은 [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.0)에, 확인값(SHA-256)은 [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/SHA256SUMS.txt)에 있어요. Mac 터미널에서는 `shasum -a 256 <파일>`, Windows PowerShell에서는 `Get-FileHash <파일>`을 실행하세요. 값이 같으면(대소문자는 상관없어요) 우리가 올린 파일 그대로예요. 다르면 열지 마세요.
+**받은 파일이 원본인지 확인하기:** 설치 파일은 [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.0)에, 확인값(SHA-256)은 [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/SHA256SUMS.txt)에 있어요. Mac 터미널에서는 `shasum -a 256 <파일>`, 리눅스에서는 `sha256sum <파일>`, Windows PowerShell에서는 `Get-FileHash <파일>`을 실행하세요. 값이 같으면(대소문자는 상관없어요) 우리가 올린 파일 그대로예요. 다르면 열지 마세요.
 
 ## 주요 기능
 | 기능 | 하는 일 |
@@ -251,6 +255,7 @@ AI 회사 목록(`src/lib/ai/catalog.json`)은 models.dev(MIT)에서 가져왔�
 ## 아직 확인하지 못한 것
 - 플러그인은 시험용 MCP 서버와 위키 폴더로 검사했어요. 캔바·노션 같은 진짜 서비스 로그인은 아직 해 보지 못했어요. 캔바와 피그마는 등록한 앱만 받을 수 있어요.
 - 윈도우 실행파일은 만들기만 하고, 진짜 윈도우에서 켜 보지는 못했어요.
+- 리눅스 앱은 가상 화면의 우분투 22.04와 24.04에서 확인했어요. 진짜 리눅스 컴퓨터와 데비안, 민트, 페도라에서는 아직 켜 보지 못했어요.
 - 진짜 Gemini·Groq·OpenRouter 키로는 돌려 보지 못했어요(같은 방식의 가짜 AI로 전 과정 검사).
 - 실제 도메인에서의 HTTPS 발급(Caddy)은 서버·도메인이 있어야 확인할 수 있어요. 이미지 빌드와 DB+웹 컨테이너 실행은 확인했어요.
 - 전화 모드 음성 인식은 브라우저마다 달라요(안 되면 글 입력).

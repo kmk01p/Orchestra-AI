@@ -150,6 +150,7 @@ module.exports = function localAI({ home, tell }) {
   function launch() {
     if (!existsSync(engineFile) || !existsSync(node)) throw new Error("The local AI engine is missing from this app.");
     const env = { ...process.env }; delete env.NODE_OPTIONS;
+    if (process.platform === "linux") env.LD_LIBRARY_PATH = [join(engineFile, "..", "lib"), env.LD_LIBRARY_PATH].filter(Boolean).join(":");
     const p = spawn(node, [engineFile], { env, stdio: ["ignore", "pipe", "pipe", "ipc"], windowsHide: true });
     const wait = new Map(); let n = 0, dead = false;
     p.stdout?.on("data", (d) => process.stdout.write(d)); p.stderr?.on("data", (d) => process.stderr.write(d));

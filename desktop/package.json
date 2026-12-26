@@ -4,12 +4,15 @@
   "private": true,
   "description": "Orchestra: one team lead and an AI team, on your own computer",
   "author": "Orchestra",
+  "homepage": "https://orchestra-ai-team.vercel.app",
   "main": "main.cjs",
+  "desktopName": "orchestra.desktop",
   "scripts": {
     "prepare-server": "node prepare.mjs",
     "start": "node prepare.mjs && node prepare-engine.mjs && electron .",
     "mac": "node prepare.mjs && node prepare-engine.mjs darwin-arm64 darwin-x64 && electron-builder --mac --arm64 --x64 --publish never",
-    "win": "node prepare.mjs && node prepare-engine.mjs win32-x64 && electron-builder --win --x64 --publish never"
+    "win": "node prepare.mjs && node prepare-engine.mjs win32-x64 && electron-builder --win --x64 --publish never",
+    "linux": "node prepare.mjs && node prepare-engine.mjs linux-x64 && electron-builder --linux --x64 --publish never"
   },
   "devDependencies": {
     "electron": "45.8.2",
@@ -40,6 +43,15 @@
         { "from": "build/engine-win32-${arch}", "to": "engine", "filter": ["**/*"] },
         { "from": "build/engine-win32-${arch}/node_modules", "to": "engine/node_modules", "filter": ["**/*"] }
       ] },
+    "linux": { "target": ["AppImage", "deb"], "icon": "linux-icons", "executableName": "orchestra", "artifactName": "Orchestra-${version}-linux-x64.${ext}", "syncDesktopName": true, "category": "Office", "synopsis": "Your own AI team, on your own computer",
+      "maintainer": "Orchestra <contact.orchestraai@gmail.com>",
+      "extraResources": [
+        { "from": "build/engine-linux-${arch}", "to": "engine", "filter": ["**/*"] },
+        { "from": "build/engine-linux-${arch}/node_modules", "to": "engine/node_modules", "filter": ["**/*"] }
+      ] },
+    "deb": { "packageName": "orchestra-ai", "recommends": ["libvulkan1"],
+      "depends": ["libgtk-3-0", "libnotify4", "libnss3", "libxss1", "libxtst6", "xdg-utils", "libatspi2.0-0", "libuuid1", "libsecret-1-0", "libgbm1", "libasound2 | libasound2t64"] },
+    "toolsets": { "appimage": "1.0.3" },
     "nsis": { "oneClick": true, "perMachine": false, "deleteAppDataOnUninstall": false, "shortcutName": "Orchestra" }
   }
 }

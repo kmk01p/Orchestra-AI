@@ -3,6 +3,7 @@ import { trDeep, tx } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { api, Drawer } from "../ui";
 import { Icon } from "../Icon";
+import { LocalAI } from "../LocalAI";
 
 /**
  * 🤖 AI 연결 — 돈 안 드는 '무료 API 키'로 내 팀을 진짜 AI로 일하게 하기
@@ -31,14 +32,14 @@ export function AIConnect({ onClose, toast, onChanged }: { onClose: () => void; 
 /** 오피스 서랍과 처음 시작 화면(가입 직후)에서 같이 쓰는 본문 */
 export function AIConnectPanel({ toast, onChanged, compact }: { toast: (m: string) => void; onChanged: (n: number) => void; compact?: boolean }) {
   const [list, setList] = useState<Conn[] | null>(null);
-  const [serverKey, setServerKey] = useState(false);
+  const [serverKey, setServerKey] = useState(false), [local, setLocal] = useState(false);
   const [pick, setPick] = useState<Pv | null>(null);
   const [key, setKey] = useState("");
   const [any, setAny] = useState<Item | "address" | null>(null);
   const [tune, setTune] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const load = () => api<{ connections: Conn[]; server_key: boolean }>("/api/ai").then((r) => { setList(r.connections); setServerKey(r.server_key); onChanged(r.connections.filter((c) => c.enabled).length); }).catch(() => setList([]));
+  const load = () => api<{ connections: Conn[]; server_key: boolean; local: boolean }>("/api/ai").then((r) => { setList(r.connections); setServerKey(r.server_key); setLocal(r.local); onChanged(r.connections.filter((c) => c.enabled).length + (r.local ? 1 : 0)); }).catch(() => setList([]));
   useEffect(() => { load(); }, []);
   const g = GUIDE.find((x) => x.id === pick);
   const [testing, setTesting] = useState<string | null>(null);
@@ -65,6 +66,8 @@ export function AIConnectPanel({ toast, onChanged, compact }: { toast: (m: strin
 
   return (
     <div className="aipanel">
+      <LocalAI toast={toast} onChanged={load} />
+
       {!compact && <div className="aiwhy">
         <p><Icon name="spark" size={18} /><span><b>{tx("무료로 쓰는 AI.")}</b>{" "}{tx("AI 회사들이 개발자에게 무료로 주는 API 키를 붙여 넣으면 팀이 그 AI로 일해요. 오케스트라도, 여러분도 돈을 내지 않아요.")}</span></p>
         <ul>
@@ -96,8 +99,8 @@ export function AIConnectPanel({ toast, onChanged, compact }: { toast: (m: strin
           ))}
         </div>
       )}
-      {list && list.length === 0 && serverKey && <p className="muted" style={{ margin: 0 }}>{tx("지금은 서버에 넣어 둔 클로드 키로 일하고 있어요(코인 차감). 무료 AI를 연결하면 코인 없이 일해요.")}</p>}
-      {list && list.length === 0 && !serverKey && <div className="notice">{tx("지금은")}{" "}<b>{tx("체험 모드")}</b>{tx("예요. 미리 준비된 답으로 움직여요. 아래에서 하나만 연결해도 진짜 AI가 일해요.")}</div>}
+      {list && list.length === 0 && !local && serverKey && <p className="muted" style={{ margin: 0 }}>{tx("지금은 서버에 넣어 둔 클로드 키로 일하고 있어요(코인 차감). 무료 AI를 연결하면 코인 없이 일해요.")}</p>}
+      {list && list.length === 0 && !local && !serverKey && <div className="notice">{tx("지금은")}{" "}<b>{tx("체험 모드")}</b>{tx("예요. 미리 준비된 답으로 움직여요. 아래에서 하나만 연결해도 진짜 AI가 일해요.")}</div>}
 
       {any ? <AnyAI item={any === "address" ? null : any} onBack={() => setAny(null)} onDone={(m) => { setAny(null); toast(m); load(); }} /> : !g ? (
         <div className="aipick">

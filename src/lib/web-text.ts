@@ -51,6 +51,15 @@ export function urlsIn(s: string, n = 3) {
 const WEB_WORDS = /검색|찾아|알아봐|조사|리서치|최신|최근|요즘|뉴스|기사|동향|트렌드|현황|시장|가격|시세|환율|주가|경쟁사|비교|통계|자료|출처|사이트|홈페이지|공고|채용|법령|규정|정책|발표|출시|research|search|look up|latest|recent|news|trend|market|price|competitor|compare|statistic|source|website/i;
 export const needsWeb = (s: string) => WEB_WORDS.test(s) || urlsIn(s, 1).length > 0;
 
+/** 가격·후기·경쟁사처럼 백과사전에는 없는 것을 찾는 일인지 */
+export const needsMarket = (s: string) => /가격|시세|수강료|요금|경쟁사|유사\s*(코스|서비스|제품|상품)|리뷰|후기|평점|시장\s*조사|최저가|price|pricing|competitor|review|rating|similar (course|product|service)/i.test(s);
+/** 백과사전 문서 제목이 검색어와 상관있는지: 흔한 말과 날짜를 뺀 낱말이 제목에 하나라도 있어야 한다 */
+const COMMON = /^(\d+.*|년|월|일|한국|대한민국|국내|인기|최신|최근|비교|추천|방법|종류|정리|분석|조사|현황|및|the|of|and|in|for|best|top|latest|korea)$/i;
+export const related = (query: string, title: string) => {
+  const t = title.toLowerCase().replace(/\s+/g, "");
+  return query.toLowerCase().split(/[\s,/·]+/).filter((w) => w.length >= 2 && !COMMON.test(w)).some((w) => t.includes(w) || (w.length >= 4 && w.includes(t) && t.length >= 2));
+};
+
 export type Source = { n: number; title: string; url: string };
 /** 결과물에 출처 주소가 하나도 없으면 맨 끝에 '출처' 목록을 붙인다 */
 export function ensureSources(md: string, sources: Source[], heading = "출처") {

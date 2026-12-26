@@ -5,7 +5,8 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import type { PoolClient } from "pg";
 import { z } from "zod";
 import { chat, extractJSON, openKey, ProviderError, PROVIDERS, type Provider, type TierModels } from "./ai/providers";
-import { chunk, estimate, headTokens, joinCut, lastUsed, learn, rest, roomOf, touch, waitOf } from "./ai/limits";
+import { chunk, estimate, headTokens, joinCut, knowLimit, lastUsed, learn, rest, roomOf, touch, waitOf } from "./ai/limits";
+import { LOCAL_ID, localChat, localConn } from "./ai/local";
 import { HttpError } from "./http";
 import { costUsdMicros, pickTier, PRICING, TIER_MODEL, type ModelTier } from "./models";
 
@@ -15,6 +16,7 @@ import { costUsdMicros, pickTier, PRICING, TIER_MODEL, type ModelTier } from "./
  *     한도 초과(429)나 오류면 다음 AI로 자동으로 넘어간다.
  *  2) 연결이 없고 서버에 ANTHROPIC_API_KEY 가 있으면 → 서버 키(코인 차감, 기존 방식)
  *  3) 일이 커서 무료 AI의 한도를 넘으면 → 자료를 조각으로 나눠 무료 AI들이 번갈아 읽고, 긴 글은 이어서 쓴다 (계속 0원)
+ *  4) 실행파일에서 모델을 받아 두었으면 → 내 컴퓨터 AI가 쉬운 일을 거들고, 다른 AI가 모두 막혔을 때 이어받는다 (늘 0원)
  *  둘 다 없으면 '체험(모의) 모드': 미리 준비한 답으로 전 과정을 체험
  */
 const envClaude = () => !!process.env.ANTHROPIC_API_KEY;
@@ -27,13 +29,14 @@ async function connections(db: PoolClient) {
 /** 이 회사는 체험 모드인가? (연결한 AI도 없고 서버 키도 없음) */
 export async function isMock(db: PoolClient) {
   if (envClaude()) return false;
-  return !(await db.query(`SELECT 1 FROM ai_connections WHERE enabled LIMIT 1`)).rowCount;
+  return !(await db.query(`SELECT 1 FROM ai_connections WHERE enabled LIMIT 1`)).rowCount && !(await localConn());
 }
 
 type Route =
   | { via: "server"; model: string }
   | { via: "anthropic"; conn: string; key: string; model: string }
   | { via: "oai"; conn: string; provider: Provider; key: string; base: string | null; model: string; slot: string; paid: boolean; label: string };
+const isLocal = (r: Route) => r.via === "oai" && r.provider === "local";
 /** 돈이 드는 길인가: 무료 AI를 먼저 다 써 보고, 모자랄 때만 간다 */
 const costs = (r: Route) => r.via === "anthropic" || (r.via === "oai" && r.paid);
 const labelOf = (r: Route) => (r.via === "oai" ? `${r.label || r.provider}/${r.model}` : r.model);
@@ -78,10 +81,11 @@ async function hrGuard(db: PoolClient, wanted: ModelTier): Promise<{ tier: Model
   return { tier: wanted, saver: false };
 }
 
-export async function chooseModel(db: PoolClient, asked: ModelTier): Promise<{ tier: ModelTier; model: string; downgraded: boolean; routes: Route[] }> {
-  const { tier: wanted, saver } = await hrGuard(db, asked);
+export async function chooseModel(db: PoolClient, asked: ModelTier, helper = false): Promise<{ tier: ModelTier; model: string; downgraded: boolean; routes: Route[] }> {
+  const { tier: wanted, saver } = await hrGuard(db, asked), tier0 = asked;
   const conns = await connections(db);
-  if (conns.length) {
+  const mine = await localConn();
+  if (conns.length || (mine && !envClaude())) {
     const order: ModelTier[] = [wanted, ...(["reasoning", "coding", "light"] as ModelTier[]).filter((t) => t !== wanted)];
     const routes: Route[] = [];
     // 원하는 난이도의 모델을 모든 AI에서 먼저 시도하고, 그래도 안 되면 다른 난이도 모델로
@@ -94,6 +98,12 @@ export async function chooseModel(db: PoolClient, asked: ModelTier): Promise<{ t
           if (!routes.some((x) => labelOf(x) === labelOf(r))) routes.push(r);
         }
       }
+    }
+    if (mine) {
+      knowLimit(LOCAL_ID, mine.model, mine.room);
+      const r: Route = { via: "oai", conn: LOCAL_ID, provider: "local", key: "", base: null, model: mine.model, slot: "", paid: false, label: tx("내 컴퓨터") };
+      // 팀원이 하는 쉬운 일은 내 컴퓨터가 먼저 (무료 한도 아끼기). 나머지는 맨 마지막
+      if (helper && tier0 === "light" && mine.fast) routes.unshift(r); else routes.push(r);
     }
     if (!routes.length) throw new HttpError(409, "연결한 AI에서 쓸 수 있는 모델을 찾지 못했어요. AI 연결 화면에서 다시 연결해 주세요.");
     return { tier: wanted, model: labelOf(routes[0]), downgraded: saver, routes };
@@ -115,8 +125,9 @@ export async function chooseModel(db: PoolClient, asked: ModelTier): Promise<{ t
 export async function freeInfo(db: PoolClient): Promise<{ free: boolean; small: boolean }> {
   if (await isMock(db)) return { free: true, small: false };
   const conns = (await connections(db)).filter((c) => c.provider !== "anthropic" && !c.paid);
-  const rooms = conns.flatMap((c) => [...new Set(Object.values(c.models ?? {}).flat())].map((m) => roomOf(c.id, c.provider, m as string)));
-  return { free: conns.length > 0, small: rooms.length > 0 && Math.max(...rooms) < 12_000 };
+  const mine = await localConn();
+  const rooms = conns.flatMap((c) => [...new Set(Object.values(c.models ?? {}).flat())].map((m) => roomOf(c.id, c.provider, m as string))).concat(mine ? [mine.room] : []);
+  return { free: conns.length > 0 || !!mine, small: rooms.length > 0 && Math.max(...rooms) < 12_000 };
 }
 
 /** 호출 후: 사용량 기록. 서버 키만 원가만큼 코인 차감, 사용자가 연결한 AI는 0코인 */
@@ -175,7 +186,7 @@ function claudeRequest(o: CallOpts, model: string) {
 }
 
 async function note(db: PoolClient, r: Route, err: string | null) {
-  if (r.via === "server") return;
+  if (r.via === "server" || isLocal(r)) return;
   await db.query(err ? `UPDATE ai_connections SET last_error = $2 WHERE id = $1` : `UPDATE ai_connections SET last_error = NULL, last_ok_at = now() WHERE id = $1`,
     err ? [r.conn, err.slice(0, 300)] : [r.conn]).catch(() => {});
 }
@@ -205,10 +216,11 @@ type Need = { input: number; minOut: number; rotate?: boolean; only?: "free" | "
  * - 들어갈 무료 AI가 없으면 돈 드는 키로 넘어가기 전에 TooBig으로 알려 '나눠서 하기'를 먼저 한다
  */
 async function tryRoutes<T>(o: CallOpts, need: Need, run: (r: Route, maxOut: number) => Promise<T>): Promise<T> {
-  let { routes } = await chooseModel(o.db, o.tier);
-  const hasFree = routes.some((r) => r.via === "oai" && !costs(r));
-  if (o.freeOnly && hasFree) routes = routes.filter((r) => !costs(r));
+  let { routes } = await chooseModel(o.db, o.tier, o.source === "worker");
   const hasPaid = routes.some(costs);
+  // 유료 키와 내 컴퓨터 AI만 있으면 '무료 AI가 있다'고 보지 않는다 (어려운 일을 작은 모델에 떠넘기지 않게)
+  const hasFree = routes.some((r) => r.via === "oai" && !costs(r) && !(hasPaid && isLocal(r)));
+  if (o.freeOnly && hasFree) routes = routes.filter((r) => !costs(r));
   // 연결한 것이 유료 키뿐이면 그것으로 한다
   if (need.only === "free" && hasFree) routes = routes.filter((r) => !costs(r));
   if (need.only === "paid") routes = routes.filter(costs);
@@ -217,6 +229,7 @@ async function tryRoutes<T>(o: CallOpts, need: Need, run: (r: Route, maxOut: num
   const maxWait = o.source === "atlas" ? 12_000 : 65_000;
   const want = Math.min(o.maxTokens, 8192);
   const errors = new Map<string, string>();
+  const fits = (r: Extract<Route, { via: "oai" }>) => need.input + need.minOut <= roomOf(r.conn, r.provider, r.model);
   for (let round = 0; ; round++) {
     let tooBig = false, room = 0;
     const badConn = new Set<string>();
@@ -230,6 +243,8 @@ async function tryRoutes<T>(o: CallOpts, need: Need, run: (r: Route, maxOut: num
         }
       }
       if (badConn.has(r.conn) || waitOf(r.conn, r.model) > 0) continue;
+      // 더 똑똑한 AI가 곧 돌아오면 내 컴퓨터에 넘기지 않고 잠깐 기다린다
+      if (isLocal(r) && r !== routes[0] && round < 3 && routes.some((x) => x.via === "oai" && x !== r && !badConn.has(x.conn) && fits(x) && waitOf(x.conn, x.model) > 0 && waitOf(x.conn, x.model) <= maxWait)) continue;
       for (let again = 0; again < 2; again++) {
         const cap = roomOf(r.conn, r.provider, r.model);
         if (need.input + need.minOut > cap) { tooBig = true; room = Math.max(room, cap); break; }
@@ -247,6 +262,7 @@ async function tryRoutes<T>(o: CallOpts, need: Need, run: (r: Route, maxOut: num
             if (e.status === 401 || e.status === 403) badConn.add(r.conn); // 키 문제 → 다음 AI
             else if (e.status === 429) rest(r.conn, r.model, e.retryAfter ?? 60);
             else if (e.status === 404) rest(r.conn, r.model, 3600);
+            else if (isLocal(r) && e.status === 503) rest(r.conn, r.model, 120); // 엔진이 멈췄으면 잠시 뒤에 다시 켠다
           }
           break;
         }
@@ -254,7 +270,7 @@ async function tryRoutes<T>(o: CallOpts, need: Need, run: (r: Route, maxOut: num
     }
     // 이 일이 들어가는 AI가 잠깐 쉬는 중이면 기다린다
     const free = routes.filter((r): r is Extract<Route, { via: "oai" }> => r.via === "oai" && !badConn.has(r.conn));
-    const waits = free.filter((r) => need.input + need.minOut <= roomOf(r.conn, r.provider, r.model)).map((r) => waitOf(r.conn, r.model)).filter((w) => w > 0);
+    const waits = free.filter(fits).map((r) => waitOf(r.conn, r.model)).filter((w) => w > 0);
     const w = waits.length ? Math.min(...waits) : Infinity;
     if (w <= maxWait && round < 3) { await new Promise((ok) => setTimeout(ok, w + 300)); continue; }
     if (tooBig) throw new TooBig(Math.max(room, ...free.filter((r) => waitOf(r.conn, r.model) < 600_000).map((r) => roomOf(r.conn, r.provider, r.model)).filter(Number.isFinite)), hasPaid);
@@ -381,7 +397,8 @@ export async function callJSON<S extends z.ZodType>(o: CallOpts & { schema: S })
     ];
     let tokens = 0;
     for (let attempt = 0; attempt < 2; attempt++) {
-      const res = await chat(r.provider, r.key, r.model, msgs, maxOut, { json: true, customBase: r.base });
+      const res = r.provider === "local" ? await localChat(msgs, Math.min(maxOut, 2000), { schema: JSON.parse(schema), urgent: x.source === "atlas" })
+        : await chat(r.provider, r.key, r.model, msgs, maxOut, { json: true, customBase: r.base });
       tokens += (await meter(x.db, x.source, labelOf(r), res.usage, x.workerSessionId ?? null, true)).tokens;
       try {
         const parsed = o.schema.safeParse(extractJSON(res.text));
@@ -406,7 +423,9 @@ async function oneText(o: CallOpts, r: Route, maxOut: number) {
     const text = res.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();
     return { text, model: billed, tokens, truncated: res.stop_reason === "max_tokens", free: false };
   }
-  const res = await chat(r.provider, r.key, r.model, [{ role: "system", content: `${o.system}\n\n${langRule()}` }, ...o.messages], maxOut, { customBase: r.base });
+  const msgs = [{ role: "system" as const, content: `${o.system}\n\n${langRule()}` }, ...o.messages];
+  // 내 컴퓨터는 한 번에 하나씩 하므로, 긴 글은 짧게 끊어 이어 쓴다 (그 사이에 다른 일이 끼어들 수 있게)
+  const res = r.provider === "local" ? await localChat(msgs, Math.min(maxOut, 3000), { urgent: o.source === "atlas" }) : await chat(r.provider, r.key, r.model, msgs, maxOut, { customBase: r.base });
   const { tokens } = await meter(o.db, o.source, labelOf(r), res.usage, o.workerSessionId ?? null, true);
   if (!res.text.trim()) throw new Error("빈 답이 왔어요");
   const truncated = res.finish === "length"; // 끊긴 글은 끝 빈칸을 남겨 둔다 (이어 붙일 때 띄어쓰기가 사라지지 않게)

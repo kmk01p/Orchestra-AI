@@ -46,4 +46,6 @@ export const TIER_LABEL: Record<Tier, { short: string; long: string }> = trDeep(
 export const WORDS = new Proxy({} as Record<KindId, KindInfo["words"]>, { get: (_, k) => KINDS[(KIND_IDS as readonly string[]).includes(String(k)) ? (k as KindId) : "company"].words });
 
 /** 검수 담당을 알아보는 규칙 (분야나 하는 일에 이 말이 있으면 검수 담당) */
+/** 결과물 검수 전담 (학교의 채점 담당처럼 학생 것을 평가하는 사람보다 먼저 고른다) */
+export const CHECKER_RE = /QA|검수|검토|리뷰|품질|review|quality/i;
 export const REVIEWER_RE = /QA|검수|리뷰|품질|테스트|평가|채점|review|quality|test|evaluat|grad(e|ing|er)/i;

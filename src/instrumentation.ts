@@ -12,6 +12,7 @@ export async function register() {
     process.once("SIGTERM", close); process.once("SIGINT", close);
     (process as unknown as { parentPort?: { on: (e: string, f: (m: { data: unknown }) => void) => void } }).parentPort?.on("message", (m) => { if (m.data === "close") close(); });
   }
+  await (await import("./lib/ai/local")).localState(); // 내 컴퓨터 AI를 받아 두었는지 미리 알아 둔다
   if (process.env.ENGINE_INLINE !== "false") {
     const { startEngine } = await import("./lib/engine/runner");
     startEngine();

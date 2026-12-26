@@ -10,6 +10,7 @@ import { DropHint, FilePicker, useDrop, useFiles, useUpload, type RefFile } from
 import { Icon } from "../Icon";
 import { api, CopyButton } from "../ui";
 import { DocViewer, PluginPlan, useSendPicker } from "./Drawers";
+import { MailDrawer } from "./Connect";
 import { AskCard, StepsCard, type Suggestions } from "./Suggest";
 import { PlanBox, TaskActions, TaskSheet } from "./TaskSheet";
 import { ACTIVITY_LABEL, APPROVAL_LABEL, chainOf, dday, isOpen, stepState, timeAgo, type Approval, type OfficeState, type StateBot, type Task, runState } from "./types";
@@ -42,6 +43,7 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   const [picker, setPicker] = useState(false);
   const { files: allFiles, load: reloadFiles } = useFiles();
   const [view, setView] = useState<string | null>(null);
+  const [mail, setMail] = useState(false);
   const up = useUpload((f) => { setPicked((p) => [...p, f]); reloadFiles(); }, toast);
   const drop = useDrop(up.go);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -84,7 +86,17 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
     const t = setInterval(load, 1300);
     return () => { live = false; clearInterval(t); };
   }, [lead.id]);
-  useEffect(() => { const el = log.current; if (el) el.scrollTop = el.scrollHeight; }, [msgs.length, waiting]);
+  // 새 말이 오면 맨 아래로. 작업 카드·할 일 카드는 말보다 늦게 그려지므로, 아래를 보고 있었다면 그때도 따라 내려간다
+  const atEnd = useRef(true);
+  const toEnd = () => { const el = log.current; if (el) el.scrollTop = el.scrollHeight; };
+  useEffect(() => { atEnd.current = true; toEnd(); }, [msgs.length, waiting]);
+  const touched = useRef(0); // 카드를 펼치거나 글을 쓰는 중에는 화면을 움직이지 않는다
+  useEffect(() => {
+    const el = log.current; if (!el) return;
+    const o = new MutationObserver(() => { if (atEnd.current && Date.now() - touched.current > 1500) toEnd(); });
+    o.observe(el, { childList: true, subtree: true });
+    return () => o.disconnect();
+  }, []);
   // 답이 너무 오래 안 오면 '생각 중' 표시를 거둔다
   useEffect(() => { if (!waiting) return; const t = setTimeout(() => setWaiting(false), 45000); return () => clearTimeout(t); }, [waiting]);
 
@@ -105,6 +117,9 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   const sugLoad = sug.load;
   useEffect(() => { if (msgs.length) sugLoad(); }, [msgs.length, sugLoad]);
 
+  // 할 일 카드: 말을 걸기 전에는 맨 아래, 대화를 시작한 뒤에는 인사말 바로 밑에 둔다 (팀장의 질문이나 작업 카드를 밀어 올리지 않게)
+  const firstSteps = lastSteps < 0 && sug.data && msgs.length < 6 ? <StepsCard data={sug.data} reload={sug.load} toast={toast} onRoad={onRoad} /> : null;
+  const talked = msgs.some((m) => m.author === "user");
   const taskIds = new Set(msgs.map((m) => m.task_id).filter(Boolean));
   const lastCard = new Map<string, number>();
   msgs.forEach((m, i) => { if (m.author === "bot" && m.task_id) { const c = chainOf(st.tasks, m.task_id); if (c.length) lastCard.set(c[0].id, i); } });
@@ -116,6 +131,7 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
   return (
     <section className="lchat dropzone" aria-label={tx("{0} 팀장과 대화", [lead.name])} {...drop.props}>
       {drop.over && <DropHint text={tx("여기에 놓으면 이번 일에 첨부돼요")} />}
+      {mail && <MailDrawer onClose={() => setMail(false)} toast={toast} />}
       {view && <FilePreview id={view} toast={toast} onClose={() => setView(null)} />}
       <header className="lhead">
         <span className="lface"><Avatar n={lead.avatar} /><i className={`dot ${lead.activity}`} /></span>
@@ -133,7 +149,7 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
         </button>
       )}
 
-      <div className="lbody" ref={log}>
+      <div className="lbody" ref={log} onPointerDown={() => { touched.current = Date.now(); }} onKeyDown={() => { touched.current = Date.now(); }} onScroll={(e) => { const el = e.currentTarget; atEnd.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60; }}>
         <div className="lwelcome">
           <div className="teamfaces">
             <span className="tf lead"><Avatar n={lead.avatar} /></span>
@@ -147,6 +163,7 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
             ? tx("안녕하세요, {0}님. {1} {2}. 할 일은 저에게만 말씀해 주세요. 알맞은 팀원에게 나눠 맡기고, {3} 확인한 뒤 결과를 보고드릴게요.", [boss, words.lead, josa(lead.name, "이에요/예요"), josa(reviewer.name, "이/가")])
             : tx("안녕하세요, {0}님. {1} {2}. 할 일은 저에게만 말씀해 주세요. 알맞은 팀원에게 나눠 맡기고, 다른 팀원이 확인한 뒤 결과를 보고드릴게요.", [boss, words.lead, josa(lead.name, "이에요/예요")])}
         </Bubble>
+        {talked && firstSteps}
         {msgs.map((m, i) => {
           if (m.author === "system") return <div key={m.id} className="sysline">{m.content}</div>;
           const chain = m.author === "bot" && m.task_id ? chainOf(st.tasks, m.task_id) : [];
@@ -157,13 +174,14 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
               <Bubble who={m.author} lead={lead} at={m.created_at} copy={m.content}>{m.content}</Bubble>
               {!!m.file_ids?.length && <div className="fchips me">{m.file_ids.map((id) => <button type="button" key={id} className="fchip" title={tx("{0} 미리보기", [fname(id)])} onClick={() => setView(id)}><Icon name="file" size={14} /><span>{fname(id)}</span></button>)}</div>}
               {m.extra?.type === "ask" && <AskCard ask={m.extra} done={msgs.slice(i + 1).some((x) => x.author === "user")} onSend={(t) => reply(m.id, t)} />}
+              {m.extra?.type === "mail" && <button type="button" className="btn yellow small" style={{ justifySelf: "start", marginLeft: 38 }} onClick={() => setMail(true)}><Icon name="mail" size={15} />{tx("내 이메일 연결하기")}</button>}
               {sug.data && m.extra?.type === "steps" && i === lastSteps && <StepsCard data={sug.data} reload={sug.load} toast={toast} onRoad={onRoad} />}
               {sug.data && (m.extra?.type === "next" || m.extra?.type === "week") && <StepsCard only={m.extra.type === "week" ? m.extra.ids : [m.extra.id]} data={sug.data} reload={sug.load} toast={toast} />}
               {chain.length > 0 && <TaskCard chain={chain} st={st} onMember={onMember} toast={toast} />}
             </div>
           );
         })}
-        {lastSteps < 0 && sug.data && msgs.length < 6 && <StepsCard data={sug.data} reload={sug.load} toast={toast} onRoad={onRoad} />}
+        {!talked && firstSteps}
         {waiting && <div className="typing" aria-label={tx("답장을 쓰는 중")}><i /><i /><i /></div>}
       </div>
 

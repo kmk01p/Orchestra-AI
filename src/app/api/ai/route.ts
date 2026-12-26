@@ -2,6 +2,7 @@ import { tx } from "@/lib/i18n";
 import { z } from "zod";
 import { chat, listModels, pickModels, PROVIDERS, hint, sealKey, ProviderError, type Provider } from "@/lib/ai/providers";
 import { catalogById, findBase, isHome, pickByName } from "@/lib/ai/catalog";
+import { localConn } from "@/lib/ai/local";
 import { guessByKey } from "@/lib/ai/catalog-list";
 import { plain } from "@/lib/llm";
 import { requireTenant } from "@/lib/auth";
@@ -19,6 +20,7 @@ export async function GET() {
         `SELECT id, provider, base_url, key_hint, models, priority, enabled, last_error, last_ok_at, created_at, label, paid
            FROM ai_connections ORDER BY priority, created_at`)).rows.map((c) => ({ ...c, name: c.label || PROVIDERS[c.provider as Provider].name, free: PROVIDERS[c.provider as Provider].free && !c.paid })),
       server_key: !!process.env.ANTHROPIC_API_KEY,
+      local: !!(await localConn()), // 내 컴퓨터에서 도는 AI가 준비됐는지
     }));
   });
 }
@@ -41,9 +43,9 @@ export async function POST(req: Request) {
     if (!b.provider && !b.catalog && !b.base_url) {
       const g = guessByKey(b.key);
       if (!g) throw new HttpError(400, "이 키가 어느 회사 것인지 알아보지 못했어요. 회사 이름으로 찾거나 주소를 적어 주세요.");
-      if ("provider" in g) b.provider = g.provider as Provider; else b.catalog = g.catalog;
+      if ("provider" in g) b.provider = g.provider as Exclude<Provider, "local">; else b.catalog = g.catalog;
     }
-    const p: Provider = b.provider && b.provider !== "custom" ? b.provider : "custom";
+    const p: Exclude<Provider, "local"> = b.provider && b.provider !== "custom" ? b.provider : "custom";
     if (p !== "custom" && b.key.length < 10) throw new HttpError(400, "키를 붙여 넣어 주세요.");
     const looks = PROVIDERS[p].keyLooksLike;
     if (looks && !looks.test(b.key)) throw new HttpError(400, tx("{0} 키 모양이 아니에요. 다른 곳의 키를 붙여 넣지 않았는지 확인해 주세요.", [PROVIDERS[p].name]));

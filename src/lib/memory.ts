@@ -103,13 +103,18 @@ export async function recall(db: PoolClient, query: string, o: { botId?: string;
   return { mode, memories: all };
 }
 
+const flat = (s: string) => s.toLowerCase().replace(/[\s\p{P}]+/gu, "");
+const lines = (list: Memory[], head: string) => list.length ? `\n\n## ${head}\n${list.map((m) => `- [${KIND_LABEL[m.kind]}] ${m.content}`).join("\n")}` : "";
 /** 프롬프트에 넣을 '회사 기억' 문단 (없으면 빈 글) */
-export async function memoryBlock(db: PoolClient, query: string, botId?: string) {
-  const { memories } = await recall(db, query, { botId, touch: true });
+export async function memoryBlock(db: PoolClient, query: string, botId?: string, o: { /** 지금 하는 일. 같은 제목의 옛 결과는 뺀다 */ title?: string; /** 지난 결과를 아예 빼기 */ noResults?: boolean } = {}) {
+  const same = o.title ? flat(o.title) : "";
+  const memories = (await recall(db, query, { botId, touch: true })).memories
+    .filter((m) => m.kind !== "result" || !(o.noResults || (same && flat(m.content).startsWith(same))));
   if (!memories.length) return { text: "", memories };
   return {
     memories,
-    text: `\n\n## 회사 기억 (대표가 알려 준 것과 지난 결정. 지금 일에 맞으면 따른다)\n${memories.map((m) => `- [${KIND_LABEL[m.kind]}] ${m.content}`).join("\n")}`,
+    text: lines(memories.filter((m) => m.kind !== "result"), "회사 기억 (대표가 알려 준 것과 지난 결정. 지금 일에 맞으면 따른다)")
+      + lines(memories.filter((m) => m.kind === "result"), "지난 결과물 (AI가 쓴 글의 첫 줄이라 확인된 사실이 아니다. 여기 있는 숫자·통계·업체 평가는 옮겨 쓰지 않고, 참고 파일이나 출처에서 다시 확인한다)"),
   };
 }
 

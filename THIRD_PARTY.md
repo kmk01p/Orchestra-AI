@@ -374,3 +374,15 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+# Third-party programs in the desktop app (AI on this computer)
+
+- node-llama-cpp 3.22.5 (MIT, Copyright (c) 2023 Gilad S.) with llama.cpp (MIT, Copyright (c) 2023-2026 The ggml authors). Their license files ship in the app under `engine/node_modules`.
+- Node.js 26.15.1 (MIT and others). The full text ships in the app as `engine/NODE-LICENSE`.
+
+# AI models the app can download (not included in the app)
+
+All are Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , in the GGUF files made by Unsloth on Hugging Face.
+
+- Qwen3.5 2B, 4B, 9B and Qwen3.6 35B A3B: Alibaba Cloud (Qwen team)
+- Gemma 4 26B A4B: Google

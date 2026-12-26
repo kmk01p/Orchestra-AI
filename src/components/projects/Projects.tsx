@@ -7,6 +7,7 @@ import { Icon } from "../Icon";
 import { LangButton } from "../Lang";
 import { Logo } from "../TopNav";
 import { api, go, Modal } from "../ui";
+import { LocalAIBanner } from "../LocalAI";
 import { Tour, tourSeen, type TourStep } from "../office/Tour";
 import { DocViewer } from "../office/Drawers";
 import { stepState, timeAgo, type Task } from "../office/types";
@@ -74,6 +75,7 @@ export function Projects() {
       </header>
       <main className="wrap">
         {err && <p className="error" role="alert">{err}</p>}
+        {list && <LocalAIBanner />}
         {!list ? <p className="muted">{tx("불러오는 중…")}</p> : !list.length ? (
           <Empty busy={busy} onCreate={create} />
         ) : (

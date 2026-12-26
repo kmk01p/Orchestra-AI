@@ -3,6 +3,7 @@ import { requireTenant } from "@/lib/auth";
 import { withTenant } from "@/lib/db";
 import { handle } from "@/lib/http";
 import { isMock } from "@/lib/llm";
+import { localConn } from "@/lib/ai/local";
 
 // 앱 화면이 1~2초마다 가져가는 '지금 상황' 한 장
 export async function GET() {
@@ -39,6 +40,7 @@ export async function GET() {
                                       (SELECT count(*) FROM routines)::int AS routines,
                                       (SELECT (owner_profile ? 'name') FROM tenants) AS profile,
                                       (SELECT count(*) FROM ai_connections WHERE enabled)::int AS ai`);
+      if (stats && (await localConn())) stats.ai += 1;
       const approvals = await q(`SELECT a.id, a.kind, a.summary, a.payload, a.created_at, a.task_id, b.name AS requester, b.id AS requester_id
                                    FROM approval_requests a JOIN manager_bots b ON b.id = a.requested_by
                                   WHERE a.status = 'pending' ORDER BY a.created_at`);

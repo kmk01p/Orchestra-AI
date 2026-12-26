@@ -1,10 +1,10 @@
-# Orchestra: talk to one team lead, and an AI team does the work (v2.2.4)
+# Orchestra: talk to one team lead, and an AI team does the work (v2.3.5)
 
 English · [한국어](README.ko.md)
 
 Orchestra is a free, non-profit app that gives you an AI team. You only talk to one **team lead**. The lead splits the work, hands it to the right **members**, another member reviews it, and you approve only what can't be undone (sending, publishing, paying).
 
-It runs on free AI keys (Gemini, Groq, OpenRouter free models, or any OpenAI-compatible address). Without a key it runs in trial mode with sample answers.
+The desktop app can run an AI on your own computer: it checks your memory, chip and free space, recommends a model that fits, and downloads it with one button. No key needed. For bigger jobs, add free AI keys (Gemini, Groq, OpenRouter free models, or any OpenAI-compatible address). With neither, it runs in trial mode with sample answers.
 
 ## Get started
 
@@ -14,9 +14,9 @@ No sign-up, no Docker. Your projects stay on your computer. Text you ask the tea
 
 | Computer | File | First start |
 |---|---|---|
-| Mac with Apple chip (M1 or later) | `Orchestra-2.2.4-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
-| Mac with Intel chip | `Orchestra-2.2.4-mac-x64.zip` | Same as above |
-| Windows 10 / 11 | `Orchestra-2.2.4-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
+| Mac with Apple chip (M1 or later) | `Orchestra-2.3.5-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
+| Mac with Intel chip | `Orchestra-2.3.5-mac-x64.zip` | Same as above |
+| Windows 10 / 11 | `Orchestra-2.3.5-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
 
 The warning appears because the app isn't signed with a paid developer certificate.
 
@@ -37,6 +37,7 @@ Use `docker-compose.prod.yml`. It turns on accounts (`AUTH_MODE=accounts`). See 
 - **A lead that leads**: 47 researched guides (online shop, alternative school, international development and more) give each project a roadmap by stage, a checklist of things people forget, and numbers to watch. The lead plans each week, suggests the next step and asks when a request is unclear.
 - **Live screens**: when the team makes a website, shop or app screen, you see it running and can click through it, not just read the code. React and Next.js screens work too, with nothing to install. It runs in a sealed box with no access to your data.
 - **Results library**: every report, table, text and code file in one place, with search, stars and bulk download.
+- **AI on your computer** (desktop app): five free models from 1.3 GB to 22 GB, picked to fit your machine. Pause and resume the download, switch or delete any time. It helps with light work and takes over when your other AIs hit their free limits. Work it does never leaves your computer.
 - **Any AI**: pick from 300+ providers, paste a key, or type any OpenAI-compatible address. Several at once.
 - **Plugins**: connect MCP servers (Notion, Gamma, Canva and more) or a folder of notes (LLM wiki, Obsidian). Creating or changing anything outside needs your approval.
 - **Tutorial**: the first time you open a project, a short tour shows every page. The **?** button plays it again.
@@ -60,7 +61,7 @@ Build the desktop app:
 
 ```bash
 npm run build
-cd desktop && npm ci
+cd desktop && npm ci         # the build also downloads the local AI engine (llama.cpp and Node.js, versions and checksums pinned)
 npm run mac                 # or: npm run win
 ```
 
@@ -71,6 +72,7 @@ npm run typecheck
 node scripts/i18n-extract.mjs                       # must say 0 missing
 node scripts/e2e-v21.mjs http://localhost:3000      # local mode and projects
 node scripts/e2e-preview.mjs http://localhost:3210 http://localhost:4555/v1   # live screens of web results (needs Playwright and scripts/fake-ai.mjs)
+node scripts/e2e-local.mjs                          # which local model fits which computer (add addresses to test the running desktop app, see the file)
 node scripts/e2e-v22.mjs http://localhost:3210 http://localhost:4555/v1   # roadmap, library, any AI, plugins (needs scripts/fake-ai.mjs)
 ```
 

@@ -1,3 +1,4 @@
+import { needsMarket } from "../web-text";
 import { tx } from "@/lib/i18n";
 import { josa } from "@/lib/ko";
 import type { PoolClient } from "pg";
@@ -128,7 +129,7 @@ export async function docStep(ctx: Ctx, p: { taskId: string; sessionId: string }
   if (!doc.researched) {
     await act(tx("자료 찾는 중"));
     const web = mock ? null : await research(db, tenantId, task, p.sessionId).catch(() => null);
-    const mem = await memoryBlock(db, `${task.title} ${task.brief.split("\n")[0]}`, owner.id);
+    const mem = await memoryBlock(db, `${task.title} ${task.brief.split("\n")[0]}`, owner.id, { title: task.title, noResults: needsMarket(`${task.title}\n${task.brief}`) });
     await saveDoc(db, task.id, { ...doc, researched: true, web: web?.text ?? "", sources: (web?.sources ?? []).map((s) => ({ title: s.title, url: s.url })), memory: mem.text });
     return again();
   }

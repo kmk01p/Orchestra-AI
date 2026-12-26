@@ -10,7 +10,7 @@ import { Icon } from "../Icon";
 import { MemoryDrawer } from "./Memory";
 import { FileList } from "../Files";
 import { AIConnect } from "./AIConnect";
-import { ConnectDrawer } from "./Connect";
+import { ConnectDrawer, MailDrawer } from "./Connect";
 import { PluginsDrawer } from "./Plugins";
 import { MeetingModal, MeetingRoom, RecipesModal, RoutinesModal, SettingsModal } from "./Drawers";
 import { LeadChat } from "./LeadChat";
@@ -27,7 +27,7 @@ import { RoadmapTab } from "./Roadmap";
 import { StepsCard, useSuggestions } from "./Suggest";
 import { CalendarTab } from "./Calendar";
 
-type Open = null | "team" | "meeting" | "hire" | "recipes" | "routines" | "me" | "safety" | "more" | "ai" | "memory" | "lang" | "files" | "connect" | "plugins" | "design";
+type Open = null | "team" | "meeting" | "hire" | "recipes" | "routines" | "me" | "safety" | "more" | "ai" | "memory" | "lang" | "files" | "connect" | "mail" | "plugins" | "design";
 type Tab = "chat" | "road" | "office" | "calendar" | "work" | "results";
 
 /**
@@ -257,6 +257,7 @@ export function OfficeApp() {
               <button onClick={() => setOpen("files")}><span><Icon name="file" /></span>{tx("참고 파일")}</button>
               <button onClick={() => setOpen("ai")}><span><Icon name="spark" /></span>{tx("AI 연결")}</button>
               <button onClick={() => setOpen("plugins")}><span><Icon name="plug" /></span>{tx("플러그인")}</button>
+              <button onClick={() => setOpen("mail")}><span><Icon name="mail" /></span>{tx("내 이메일")}</button>
               <button onClick={() => setOpen("connect")}><span><Icon name="link" /></span>{tx("외부 앱 연동")}</button>
               <button onClick={() => setOpen("safety")}><span><Icon name="shield" /></span>{tx("비용·안전")}</button>
               <button onClick={() => setOpen("me")}><span><Icon name="user" /></span>{tx("내 정보")}</button>
@@ -286,6 +287,7 @@ export function OfficeApp() {
         <FileList toast={say} hint={tx("올린 파일은 팀이 일할 때마다 모두 참고해요. 팀장과 대화할 때 클립 버튼으로 이번 일에 특히 볼 파일을 고를 수 있어요.")} />
       </Drawer>}
       {open === "plugins" && <PluginsDrawer onClose={() => setOpen(null)} toast={say} />}
+      {open === "mail" && <MailDrawer onClose={() => setOpen(null)} toast={say} />}
       {open === "connect" && <ConnectDrawer onClose={() => setOpen(null)} toast={say} />}
       {open === "ai" && <AIConnect onClose={() => setOpen(null)} toast={say} onChanged={() => refresh()} />}
       {open === "hire" && <HireModal kind={kind} onClose={() => setOpen(null)} onDone={(m) => { say(m); setOpen("team"); }} />}

@@ -3,6 +3,7 @@ import { requireTenant } from "@/lib/auth";
 import { withTenant } from "@/lib/db";
 import { body, handle, HttpError } from "@/lib/http";
 import { tx } from "@/lib/i18n";
+import { googleAppPassword } from "@/lib/mail-text";
 import {
   checkMailHost, checkSlackUrl, isEmail, kakaoAuthorizeUrl, kakaoState, listIntegrations, MAIL_PRESETS, originOf, seal, sendEmail, sendSlack, type EmailCfg, type KakaoCfg,
 } from "@/lib/integrations";
@@ -34,6 +35,7 @@ export async function POST(req: Request) {
       sealed = seal({ url: b.url }); label = b.channel || tx("슬랙 채널");
     } else if (b.kind === "email") {
       if (!isEmail(b.user)) throw new HttpError(400, "메일 주소를 확인해 주세요.");
+      if (b.preset === "gmail" && !googleAppPassword(b.pass)) throw new HttpError(400, "구글 앱 비밀번호는 영문 16자리예요. 평소 쓰는 구글 비밀번호는 넣지 말고, 위의 [앱 비밀번호 만들기]에서 새로 만들어 넣어 주세요.");
       const base = b.preset === "custom" ? { host: b.host ?? "", port: b.port ?? 465, secure: b.secure ?? (b.port ?? 465) === 465 } : MAIL_PRESETS[b.preset];
       try { checkMailHost(base.host); } catch (e) { throw new HttpError(400, (e as Error).message); }
       const cfg: EmailCfg = { ...base, user: b.user, pass: b.pass.replace(/\s+/g, ""), from_name: b.from_name || undefined };

@@ -1,3 +1,4 @@
+import { localConn } from "../ai/local";
 import { tx } from "@/lib/i18n";
 import type { PoolClient } from "pg";
 import { enqueue } from "./queue";
@@ -44,7 +45,7 @@ export async function hrReport(db: PoolClient): Promise<HrReport> {
        FROM manager_bots b WHERE b.status = 'active' AND b.role <> 'hr' ORDER BY b.role = 'lead' DESC, b.desk`)).rows;
   const cap = r.cap as number | null;
   return {
-    calls: r.calls, cap, pct: r.pct, offMinutes: r.off, coins: r.credits, tokens: Number(r.tokens), ai: r.ai, people,
+    calls: r.calls, cap, pct: r.pct, offMinutes: r.off, coins: r.credits, tokens: Number(r.tokens), ai: r.ai + ((await localConn()) ? 1 : 0), people,
     saver: !!cap && r.calls >= (cap * r.pct) / 100 && r.calls < cap, capped: !!cap && r.calls >= cap,
   };
 }

@@ -25,6 +25,8 @@ export function roomOf(conn: string, provider: Provider, model: string) {
   const lim = k.limit ?? DEFAULT_LIMIT[provider];
   return lim ? Math.floor((lim * 0.95) / k.factor) : Infinity;
 }
+/** 처음부터 아는 한도 (내 컴퓨터 AI) */
+export const knowLimit = (conn: string, model: string, limit: number) => { get(keyOf(conn, model)).limit ??= limit; };
 /** '너무 커요' 오류에서 진짜 한도를 배운다 */
 export function learn(conn: string, model: string, e: ProviderError, sent: number) {
   const k = get(keyOf(conn, model));

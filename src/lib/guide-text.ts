@@ -67,7 +67,9 @@ export const wantsHelp = (t: string) => t.length < 70 && HELP_RE.test(t);
 /** 대화에서 되묻는 질문 카드 */
 export type AskExtra = { type: "ask"; questions: BookQ[]; request: string; fileIds: string[]; suggestionId?: string };
 export type StepsExtra = { type: "steps" } | { type: "next"; id: string } | { type: "week"; ids: string[] };
-export type Extra = AskExtra | StepsExtra;
+/** 대화 안의 [내 이메일 연결하기] 버튼 */
+export type MailExtra = { type: "mail" };
+export type Extra = AskExtra | StepsExtra | MailExtra;
 
 /** 무엇을 받고 싶은지 알 수 없는 짧은 부탁 (예: "쇼핑몰 운영", "홍보 해줘") — 체험 모드에서만 쓴다 */
 export function vagueAsk(text: string, goal: string): BookQ[] | null {

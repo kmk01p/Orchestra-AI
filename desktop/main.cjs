@@ -6,6 +6,7 @@ const { existsSync, mkdirSync, readFileSync, writeFileSync, createWriteStream } 
 const { join } = require("node:path");
 const net = require("node:net");
 const look = require("./look.cjs");
+const localAI = require("./local-ai.cjs");
 
 // 자료는 늘 같은 곳에: 맥 ~/Library/Application Support/Orchestra, 윈도우 %APPDATA%\Orchestra
 app.setName("Orchestra");
@@ -13,7 +14,7 @@ if (process.env.ORCH_DESKTOP_DIR) app.setPath("userData", process.env.ORCH_DESKT
 const home = app.getPath("userData"), dataDir = join(home, "data");
 const serverDir = app.isPackaged ? join(process.resourcesPath, "server") : join(__dirname, "build", "server");
 
-let win = null, server = null, port = 0, quitting = false, stopped = false;
+let win = null, server = null, local = null, port = 0, quitting = false, stopped = false;
 
 /** 창을 두 번 열면 DB를 동시에 건드리게 되므로 하나만 켠다 */
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -57,12 +58,14 @@ async function runServer() {
   server = utilityProcess.fork(join(serverDir, "server.js"), [], {
     cwd: serverDir, serviceName: "Orchestra server", stdio: "pipe",
     env: { ...process.env, NODE_ENV: "production", HOSTNAME: "127.0.0.1", PORT: String(port), AUTH_MODE: "local", ORCH_DATA_DIR: dataDir,
-      ORCH_MIGRATIONS_DIR: join(serverDir, "db", "migrations"), APP_SECRET: secret(), APP_URL: `http://localhost:${port}`, ORCH_CAN_LOOK: "1", NEXT_TELEMETRY_DISABLED: "1" },
+      ORCH_MIGRATIONS_DIR: join(serverDir, "db", "migrations"), APP_SECRET: secret(), APP_URL: `http://localhost:${port}`, ORCH_CAN_LOOK: "1", ORCH_LOCAL_AI: "1", NEXT_TELEMETRY_DISABLED: "1" },
   });
   server.stdout?.pipe(log); server.stderr?.pipe(log);
   // 팀원이 참고 사이트를 구경해 달라고 하면 보이지 않는 창으로 열어 재 준다 (src/lib/look.ts)
   const mine = server;
+  local ??= localAI({ home, tell: (x) => server?.postMessage(x) });
   server.on("message", (m) => {
+    if (m && typeof m === "object" && local.message(m, (x) => { if (server === mine) mine.postMessage(x); })) return;
     if (!m || typeof m.look !== "string" || !/^https?:\/\//.test(m.look)) return;
     const back = (x) => { if (server === mine) mine.postMessage({ looked: m.id, ...x }); };
     look(m.look).then((data) => back({ data }), (e) => back({ error: String(e.message).slice(0, 200) }));
@@ -120,6 +123,7 @@ app.on("activate", async () => {
 // 끌 때: 서버에 신호를 보내 DB를 안전하게 닫고 나서 끝낸다 (최대 5초)
 app.on("before-quit", (e) => {
   quitting = true;
+  local?.close();
   if (!server || stopped) return;
   e.preventDefault();
   stopped = true;

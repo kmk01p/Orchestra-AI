@@ -118,9 +118,13 @@ export function startEngine(concurrency = Number(process.env.ENGINE_CONCURRENCY 
   const hr = () => pool.query("SELECT hr_auto_offduty()").catch((e) => console.error("[engine] hr tick", e.message));
   // 팀장이 먼저 하는 점검과 매주 제안 (5분마다): 때가 된 프로젝트에만 쪽지를 넣는다
   const guide = () => pool.query("SELECT fire_guide_checks()").catch((e) => console.error("[engine] guide tick", e.message));
-  tick(); hr(); guide();
+  // 쪽지를 잃어버리고 멈춘 일 (5분마다): 앱이 도중에 꺼졌던 일을 찾아 다시 시작한다
+  const revive = () => pool.query("SELECT revive_tasks() AS n")
+    .then((r) => { if (r.rows[0].n) console.log(`[engine] revived ${r.rows[0].n} lost task(s)`); })
+    .catch((e) => console.error("[engine] revive tick", e.message));
+  tick(); hr(); guide(); revive();
   setInterval(() => { tick(); hr(); }, 30_000);
-  setInterval(guide, 300_000);
+  setInterval(() => { guide(); revive(); }, 300_000);
   for (let i = 0; i < concurrency; i++) {
     (async function loop() {
       for (;;) {

@@ -12,6 +12,7 @@ import { createHmac } from "node:crypto";
 import type { PoolClient } from "pg";
 import { openKey, sealKey } from "./ai/providers";
 import { tx } from "./i18n";
+import { fillBlanks, mailDraft } from "./mail-text";
 
 export type Kind = "slack" | "email" | "kakao";
 export const KINDS: Kind[] = ["slack", "email", "kakao"];
@@ -99,11 +100,21 @@ export async function sendEmail(cfg: EmailCfg, to: string[], subject: string, md
   if (!list.length) throw new Error(tx("받는 사람 메일 주소를 확인해 주세요."));
   const nm = await import("nodemailer");
   const t = nm.createTransport({ host: cfg.host, port: cfg.port, secure: cfg.secure, auth: { user: cfg.user, pass: cfg.pass },
+    // 587은 암호화로 바꾼 뒤에만 비밀번호를 보낸다 (내 컴퓨터 안의 메일 서버는 예외)
+    requireTLS: !cfg.secure && !PRIVATE_HOST.test(cfg.host),
     connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000 });
+  const done: string[] = [];
   try {
-    await t.sendMail({ from: cfg.from_name ? { name: cfg.from_name, address: cfg.user } : cfg.user, to: list, subject: subject.slice(0, 200), text: plainText(md), html: await mdToHtml(md) });
+    // 받는 사람끼리 서로의 주소가 보이지 않게 한 사람씩 따로 보낸다
+    const html = await mdToHtml(md);
+    for (const one of list) {
+      await t.sendMail({ from: cfg.from_name ? { name: cfg.from_name, address: cfg.user } : cfg.user, to: one, subject: subject.slice(0, 200), text: plainText(md), html });
+      done.push(one);
+    }
   } catch (e) {
     const m = String((e as { code?: string; responseCode?: number; message?: string }).code ?? "");
+    // 일부만 나갔으면 누구에게 갔는지 알려 준다 (다시 보낼 때 두 번 받지 않게)
+    if (done.length) throw new Error(tx("{0}에게는 보냈고, {1}에게는 보내지 못했어요.", [done.join(", "), list.slice(done.length).join(", ")]));
     if (m === "EAUTH") throw new Error(tx("메일 로그인에 실패했어요. 일반 비밀번호가 아니라 '앱 비밀번호'를 넣어 주세요."));
     if (m === "ECONNECTION" || m === "ETIMEDOUT" || m === "ESOCKET" || m === "EDNS") throw new Error(tx("메일 서버에 닿지 못했어요. 서버 주소와 포트를 확인해 주세요."));
     throw new Error(tx("메일을 보내지 못했어요: {0}", [String((e as Error).message ?? e).slice(0, 160)]));
@@ -164,11 +175,13 @@ export async function notifyOwner(db: PoolClient, event: "approval" | "done", ti
   }
 }
 
-export type SendChoice = { slack?: boolean; kakao?: boolean; email?: string[] };
+export type SendChoice = { slack?: boolean; kakao?: boolean; email?: string[]; fill?: Record<string, string> };
+/** 이미 아는 이름: 초안에 [우리 학교 이름]처럼 괄호로 적혀 있어도 빈칸으로 묻지 않는다 */
+export const knownNames = async (db: PoolClient) => (await db.query<{ name: string }>(`SELECT name FROM tenants`)).rows.map((r) => r.name);
 /** 결재가 난 '외부 발송'을 실제로 보낸다. 무엇을 어디로 보냈는지 한 줄씩 돌려준다 */
 export async function deliver(db: PoolClient, choice: SendChoice, title: string, md: string): Promise<{ ok: string[]; fail: string[] }> {
   const rows = new Map((await db.query<Row>(`SELECT * FROM integrations`)).rows.map((r) => [r.kind, r]));
-  const ok: string[] = [], fail: string[] = [];
+  const ok: string[] = [], fail: string[] = [], names = await knownNames(db);
   const run = async (kind: Kind, name: string, f: (r: Row) => Promise<void>) => {
     const r = rows.get(kind);
     if (!r) { fail.push(tx("{0}: 연결되어 있지 않아요", [name])); return; }
@@ -177,7 +190,7 @@ export async function deliver(db: PoolClient, choice: SendChoice, title: string,
   };
   if (choice.slack) await run("slack", tx("슬랙"), (r) => sendSlack(unseal<SlackCfg>(r.config_sealed), `*${title}*\n\n${mdToSlack(md)}`));
   if (choice.kakao) await run("kakao", tx("카카오톡"), (r) => sendKakao(db, unseal<KakaoCfg>(r.config_sealed), `${title}\n\n${plainText(md)}`.slice(0, 200), appUrl() ? `${appUrl()}/office` : undefined));
-  if (choice.email?.length) await run("email", tx("메일({0})", [choice.email.join(", ")]), (r) => sendEmail(unseal<EmailCfg>(r.config_sealed), choice.email!, title, md));
+  if (choice.email?.length) await run("email", tx("메일({0})", [choice.email.join(", ")]), (r) => sendEmail(unseal<EmailCfg>(r.config_sealed), choice.email!, fillBlanks(title, choice.fill), fillBlanks(mailDraft(md, title, names).body, choice.fill)));
   return { ok, fail };
 }
 

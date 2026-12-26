@@ -5,6 +5,8 @@ import { readSite } from "@/lib/preview/files";
 import { useEffect, useMemo, useState } from "react";
 import { Avatar } from "../Avatar";
 import { Icon } from "../Icon";
+import { fillBlanks, findBlanks, type MailDraft } from "@/lib/mail-text";
+import { MailDrawer } from "./Connect";
 import { SitePreview } from "./SitePreview";
 import { api, CopyButton, Drawer, go, Markdown, Modal } from "../ui";
 import { BUDGETS, CustomRules } from "../RulesEditor";
@@ -79,36 +81,73 @@ export function DocViewer({ id, onClose }: { id: string; onClose: () => void }) 
 }
 
 /** 외부 발송 결재: 연결해 둔 곳(슬랙·카톡·메일) 중 어디로 보낼지 고르는 칸 */
+type Link = { kind: string; label: string; ready: boolean };
 export function useSendPicker(a: Approval) {
   const ext = a.kind === "external_email";
-  const [links, setLinks] = useState<{ kind: string; ready: boolean }[]>([]);
-  const [send, setSend] = useState<{ slack: boolean; kakao: boolean; to: string; subject: string }>({ slack: false, kakao: false, to: "", subject: a.summary });
+  const [links, setLinks] = useState<Link[] | null>(null);
+  const [draft, setDraft] = useState<MailDraft | null>(null);
+  const [send, setSend] = useState({ slack: false, kakao: false, to: "", subject: a.summary, asIs: false });
+  const [fill, setFill] = useState<Record<string, string>>({});
+  const [connect, setConnect] = useState(false);
+  const loadLinks = () => api<{ integrations: Link[] }>("/api/integrations").then((r) => setLinks(r.integrations.filter((x) => x.ready))).catch(() => setLinks([]));
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { if (ext) api<{ integrations: { kind: string; ready: boolean }[] }>("/api/integrations").then((r) => setLinks(r.integrations.filter((x) => x.ready))).catch(() => {}); }, []);
-  const has = (k: string) => links.some((x) => x.kind === k);
+  useEffect(() => {
+    if (!ext) return;
+    loadLinks();
+    api<{ draft: MailDraft | null }>(`/api/approvals/${a.id}`).then(({ draft: d }) => { if (d) { setDraft(d); setSend((x) => ({ ...x, subject: d.subject })); } }).catch(() => {});
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [a.id]);
+  const has = (k: string) => !!links?.some((x) => x.kind === k);
+  const mail = links?.find((x) => x.kind === "email");
   const toList = send.to.split(/[,\s;]+/).map((x) => x.trim()).filter(Boolean);
-  const blocked = ext && toList.some((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+  const badTo = toList.some((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+  const text = draft ? fillBlanks(`${send.subject}\n${draft.body}`, fill) : "";
+  const left = toList.length && !send.asIs ? findBlanks(text) : [];
+  const blocked = ext && (badTo || left.length > 0);
   const sending = ext && (send.slack || send.kakao || toList.length > 0);
-  const body = sending ? { send: { slack: send.slack || undefined, kakao: send.kakao || undefined, email: toList.length ? toList : undefined, subject: send.subject.trim() || undefined } } : {};
+  const body = sending ? { send: { slack: send.slack || undefined, kakao: send.kakao || undefined, email: toList.length ? toList : undefined, subject: send.subject.trim() || undefined,
+    ...(toList.length ? { fill, as_is: send.asIs || undefined } : {}) } } : {};
   const ui = !ext ? null : (
     <div className="sendto">
       <b style={{ fontSize: 14 }}>{tx("승인하면 어디로 보낼까요?")}</b>
-      {links.length === 0 ? <small className="muted">{tx("연결된 곳이 없어서 기록만 남겨요. 더 보기 › 외부 앱 연동에서 메일·슬랙·카톡을 연결할 수 있어요.")}</small> : (
+      {links === null ? <small className="muted">{tx("불러오는 중…")}</small> : (
         <>
-          <div className="chips">
-            {has("slack") && <button type="button" className={`chip ${send.slack ? "on" : ""}`} onClick={() => setSend({ ...send, slack: !send.slack })}>{tx("슬랙")}</button>}
-            {has("kakao") && <button type="button" className={`chip ${send.kakao ? "on" : ""}`} onClick={() => setSend({ ...send, kakao: !send.kakao })}>{tx("카카오톡(나에게)")}</button>}
-          </div>
-          {has("email") && (
+          {!mail && (
             <>
-              <input className="input" value={send.to} onChange={(e) => setSend({ ...send, to: e.target.value })} placeholder={tx("메일 받을 사람 (쉼표로 여러 명)")} inputMode="email" />
-              {toList.length > 0 && <input className="input" value={send.subject} maxLength={200} onChange={(e) => setSend({ ...send, subject: e.target.value })} placeholder={tx("메일 제목")} />}
-              {blocked && <small className="error">{tx("메일 주소를 확인해 주세요.")}</small>}
+              <small className="muted">{tx("이메일을 연결하면 승인할 때 바로 보낼 수 있어요. 연결하지 않고 승인하면 보내지 않고 기록만 남겨요.")}</small>
+              <button type="button" className="btn small" style={{ justifySelf: "start" }} onClick={() => setConnect(true)}><Icon name="mail" size={15} />{tx("내 이메일 연결하기")}</button>
             </>
           )}
-          <small className="muted">{tx("결과물 내용을 그대로 보내요. 먼저 결과물을 열어 확인해 주세요.")}</small>
+          {(has("slack") || has("kakao")) && <div className="chips">
+            {has("slack") && <button type="button" className={`chip ${send.slack ? "on" : ""}`} onClick={() => setSend({ ...send, slack: !send.slack })}>{tx("슬랙")}</button>}
+            {has("kakao") && <button type="button" className={`chip ${send.kakao ? "on" : ""}`} onClick={() => setSend({ ...send, kakao: !send.kakao })}>{tx("카카오톡(나에게)")}</button>}
+          </div>}
+          {mail && (
+            <>
+              <small className="muted">{tx("보내는 주소: {0}", [mail.label])}</small>
+              <input className="input" value={send.to} onChange={(e) => setSend({ ...send, to: e.target.value })} placeholder={tx("메일 받을 사람 (쉼표로 여러 명)")} aria-label={tx("메일 받을 사람 (쉼표로 여러 명)")} inputMode="email" />
+              {badTo && <small className="error">{tx("메일 주소를 확인해 주세요.")}</small>}
+              {toList.length === 0 ? <small className="muted">{tx("받는 사람을 비워 두면 메일을 보내지 않아요.")}</small> : (
+                <>
+                  <input className="input" value={send.subject} maxLength={200} onChange={(e) => setSend({ ...send, subject: e.target.value })} placeholder={tx("메일 제목")} aria-label={tx("메일 제목")} />
+                  {!!draft?.blanks.length && !send.asIs && (
+                    <div className="stack" style={{ gap: 6 }}>
+                      <small><b>{tx("빈칸을 채워 주세요")}</b></small>
+                      {draft.blanks.map((b) => (
+                        <label key={b} className="field">{b}<input className="input" value={fill[b] ?? ""} maxLength={500} onChange={(e) => setFill({ ...fill, [b]: e.target.value })} /></label>
+                      ))}
+                      {left.length > 0 && <button type="button" className="btn plain small" style={{ justifySelf: "start" }} onClick={() => setSend({ ...send, asIs: true })}>{tx("빈칸이 아니에요. 그대로 보내기")}</button>}
+                    </div>
+                  )}
+                  {draft && <details className="plan"><summary>{tx("보낼 메일 미리 보기")}</summary><div className="mailpre"><b>{fillBlanks(send.subject, fill)}</b><Markdown text={fillBlanks(draft.body, fill)} /></div></details>}
+                  {toList.length > 1 && <small className="muted">{tx("{0}명에게 한 통씩 따로 보내서, 서로의 주소는 보이지 않아요.", [toList.length])}</small>}
+                </>
+              )}
+            </>
+          )}
         </>
       )}
+      {connect && <MailDrawer onClose={() => { setConnect(false); loadLinks(); }} onDone={() => { setConnect(false); loadLinks(); }} toast={() => {}} />}
     </div>
   );
   return { ext, ui, body, blocked, sending };

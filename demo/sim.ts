@@ -20,7 +20,7 @@ import { AREAS } from "@/lib/org/areas";
 import { presetFor } from "@/lib/org/preset-for";
 import { PRESETS } from "@/lib/org/presets";
 import { ATLAS, leadSoul, memberSoul, withExtra } from "@/lib/org/soul";
-import { REVIEWER_RE, type Kind, type Org } from "@/lib/org/types";
+import { CHECKER_RE, REVIEWER_RE, type Kind, type Org } from "@/lib/org/types";
 import { josa, quoted } from "@/lib/ko";
 import { parseSchedule, whenText } from "@/lib/calendar";
 import { findDeadline, fromKst, makePlan, occurrences, parseDue, parsePages, parseRepeat, parseStart, planWords, PROPOSE_PAGES, repeatText, when, type Plan } from "@/lib/schedule";
@@ -431,7 +431,7 @@ async function workerRun(taskId: string) {
 
 function pickReviewer(team: Bot[], l: Bot | null, ownerId: string) {
   const others = team.filter((b) => b.id !== ownerId);
-  return others.find(isReviewer) ?? others.find((b) => b.model_tier === "reasoning") ?? others[0] ?? (l && l.id !== ownerId ? l : null);
+  return others.find((b) => CHECKER_RE.test(`${b.field ?? ""} ${b.title}`)) ?? others.find(isReviewer) ?? others.find((b) => b.model_tier === "reasoning") ?? others[0] ?? (l && l.id !== ownerId ? l : null);
 }
 
 async function reviewRun(taskId: string, delivId: string, authorSession: string) {

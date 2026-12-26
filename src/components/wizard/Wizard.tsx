@@ -68,8 +68,8 @@ export function Wizard() {
       // 다시 만들 때와 이름·목표만 정해 둔 프로젝트는 적어 둔 내용을 채워서 시작한다
       if (me.workspace?.goal) saved = { ...blank, kind: me.workspace.kind, name: me.workspace.name, goal: me.workspace.goal };
       try { const raw = localStorage.getItem(keyOf(id)); if (raw && !hasQuery("redo")) saved = { ...blank, ...JSON.parse(raw) }; } catch {}
-      const ai = await api<{ connections: { enabled: boolean }[]; server_key: boolean }>("/api/ai").catch(() => ({ connections: [], server_key: false }));
-      const n = ai.connections.filter((c) => c.enabled).length;
+      const ai = await api<{ connections: { enabled: boolean }[]; server_key: boolean; local: boolean }>("/api/ai").catch(() => ({ connections: [], server_key: false, local: false }));
+      const n = ai.connections.filter((c) => c.enabled).length + (ai.local ? 1 : 0);
       setAiCount(n);
       let skipped = false;
       try { skipped = sessionStorage.getItem("orchestra.aiSkip") === "1"; } catch {}

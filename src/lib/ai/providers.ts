@@ -9,7 +9,7 @@ import type { ModelTier } from "../models";
  * 모델 이름은 자주 바뀌므로 하드코딩하지 않고, 연결할 때 그 회사의 모델 목록을 받아
  * '좋아하는 이름 순서'로 골라 둔다. (없으면 목록의 첫 모델)
  */
-export type Provider = "gemini" | "groq" | "openrouter" | "anthropic" | "custom";
+export type Provider = "gemini" | "groq" | "openrouter" | "anthropic" | "custom" | "local";
 export type TierModels = Record<ModelTier, string[]>;
 
 export const PROVIDERS: Record<Provider, { name: string; base: string; free: boolean; keyUrl: string; keyLooksLike?: RegExp }> = trDeep({
@@ -18,10 +18,11 @@ export const PROVIDERS: Record<Provider, { name: string; base: string; free: boo
   openrouter: { name: "OpenRouter (무료 모델)", base: "https://openrouter.ai/api/v1", free: true, keyUrl: "https://openrouter.ai/keys", keyLooksLike: /^sk-or-[0-9A-Za-z_-]{20,}$/ },
   anthropic: { name: "클로드 (유료 키)", base: "https://api.anthropic.com", free: false, keyUrl: "https://console.anthropic.com/settings/keys", keyLooksLike: /^sk-ant-[0-9A-Za-z_-]{20,}$/ },
   custom: { name: "직접 연결", base: "", free: true, keyUrl: "" },
+  local: { name: "내 컴퓨터", base: "", free: true, keyUrl: "" }, // 실행파일 안에서 도는 AI (ai/local.ts)
 });
 
 // 난이도별로 '먼저 써 볼 모델 이름' 선호 순서 (정규식). 앞에서부터 목록에 있는 것을 고른다.
-const PREFER: Record<Exclude<Provider, "anthropic" | "custom">, Record<ModelTier, RegExp[]>> = {
+const PREFER: Record<Exclude<Provider, "anthropic" | "custom" | "local">, Record<ModelTier, RegExp[]>> = {
   gemini: {
     reasoning: [/gemini-[\d.]+-pro(?!.*(preview|exp|tts|image|vision))/, /gemini-[\d.]+-flash(?!-lite)(?!.*(preview|exp|tts|image|live))/],
     coding: [/gemini-[\d.]+-flash(?!-lite)(?!.*(preview|exp|tts|image|live))/, /gemini-[\d.]+-flash/],
@@ -43,7 +44,7 @@ const SKIP = /embed|whisper|tts|audio|image|vision|guard|moderation|transcri|ima
 /** 받은 모델 목록에서 난이도별 후보(최대 2개씩)를 고른다 */
 export function pickModels(provider: Provider, ids: string[]): TierModels {
   const clean = ids.map((i) => i.replace(/^models\//, "")).filter((i) => !SKIP.test(i));
-  if (provider === "custom" || provider === "anthropic" || !clean.length) {
+  if (provider === "custom" || provider === "local" || provider === "anthropic" || !clean.length) {
     const first = clean.slice(0, 1);
     return { reasoning: first, coding: first, light: first };
   }

@@ -16,7 +16,7 @@ function gen(s, key = "") {
   if (s.enum) return pickEnum(s.enum);
   if (s.anyOf) return gen(s.anyOf[0], key);
   const t = Array.isArray(s.type) ? s.type[0] : s.type;
-  if (t === "object") { const o = {}; for (const [k, v] of Object.entries(s.properties ?? {})) o[k] = k === "remember" ? [] : gen(v, k); return o; }
+  if (t === "object") { const o = {}; for (const [k, v] of Object.entries(s.properties ?? {})) o[k] = k === "remember" || (k === "issues" && s.properties.summary) ? [] : gen(v, k); return o; }
   if (t === "array") return Array.from({ length: Math.max(1, s.minItems ?? 1) }, () => gen(s.items, key));
   if (t === "boolean") return key === "ready" ? true : false;
   if (t === "number" || t === "integer") return s.minimum ?? 1;

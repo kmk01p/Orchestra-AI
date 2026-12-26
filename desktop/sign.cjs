@@ -9,6 +9,10 @@ exports.default = async (ctx) => {
   const res = ctx.electronPlatformName === "darwin" ? join(ctx.appOutDir, `${ctx.packager.appInfo.productFilename}.app`, "Contents", "Resources") : join(ctx.appOutDir, "resources");
   for (const f of ["server.js", ".next/static", "node_modules/next", "node_modules/@electric-sql/pglite", "db/migrations"])
     if (!existsSync(join(res, "server", f))) throw new Error(`Missing from the package: server/${f}`);
+  // 내 컴퓨터 AI 엔진: 이 컴퓨터 종류에 맞는 것이 들어갔는지
+  const bins = join(res, "engine", "node_modules", "@node-llama-cpp"), want = ctx.electronPlatformName === "darwin" ? (ctx.arch === 3 ? "mac-arm64-metal" : "mac-x64") : "win-x64";
+  for (const f of [join(res, "engine", ctx.electronPlatformName === "darwin" ? "node" : "node.exe"), join(res, "engine", "engine.mjs"), join(bins, want), join(res, "engine", "node_modules", "node-llama-cpp", "dist", "index.js")])
+    if (!existsSync(f)) throw new Error(`Missing from the package: ${f}`);
   if (ctx.electronPlatformName !== "darwin") return;
   const app = join(ctx.appOutDir, `${ctx.packager.appInfo.productFilename}.app`);
   if (process.platform === "darwin") execFileSync("codesign", ["--force", "--deep", "--sign", "-", app], { stdio: "inherit" });

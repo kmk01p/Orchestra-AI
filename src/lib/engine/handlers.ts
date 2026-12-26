@@ -9,16 +9,18 @@ import { getBot, getLead, log, say, setActivity, sleep, teamMembers, tell, type 
 import { mockCode, mockDeliverable, mockFromTemplate, mockHandoff, mockMeetingLine, mockMeetingSummary, mockReview, mockTriage } from "./mock";
 import { firstLine, guessKind, memoryBlock, remember, rememberRequest } from "../memory";
 import { fileBlock, fileBudget, fileList, templateOf } from "../files";
-import { deliver, notifyOwner, type SendChoice } from "../integrations";
+import { deliver, knownNames, notifyOwner, type SendChoice } from "../integrations";
 import { parseSchedule, whenText } from "../calendar";
 import { isCodeField, parseCode, resultMd, runInSandbox, sandboxEnabled, type SandboxResult } from "../sandbox";
 import { research } from "./research";
 import { designBrief, designOf, hidePhotos, noteDesign, planDesign, putPhotos, siteSoFar, type Design } from "./design";
-import { ensureSources } from "../web-text";
+import { ensureSources, needsMarket } from "../web-text";
 import { isWebWork } from "../look-text";
 import { HttpError } from "../http";
+import { falseClaims, looseStats, ReviewSchema, settle, wantsSend, wrongSums, type Verdict } from "./review";
 import { LONG_PAGES, occurrences, parseDue, parsePages, parseRepeat, parseStart, PROPOSE_PAGES, REPEAT_RE, repeatText, when, type Repeat } from "../schedule";
-import { alive, clean, getTask, isReviewer, ownerContext, ownRules, type Ctx, type TaskRow } from "./common";
+import { alive, clean, getTask, isChecker, isReviewer, ownerContext, ownRules, projectLine, type Ctx, type TaskRow } from "./common";
+import { mailDraft, wantsMail } from "../mail-text";
 import { docLine, docReview, docStart, isLong, pickText } from "./longdoc";
 import { AUTO_MIN, launch, planFor, planText, quickReply, remindDue, groupOf } from "./plan";
 import { AskSchema, checkDue, cleanAsks, guideBlock, listSuggestions } from "../guide";
@@ -105,6 +107,8 @@ export function findMember(team: BotRow[], name: string, hint = "", tier?: strin
 
 /** 팀장에게 온 말. ask: 되물은 질문에 답한 것이면 처음 부탁 / form: 질문 카드로 고른 답 / suggestionId: 제안에서 시작한 일 */
 type ManagerJob = { botId: string; text: string; source?: string; fileIds?: string[]; ask?: { request: string }; form?: boolean; suggestionId?: string };
+/** 연결해 둔 메일 주소 (없으면 null) */
+const mailAddress = async (db: PoolClient) => (await db.query<{ label: string }>(`SELECT label FROM integrations WHERE kind = 'email'`)).rows[0]?.label ?? null;
 /** 묻지 말고 바로 하라는 말 */
 const JUST_DO = /알아서|바로\s*(해|시작|만들|진행)|묻지\s*말|just do it|don't ask|you decide/i;
 
@@ -139,6 +143,15 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
   const rep = routine || p.suggestionId ? null : parseRepeat(saidText);
   if (rep) { await addRoutine(db, tenantId, lead, saidText, rep); return; }
 
+  // "내 이메일 연결해 줘" → 연결 버튼을 바로 보여 준다 (AI 호출 없음)
+  if (!routine && !p.form && !p.suggestionId && wantsMail(p.text)) {
+    const on = await mailAddress(db);
+    await say(db, tenantId, lead.id, on ? tx("이미 {0}로 연결돼 있어요. 보낼 메일을 말씀해 주시면 써 드리고, 결재해 주시면 그 주소로 보낼게요.", [on])
+      : tx("아래 버튼을 누르면 이메일을 연결할 수 있어요. 연결한 뒤에도 메일은 결재해 주신 것만 보내요."), null, "bot", on ? null : { type: "mail" });
+    await setActivity(db, lead.id, "idle");
+    return;
+  }
+
   // "12월 24일 3시 미팅 일정 잡아줘" → 팀 캘린더에 넣고 끝 (AI 호출 없음)
   const ev = routine || p.form || p.suggestionId ? null : parseSchedule(p.text);
   if (ev) {
@@ -166,6 +179,7 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
     if (vague) t = { ...t, action: "ask", reply: tx("더 잘 맞는 결과를 드리려고 몇 가지만 여쭤볼게요."), questions: vague };
   } else {
     const recent = await recentResults(db);
+    const mail = await mailAddress(db);
     const canAsk = !routine && !p.ask && !p.suggestionId && !JUST_DO.test(text);
     const system = `${lead.soul_md}
 
@@ -184,6 +198,7 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
 - 긴 문서(A4 ${LONG_PAGES}쪽 이상)는 쓰는 단계 하나에 pages를 정해서 한 팀원에게 통째로 맡긴다. 앱이 목차를 짜고 절마다 나눠 끝까지 쓰므로 여러 단계로 쪼개지 않는다. 그 앞에 조사 단계는 둘 수 있다.
 - 지시서(brief)에는 목표, 읽는 사람, 꼭 들어갈 내용, 참고할 파일 이름, 먼저 찾아볼 것, 분량, 완료 기준(처음 하는 사람이 보고 바로 따라 할 수 있는지)을 구체적으로 적는다. 분량을 임의로 줄이지 않는다.
 - 끝난 뒤 되돌릴 수 없는 실행(머지, 배포, 외부 발송, 결제, 수료증)이 필요한 단계만 approval_kind를 정한다. 초안·조사는 none.
+- 메일은 쓰는 것뿐 아니라 실제로 보낼 수도 있다. "못 보낸다"고 하지 말고 쓰는 일을 맡기면서 approval_kind를 external_email로 정한다. 받는 사람은 대표가 결재 카드에서 적는다. ${mail ? `연결된 메일: ${mail}` : "아직 메일이 연결되지 않았으니, 결재 카드의 [내 이메일 연결하기]를 누르면 보낼 수 있다고 reply에 한 문장으로 알린다"}
 - tier: 어려운 조사·설계는 reasoning, 코드·긴 글 만들기는 coding, 정리·요약·짧은 글은 light.
 - 팀원은 일하기 전에 인터넷에서 검색하고 사이트를 직접 읽을 수 있다(웹 검색). 조사·최신 정보·특정 사이트 확인이 필요한 일도 "인터넷을 못 본다"고 하지 말고 팀원에게 맡기며, 지시서에 찾아볼 것과 주소를 적는다.
 - 홈페이지·쇼핑몰 같은 웹 화면을 맡기면 팀원이 업종에 맞는 유명 사이트를 직접 열어 보고 하나를 골라 그 디자인을 따라 만든다. 대표가 참고할 브랜드나 사이트, 원하는 느낌을 말했으면 지시서에 그대로 적고, 말하지 않았으면 되묻지 않는다. 화면을 먼저 디자인 문서로만 만들게 나누지 말고 바로 열리는 화면을 맡긴다.
@@ -197,6 +212,9 @@ export async function managerHandle({ db, tenantId }: Ctx, p: ManagerJob) {
     t = (await callJSON({ db, tier: "light", source: "manager", system, messages: msgs, schema: TriageSchema, maxTokens: 2600 })).data;
     // 되물으면 안 되는 때인데 또 물으면, 물어보는 대신 받은 부탁 그대로 맡긴다
     if (t.action === "ask" && !(canAsk && t.questions.length)) t = { ...t, action: "delegate", questions: [], reply: t.steps.length ? t.reply : "", steps: t.steps.length ? t.steps : [{ member: "", title: (p.ask?.request ?? p.text).split("\n")[0].slice(0, 40), brief: text, tier: "coding", approval_kind: "none", approval_summary: "", pages: 0, together: false }] };
+    // 작은 AI는 "맡겼어요"라고 말만 하고 맡길 일을 비워 두기도 한다. 말한 대로 진짜 맡긴다
+    if (t.action !== "ask" && !t.steps.some((x) => x.title || x.brief) && team.length && (t.action === "delegate" || /맡겼|맡길게|맡기겠|맡깁니다|\b(assigned|handed (it|this)|delegated)\b/i.test(t.reply)))
+      t = { ...t, action: "delegate", steps: [{ member: team.find((m) => t.reply.includes(m.name))?.name ?? "", title: text.split("\n")[0].slice(0, 40), brief: text, tier: "coding", approval_kind: "none", approval_summary: "", pages: 0, together: false }] };
     // 반복하라는 말이 실제로 있었을 때만 예약한다
     if (!routine && t.repeat && !p.suggestionId && REPEAT_RE.test(saidText) && /^([01]\d|2[0-3]):[0-5]\d$/.test(t.repeat.at) && (t.repeat.days.length || t.repeat.month_day)) {
       await addRoutine(db, tenantId, lead, p.text, { days: t.repeat.days.length ? [...new Set(t.repeat.days)].sort() : [0, 1, 2, 3, 4, 5, 6], at: t.repeat.at, monthDay: t.repeat.month_day || null });
@@ -355,8 +373,12 @@ const WORKER_SYSTEM = `당신은 실무 워커입니다. 페르소나 없이, �
 - 읽는 사람은 이 업무를 처음 하는 대표입니다. 보고서·계획·조사처럼 긴 글은 "## 한눈에 보기"(결론과 추천을 3~5줄)로 시작하고, 전문 용어는 처음 나올 때 괄호로 짧게 풀고, 가정한 것은 "가정"이라고 적고, 끝에 "## 다음에 할 일"(누가 무엇을 언제, 3개까지)을 씁니다. 문구·답장 같은 짧은 글, 코드, 양식이 정해진 문서에는 이 형식을 쓰지 않습니다.
 - 일반론 대신 이 프로젝트의 상황에 맞는 구체적인 예, 숫자의 근거, 비교와 추천을 씁니다. 부탁에 없어도 이 분야에서 꼭 필요한 것은 빠뜨리지 않습니다.
 - 지시서에 분량이 있으면 그 분량을 채웁니다. 없으면 바로 쓸 수 있을 만큼 충분히 자세하게 씁니다: 배경·근거, 구체적인 방법과 순서, 표, 예시, 주의할 점까지. 요점만 줄이거나 "추후 작성"으로 미루지 않습니다. (문구·답장·한 줄 답처럼 원래 짧은 글은 짧게)
+- 참고 파일이 있으면 거기 있는 이름·가격·사실을 먼저 씁니다. 참고 파일에 답이 있는데 "경쟁사 A"나 "미공개"로 비워 두지 않습니다.
+- PPT·PDF·엑셀로 달라는 일이면 그 파일에 들어갈 내용을 글과 표로 모두 씁니다. 파일은 대표가 [내려받기]로 만듭니다. "파일 완성본"이라고 쓰지 않습니다.
 - 자료에 없는 실적·금액·이름·통계는 지어내지 않고 [대표 확인 필요: …]라고 씁니다.
-- 실제로 실행하지 않은 일(배포, 발송, 결제 등)을 했다고 쓰지 않습니다. 필요한 경우 "실행 전 확인 필요"라고 표시합니다.
+- 실제로 하지 않은 일(배포, 발송, 결제, 법률 검토, 승인, 서명, 인터뷰 등)을 했다고 쓰지 않습니다. 필요한 경우 "실행 전 확인 필요"라고 표시합니다.
+- 합계·이익·비율처럼 계산한 값은 답만 쓰지 말고 숫자로 된 식을 함께 씁니다. 예: "4,500,000 - 3,150,000 - 1,000,000 = 350,000". 앱이 식을 다시 계산해 확인합니다. 앞에서 구한 값과 뒤에 쓴 값이 같아야 합니다.
+- 문자나 이메일을 보내 달라는 일이면 보낼 글 자체(제목과 본문)를 완성합니다. 보고서나 절차 설명으로 바꾸지 않습니다. 보내기는 대표가 결재한 뒤에 합니다.
 - 리뷰 피드백이 주어지면 그 항목을 모두 반영합니다.
 ${FILE_RULE}
 ${WEB_RULE}`;
@@ -412,7 +434,7 @@ export async function workerRun(ctx: Ctx, p: { taskId: string }) {
     [tenantId, task.id, owner.id, label, model, budget])).rows[0].id;
   await db.query(`UPDATE tasks SET status = 'in_progress', start_at = NULL, resume_at = NULL, updated_at = now() WHERE id = $1`, [task.id]);
   await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'start',$3)`,
-    [tenantId, session, { text: tx("작업 시작 ({0}{1})", [model, downgraded ? tx(", 코인이 부족해 한 단계 저렴한 모델로 변경") : ""]) }]);
+    [tenantId, session, { text: tx("작업 시작 (먼저 써 볼 AI: {0}{1})", [model, downgraded ? tx(", 코인이 부족해 한 단계 저렴한 모델로 변경") : ""]) }]);
   if (before) await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`,
     [tenantId, session, { text: tx("앞 작업 결과 {0} 참고 자료로 받음", [quoted(before.title, "을/를")]) }]);
   await setActivity(db, owner.id, "working", label);
@@ -420,9 +442,10 @@ export async function workerRun(ctx: Ctx, p: { taskId: string }) {
 
   const team = await teamMembers(db);
   const handoffs = Number((await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM handoffs WHERE task_id = $1`, [task.id])).rows[0].n);
-  const others = team.filter((m) => m.id !== owner.id);
+  // 검수 담당에게는 만들기를 넘기지 않는다 (만든 사람이 자기 것을 확인하게 되므로)
+  const others = team.filter((m) => m.id !== owner.id && !isReviewer(m));
   const code = isCodeField(owner.field);
-  const mem = await memoryBlock(db, `${task.title} ${task.brief.split("\n")[0].replace(/^목표:\s*/, "")}`, owner.id);
+  const mem = await memoryBlock(db, `${task.title} ${task.brief.split("\n")[0].replace(/^목표:\s*/, "")}`, owner.id, { title: task.title, noResults: needsMarket(`${task.title}\n${task.brief}`) });
   if (mem.memories.length) await db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`,
     [tenantId, session, { text: tx("회사 기억 {0}개를 참고함", [mem.memories.length]) }]);
   // 참고 파일: 올린 파일은 모두 참고한다 (고른 파일은 더 많이, 나머지는 이 일과 관련 있는 부분 위주로)
@@ -463,7 +486,7 @@ export async function workerRun(ctx: Ctx, p: { taskId: string }) {
         look = await planDesign(db, tenantId, task, session, await ownerContext(db)).catch((e) => { if (isRest(e)) throw e; return null; });
         await setActivity(db, owner.id, "working", label);
       }
-      const canHand = handoffs < 2 && others.length > 0;
+      const canHand = handoffs < 2 && others.length > 0 && !task.feedback; // 고치는 중에는 넘기지 않고 끝까지 한다
       const user = `# 작업 지시서
 프로젝트: ${task.project}
 작업: ${task.title}
@@ -594,16 +617,10 @@ const CODE_RULES_NO_RUN = `
 // ─────────────────────────────────────────────────────────────
 // 3) 독립 리뷰: 작성 세션과 분리된 새 세션에서 '다른' 팀장이 검수
 // ─────────────────────────────────────────────────────────────
-const ReviewSchema = z.object({
-  verdict: z.enum(["pass", "revise"]).describe("pass=통과, revise=수정 필요"),
-  summary: z.string().describe("검수 결과 한두 문장"),
-  issues: z.array(z.string()).describe("수정이 필요한 구체적 항목들 (pass면 빈 배열 가능)"),
-});
-
-/** 확인할 사람: 만든 팀원이 아닌 검수 담당 → 다른 팀원(깊이 생각) → 다른 팀원 → 팀장 */
+/** 확인할 사람: 만든 팀원이 아닌 검수 전담 → 채점·평가 담당 → 다른 팀원(깊이 생각) → 다른 팀원 → 팀장 */
 export function pickReviewer(team: BotRow[], lead: BotRow | null, ownerId: string) {
   const others = team.filter((b) => b.id !== ownerId);
-  return others.find(isReviewer) ?? others.find((b) => b.model_tier === "reasoning") ?? others[0] ?? (lead && lead.id !== ownerId ? lead : null);
+  return others.find(isChecker) ?? others.find(isReviewer) ?? others.find((b) => b.model_tier === "reasoning") ?? others[0] ?? (lead && lead.id !== ownerId ? lead : null);
 }
 
 export async function reviewRun(ctx: Ctx, p: { taskId: string; deliverableId: string; authorSessionId: string; reviewSessionId?: string; reviewerId?: string }) {
@@ -620,7 +637,7 @@ export async function reviewRun(ctx: Ctx, p: { taskId: string; deliverableId: st
   const long = (await db.query(`SELECT 1 FROM doc_sections WHERE task_id = $1 LIMIT 1`, [task.id])).rowCount ? isLong(task, owner) : false;
   const deliverable = (await db.query<{ content: string; version: number }>(`SELECT content, version FROM deliverables WHERE id = $1`, [p.deliverableId])).rows[0];
 
-  let verdict: z.infer<typeof ReviewSchema>;
+  let verdict: Verdict;
   if (!reviewer) {
     // 만든 사람 ≠ 확인한 사람 규칙: 확인할 사람이 없으면 끝낼 수 없다 (DB도 막는다)
     await db.query(`UPDATE tasks SET status = 'failed', updated_at = now() WHERE id = $1`, [task.id]);
@@ -661,42 +678,61 @@ export async function reviewRun(ctx: Ctx, p: { taskId: string; deliverableId: st
       if (long) {
         const v = await docReview(ctx, task, reviewer, session);
         if (!v) { if ((await alive(db, task.id, session)) !== "gone") await enqueue(db, tenantId, "review.run", { taskId: p.taskId, deliverableId: p.deliverableId, authorSessionId: p.authorSessionId, reviewSessionId: session, reviewerId: reviewer.id }, 0.2); return; }
-        verdict = v;
+        verdict = { notes: [], ...v };
       } else if ((await isMock(db))) {
         await sleep(4500);
-        verdict = mockReview(task, deliverable.version);
+        verdict = { notes: [], ...mockReview(task, deliverable.version) };
       } else {
         const look = await designOf(db, task.id);
+        const refs = (await fileBlock(db, `${task.title} ${task.brief.slice(0, 2000)}`, task.file_ids ?? [], fileBudget())).text;
         const r = await callJSON({
           db, tier: reviewer.model_tier === "light" ? "coding" : reviewer.model_tier, source: "worker", workerSessionId: session,
-          system: `당신은 독립 검수자입니다. 작성자와 분리된 세션에서 산출물이 작업 지시서를 충족하는지 엄격하지만 공정하게 확인합니다.
-사소한 문체 취향은 문제로 삼지 않고, 지시서의 목표·완료 기준을 못 채웠거나 사실 오류·위험이 있을 때만 revise로 판정합니다.
-이 업무를 처음 하는 대표가 읽고 바로 다음 행동을 할 수 있는지, 이 분야에서 꼭 필요한 것(절차, 규정, 비용, 안전)이 빠져 잘못된 결정을 하게 만들지 않는지도 봅니다. 고칠 점은 무엇을 어떻게 바꿀지 구체적으로 씁니다.${lastTry ? "\n이미 여러 번 고친 결과물입니다. 사실 오류나 위험이 있을 때만 revise로 하고, 나머지 아쉬운 점은 summary에 적고 pass로 판정합니다." : ""}
-'실행 결과 (샌드박스)'가 있으면 실제로 돌려 본 결과이니 꼭 확인합니다. 회사 기억(대표의 선호)과 어긋나면 고치게 합니다. 참고 파일이 있으면 산출물이 파일 내용과 맞는지도 확인합니다.
-산출물이 내용을 쓰지 않고 "파일 생성 중", "준비되면 전달"처럼 미루기만 하면 revise로 판정합니다 (파일은 대표가 [내려받기]로 만듭니다). '대표가 정한 우리 팀 규칙'이 있으면 어긴 곳이 없는지도 확인합니다.${look ? `
-웹 화면이면 아래 디자인 기준을 실제로 따랐는지 봅니다. 배치·글씨·색·사진이 기준과 크게 다르거나, 기본 모양 그대로라 밋밋하거나, 페이지가 비었거나, 참고한 사이트의 이름·로고·문구를 그대로 썼으면 revise로 판정하고 고칠 곳을 구체적으로 씁니다. 끝의 '참고한 디자인'은 앱이 붙인 안내이니 문제 삼지 않습니다.
-${look.block.slice(0, 2500)}` : ""}${await ownRules(db)}${await guideBlock(db)}`,
+          system: `당신은 독립 검수자입니다. 작성자와 분리된 세션에서, 산출물이 작업 지시서가 부탁한 것을 해냈는지 확인합니다.
+기준은 작업 지시서${look ? "와 아래 디자인 기준" : ""}뿐입니다. 이 작업 하나만 보고, 지시서에 없는 것을 새로 요구하지 않습니다.
+
+찾은 것은 issues에 하나씩 적습니다.
+- missing: 지시서가 분명히 요구한 것이 산출물에 없음. quote에 지시서의 그 구절을 그대로 옮겨 적습니다.
+- wrong: 사실, 계산, 앞뒤 내용이 틀림. quote에 산출물의 틀린 구절을 그대로 옮겨 적습니다. 지어낸 이름·가격·통계·출처, 하지 않은 일(법률 검토, 승인, 발송)을 했다고 쓴 것도 여기에 넣습니다.
+- risk: 그대로 쓰면 누군가 다치거나 법을 어기거나 돈을 잃음. quote에 산출물의 그 구절을 옮겨 적습니다.
+- nice: 있으면 더 좋은 것, 문체 취향, 다음에 할 일. 이것 때문에 되돌리지 않습니다.
+문제가 없으면 issues를 빈 배열로 둡니다. 억지로 찾지 않습니다.
+
+문제로 삼지 않는 것:
+- 대표 승인, 서명, 실제 발송, 배포가 아직 안 된 것. 검수가 끝난 뒤 앱이 대표에게 따로 결재를 받습니다. 산출물은 그 전의 초안입니다.
+- PDF·워드·엑셀·PPT 파일이 따로 없는 것. 파일은 대표가 [내려받기]로 만듭니다. 내용이 다 쓰여 있으면 됩니다. 다만 내용 없이 "파일 생성 중"처럼 미루기만 했으면 missing입니다.
+- [대표 확인 필요: …]나 [아이 이름]처럼 대표만 아는 것을 빈칸으로 남긴 것.
+- 다른 팀원이 맡을 일(법률 검토, 상담, 채용, 다른 문서)이 이 산출물에 없는 것. 지시서가 요구했을 때만 봅니다.${task.round_trips > 0 && task.feedback ? `
+
+이 산출물은 아래 의견을 받고 고친 것입니다. 이 의견이 반영됐는지부터 확인합니다. 지난번에 말하지 않은 것을 새로 요구하지 말고, 새로 생긴 틀린 곳만 더 적습니다.
+${task.feedback.slice(0, 2000)}` : ""}${look ? `
+
+웹 화면이니 아래 디자인 기준을 실제로 따랐는지도 봅니다. 배치·글씨·색·사진이 기준과 크게 다르거나, 기본 모양 그대로라 밋밋하거나, 페이지가 비었거나, 참고한 사이트의 이름·로고·문구를 그대로 썼으면 missing(quote는 디자인 기준의 구절)이나 wrong으로 적습니다. 끝의 '참고한 디자인'은 앱이 붙인 안내이니 문제 삼지 않습니다.
+${look.block.slice(0, 2500)}` : ""}
+'실행 결과 (샌드박스)'가 있으면 실제로 돌려 본 결과이니 꼭 확인합니다. 계산식의 답은 앱이 따로 다시 계산합니다.${await ownRules(db)}${await projectLine(db)}`,
           refs: [
-            { title: tx("회사 기억"), text: (await memoryBlock(db, `${task.title} ${task.brief.split("\n")[0].replace(/^목표:\s*/, "")}`)).text },
+            { title: tx("회사 기억"), text: (await memoryBlock(db, `${task.title} ${task.brief.split("\n")[0].replace(/^목표:\s*/, "")}`, undefined, { title: task.title, noResults: needsMarket(`${task.title}\n${task.brief}`) })).text },
             { title: tx("참고 파일"), text: (await fileBlock(db, `${task.title} ${task.brief.slice(0, 2000)}`, task.file_ids ?? [], Math.floor(fileBudget() / 2))).text },
           ],
           budget: 30000, onStep: (t) => db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`, [tenantId, session, { text: t }]),
           messages: [{ role: "user", content: tx("# 작업 지시서\n{0}\n\n# 산출물 v{1}\n{2}", [task.brief, deliverable.version, deliverable.content.slice(0, 30000)]) }],
           schema: ReviewSchema, maxTokens: 2048, effort: "low",
         });
-        verdict = r.data;
+        const sums = wrongSums(deliverable.content).map((x) => tx("계산이 틀렸어요. {0} 의 답은 {1}인데 {2}(으)로 적혀 있어요. 이 숫자와, 이 숫자를 쓴 다른 곳도 모두 고쳐 주세요.", [x.expr, x.right, x.said]))
+          .concat(falseClaims(deliverable.content).map((x) => tx("\"{0}\"라고 썼지만 실제로 검토받은 적이 없어요. 이런 말을 모두 지우고 \"법률 검토 필요\"로 바꿔 주세요.", [x])))
+          .concat(looseStats(deliverable.content, `${task.brief}\n${refs}`).map((x) => tx("\"{0}\"라는 통계는 받은 자료에 없어요. 이 문장을 지우거나 참고 파일에 있는 내용으로 바꿔 주세요.", [x])));
+        verdict = settle(r.data, { basis: `${task.title}\n${task.brief}\n${await ownRules(db)}\n${look?.block ?? ""}`, content: deliverable.content, last: lastTry, sums });
       }
     } catch (e) {
       if ((await alive(db, task.id, session)) === "gone") return;
       // 무료 한도 때문에 못 본 것은 '통과'가 아니다: 쉬었다가 다시 검수한다
       if (isRest(e)) { if (!long) await db.query(`UPDATE worker_sessions SET status = 'failed', ended_at = now() WHERE id = $1`, [session]); throw e; }
-      verdict = { verdict: "pass", summary: tx("확인 중 오류가 나서 실행 결과와 형식만 확인했어요 ({0})", [(e as Error).message.slice(0, 80)]), issues: [] };
+      verdict = { verdict: "pass", summary: tx("확인 중 오류가 나서 실행 결과와 형식만 확인했어요 ({0})", [(e as Error).message.slice(0, 80)]), issues: [], notes: [] };
     }
     if ((await alive(db, task.id, session)) === "gone") return;
     // 규칙: 실행해서 실패한 코드는 통과시킬 수 없다 (검수자 판단과 관계없이)
     if (runFailed) {
       const why = (run!.timed_out ? "시간 안에 끝나지 않았어요" : (run!.stderr || run!.stdout).split("\n").filter((l) => l.trim()).slice(0, 3).join(" / ")).slice(0, 240);
-      verdict = { verdict: "revise", summary: tx("코드를 실행해 보니 테스트가 실패했어요. {0}", [verdict.verdict === "revise" ? verdict.summary : ""]).trim(),
+      verdict = { notes: verdict.notes, verdict: "revise", summary: tx("코드를 실행해 보니 테스트가 실패했어요. {0}", [verdict.verdict === "revise" ? verdict.summary : ""]).trim(),
         issues: [tx("실행 테스트 실패: {0}", [why || tx("종료 코드 {0}", [run!.exit_code])]), ...(verdict.verdict === "revise" ? verdict.issues : [])] };
     } else if (run && !run.error && verdict.verdict === "pass") {
       verdict = { ...verdict, summary: tx("{0} 코드도 샌드박스에서 실행해 통과했어요.", [verdict.summary]) };
@@ -706,13 +742,16 @@ ${look.block.slice(0, 2500)}` : ""}${await ownRules(db)}${await guideBlock(db)}`
     await setActivity(db, reviewer.id, "idle");
     await db.query(`UPDATE tasks SET reviewer_bot_id = $2 WHERE id = $1`, [task.id, reviewer.id]);
   }
+  // 되돌릴 만큼은 아닌 의견은 숨기지 않고 검수 의견에 함께 남긴다
+  if (verdict.notes.length) verdict.summary = `${verdict.summary} ${tx("참고 의견: {0}", [verdict.notes.slice(0, 3).map((n) => n.slice(0, 160)).join(" / ")])}`.trim();
   await db.query(`UPDATE tasks SET review_note = $2 WHERE id = $1`, [task.id, verdict.summary]);
 
   if (verdict.verdict === "revise") {
     const max = (await db.query<{ m: number }>(`SELECT max_round_trips m FROM org_rules WHERE is_active`)).rows[0]?.m ?? 3;
     if (task.round_trips + 1 > max) {
       await db.query(`UPDATE tasks SET status = 'failed', updated_at = now() WHERE id = $1`, [task.id]);
-      await tell(db, tenantId, tx("{0} 고치기 {1}번을 넘어 멈췄어요. 끝없이 반복하지 않도록 정한 규칙이에요. 지시를 조금 바꿔서 다시 말씀해 주세요.", [quoted(task.title, "이/가"), max]), task.id);
+      await tell(db, tenantId, tx("{0} 고치기 {1}번을 넘어 멈췄어요. 끝없이 반복하지 않도록 정한 규칙이에요. 지시를 조금 바꿔서 다시 말씀해 주세요.", [quoted(task.title, "이/가"), max])
+        + (verdict.issues.length ? `\n${tx("마지막까지 남은 문제:")}\n${verdict.issues.slice(0, 3).map((i) => `- ${i.slice(0, 200)}`).join("\n")}` : ""), task.id);
       await log(db, tenantId, owner.id, tx("\"{0}\" 왕복 상한 도달로 중단", [task.title]));
       return;
     }
@@ -730,8 +769,10 @@ ${look.block.slice(0, 2500)}` : ""}${await ownRules(db)}${await guideBlock(db)}`
   const plan = later ? null : await planWrites(db, task, deliverable.content, null).catch((e) => { didPlugin = tx("플러그인에서 할 일은 정하지 못했어요: {0}", [(e as Error).message.slice(0, 120)]); return null; });
   if (plan?.mode === "auto" && !task.approval_kind) didPlugin = await doPlugin({ db, tenantId }, plan.actions, p.deliverableId, task.title);
   const askPlugin = plan && !didPlugin ? plan.actions : null; // 결재할 일
-  const kind = task.approval_kind ?? (askPlugin ? "plugin_action" : null);
-  const what = [task.approval_kind ? task.approval_summary ?? task.title : "", ...(askPlugin ?? []).map((a) => a.summary)].filter(Boolean).join(" · ").slice(0, 400);
+  // 바깥으로 보내 달라는 일인데 팀장이 결재를 빠뜨렸으면 여기서 챙긴다 (보내기는 늘 대표가 정한다)
+  const send = !later && !task.approval_kind && !askPlugin && wantsSend(`${task.title}\n${task.brief}`) && (await activeRules(db)).approval_kinds.includes("external_email");
+  const kind = task.approval_kind ?? (askPlugin ? "plugin_action" : send ? "external_email" : null);
+  const what = [task.approval_kind ? task.approval_summary ?? task.title : send ? tx("{0} 발송", [task.title]) : "", ...(askPlugin ?? []).map((a) => a.summary)].filter(Boolean).join(" · ").slice(0, 400);
 
   const checker = reviewer ? tx("{0} 확인했어요", [josa(reviewer.name, "이/가")]) : tx("확인을 마쳤어요");
   if (kind) {
@@ -806,7 +847,7 @@ export async function approvalAfter({ db, tenantId }: Ctx, p: { approvalId: stri
     if (send && (send.slack || send.kakao || send.email?.length)) {
       const d = (await db.query<{ title: string; content: string }>(
         `SELECT title, content FROM deliverables WHERE ${a.payload.deliverableId ? "id = $1" : "task_id = $1 ORDER BY version DESC LIMIT 1"}`, [a.payload.deliverableId ?? task.id])).rows[0];
-      if (d) sent = await deliver(db, send, send.subject?.trim() || task.title, d.content);
+      if (d) sent = await deliver(db, send, send.subject?.trim() || mailDraft(d.content, task.title, await knownNames(db)).subject, d.content);
     }
     // 플러그인: 결재한 만들기·저장을 실제로 한다. 두 번 만들지 않게, 하기 전에 표시부터 남긴다
     let plugged = "";

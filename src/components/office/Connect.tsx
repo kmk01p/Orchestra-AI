@@ -2,6 +2,7 @@
 import { tx } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Icon } from "../Icon";
+import { googleAppPassword, mailService } from "@/lib/mail-text";
 import { api, CopyButton, Drawer } from "../ui";
 import { timeAgo } from "./types";
 
@@ -16,6 +17,20 @@ export function useIntegrations() {
 }
 
 const ext = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer">{label}<Icon name="external" size={12} /></a>;
+
+/** 내 이메일 연결하기: 결재 카드·대화·더 보기에서 바로 연다 */
+export function MailDrawer({ onClose, onDone, toast }: { onClose: () => void; onDone?: () => void; toast: (m: string) => void }) {
+  const { list, load } = useIntegrations();
+  const it = list?.find((x) => x.kind === "email");
+  return (
+    <Drawer title={tx("내 이메일 연결하기")} onClose={onClose}>
+      <p className="muted" style={{ margin: 0 }}>{tx("팀이 쓴 메일을 내 주소로 보낼 수 있게 해요. 메일은")}{" "}<b>{tx("대표님이 결재한 것만")}</b>{tx(" 나가요. 받은 메일은 읽지 않아요.")}</p>
+      {list === null ? <p className="muted">{tx("불러오는 중…")}</p>
+        : it ? <Service kind="email" icon="mail" name={tx("메일")} desc={tx("결재가 난 메일을 실제로 보내기, 나에게 알림")} it={it} open={false} setOpen={() => {}} reload={load} toast={toast}>{null}</Service>
+        : <div className="card stack conn"><MailForm done={() => { load(); onDone?.(); }} toast={toast} /></div>}
+    </Drawer>
+  );
+}
 
 /** 외부 앱 연동: 슬랙 · 메일 · 카카오톡 · 캘린더 (모두 '간단 연결' 방식) */
 export function ConnectDrawer({ onClose, toast }: { onClose: () => void; toast: (m: string) => void }) {
@@ -111,7 +126,9 @@ function MailForm({ done, toast }: { done: () => void; toast: (m: string) => voi
   const [busy, setBusy] = useState(false), [err, setErr] = useState("");
   return (
     <form className="stack" onSubmit={async (e) => {
-      e.preventDefault(); setBusy(true); setErr("");
+      e.preventDefault(); setErr("");
+      if (p === "gmail" && !googleAppPassword(f.pass)) { setErr(tx("구글 앱 비밀번호는 영문 16자리예요. 평소 쓰는 구글 비밀번호는 넣지 말고, 위의 [앱 비밀번호 만들기]에서 새로 만들어 넣어 주세요.")); return; }
+      setBusy(true);
       try {
         await api("/api/integrations", "POST", { kind: "email", preset: p, user: f.user.trim(), pass: f.pass, from_name: f.from_name.trim() || undefined,
           ...(p === "custom" ? { host: f.host.trim(), port: Number(f.port) || 465 } : {}) });
@@ -120,13 +137,13 @@ function MailForm({ done, toast }: { done: () => void; toast: (m: string) => voi
     }}>
       <div className="chips">{PRESETS.map(([k, n]) => <button type="button" key={k} className={`chip ${p === k ? "on" : ""}`} onClick={() => setP(k)}>{n || tx("직접 입력")}</button>)}</div>
       <ol className="howto">
-        {p === "gmail" && <><li>{tx("구글 계정에서 2단계 인증을 켜요.")}</li><li>{ext("https://myaccount.google.com/apppasswords", tx("앱 비밀번호 만들기"))} {tx("에서 16자리 비밀번호를 만들어 아래에 넣어요.")}</li></>}
+        {p === "gmail" && <><li>{ext("https://myaccount.google.com/signinoptions/twosv", tx("2단계 인증 켜기"))} {tx("이미 켜져 있으면 넘어가요.")}</li><li>{ext("https://myaccount.google.com/apppasswords", tx("앱 비밀번호 만들기"))} {tx("에서 16자리 비밀번호를 만들어 아래에 넣어요.")}</li></>}
         {p === "naver" && <><li>{tx("네이버 메일 › 환경설정 › POP3/IMAP 설정에서 'IMAP/SMTP 사용'을 켜요.")}</li><li>{tx("2단계 인증을 쓰면 '애플리케이션 비밀번호'를 만들어 넣어요.")}</li></>}
         {p === "outlook" && <><li>{tx("마이크로소프트가 새 아웃룩 계정의 SMTP를 막아 둔 경우가 많아요. 안 되면 지메일이나 네이버를 써 주세요.")}</li><li>{tx("회사 계정이면 관리자가 'SMTP 인증'을 켜 줘야 해요.")}</li></>}
         {p === "custom" && <li>{tx("메일 업체가 알려 준 SMTP 서버 주소와 포트를 넣어요. (보통 465 또는 587)")}</li>}
         <li>{tx("일반 로그인 비밀번호는 넣지 마세요. 앱 전용 비밀번호만 써요.")}</li>
       </ol>
-      <label className="field">{tx("보내는 메일 주소")}<input className="input" type="email" value={f.user} onChange={(e) => setF({ ...f, user: e.target.value })} placeholder="me@gmail.com" autoComplete="off" /></label>
+      <label className="field">{tx("보내는 메일 주소")}<input className="input" type="email" value={f.user} onChange={(e) => { setF({ ...f, user: e.target.value }); const s = mailService(e.target.value); if (s) setP(s); }} placeholder="me@gmail.com" autoComplete="off" /></label>
       <label className="field">{tx("앱 비밀번호")}<input className="input" type="password" value={f.pass} onChange={(e) => setF({ ...f, pass: e.target.value })} autoComplete="new-password" /></label>
       {p === "custom" && (
         <div className="row" style={{ flexWrap: "nowrap" }}>

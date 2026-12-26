@@ -658,7 +658,7 @@ type Body = Record<string, unknown>;
 function route(method: string, path: string, q: URLSearchParams, b: Body): unknown {
   const m = (re: RegExp) => path.match(re);
   let r: RegExpMatchArray | null;
-  if (path === "/api/health") return { ok: true, db: true, stuck_jobs: 0, version: "2.4.0-demo", sandbox: "demo" };
+  if (path === "/api/health") return { ok: true, db: true, stuck_jobs: 0, version: "2.4.1-demo", sandbox: "demo" };
   // 계정 (체험판: 이 브라우저 안에서만)
   if (path === "/api/auth/signup") {
     if (!/^\S+@\S+\.\S+$/.test(String(b.email ?? ""))) throw new HttpErr(400, "입력한 내용을 다시 확인해 주세요.");

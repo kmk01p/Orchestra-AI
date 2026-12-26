@@ -1,4 +1,4 @@
-# 오케스트라: 팀장 한 명에게 말하면 AI 팀이 일해요 (v2.4.0)
+# 오케스트라: 팀장 한 명에게 말하면 AI 팀이 일해요 (v2.4.1)
 
 [English](README.md) · 한국어
 
@@ -18,16 +18,16 @@
 
 | 컴퓨터 | 파일 |
 |---|---|
-| Windows 10 / 11 | [Orchestra-2.4.0-win-x64.exe](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.0/Orchestra-2.4.0-win-x64.exe) |
-| 애플 칩 Mac (M1 이상) | [Orchestra-2.4.0-mac-arm64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.0/Orchestra-2.4.0-mac-arm64.zip) |
-| 인텔 칩 Mac | [Orchestra-2.4.0-mac-x64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.0/Orchestra-2.4.0-mac-x64.zip) |
+| Windows 10 / 11 | [Orchestra-2.4.1-win-x64.exe](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.1/Orchestra-2.4.1-win-x64.exe) |
+| 애플 칩 Mac (M1 이상) | [Orchestra-2.4.1-mac-arm64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.1/Orchestra-2.4.1-mac-arm64.zip) |
+| 인텔 칩 Mac | [Orchestra-2.4.1-mac-x64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.1/Orchestra-2.4.1-mac-x64.zip) |
 
 아직 공식 서명과 공증을 받기 전이라 Windows나 macOS 경고가 표시될 수 있어요.
 
 - Windows: SmartScreen 창이 나오면 **추가 정보**, **실행**을 차례로 누르세요.
 - Mac: 막히면 **시스템 설정 › 개인정보 보호 및 보안**에서 **그래도 열기**를 누르세요.
 
-**받은 파일이 원본인지 확인하기:** 설치 파일은 [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v2.4.0)에, 확인값(SHA-256)은 [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.0/SHA256SUMS.txt)에 있어요. Mac 터미널에서는 `shasum -a 256 <파일>`, Windows PowerShell에서는 `Get-FileHash <파일>`을 실행하세요. 값이 같으면(대소문자는 상관없어요) 우리가 올린 파일 그대로예요. 다르면 열지 마세요.
+**받은 파일이 원본인지 확인하기:** 설치 파일은 [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v2.4.1)에, 확인값(SHA-256)은 [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.1/SHA256SUMS.txt)에 있어요. Mac 터미널에서는 `shasum -a 256 <파일>`, Windows PowerShell에서는 `Get-FileHash <파일>`을 실행하세요. 값이 같으면(대소문자는 상관없어요) 우리가 올린 파일 그대로예요. 다르면 열지 마세요.
 
 ## v2.2에서 새로 생긴 것
 | 기능 | 하는 일 |

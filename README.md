@@ -2,6 +2,10 @@
 
 English · [한국어](README.ko.md)
 
+[![AI team members working at their desks in the Orchestra office](docs/screens/office-en.jpg)](https://orchestra-ai-team.vercel.app/demo?lang=en&start=office)
+
+The office shows who is working on what. Click the picture to try the live demo, no install needed.
+
 Orchestra is a free, non-profit app that gives you an AI team. You only talk to one **team lead**. The lead splits the work, hands it to the right **members**, another member reviews it, and you approve only what can't be undone (sending, publishing, paying).
 
 The desktop app can run an AI on your own computer: it checks your memory, chip and free space, recommends a model that fits, and downloads it with one button. No key needed. For bigger jobs, add free AI keys (Gemini, Groq, OpenRouter free models, or any OpenAI-compatible address). With neither, it runs in trial mode with sample answers.

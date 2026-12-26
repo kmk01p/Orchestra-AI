@@ -1,3 +1,4 @@
+import { VERSION } from "@/lib/version";
 import "server-only";
 /**
  * 플러그인 연결 (MCP: AI와 바깥 도구를 잇는 공통 약속). 캔바·노션·깃허브처럼 MCP 주소가 있는 곳은 코드를 고치지 않고 바로 붙는다.
@@ -44,7 +45,7 @@ function oauth(t: Target, state = "", onUrl?: (u: string) => void): OAuthClientP
 
 const LIMIT = 25_000;
 async function open(t: Target): Promise<Client> {
-  const make = () => new Client({ name: "orchestra", version: "2.3.5" }, { capabilities: {} });
+  const make = () => new Client({ name: "orchestra", version: VERSION }, { capabilities: {} });
   if (t.kind === "local") {
     if (!isLocal()) throw new HttpError(400, "내 컴퓨터 프로그램은 혼자 쓰는 설치형에서만 연결할 수 있어요.");
     const { getDefaultEnvironment, StdioClientTransport } = await import("@modelcontextprotocol/client/stdio");

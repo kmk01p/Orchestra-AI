@@ -26,6 +26,7 @@ import { LibraryTab } from "./Library";
 import { RoadmapTab } from "./Roadmap";
 import { StepsCard, useSuggestions } from "./Suggest";
 import { CalendarTab } from "./Calendar";
+import { UsageCard } from "./Usage";
 
 type Open = null | "team" | "meeting" | "hire" | "recipes" | "routines" | "me" | "safety" | "more" | "ai" | "memory" | "lang" | "files" | "connect" | "mail" | "plugins" | "design";
 type Tab = "chat" | "road" | "office" | "calendar" | "work" | "results";
@@ -230,6 +231,7 @@ export function OfficeApp() {
       {tab === "work" && <WorkTab st={st} toast={say} onMember={setMember} onRecipes={() => setOpen("recipes")} />}
       {tab === "results" && <LibraryTab toast={say} />}
 
+      {!tour && !open && !call && !room && !member && !full && <UsageCard done={st.tasks.filter((t) => t.status === "done").length} toast={say} />}
       {toast && <div className="toast" role="status">{toast}</div>}
 
       <nav className="tabbar" aria-label={tx("메뉴")}>

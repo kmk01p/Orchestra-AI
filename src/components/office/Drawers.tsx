@@ -1,4 +1,5 @@
 "use client";
+import { UsageSetting } from "./Usage";
 import { KINDS } from "@/lib/org/kinds";
 import { tx } from "@/lib/i18n";
 import { readSite } from "@/lib/preview/files";
@@ -495,6 +496,7 @@ export function SettingsModal({ onClose, toast, start = "me" }: { onClose: () =>
           <div className="field">{tx("우리 팀만의 규칙")}{" "}<small>{tx("한 줄씩 적으면 모든 팀원이 일할 때마다 지켜요")}</small>
             <CustomRules value={s.custom_rules ?? []} onChange={(custom_rules) => save({ custom_rules }, tx("규칙을 저장했어요. 다음 일부터 지켜요."))} />
           </div>
+          <UsageSetting toast={toast} />
           <details className="card">
             <summary style={{ cursor: "pointer", fontWeight: 700 }}>{tx("항상 지키는 규칙")}</summary>
             <ul className="muted" style={{ marginBottom: 0 }}>

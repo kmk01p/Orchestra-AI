@@ -1178,3 +1178,10 @@ details.plan dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:
 .localbanner { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
 .localbanner > span { display: grid; flex: 1 1 220px; }
 .localbanner > svg { color: var(--acc); flex: none; }
+
+/* 익명 통계 동의 · 한 문항 설문 (v2.4): 일을 가리지 않게 위쪽 구석에 작게 (아래 글상자와 보내기 버튼을 덮지 않는다) */
+.usagecard { position: fixed; right: 16px; top: 84px; z-index: 60; width: min(380px, calc(100vw - 32px)); display: grid; gap: 10px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 40px rgba(16,24,40,.18); }
+.usagecard p { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+.usagecard .row { justify-content: flex-end; flex-wrap: nowrap; }
+.usagecard .row b { min-width: 0; }
+.usagecard .link { justify-self: start; min-height: 32px; }

@@ -1,4 +1,4 @@
-# Orchestra: talk to one team lead, and an AI team does the work (v2.3.5)
+# Orchestra: talk to one team lead, and an AI team does the work (v2.4.0)
 
 English · [한국어](README.ko.md)
 
@@ -14,9 +14,9 @@ No sign-up, no Docker. Your projects stay on your computer. Text you ask the tea
 
 | Computer | File | First start |
 |---|---|---|
-| Mac with Apple chip (M1 or later) | `Orchestra-2.3.5-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
-| Mac with Intel chip | `Orchestra-2.3.5-mac-x64.zip` | Same as above |
-| Windows 10 / 11 | `Orchestra-2.3.5-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
+| Mac with Apple chip (M1 or later) | `Orchestra-2.4.0-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
+| Mac with Intel chip | `Orchestra-2.4.0-mac-x64.zip` | Same as above |
+| Windows 10 / 11 | `Orchestra-2.4.0-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
 
 The warning appears because the app isn't signed with a paid developer certificate.
 
@@ -88,6 +88,10 @@ Next.js API ──▶ jobs table ──▶ engine: lead plans → member works �
 Postgres 16 + pgvector, or the built-in PGlite in the desktop app
 (row-level security keeps projects apart; the rules are enforced by database triggers)
 ```
+
+## Usage statistics
+
+Off until you say yes. After the first real result, the desktop app asks once whether it may send anonymous counts: runs, results, tokens, answers to a one-question survey ("How long would this have taken you by hand?"), app version, operating system and a random install number. Titles, chats, files, names and AI keys are never sent. Practice-mode runs are not counted. Change it any time in **Cost & safety**, or set `USAGE_URL=off` to remove the feature. The code is in `src/lib/usage.ts` and `db/migrations/028_usage.sql`.
 
 ## Third-party data
 

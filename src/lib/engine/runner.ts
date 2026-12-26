@@ -9,6 +9,7 @@ import * as H from "./handlers";
 import { rested, waitFor } from "./plan";
 import { relang } from "./relang";
 import { fileSummary } from "./file-summary";
+import { sendUsage } from "../usage";
 
 /**
  * 오케스트레이션 엔진: jobs 테이블에서 쪽지를 하나씩 꺼내 처리한다.
@@ -125,6 +126,9 @@ export function startEngine(concurrency = Number(process.env.ENGINE_CONCURRENCY 
   tick(); hr(); guide(); revive();
   setInterval(() => { tick(); hr(); }, 30_000);
   setInterval(() => { guide(); revive(); }, 300_000);
+  // 익명 사용 통계 (동의한 사람만): 켜고 1분 뒤, 그다음 1시간마다
+  setTimeout(sendUsage, Number(process.env.USAGE_FIRST_MS) || 60_000);
+  setInterval(sendUsage, 3_600_000);
   for (let i = 0; i < concurrency; i++) {
     (async function loop() {
       for (;;) {

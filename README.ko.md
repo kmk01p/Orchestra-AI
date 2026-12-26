@@ -14,6 +14,21 @@
 - 📘 [기술 스택](docs/01-tech-stack.md) · 🗂️ [DB 설계 + 보안 격리](docs/02-erd.md) · 🚀 [배포 안내서](docs/05-deploy.md)
 - 🖼️ 화면 미리보기: `docs/screens/v10/`, `docs/screens/v11/` (회사 기억·설명서·코드 실행)
 
+## 설치 파일 받기 (Mac · Windows)
+
+| 컴퓨터 | 파일 |
+|---|---|
+| Windows 10 / 11 | [Orchestra-2.4.0-win-x64.exe](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.0/Orchestra-2.4.0-win-x64.exe) |
+| 애플 칩 Mac (M1 이상) | [Orchestra-2.4.0-mac-arm64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.0/Orchestra-2.4.0-mac-arm64.zip) |
+| 인텔 칩 Mac | [Orchestra-2.4.0-mac-x64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.0/Orchestra-2.4.0-mac-x64.zip) |
+
+아직 공식 서명과 공증을 받기 전이라 Windows나 macOS 경고가 표시될 수 있어요.
+
+- Windows: SmartScreen 창이 나오면 **추가 정보**, **실행**을 차례로 누르세요.
+- Mac: 막히면 **시스템 설정 › 개인정보 보호 및 보안**에서 **그래도 열기**를 누르세요.
+
+**받은 파일이 원본인지 확인하기:** 설치 파일은 [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v2.4.0)에, 확인값(SHA-256)은 [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.0/SHA256SUMS.txt)에 있어요. Mac 터미널에서는 `shasum -a 256 <파일>`, Windows PowerShell에서는 `Get-FileHash <파일>`을 실행하세요. 값이 같으면(대소문자는 상관없어요) 우리가 올린 파일 그대로예요. 다르면 열지 마세요.
+
 ## v2.2에서 새로 생긴 것
 | 기능 | 하는 일 |
 |---|---|

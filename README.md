@@ -22,7 +22,9 @@ No sign-up, no Docker. Your projects stay on your computer. Text you ask the tea
 | Mac with Intel chip | `Orchestra-2.4.0-mac-x64.zip` | Same as above |
 | Windows 10 / 11 | `Orchestra-2.4.0-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
 
-The warning appears because the app isn't signed with a paid developer certificate.
+The app is not officially signed or notarized yet, so Windows or macOS may show a warning.
+
+**Check your file:** installers are on [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v2.4.0), with their SHA-256 checksums in [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v2.4.0/SHA256SUMS.txt). Run `shasum -a 256 <file>` on Mac or `Get-FileHash <file>` in Windows PowerShell. If the value matches (capital letters don't matter), it is the file we uploaded. If not, don't open it.
 
 Data folder: Mac `~/Library/Application Support/Orchestra`, Windows `%APPDATA%\Orchestra`. Keep `data/secret.key` together with your data: it unlocks your saved AI keys.
 

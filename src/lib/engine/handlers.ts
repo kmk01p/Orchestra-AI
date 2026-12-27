@@ -19,14 +19,16 @@ import { isWebWork } from "../look-text";
 import { HttpError } from "../http";
 import { falseClaims, looseStats, ReviewSchema, settle, wantsSend, wrongSums, type Verdict } from "./review";
 import { LONG_PAGES, occurrences, parseDue, parsePages, parseRepeat, parseStart, PROPOSE_PAGES, REPEAT_RE, repeatText, when, type Repeat } from "../schedule";
+import { brokenCode } from "./checks";
 import { alive, clean, getTask, isChecker, isReviewer, ownerContext, ownRules, projectLine, type Ctx, type TaskRow } from "./common";
 import { mailDraft, wantsMail } from "../mail-text";
 import { docLine, docReview, docStart, isLong, pickText } from "./longdoc";
 import { AUTO_MIN, launch, planFor, planText, quickReply, remindDue, groupOf } from "./plan";
 import { currentTopic } from "./topic";
+import { toolWait } from "./overtime";
 import { AskSchema, checkDue, cleanAsks, guideBlock, listSuggestions } from "../guide";
 import { vagueAsk, wantsHelp } from "../guide-text";
-import { namesPlugin, planWrites, pluginBrief, pluginLine, readPlugins, runWrites } from "../plugins/use";
+import { autosaveWiki, namesPlugin, planWrites, pluginBrief, pluginLine, readPlugins, runWrites } from "../plugins/use";
 import type { PluginAction } from "../plugins/types";
 export { docStep } from "./longdoc";
 export { dueCheck, planAuto } from "./plan";
@@ -525,6 +527,7 @@ ${task.feedback ? `\n## 이전 버전에 대한 리뷰/반려 피드백 (모두 
           { title: tx("앞 작업 결과"), to: "user", text: before ? `\n## 앞 작업 결과 (참고 자료): ${before.title}\n${before.content.slice(0, 13000)}\n` : "" },
           { title: tx("이전 버전"), to: "user", text: prev.rows[0] ? `\n## 이전 버전\n${(look ? hidePhotos(prev.rows[0].content, look.photos) : prev.rows[0].content).slice(0, 12000)}` : "" },
         ],
+        upper: !!task.feedback || code || !!look, // 되돌아온 일과 코드·웹 화면은 더 똑똑한 AI가 먼저
         budget, onStep: (t) => db.query(`INSERT INTO session_events (tenant_id, worker_session_id, type, content) VALUES ($1,$2,'note',$3)`, [tenantId, session, { text: t }]),
         maxTokens: Math.min(look ? 16000 : 8000, budget), ...(look ? { parts: 9, soFar: siteSoFar } : {}), effort: tier === "reasoning" ? "medium" : "low", workerSessionId: session,
       });
@@ -735,6 +738,7 @@ ${look.block.slice(0, 2500)}` : ""}
         });
         const sums = wrongSums(deliverable.content).map((x) => tx("계산이 틀렸어요. {0} 의 답은 {1}인데 {2}(으)로 적혀 있어요. 이 숫자와, 이 숫자를 쓴 다른 곳도 모두 고쳐 주세요.", [x.expr, x.right, x.said]))
           .concat(falseClaims(deliverable.content).map((x) => tx("\"{0}\"라고 썼지만 실제로 검토받은 적이 없어요. 이런 말을 모두 지우고 \"법률 검토 필요\"로 바꿔 주세요.", [x])))
+          .concat(brokenCode(deliverable.content))
           .concat(looseStats(deliverable.content, `${task.brief}\n${refs}`).map((x) => tx("\"{0}\"라는 통계는 받은 자료에 없어요. 이 문장을 지우거나 참고 파일에 있는 내용으로 바꿔 주세요.", [x])));
         verdict = settle(r.data, { basis: `${task.title}\n${task.brief}\n${await ownRules(db)}\n${look?.block ?? ""}`, content: deliverable.content, last: lastTry, sums });
       }
@@ -783,7 +787,7 @@ ${look.block.slice(0, 2500)}` : ""}
   let didPlugin = "";
   const later = (await db.query(`SELECT 1 FROM tasks WHERE $1 = ANY(after_ids) AND status <> 'cancelled' LIMIT 1`, [task.id])).rowCount;
   const plan = later ? null : await planWrites(db, task, deliverable.content, null).catch((e) => { didPlugin = tx("플러그인에서 할 일은 정하지 못했어요: {0}", [(e as Error).message.slice(0, 120)]); return null; });
-  if (plan?.mode === "auto" && !task.approval_kind) didPlugin = await doPlugin({ db, tenantId }, plan.actions, p.deliverableId, task.title);
+  if (plan?.mode === "auto" && !task.approval_kind) didPlugin = await doPlugin({ db, tenantId }, plan.actions, p.deliverableId, task);
   const askPlugin = plan && !didPlugin ? plan.actions : null; // 결재할 일
   // 바깥으로 보내 달라는 일인데 팀장이 결재를 빠뜨렸으면 여기서 챙긴다 (보내기는 늘 대표가 정한다)
   const send = !later && !task.approval_kind && !askPlugin && wantsSend(`${task.title}\n${task.brief}`) && (await activeRules(db)).approval_kinds.includes("external_email");
@@ -811,9 +815,9 @@ ${look.block.slice(0, 2500)}` : ""}
 }
 
 /** 플러그인에서 만들기·저장을 하고, 무엇을 했는지 한 줄로 돌려준다. 만든 곳의 주소는 결과물 끝에도 적어 둔다 */
-async function doPlugin({ db, tenantId }: Ctx, actions: PluginAction[], deliverableId: string | null, title: string): Promise<string> {
+async function doPlugin({ db, tenantId }: Ctx, actions: PluginAction[], deliverableId: string | null, task: { id: string; title: string }): Promise<string> {
   const d = deliverableId ? (await db.query<{ content: string }>(`SELECT content FROM deliverables WHERE id = $1`, [deliverableId])).rows[0] : undefined;
-  const r = await runWrites(db, actions, d?.content ?? "", title);
+  const r = await runWrites(db, actions, d?.content ?? "", task.title, await toolWait(db, task.id));
   for (const s of r.ok) await log(db, tenantId, null, tx("플러그인: {0}", [s.slice(0, 120)]));
   if (deliverableId && r.links.length) await db.query(`UPDATE deliverables SET content = content || $2 WHERE id = $1`, [deliverableId, `\n\n## ${tx("플러그인에서 만든 것")}\n${r.links.map((l) => `- <${l}>`).join("\n")}\n`]);
   return [r.ok.length ? tx("플러그인에서 한 일: {0}.", [r.ok.join(" / ")]) : "", r.links[0] ?? "", r.fail.length ? tx("하지 못한 일: {0}", [r.fail.join(" / ")]) : ""].filter(Boolean).join(" ");
@@ -869,7 +873,7 @@ export async function approvalAfter({ db, tenantId }: Ctx, p: { approvalId: stri
     let plugged = "";
     if (a.payload.actions?.length && !a.payload.ran) {
       await db.query(`UPDATE approval_requests SET payload = payload || '{"ran":true}' WHERE id = $1`, [a.id]);
-      plugged = await doPlugin({ db, tenantId }, a.payload.actions, a.payload.deliverableId ?? null, task.title);
+      plugged = await doPlugin({ db, tenantId }, a.payload.actions, a.payload.deliverableId ?? null, task);
     }
     await db.query(`UPDATE tasks SET status = 'done', updated_at = now() WHERE id = $1`, [task.id]);
     await setActivity(db, doer.id, "idle");
@@ -911,6 +915,9 @@ export async function finishTask({ db, tenantId }: Ctx, taskId: string, ownerId:
   const who = await getBot(db, ownerId);
   const line = last ? firstLine(last.content).replace(/^요청:.*$/, "") : "";
   await notifyOwner(db, "done", title, last?.content.slice(0, 1500));
+  // 위키에 저절로 남기기를 켜 두었으면 글로도 저장한다
+  const t = last ? await getTask(db, taskId) : null;
+  if (last && t) for (const w of await autosaveWiki(db, t, last.content, who?.name ?? tx("팀원")).catch(() => [])) await log(db, tenantId, ownerId, tx("\"{0}\" 결과를 {1}에 저장했어요", [title, w]));
   await remember(db, tenantId, { content: tx("{0} ({1} 완료){2}", [title, who?.name ?? tx("팀원"), line ? `: ${line}` : ""]), kind: "result", source: "system", taskId });
   // 만든 팀원이 대표실로 와서 보고 (몇 초 뒤 자리로)
   await setActivity(db, ownerId, "visiting", tx("📣 \"{0}\" 보고드려요", [title.slice(0, 18)]));

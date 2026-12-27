@@ -8,9 +8,11 @@ import { getLead, say, setActivity } from "./office";
 import * as H from "./handlers";
 import { rested, waitFor } from "./plan";
 import { relang } from "./relang";
+import { wikiIngest } from "./wiki";
 import { fileSummary } from "./file-summary";
 import { sendUsage } from "../usage";
 import { inTopic } from "./topic";
+import { addWork, TIMED_JOBS } from "./overtime";
 
 /**
  * 오케스트레이션 엔진: jobs 테이블에서 쪽지를 하나씩 꺼내 처리한다.
@@ -29,6 +31,7 @@ const HANDLERS: Record<string, (ctx: { db: import("pg").PoolClient; tenantId: st
   "bot.retire": H.botRetire,
   "org.relang": relang,
   "file.summary": fileSummary,
+  "wiki.ingest": wikiIngest,
   "doc.step": H.docStep,
   "plan.auto": H.planAuto,
   "task.due": H.dueCheck,
@@ -46,9 +49,16 @@ async function runOne(): Promise<boolean> {
   if (!job) return false;
   const db = await pool.connect();
   // 큰 일을 나눠 하면 5분이 넘을 수 있다. 일하는 동안 1분마다 '아직 하는 중'이라고 표시해 같은 쪽지를 두 번 꺼내지 않게 한다
+  // 작업 시간 제한도 여기서 잰다: 일한 만큼 더하고, 정한 시간을 넘으면 멈춘다
+  const timed = TIMED_JOBS.includes(job.type) ? (job.payload as { taskId?: string } | null)?.taskId : undefined;
+  let since = Date.now();
+  const spent = () => { const s = (Date.now() - since) / 1000; since = Date.now(); return s; };
   const beat = setInterval(() => {
-    withTenant(job.tenant_id, (c) => c.query("UPDATE jobs SET locked_at = now() WHERE id = $1 AND status = 'running'", [job.id])).catch(() => {});
-  }, 60_000);
+    withTenant(job.tenant_id, async (c) => {
+      await c.query("UPDATE jobs SET locked_at = now() WHERE id = $1 AND status = 'running'", [job.id]);
+      if (timed) await inLang(c, job.tenant_id, () => inTopic(topicOf(job), () => addWork(c, job.tenant_id, timed, spent())));
+    }).catch((e) => console.error("[engine] beat", (e as Error).message));
+  }, Number(process.env.ENGINE_BEAT_MS) || 60_000);
   try {
     await db.query("SELECT set_config('app.tenant_id', $1, false)", [job.tenant_id]);
     const handler = HANDLERS[job.type];
@@ -67,6 +77,7 @@ async function runOne(): Promise<boolean> {
     if (final) await inLang(db, job.tenant_id, () => inTopic(topicOf(job), () => tellFailure(db, job, msg))).catch(() => {});
   } finally {
     clearInterval(beat);
+    if (timed) await inLang(db, job.tenant_id, () => inTopic(topicOf(job), () => addWork(db, job.tenant_id, timed, spent()))).catch((e) => console.error("[engine] work time", (e as Error).message));
     await db.query("SELECT set_config('app.tenant_id', '', false)").catch(() => {});
     db.release();
   }

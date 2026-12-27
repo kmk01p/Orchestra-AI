@@ -22,6 +22,7 @@ async function probe() {
 async function load({ path, context: max }) {
   const l = await engine();
   model = await l.loadModel({ modelPath: path });
+  // 대화를 기억하는 자리(KV 캐시)는 줄여 담지 않는다: 재 보니 이 모델들은 원래 작아서 0.1GB쯤밖에 안 줄고 답은 나아지지 않았다 (32문제 중 24개 → 19개)
   context = await model.createContext({ sequences: 1, contextSize: { min: 2048, max } });
   sequence = context.getSequence(); // 하나를 계속 쓴다: 앞의 일과 같은 머리말은 다시 읽지 않아 빨라진다
   return { context: context.contextSize, onGpu: model.gpuLayers > 0 };

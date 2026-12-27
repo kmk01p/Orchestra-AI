@@ -2,7 +2,7 @@
 import { tx } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { Icon } from "../Icon";
-import { api, CopyButton } from "../ui";
+import { api, CopyButton, Tip } from "../ui";
 import { timeAgo } from "./types";
 
 type TRun = { id: string; command: string; exit_code: number | null; timed_out: boolean; duration_ms: number; stdout: string; stderr: string; cut: boolean;
@@ -23,7 +23,7 @@ export function Terminal({ botId }: { botId: string }) {
   const status = (r: TRun) => r.error ? { t: tx("실행 못 함"), c: "warn" } : r.timed_out ? { t: tx("시간 초과"), c: "bad" } : r.exit_code === 0 ? { t: tx("통과"), c: "ok" } : { t: tx("실패({0})", [r.exit_code ?? "?"]), c: "bad" };
   return (
     <div className="stack">
-      <div className="notice">{tx("개발 팀원이 만든 코드는 인터넷이 막힌 1회용 컨테이너에서 실제로 돌려 봐요. 여기서 어떤 명령을 돌렸고 무엇이 나왔는지 볼 수 있어요.")}</div>
+      <div className="fl"><b>{tx("돌려 본 코드")}</b><Tip>{tx("개발 팀원이 만든 코드는 인터넷이 막힌 1회용 컨테이너에서 실제로 돌려 봐요. 여기서 어떤 명령을 돌렸고 무엇이 나왔는지 볼 수 있어요.")}</Tip></div>
       {d.live && (
         <div className="term">
           <div className="termbar"><span className="dot" /><span className="dot" /><span className="dot" /><b>{d.live.label}</b></div>

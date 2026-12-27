@@ -3,7 +3,7 @@ import { tx } from "@/lib/i18n";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { findFile, type Site } from "@/lib/preview/files";
 import { Icon } from "../Icon";
-import { CopyButton } from "../ui";
+import { CopyButton, Tip } from "../ui";
 
 type At = { path: string; search: string; hash: string };
 const WIDE = 1280, PHONE = 390;
@@ -97,7 +97,7 @@ export function SitePreview({ site, title, big, onBig }: { site: Site; title: st
         {note && <div className="sitenote" role="status">{note}</div>}
       </div>
       {errs.length > 0 && <details className="siteerr"><summary>{tx("화면에서 문제 {0}개를 찾았어요", [errs.length])}</summary><ul>{errs.map((e, i) => <li key={i}>{e}</li>)}</ul><small>{tx("이 내용을 팀장에게 보내면 고쳐 달라고 할 수 있어요.")}</small><CopyButton text={errs.join("\n")} /></details>}
-      <small className="muted">{tx("실제로 눌러 볼 수 있는 화면이에요. 앱과 떨어진 안전한 칸에서 돌고, 결제나 전송은 일어나지 않아요. 회색 그림은 아직 사진이 없는 자리예요.")}</small>
+      <small className="muted fl">{tx("눌러 볼 수 있는 화면이에요")}<Tip>{tx("실제로 눌러 볼 수 있는 화면이에요. 앱과 떨어진 안전한 칸에서 돌고, 결제나 전송은 일어나지 않아요. 회색 그림은 아직 사진이 없는 자리예요.")}</Tip></small>
     </div>
   );
 }

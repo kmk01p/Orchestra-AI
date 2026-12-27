@@ -6,7 +6,8 @@ const { createHash } = require("node:crypto");
 const { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, statfsSync, writeFileSync, promises: fsp } = require("node:fs");
 const os = require("node:os");
 const { join } = require("node:path");
-const { MODELS, urlOf, contextOf, recommend, GB } = require("./local-models.cjs");
+const { MODELS, urlOf, contextOf, recommend, nameOf, GB } = require("./local-models.cjs");
+const makeEars = require("./ears.cjs");
 
 const IDLE = 10 * 60_000; // 이만큼 쓰지 않으면 메모리를 돌려준다
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -30,7 +31,7 @@ module.exports = function localAI({ home, tell }) {
   const state = () => {
     const w = kept.want && byId(kept.want), m = kept.model && byId(kept.model);
     return { phase, error, enabled: kept.enabled, speed: kept.speed, awake: !!engine?.ready, context: m ? contextOf(os.totalmem()) : 0,
-      model: m ? { id: m.id, name: m.name, size: m.size } : null, want: w ? { id: w.id, name: w.name, size: w.size, got, rate } : null };
+      model: m ? { id: m.id, name: nameOf(m), size: m.size } : null, want: w ? { id: w.id, name: nameOf(w), size: w.size, got, rate } : null };
   };
   /** 서버에 바뀐 상태를 알린다 (받는 동안은 0.5초에 한 번만) */
   const push = (now = true) => {
@@ -147,11 +148,12 @@ module.exports = function localAI({ home, tell }) {
 
   // ───────── 돌리기 ─────────
   let engine = null, idle = null;
-  function launch() {
+  function launch(program = "engine.mjs") {
     if (!existsSync(engineFile) || !existsSync(node)) throw new Error("The local AI engine is missing from this app.");
     const env = { ...process.env }; delete env.NODE_OPTIONS;
     if (process.platform === "linux") env.LD_LIBRARY_PATH = [join(engineFile, "..", "lib"), env.LD_LIBRARY_PATH].filter(Boolean).join(":");
-    const p = spawn(node, [engineFile], { env, stdio: ["ignore", "pipe", "pipe", "ipc"], windowsHide: true });
+    // 쪽지는 글자(JSON)로만: Electron과 Node의 V8 판이 달라 "advanced" 방식은 서로 읽지 못한다. 소리는 base64로 보낸다
+    const p = spawn(node, [join(engineFile, "..", program)], { env, stdio: ["ignore", "pipe", "pipe", "ipc"], windowsHide: true });
     const wait = new Map(); let n = 0, dead = false;
     p.stdout?.on("data", (d) => process.stdout.write(d)); p.stderr?.on("data", (d) => process.stderr.write(d));
     const e = {
@@ -164,6 +166,7 @@ module.exports = function localAI({ home, tell }) {
         p.send({ ...msg, id });
         signal?.addEventListener("abort", () => { if (!dead) p.send({ stop: id }); }, { once: true });
       }),
+      dead: () => dead,
       kill: () => { dead = true; p.kill(); },
     };
     p.on("message", (r) => { const w = wait.get(r.id); if (w) (r.error ? w.no(new Error(r.error)) : w.ok(r.data)); });
@@ -206,8 +209,9 @@ module.exports = function localAI({ home, tell }) {
   }
 
   // ───────── 서버가 부탁하는 일 ─────────
-  const chats = new Map();
+  const chats = new Map(), ears = makeEars({ home, launch });
   const ops = {
+    ...ears.ops,
     state: async () => state(),
     specs,
     start: async ({ model }) => { if (kept.model === model) return state(); download(model); await sleep(100); return state(); },
@@ -236,6 +240,6 @@ module.exports = function localAI({ home, tell }) {
       Promise.resolve().then(() => { if (!op) throw new Error("unknown"); return op(m, m.local); }).then((data) => reply({ localed: m.local, data }), (e) => reply({ localed: m.local, error: String(e.message).slice(0, 400) }));
       return true;
     },
-    close() { run?.abort(); stopEngine(); },
+    close() { run?.abort(); stopEngine(); ears.close(); },
   };
 };

@@ -1,6 +1,6 @@
 {
   "name": "orchestra",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "오케스트라 — 채팅으로 만드는 AI 조직 (3D 가상 오피스 프로토타입)",
   "scripts": {
@@ -40,6 +40,7 @@
     "sucrase": "^3.35.1",
     "three": "^0.180.0",
     "tsx": "^4.23.16",
+    "undici": "^7.30.5",
     "unpdf": "^3.1.0",
     "zod": "^4.6.7"
   },

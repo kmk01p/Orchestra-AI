@@ -4,7 +4,7 @@ import { ACCEPT, MAX_FILE_BYTES } from "@/lib/file-limits";
 import { useEffect, useRef, useState } from "react";
 import { FilePreview } from "./FilePreview";
 import { Icon } from "./Icon";
-import { api, Modal } from "./ui";
+import { api, Modal, Tip } from "./ui";
 
 /**
  * 참고 파일 — 대표가 올린 자료(PDF·워드·엑셀·한글 hwpx·글 파일)
@@ -126,7 +126,7 @@ export function FileList({ toast, hint }: { toast: (m: string) => void; hint?: s
       ))}
       <div className="row" style={{ gap: 10, flexWrap: "wrap" }}>
         <UploadButton onDone={add} onError={toast} label={up.busy ? tx("올리는 중: {0}", [up.busy.slice(0, 22)]) : undefined} />
-        <small className="muted">{tx("파일을 마우스로 끌어다 놓아도 돼요. PDF · 워드 · 엑셀(xlsx·xlsm) · 파워포인트 · 한글 · 압축(zip) · 글 파일, 하나에 20MB까지")}</small>
+        <Tip>{tx("파일을 마우스로 끌어다 놓아도 돼요. PDF · 워드 · 엑셀(xlsx·xlsm) · 파워포인트 · 한글 · 압축(zip) · 글 파일, 하나에 20MB까지")}</Tip>
       </div>
     </div>
   );
@@ -143,8 +143,7 @@ export function FilePicker({ selected, onChange, onClose, toast }: { selected: s
   const flip = (id: string) => setPick((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   return (
     <Modal onClose={onClose}>
-      <h2 style={{ margin: 0 }}>{tx("이번 일에 쓸 파일")}</h2>
-      <p className="muted" style={{ margin: 0 }}>{tx("고른 파일은 이번 일에서 특히 자세히 봐요. 고르지 않은 파일도 팀이 일할 때 모두 참고해요.")}</p>
+      <h2 style={{ margin: 0 }}>{tx("이번 일에 쓸 파일")}<Tip>{tx("고른 파일은 이번 일에서 특히 자세히 봐요. 고르지 않은 파일도 팀이 일할 때 모두 참고해요.")}</Tip></h2>
       {view && <FilePreview id={view} toast={toast} onClose={() => setView(null)} />}
       <div className="flist dropzone" {...drop.props}>
         {drop.over && <DropHint />}

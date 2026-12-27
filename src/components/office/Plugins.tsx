@@ -2,7 +2,7 @@
 import { trDeep, tx } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "../Icon";
-import { api, CopyButton, Drawer } from "../ui";
+import { api, CopyButton, Drawer, Tip } from "../ui";
 import { FEATURED, type Featured, type PluginRow, type WriteMode } from "@/lib/plugins/types";
 
 /**
@@ -23,11 +23,11 @@ const MODES: { v: WriteMode; t: string; d: string }[] = trDeep([
   { v: "auto" as WriteMode, t: "바로 하기", d: "여쭤보지 않고 바로 만들어요. 지우기나 결제는 이때도 결재를 받아요" },
 ]);
 
-export function PluginsDrawer({ onClose, toast }: { onClose: () => void; toast: (m: string) => void }) {
+export function PluginsDrawer({ onClose, toast, onWiki, start }: { onClose: () => void; toast: (m: string) => void; onWiki: () => void; start?: "custom" }) {
   const [list, setList] = useState<Row[] | null>(null);
   const [local, setLocal] = useState(false);
   const [redirect, setRedirect] = useState("");
-  const [view, setView] = useState<null | "folder" | "custom" | "program" | Pick>(null);
+  const [view, setView] = useState<null | "custom" | "program" | Pick>(start ?? null);
   const [open, setOpen] = useState<string | null>(null);
   const load = () => api<{ plugins: Row[]; local: boolean; redirect: string }>("/api/plugins").then((r) => { setList(r.plugins); setLocal(r.local); setRedirect(r.redirect); return r.plugins; }).catch(() => { setList((l) => l ?? []); return [] as Row[]; });
   useEffect(() => { load(); }, []);
@@ -37,13 +37,13 @@ export function PluginsDrawer({ onClose, toast }: { onClose: () => void; toast: 
   const done = (m: string) => { toast(m); setView(null); load(); };
 
   return (
-    <Drawer title={tx("플러그인")} onClose={onClose}>
-      <p className="muted" style={{ margin: 0 }}>{tx("팀이 쓸 수 있는 바깥 도구를 붙여요. 팀장에게 \"캔바에서 전단지 만들어 줘\", \"위키에서 찾아보고 써 줘\"처럼 말하면 돼요. 찾아 읽는 것은 알아서 하고, 만들거나 바꾸는 것은 결재를 받고 해요.")}</p>
+    <Drawer title={tx("플러그인")} onClose={onClose}
+      tip={tx("팀이 쓸 수 있는 바깥 도구를 붙여요. 팀장에게 \"캔바에서 전단지 만들어 줘\", \"위키에서 찾아보고 써 줘\"처럼 말하면 돼요. 찾아 읽는 것은 알아서 하고, 만들거나 바꾸는 것은 결재를 받고 해요.")}>
       {list === null ? <p className="muted">{tx("불러오는 중…")}</p> : view ? (
         <div className="card stack">
           <div className="row"><button className="iconbtn" aria-label={tx("뒤로")} onClick={() => setView(null)}><Icon name="back" /></button>
-            <b style={{ fontSize: 18 }}>{view === "folder" ? tx("내 위키 폴더") : view === "program" ? tx("내 컴퓨터 프로그램") : view === "custom" ? tx("주소로 연결하기") : view.name}</b></div>
-          {view === "folder" ? <FolderForm done={done} /> : view === "program" ? <ProgramForm done={done} /> : <RemoteForm pick={view === "custom" ? null : view} redirect={redirect} done={done} reload={load} />}
+            <b style={{ fontSize: 18 }}>{view === "program" ? tx("내 컴퓨터 프로그램") : view === "custom" ? tx("주소로 연결하기") : view.name}</b></div>
+          {view === "program" ? <ProgramForm done={done} /> : <RemoteForm pick={view === "custom" ? null : view} redirect={redirect} done={done} reload={load} />}
         </div>
       ) : (
         <>
@@ -51,11 +51,11 @@ export function PluginsDrawer({ onClose, toast }: { onClose: () => void; toast: 
             <b>{tx("연결한 플러그인")}</b>
             {list.map((p) => <Connected key={p.id} p={p} open={open === p.id} setOpen={(o) => setOpen(o ? p.id : null)} reload={load} toast={toast} redirect={redirect} />)}
           </div>}
-          {local && <div className="aipick">
-            <b>{tx("내 컴퓨터")}</b>
-            <button className="aiopt" onClick={() => setView("folder")}><span className="mono"><Icon name="book" size={18} /></span>
-              <span style={{ display: "grid", textAlign: "left" }}><b>{tx("위키 폴더 (LLM 위키, 옵시디언)")}</b><small className="muted">{tx("마크다운 글이 든 폴더를 팀의 지식 창고로 써요. 새로 알게 된 것도 저장해요")}</small></span><Icon name="chevron" size={18} /></button>
-          </div>}
+          <div className="aipick">
+            <b>{tx("팀의 지식 창고")}</b>
+            <button className="aiopt" onClick={onWiki}><span className="mono"><Icon name="book" size={18} /></span>
+              <span style={{ display: "grid", textAlign: "left" }}><b>{tx("LLM 위키")}</b><small className="muted">{list.some((p) => p.kind === "folder") ? tx("연결됨 · 팀이 찾아 읽고, 끝난 일을 남겨요") : tx("팀이 찾아 읽고, 끝난 일을 글로 남기는 위키예요")}</small></span><Icon name="chevron" size={18} /></button>
+          </div>
           <Finder onPick={(f) => setView({ ...f, how: "open" })} />
           {(["make", "know", "work", "dev"] as const).map((g) => (
             <div key={g} className="aipick">
@@ -142,26 +142,38 @@ function RemoteForm({ pick, redirect, done, reload }: { pick: Pick | null; redir
   );
 }
 
-function FolderForm({ done }: { done: (m: string) => void }) {
+export function FolderForm({ done, fresh }: { done: (m: string) => void; fresh: boolean }) {
   const [at, setAt] = useState<{ path: string; up: string | null; items: { name: string; path: string }[]; notes: number } | null>(null);
-  const [name, setName] = useState(tx("내 위키")), [err, setErr] = useState(""), [busy, setBusy] = useState(false);
+  const [name, setName] = useState(tx("내 위키")), [auto, setAuto] = useState(true), [err, setErr] = useState(""), [busy, setBusy] = useState(false);
   const go = (p?: string) => api<NonNullable<typeof at>>(`/api/plugins/folders${p ? `?path=${encodeURIComponent(p)}` : ""}`).then((r) => { setAt(r); setErr(""); }).catch((e) => setErr((e as Error).message));
   useEffect(() => { go(); }, []);
   return (
     <div className="stack">
-      <p style={{ margin: 0 }}>{tx("글(.md, .txt)이 들어 있는 폴더를 고르세요. 팀은 이 폴더 안의 글만 읽고, 저장할 때는 결재를 받아요.")}</p>
+      <p style={{ margin: 0 }}>{fresh ? tx("위키를 어디에 만들까요? 고른 곳에 새 폴더가 하나 생겨요.") : tx("글(.md, .txt)이 들어 있는 폴더를 고르세요. 팀은 이 폴더 안의 글만 읽어요.")}</p>
       {at && <><div className="row" style={{ flexWrap: "nowrap" }}><button type="button" className="btn ghost small" disabled={!at.up} onClick={() => go(at.up!)}><Icon name="back" size={14} />{tx("위로")}</button><code className="codeline" title={at.path}>{at.path}</code></div>
         <div className="folders">{at.items.map((d) => <button type="button" key={d.path} onClick={() => go(d.path)}><Icon name="box" size={15} />{d.name}</button>)}{!at.items.length && <small className="muted">{tx("이 안에는 폴더가 없어요")}</small>}</div>
-        <small className="muted">{at.notes ? tx("이 폴더에 글이 {0}개 있어요.", [at.notes]) : tx("이 폴더 바로 아래에는 글이 없어요. (안쪽 폴더에 있으면 괜찮아요)")}</small></>}
+        {!fresh && <small className="muted">{at.notes ? tx("이 폴더에 글이 {0}개 있어요.", [at.notes]) : tx("이 폴더 바로 아래에는 글이 없어요. (안쪽 폴더에 있으면 괜찮아요)")}</small>}</>}
       <label className="field">{tx("이름")}<input className="input" value={name} maxLength={60} onChange={(e) => setName(e.target.value)} /></label>
+      <label className="row" style={{ flexWrap: "nowrap" }}><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /><span>{tx("끝난 일을 저절로 위키에 남기기")}<small className="muted" style={{ display: "block" }}>{tx("새 글만 만들고, 있던 글은 고치거나 지우지 않아요")}</small></span></label>
       {err && <div className="notice">{err}</div>}
-      <button className="btn yellow big" disabled={busy || !at || !name.trim()} onClick={async () => { setBusy(true); try { await api("/api/plugins", "POST", { kind: "folder", name: name.trim(), path: at!.path }); done(tx("위키 폴더를 연결했어요")); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); } }}>{tx("이 폴더 연결하기")}</button>
+      <button className="btn yellow big" disabled={busy || !at || !name.trim()} onClick={async () => { setBusy(true); try { await api("/api/plugins", "POST", { kind: "folder", name: name.trim(), path: at!.path, autosave: auto, ...(fresh ? { create: name.trim() } : {}) }); done(fresh ? tx("새 위키를 만들고 연결했어요") : tx("위키 폴더를 연결했어요")); } catch (e) { setErr((e as Error).message); } finally { setBusy(false); } }}>{fresh ? tx("여기에 만들기") : tx("이 폴더 연결하기")}</button>
     </div>
   );
 }
 
-function ProgramForm({ done }: { done: (m: string) => void }) {
-  const [f, setF] = useState({ name: "", command: "", env: "" }), [err, setErr] = useState(""), [busy, setBusy] = useState(false), [sure, setSure] = useState(false);
+/** 다른 AI 프로그램에 넣는 연결 설정(JSON)을 붙여 넣으면 이름·명령·환경 변수로 나눠 채운다 */
+function readConfig(text: string): { name: string; command: string; env: string } | null {
+  try {
+    let j = JSON.parse(text.trim().replace(/^[^{]*/, "").replace(/[^}]*$/, "")), name = "";
+    j = j.mcpServers ?? j.mcp_servers ?? j;
+    if (typeof j.command !== "string") { name = Object.keys(j)[0] ?? ""; j = j[name]; }
+    if (typeof j?.command !== "string") return null;
+    const q = (x: string) => (/\s/.test(x) ? `"${x}"` : x);
+    return { name, command: [j.command, ...(Array.isArray(j.args) ? j.args : [])].map((x) => q(String(x))).join(" "), env: Object.entries(j.env ?? {}).map(([k, v]) => `${k}=${v}`).join("\n") };
+  } catch { return null; }
+}
+export function ProgramForm({ done, llmwiki }: { done: (m: string) => void; llmwiki?: boolean }) {
+  const [paste, setPaste] = useState(""), [f, setF] = useState({ name: llmwiki ? "LLM Wiki" : "", command: "", env: "" }), [err, setErr] = useState(""), [busy, setBusy] = useState(false), [sure, setSure] = useState(false);
   return (
     <form className="stack" onSubmit={async (e) => {
       e.preventDefault(); setBusy(true); setErr("");
@@ -169,7 +181,9 @@ function ProgramForm({ done }: { done: (m: string) => void }) {
       try { const r = await api<Result>("/api/plugins", "POST", { kind: "local", name: f.name.trim(), command: f.command.trim(), ...(Object.keys(env).length ? { env } : {}) }); done(tx("{0} 연결 완료! 도구 {1}개를 쓸 수 있어요.", [f.name.trim(), r.tools ?? 0])); }
       catch (e2) { setErr((e2 as Error).message); } finally { setBusy(false); }
     }}>
-      <p style={{ margin: 0 }}>{tx("MCP 프로그램의 설명서에 있는 실행 명령을 그대로 적어요.")}</p>
+      {llmwiki ? <ol className="muted" style={{ margin: 0, paddingInlineStart: 20 }}><li>{tx("LLM Wiki 앱의 설정(Settings) › API + MCP 에서 두 가지를 모두 켜요.")}</li><li>{tx("거기에 나오는 MCP 설정을 복사해 아래에 붙여 넣어요.")}</li><li>{tx("앱이 켜져 있는 동안 팀이 찾아 읽어요. 저장까지 하려면 [있는 폴더 연결]도 해 주세요.")}</li></ol>
+        : <p style={{ margin: 0 }}>{tx("MCP 프로그램의 설명서에 있는 실행 명령을 그대로 적어요.")}</p>}
+      <label className="field">{tx("설정 붙여 넣기")} <small>{tx("{0}로 시작하는 글이면 아래 칸을 저절로 채워요", ["{ \"mcpServers\": …"])}</small><textarea className="textarea" rows={3} value={paste} spellCheck={false} onChange={(e) => { setPaste(e.target.value); const c = readConfig(e.target.value); if (c) { setF({ ...c, name: llmwiki ? f.name : c.name || f.name }); setSure(false); } }} /></label>
       <label className="field">{tx("이름")}<input className="input" value={f.name} maxLength={60} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
       <label className="field">{tx("실행 명령")}<input className="input" value={f.command} onChange={(e) => { setF({ ...f, command: e.target.value }); setSure(false); }} placeholder="npx -y some-mcp-server" spellCheck={false} /></label>
       <label className="field">{tx("환경 변수")} <small>{tx("필요할 때만 · 한 줄에 이름=값")}</small><textarea className="textarea" rows={2} value={f.env} onChange={(e) => setF({ ...f, env: e.target.value })} spellCheck={false} /></label>
@@ -202,6 +216,7 @@ function Connected({ p, open, setOpen, reload, toast, redirect }: { p: Row; open
         {p.tools.some((t) => t.write) && <div className="stack" style={{ gap: 6 }}><b>{tx("만들기와 바꾸기")}</b>
           <div className="chips">{MODES.map((m) => <button key={m.v} className={`chip ${p.write_mode === m.v ? "on" : ""}`} disabled={busy} onClick={() => act(() => api(`/api/plugins/${p.id}`, "PATCH", { write_mode: m.v }), m.d)}>{m.t}</button>)}</div>
           <small className="muted">{MODES.find((m) => m.v === p.write_mode)?.d}</small></div>}
+        {p.kind === "folder" && <label className="row" style={{ flexWrap: "nowrap" }}><input type="checkbox" checked={!!p.config.autosave} disabled={busy} onChange={(e) => { const on = e.target.checked; act(() => api(`/api/plugins/${p.id}`, "PATCH", { autosave: on }), on ? tx("이제 끝난 일을 위키에 남겨요") : tx("이제 부탁할 때만 저장해요")); }} /><span>{tx("끝난 일을 저절로 위키에 남기기")}<small className="muted" style={{ display: "block" }}>{tx("새 글만 만들고, 있던 글은 고치거나 지우지 않아요")}</small></span></label>}
         {!!p.tools.length && <details className="plan"><summary>{tx("쓸 수 있는 도구 {0}개", [p.tools.length])}</summary>{p.tools.map((t) => <div key={t.name}><b>{t.name}</b> <small className={t.write ? "warn-t" : "muted"}>{t.write ? tx("만들기·바꾸기") : tx("읽기")}</small><small className="muted" style={{ display: "block" }}>{tx(t.description.slice(0, 160))}</small></div>)}</details>}
         <div className="row"><button className="btn ghost small" disabled={busy} onClick={() => act(() => api(`/api/plugins/${p.id}`, "PATCH", { enabled: !p.enabled }), p.enabled ? tx("잠시 껐어요") : tx("다시 켰어요"))}>{p.enabled ? tx("끄기") : tx("켜기")}</button>
           <button className="btn plain small" disabled={busy} onClick={() => act(() => api(`/api/plugins/${p.id}`, "DELETE"), tx("연결을 끊었어요"))}>{tx("연결 끊기")}</button></div>

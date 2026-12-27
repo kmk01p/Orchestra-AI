@@ -1,7 +1,7 @@
 "use client";
 import { trDeep, tx } from "@/lib/i18n";
 import { useEffect, useState } from "react";
-import { api, Drawer } from "../ui";
+import { api, Drawer, Tip } from "../ui";
 import { Icon } from "../Icon";
 import { LocalAI } from "../LocalAI";
 
@@ -69,10 +69,8 @@ export function AIConnectPanel({ toast, onChanged, compact }: { toast: (m: strin
       <LocalAI toast={toast} onChanged={load} />
 
       {!compact && <div className="aiwhy">
-        <p><Icon name="spark" size={18} /><span><b>{tx("무료로 쓰는 AI.")}</b>{" "}{tx("AI 회사들이 개발자에게 무료로 주는 API 키를 붙여 넣으면 팀이 그 AI로 일해요. 오케스트라도, 여러분도 돈을 내지 않아요.")}</span></p>
+        <p><Icon name="spark" size={18} /><span className="fl"><b>{tx("무료 키 하나면 팀이 일해요")}</b><Tip>{tx("AI 회사들이 개발자에게 무료로 주는 API 키를 붙여 넣으면 팀이 그 AI로 일해요. 오케스트라도, 여러분도 돈을 내지 않아요.")}{" "}{tx("두 곳 이상 연결하면 한 곳이 무료 한도에 걸려도 다른 곳이 이어서 일해요.")}{" "}{tx("일이 너무 크면 작은 조각으로 나눠, 무료 AI들이 번갈아 이어서 해요. 그래서 계속 0원이에요.")}</Tip></span></p>
         <ul>
-          <li><Icon name="layers" size={16} />{tx("두 곳 이상 연결하면 한 곳이 무료 한도에 걸려도 다른 곳이 이어서 일해요.")}</li>
-          <li><Icon name="bolt" size={16} />{tx("일이 너무 크면 작은 조각으로 나눠, 무료 AI들이 번갈아 이어서 해요. 그래서 계속 0원이에요.")}</li>
           <li><Icon name="key" size={16} />{tx("키는 암호화해서 보관하고, 끝 4자리만 보여요.")}</li>
         </ul>
       </div>}
@@ -100,7 +98,7 @@ export function AIConnectPanel({ toast, onChanged, compact }: { toast: (m: strin
         </div>
       )}
       {list && list.length === 0 && !local && serverKey && <p className="muted" style={{ margin: 0 }}>{tx("지금은 서버에 넣어 둔 클로드 키로 일하고 있어요(코인 차감). 무료 AI를 연결하면 코인 없이 일해요.")}</p>}
-      {list && list.length === 0 && !local && !serverKey && <div className="notice">{tx("지금은")}{" "}<b>{tx("체험 모드")}</b>{tx("예요. 미리 준비된 답으로 움직여요. 아래에서 하나만 연결해도 진짜 AI가 일해요.")}</div>}
+      {list && list.length === 0 && !local && !serverKey && <div className="notice">{tx("지금은 체험 모드예요. 하나만 연결하면 진짜 AI가 일해요.")}</div>}
 
       {any ? <AnyAI item={any === "address" ? null : any} onBack={() => setAny(null)} onDone={(m) => { setAny(null); toast(m); load(); }} /> : !g ? (
         <div className="aipick">
@@ -113,7 +111,7 @@ export function AIConnectPanel({ toast, onChanged, compact }: { toast: (m: strin
             </button>
           ))}
           <Catalog list={list ?? []} onPick={setAny} toast={toast} reload={load} />
-          <small className="muted">{tx("챗GPT나 그록 앱의 무료 계정·구독은 프로그램 연결을 허락하지 않아요. 같은 회사라도 ‘API 키’를 따로 받아야 여기서 쓸 수 있고, 보통 쓴 만큼 요금이 나와요.")}</small>
+          <small className="muted fl">{tx("챗GPT 구독으로도 되나요?")}<Tip>{tx("챗GPT나 그록 앱의 무료 계정·구독은 프로그램 연결을 허락하지 않아요. 같은 회사라도 ‘API 키’를 따로 받아야 여기서 쓸 수 있고, 보통 쓴 만큼 요금이 나와요.")}</Tip></small>
         </div>
       ) : (
         <div className="card aiguide">

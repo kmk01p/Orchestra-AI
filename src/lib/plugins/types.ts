@@ -2,12 +2,12 @@
 export type PluginTool = { name: string; description: string; schema: Record<string, unknown>; write: boolean; danger?: boolean };
 export type PluginKind = "remote" | "local" | "folder";
 export type WriteMode = "off" | "ask" | "auto";
-export type PluginRow = { id: string; name: string; kind: PluginKind; config: { url?: string; command?: string; args?: string[]; path?: string }; tools: PluginTool[];
+export type PluginRow = { id: string; name: string; kind: PluginKind; config: { url?: string; command?: string; args?: string[]; path?: string; /** 위키: 끝난 일을 저절로 저장 */ autosave?: boolean }; tools: PluginTool[];
   write_mode: WriteMode; status: "ready" | "login" | "error"; enabled: boolean; last_error: string | null; used_at: string | null };
 export type PluginAction = { plugin: string; tool: string; args: Record<string, unknown>; summary: string };
 
 const words = (name: string) => name.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase().split(/[^a-z가-힣]+/).filter(Boolean);
-const READS = /^(get|list|search|read|find|query|fetch|ask|lookup|resolve|describe|view|show|retrieve|browse|check|count|export|download)$/;
+const READS = /^(get|list|search|read|find|query|fetch|ask|lookup|resolve|describe|view|show|retrieve|browse|check|count|export|download|guide|lint)$/;
 const WRITES = /^(create|add|update|edit|write|set|send|post|publish|upload|import|insert|move|copy|duplicate|comment|commit|save|append|generate|start|run|execute|perform|resize|merge|invite|share|reply|apply|enable|disable|submit|book|assign|rename|replace|patch|put)$/;
 const DANGER = /^(delete|remove|destroy|drop|purge|trash|cancel|pay|purchase|buy|refund|transfer|charge|revoke|archive)$/;
 /** 읽기만 하는 도구인가, 바꾸는 도구인가. 알려 주지 않으면 이름으로 짐작하고, 모르겠으면 '바꾸는 것'으로 본다 */
@@ -15,6 +15,7 @@ export function toolKind(name: string, hints: { readOnlyHint?: boolean; destruct
   const w = words(name);
   const danger = w.some((x) => DANGER.test(x));
   if (danger) return { write: true, danger: true };
+  if (/^llm_wiki_(status|projects|files|read_file|reviews|search|chat|graph)$/.test(name)) return { write: false, danger: false }; // LLM Wiki 앱: 찾고 읽기만 하는 도구
   if (w.some((x) => WRITES.test(x))) return { write: hints.readOnlyHint !== true, danger: false };
   return { write: !(hints.readOnlyHint ?? w.some((x) => READS.test(x))), danger: false };
 }

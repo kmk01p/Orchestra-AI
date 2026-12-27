@@ -1,6 +1,6 @@
 {
   "name": "orchestra-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Orchestra: one team lead and an AI team, on your own computer",
   "author": "Orchestra",
@@ -26,7 +26,7 @@
     "npmRebuild": false,
     "afterPack": "sign.cjs",
     "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.cjs", "look.cjs", "measure.cjs", "local-ai.cjs", "local-models.cjs", "loading.html", "icon.png", "package.json"],
+    "files": ["main.cjs", "look.cjs", "measure.cjs", "local-ai.cjs", "local-models.cjs", "ears.cjs", "loading.html", "icon.png", "package.json"],
     "extraResources": [
       { "from": "build/server", "to": "server", "filter": ["**/*"] },
       { "from": "build/server/node_modules", "to": "server/node_modules", "filter": ["**/*"] }
@@ -37,7 +37,7 @@
         { "from": "build/engine-darwin-${arch}", "to": "engine", "filter": ["**/*"] },
         { "from": "build/engine-darwin-${arch}/node_modules", "to": "engine/node_modules", "filter": ["**/*"] }
       ],
-      "extendInfo": { "NSMicrophoneUsageDescription": "Orchestra uses the microphone when you call your team lead." } },
+      "extendInfo": { "NSMicrophoneUsageDescription": "Orchestra uses the microphone when you call your team.", "NSCameraUsageDescription": "Orchestra shows you on screen during a video call. The picture never leaves this computer." } },
     "win": { "target": ["nsis"], "icon": "build/icon.png",
       "extraResources": [
         { "from": "build/engine-win32-${arch}", "to": "engine", "filter": ["**/*"] },

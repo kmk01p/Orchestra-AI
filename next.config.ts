@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const prod = process.env.NODE_ENV === "production";
-// 보안 머리말: 다른 사이트 안에 끼워 넣기 금지, 외부 스크립트 금지, 마이크는 이 사이트(전화 기능)만
+// 보안 머리말: 다른 사이트 안에 끼워 넣기 금지, 외부 스크립트 금지, 마이크와 카메라는 이 사이트(통화 기능)만
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${prod ? "" : " 'unsafe-eval'"}`,
@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
         { key: "X-Frame-Options", value: "DENY" },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=(self), payment=()" },
+        { key: "Permissions-Policy", value: "camera=(self), geolocation=(), microphone=(self), payment=()" },
         { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
       ],
     }, { source: "/preview/frame", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "Referrer-Policy", value: "no-referrer" }, { key: "Permissions-Policy", value: "camera=(), geolocation=(), microphone=(), payment=()" }] }];

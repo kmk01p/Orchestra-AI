@@ -4,7 +4,7 @@ import { trDeep, tx } from "@/lib/i18n";
 import { REVIEWER_RE, type Tier } from "@/lib/org/types";
 import { Avatar } from "./Avatar";
 import { Icon, type IconName } from "./Icon";
-import { api } from "./ui";
+import { api, Tip } from "./ui";
 
 /** AI 종류 세 가지. 이름만으로는 어려워서 '어떤 일에 쓰는지'를 늘 함께 보여 준다 (일이 흘러가는 순서대로) */
 export const TIER_INFO: { v: Tier; icon: IconName; label: string; job: string; ex: string; cost: string }[] = trDeep([
@@ -36,11 +36,11 @@ export function TierPicker({ value, onChange, field = "", role = "" }: { value: 
       <div className="tierseg" role="radiogroup" aria-label={tx("AI 종류")}>
         {TIER_INFO.map((t) => (
           <button type="button" key={t.v} role="radio" aria-checked={value === t.v} className={`t-${t.v} ${value === t.v ? "on" : ""}`} onClick={() => onChange(t.v)}>
-            <span><Icon name={t.icon} size={15} /><b>{t.label}</b></span><small>{t.job}</small>
+            <span><Icon name={t.icon} size={15} /><b>{t.label}</b></span>
           </button>
         ))}
       </div>
-      <small className="muted">{tx("{0} 같은 일에 좋아요 · {1}", [cur.ex, cur.cost])}
+      <small className="muted fl">{cur.job}<Tip>{tx("{0} 같은 일에 좋아요 · {1}", [cur.ex, cur.cost])}</Tip>
         {best && best !== value && <button type="button" className="linkbtn" onClick={() => onChange(best)}>{tx("이 분야에는 '{0}' 추천", [infoOf(best).label])}</button>}</small>
     </div>
   );
@@ -70,7 +70,7 @@ export function TierMap({ people }: { people: { name: string; field: string; tie
           </div>
         );
       })}
-      <p className="muted">{tx("큰 일은 팀장이 ① 조사·계획 → ② 만들기 → ③ 정리 순서로 나눠, 앞사람의 결과물을 다음 사람에게 넘겨요. 한 AI가 무료 한도에 걸리면 다른 AI가 이어받아요.")}</p>
+      <p className="muted fl">{tx("큰 일은 나눠서 이어 해요")}<Tip>{tx("큰 일은 팀장이 ① 조사·계획 → ② 만들기 → ③ 정리 순서로 나눠, 앞사람의 결과물을 다음 사람에게 넘겨요. 한 AI가 무료 한도에 걸리면 다른 AI가 이어받아요.")}</Tip></p>
     </div>
   );
 }

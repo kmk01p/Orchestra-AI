@@ -12,7 +12,8 @@ import { HttpError } from "../http";
 import { tx } from "../i18n";
 import { callJSON, isMock } from "../llm";
 import { isLocal } from "../mode";
-import { indexOf, searchWiki } from "./folder";
+import { fits, trimTools } from "./args";
+import { indexOf, linkedFrom, rulesOf, saveResult, searchWiki } from "./folder";
 import { openSecret, plainPlugin, sealSecret, withPlugin, type Target } from "./mcp";
 import type { PluginAction, PluginRow, PluginTool, WriteMode } from "./types";
 
@@ -24,11 +25,11 @@ export const targetOf = (r: FullRow): Target => ({ kind: r.kind, config: r.confi
 const usable = async (db: PoolClient) => (await pluginRows(db)).filter((p) => p.enabled && p.status === "ready" && p.tools.length && (p.kind === "remote" || isLocal()));
 
 /** 플러그인으로 한 가지 일을 하고, 로그인 정보가 새로 바뀌었으면 저장한다. 다시 로그인해야 하면 화면에 알린다 */
-export async function usePlugin<T>(db: PoolClient, r: FullRow, fn: Parameters<typeof withPlugin<T>>[1]): Promise<T> {
+export async function usePlugin<T>(db: PoolClient, r: FullRow, fn: Parameters<typeof withPlugin<T>>[1], waitMs?: number): Promise<T> {
   const t = targetOf(r), before = JSON.stringify(t.secret);
   const save = async () => { const now = JSON.stringify(t.secret); if (now !== before) await db.query(`UPDATE plugins SET secret_enc = $2 WHERE id = $1`, [r.id, sealSecret(t.secret)]); };
   try {
-    const out = await withPlugin(t, fn);
+    const out = await withPlugin(t, fn, waitMs);
     await save();
     await db.query(`UPDATE plugins SET used_at = now(), last_error = NULL WHERE id = $1`, [r.id]);
     return out;
@@ -82,7 +83,10 @@ export async function readPlugins(db: PoolClient, tenantId: string, task: { titl
       if (!hits.length && !mentioned(p, ask)) continue;
       const idx = await indexOf(root);
       if (idx) parts.push(`### ${p.name} › index.md\n${idx.slice(0, 1500)}`);
+      const rules = await rulesOf(root);
+      if (rules) parts.push(`### ${p.name} › ${tx("위키 쓰는 규칙")}\n${rules.slice(0, 1200)}`);
       for (const h of hits) parts.push(`### ${p.name} › ${h.path}\n${h.text.slice(0, 3000)}`);
+      for (const h of await linkedFrom(root, hits)) { parts.push(`### ${p.name} › ${h.path}\n${h.text.slice(0, 1500)}`); hits.push(h); }
       await db.query(`UPDATE plugins SET used_at = now(), last_error = NULL WHERE id = $1`, [p.id]);
       await say(hits.length ? tx("{0}에서 찾아 읽음: {1}", [p.name, hits.map((h) => h.title).join(", ")]) : tx("{0}에 관련 글이 없음", [p.name]));
     } catch (e) { await say(tx("{0}을(를) 쓰지 못함: {1}", [p.name, plainPlugin(e)])); }
@@ -94,6 +98,8 @@ export async function readPlugins(db: PoolClient, tenantId: string, task: { titl
     const call = async (name: string, tool: string, args: Record<string, unknown>) => {
       const p = ms.find((x) => x.name.toLowerCase() === name.trim().toLowerCase()) ?? (ms.length === 1 ? ms[0] : undefined), t = p?.tools.find((x) => x.name === tool);
       if (!p || !t || t.write) return "";
+      const bad = fits(t, args); // 도구를 부르기 전에 값부터 맞춰 본다. 틀렸으면 까닭을 알려 주고 다음 차례에 고치게 한다
+      if (bad) return `### ${p.name} › ${t.name}: 값이 맞지 않아 부르지 않음 (${bad})`;
       try {
         const out = await usePlugin(db, p, (c) => c(t.name, args));
         await say(tx("{0}에서 자료를 가져옴 ({1})", [p.name, t.name]));
@@ -109,7 +115,7 @@ export async function readPlugins(db: PoolClient, tenantId: string, task: { titl
         if (one) await call(p.name, one.t.name, { [one.r[0]]: task.title });
       }
     } else {
-      const tools = ms.map((p) => `[${p.name}]\n${p.tools.filter((t) => !t.write).slice(0, 14).map(compact).join("\n")}`).join("\n").slice(0, 7000);
+      const tools = ms.map((p) => `[${p.name}]\n${trimTools(p.tools.filter((t) => !t.write), ask, 10).map(compact).join("\n")}`).join("\n").slice(0, 7000);
       let seen = "";
       for (let round = 0; round < 3; round++) {
         let calls: z.infer<typeof Calls>["calls"];
@@ -145,16 +151,26 @@ export async function planWrites(db: PoolClient, task: { title: string; brief: s
     const p = ms[0], t = p.tools.map((x) => ({ x, r: (x.schema as { required?: string[] }).required ?? [] })).find(({ x, r }) => x.write && !x.danger && r.length > 0 && r.length <= 2);
     if (t) actions.push({ plugin: p.name, tool: t.x.name, args: Object.fromEntries(t.r.map((k) => [k, /title|name|제목/i.test(k) ? task.title : FULL])), summary: tx("{0}에서 \"{1}\" 만들기", [p.name, task.title]) });
   } else if (ms.length) {
-    const tools = ms.map((p) => `[${p.name}]\n${p.tools.filter((t) => t.write).slice(0, 20).map((t) => `- ${t.name}: ${t.description.slice(0, 220)}\n  ${JSON.stringify(t.schema).slice(0, 900)}`).join("\n")}`).join("\n").slice(0, 9000);
-    const plan = (await callJSON({ db, tier: "coding", source: "worker", workerSessionId: session, maxTokens: 1500, schema: Writes,
+    const tools = ms.map((p) => `[${p.name}]\n${trimTools(p.tools.filter((t) => t.write), ask, 14).map((t) => `- ${t.name}: ${t.description.slice(0, 220)}\n  ${JSON.stringify(t.schema).slice(0, 900)}`).join("\n")}`).join("\n").slice(0, 9000);
+    const make = async (fix = "") => (await callJSON({ db, tier: "coding", source: "worker", workerSessionId: session, maxTokens: 1500, schema: Writes,
       system: `검수가 끝난 결과물로, 대표가 부탁한 대로 플러그인에서 할 일을 정한다. 대표 결재 뒤 실행된다.
 - 대표의 부탁에 그 플러그인에서 만들거나 바꾸라는 말이 있을 때만 정한다. 아니면 actions를 빈 배열로 둔다. 부탁하지 않은 지우기·결제·공개·초대는 넣지 않는다.
 - args는 도구 설명서의 값 이름과 모양을 그대로 따른 JSON 글자다. 결과물 전체 글이 들어갈 자리에는 글 대신 ${FULL} 라고만 쓴다. 모르는 번호(id)는 지어내지 않는다. 여러 번에 나눠야 하는 일이면 첫 단계만 적는다.\n\n## 도구\n${tools}`,
-      messages: [{ role: "user", content: `# 부탁\n${ask.slice(0, 2500)}\n\n# 결과물\n${content.slice(0, 6000)}` }] })).data.actions;
-    for (const a of plan) {
-      const p = ms.find((x) => x.name.toLowerCase() === a.plugin.trim().toLowerCase()) ?? (ms.length === 1 ? ms[0] : undefined), args = parseArgs(a.args);
-      if (p && args && p.tools.some((t) => t.name === a.tool && t.write)) actions.push({ plugin: p.name, tool: a.tool, args, summary: a.summary.slice(0, 200) || `${p.name}: ${a.tool}` });
-    }
+      messages: [{ role: "user", content: `# 부탁\n${ask.slice(0, 2500)}\n\n# 결과물\n${content.slice(0, 6000)}${fix}` }] })).data.actions;
+    // 미리 맞춰 보기: 결재에 올리기 전에 도구 이름과 값의 모양을 앱이 확인한다. 틀리면 까닭을 알려 주고 한 번만 다시 정하게 한다
+    const check = (list: z.infer<typeof Writes>["actions"]) => {
+      const good: PluginAction[] = [], bad: string[] = [];
+      for (const a of list) {
+        const p = ms.find((x) => x.name.toLowerCase() === a.plugin.trim().toLowerCase()) ?? (ms.length === 1 ? ms[0] : undefined), args = parseArgs(a.args), t = p?.tools.find((x) => x.name === a.tool && x.write);
+        const why = !p || !t ? "없는 도구" : !args ? "args가 JSON이 아님" : fits(t, args);
+        if (why) bad.push(`${a.plugin} ${a.tool}: ${why}`); else good.push({ plugin: p!.name, tool: a.tool, args: args!, summary: a.summary.slice(0, 200) || `${p!.name}: ${a.tool}` });
+      }
+      return { good, bad };
+    };
+    let r = check(await make());
+    if (r.bad.length) r = check(await make(`\n\n# 방금 정한 것이 도구에 맞지 않음. 고쳐서 전체를 다시 정한다\n${r.bad.join("\n")}`));
+    if (r.bad.length && !r.good.length) throw new Error(tx("도구에 넣을 값을 맞추지 못했어요 ({0})", [r.bad[0].slice(0, 120)]));
+    actions.push(...r.good);
   }
   if (!actions.length) return null;
   // 지우기·결제 같은 도구가 끼어 있으면 '바로 하기'로 해 두었어도 꼭 결재를 받는다
@@ -166,14 +182,15 @@ const fill = (v: unknown, text: string): unknown => typeof v === "string" ? v.sp
 const Next = z.object({ done: z.boolean(), tool: z.string().default(""), args: z.string().default("{}"), note: z.string().default("").describe("끝났으면 대표에게 알려 줄 한 문장") });
 
 /** 결재가 난(또는 바로 하기로 한) 일을 실제로 한다. 여러 단계가 필요한 도구면 같은 플러그인 안에서 끝까지 이어 간다 */
-export async function runWrites(db: PoolClient, actions: PluginAction[], content: string, goal: string): Promise<{ ok: string[]; fail: string[]; links: string[] }> {
+export async function runWrites(db: PoolClient, actions: PluginAction[], content: string, goal: string, waitMs: number): Promise<{ ok: string[]; fail: string[]; links: string[] }> {
   const ok: string[] = [], fail: string[] = [], links: string[] = [];
+  const until = Date.now() + waitMs, left = () => Math.max(1000, until - Date.now()); // 영상 만들기처럼 오래 걸리는 도구도 정한 시간까지 기다린다
   const all = await usable(db);
   for (const a of actions.slice(0, 3)) {
     const p = all.find((x) => x.name === a.plugin), t = p?.tools.find((x) => x.name === a.tool);
     if (!p || !t || p.write_mode === "off") { fail.push(tx("{0}: 연결되어 있지 않아요", [a.plugin])); continue; }
     try {
-      let seen = await usePlugin(db, p, (c) => c(t.name, fill(a.args, content) as Record<string, unknown>)), note = "";
+      let seen = await usePlugin(db, p, (c) => c(t.name, fill(a.args, content) as Record<string, unknown>), left()), note = "";
       if (p.kind !== "folder" && !(await isMock(db))) {
         const tools = p.tools.filter((x) => !x.danger).slice(0, 24);
         for (let i = 0; i < 4; i++) {
@@ -183,7 +200,9 @@ export async function runWrites(db: PoolClient, actions: PluginAction[], content
           if (!n || n.done || !n.tool) { note = n?.note ?? ""; break; }
           const nt = tools.find((x) => x.name === n.tool), args = parseArgs(n.args);
           if (!nt || !args) break;
-          seen += `\n\n[${nt.name}]\n${await usePlugin(db, p, (c) => c(nt.name, fill(args, content) as Record<string, unknown>)).catch((e) => `실패: ${(e as Error).message}`)}`;
+          const bad = fits(nt, args);
+          if (bad) { seen += `\n\n[${nt.name}]\n값이 맞지 않아 부르지 않음: ${bad}`; continue; }
+          seen += `\n\n[${nt.name}]\n${await usePlugin(db, p, (c) => c(nt.name, fill(args, content) as Record<string, unknown>), left()).catch((e) => `실패: ${(e as Error).message}`)}`;
         }
       }
       ok.push(note ? `${p.name}: ${note.slice(0, 200)}` : a.summary);
@@ -191,4 +210,15 @@ export async function runWrites(db: PoolClient, actions: PluginAction[], content
     } catch (e) { fail.push(`${p.name}: ${(e as Error).message}`); }
   }
   return { ok, fail, links };
+}
+
+/** 끝난 일을 위키에 저절로 남긴다 (대표가 켜 둔 위키만). 부탁에 위키 저장이 있던 일은 결재를 거쳐 이미 저장했으므로 넘어간다 */
+export async function autosaveWiki(db: PoolClient, task: { title: string; brief: string; project: string }, content: string, maker: string): Promise<string[]> {
+  const ask = `${task.title}\n${task.brief}`, saved: string[] = [];
+  for (const p of (await usable(db)).filter((x) => x.kind === "folder" && x.config.autosave)) {
+    if (p.write_mode !== "off" && mentioned(p, ask) && DOES.test(ask)) continue;
+    try { await saveResult(p.config.path!, { title: task.title, content, maker, project: task.project }); saved.push(p.name); await db.query(`UPDATE plugins SET used_at = now(), last_error = NULL WHERE id = $1`, [p.id]); }
+    catch (e) { await db.query(`UPDATE plugins SET last_error = $2 WHERE id = $1`, [p.id, plainPlugin(e).slice(0, 300)]); }
+  }
+  return saved;
 }

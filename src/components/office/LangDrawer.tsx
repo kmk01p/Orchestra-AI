@@ -30,8 +30,8 @@ export function LangDrawer({ onClose, toast, aiCount, mock }: { onClose: () => v
   };
   const teamName = LANGS.find((l) => l.code === teamLang)?.native;
   return (
-    <Drawer title={<><Icon name="globe" /> {tx("언어")}</>} onClose={onClose}>
-      <p className="muted">{tx("화면 글자를 고른 언어로 바꿔요. 한국어와 영어는 바로 바뀌고, 다른 언어는 연결한 AI가 한 번 번역해서 저장해 둬요 (1~2분).")}</p>
+    <Drawer title={<><Icon name="globe" /> {tx("언어")}</>} onClose={onClose}
+      tip={<>{tx("화면 글자를 고른 언어로 바꿔요. 한국어와 영어는 바로 바뀌고, 다른 언어는 연결한 AI가 한 번 번역해서 저장해 둬요 (1~2분).")} {tx("AI가 번역한 글은 조금 어색할 수 있어요. 번역이 안 된 글은 영어로 보여요.")}</>}>
       <label className="row" style={{ gap: 8, margin: "12px 0" }}>
         <input type="checkbox" checked={team} onChange={(e) => setTeam(e.target.checked)} />
         <span>{tx("AI 팀도 이 언어로 대답하고 결과물을 쓰기")}</span>
@@ -45,7 +45,6 @@ export function LangDrawer({ onClose, toast, aiCount, mock }: { onClose: () => v
           </button>
         ))}
       </div>
-      <p className="muted" style={{ fontSize: 13, marginTop: 14 }}>{tx("AI가 번역한 글은 조금 어색할 수 있어요. 번역이 안 된 글은 영어로 보여요.")}</p>
     </Drawer>
   );
 }

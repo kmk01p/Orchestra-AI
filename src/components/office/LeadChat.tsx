@@ -8,7 +8,7 @@ import { Avatar } from "../Avatar";
 import { FilePreview } from "../FilePreview";
 import { DropHint, FilePicker, useDrop, useFiles, useUpload, type RefFile } from "../Files";
 import { Icon } from "../Icon";
-import { api, CopyButton } from "../ui";
+import { api, CopyButton, Tip } from "../ui";
 import { DocViewer, PluginPlan, useSendPicker } from "./Drawers";
 import { MailDrawer } from "./Connect";
 import { AskCard, StepsCard, type Suggestions } from "./Suggest";
@@ -168,7 +168,7 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
           <small className="muted">{waiting ? tx("답장을 쓰는 중…") : busyN ? tx("팀원 {0}명 일하는 중", [busyN]) : a.t === tx("쉬는 중") ? tx("팀원 {0}명과 대기 중", [team.length]) : a.t}</small>
         </button>
         <span className="spacer" />
-        <button className="iconbtn acc" onClick={onCall} aria-label={tx("{0}에게 전화", [lead.name])}><Icon name="phone" /></button>
+        <button className="iconbtn acc" onClick={onCall} aria-label={tx("{0}과(와) 화상통화", [lead.name])} title={tx("화상통화")}><Icon name="video" /></button>
       </header>
 
       {topic && (
@@ -225,7 +225,7 @@ export function LeadChat({ st, lead, onCall, onMember, onAction, toast, onApprov
       <div className="lcomposer">
         {(showEx || (msgs.length < 6 && !text && !topic)) && (
           <div className="askex">
-            <small className="muted">{tx("예시를 누르면 입력칸에 채워져요. 내용을 고친 뒤 보내세요.")}</small>
+            <small className="muted fl">{tx("예시로 시작하기")}<Tip>{tx("예시를 누르면 입력칸에 채워져요. 내용을 고친 뒤 보내세요.")}</Tip></small>
             <div className="chips scrollx">{kindInfo.asks.map((e) => <button type="button" key={e.t} className="chip" title={e.text} disabled={sending} onClick={() => fillAsk(e.text)}>{e.t}</button>)}</div>
           </div>
         )}

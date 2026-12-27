@@ -4,7 +4,7 @@ import { tx } from "@/lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Avatar } from "../Avatar";
 import { Logo } from "../TopNav";
-import { CloseX, Drawer, go } from "../ui";
+import { CloseX, Drawer, go, Tip } from "../ui";
 import { CallScreen } from "./Call";
 import { Icon } from "../Icon";
 import { MemoryDrawer } from "./Memory";
@@ -12,6 +12,7 @@ import { FileList } from "../Files";
 import { AIConnect } from "./AIConnect";
 import { ConnectDrawer, MailDrawer } from "./Connect";
 import { PluginsDrawer } from "./Plugins";
+import { WikiDrawer } from "./Wiki";
 import { MeetingModal, MeetingRoom, RecipesModal, RoutinesModal, SettingsModal } from "./Drawers";
 import { LeadChat } from "./LeadChat";
 import { Scene2DZoom } from "./Scene";
@@ -28,7 +29,7 @@ import { StepsCard, useSuggestions } from "./Suggest";
 import { CalendarTab } from "./Calendar";
 import { UsageCard } from "./Usage";
 
-type Open = null | "team" | "meeting" | "hire" | "recipes" | "routines" | "me" | "safety" | "more" | "ai" | "memory" | "lang" | "files" | "connect" | "mail" | "plugins" | "design";
+type Open = null | "team" | "meeting" | "hire" | "recipes" | "routines" | "me" | "safety" | "more" | "ai" | "memory" | "lang" | "files" | "connect" | "mail" | "plugins" | "wiki" | "address" | "design";
 type Tab = "chat" | "road" | "office" | "calendar" | "work" | "results";
 
 /**
@@ -47,7 +48,7 @@ export function OfficeApp() {
   const [local, setLocal] = useState(true); // 로그인 없는 설치형인가
   const project = useRef<string | null>(null);
   const [tab, setTab] = useState<Tab>("chat");
-  const [call, setCall] = useState(false);
+  const [call, setCall] = useState<string | null>(null);
   const [tour, setTour] = useState(false); // 처음 안내
   const tourAll = useRef(true); // 처음부터 도는 안내인지, 이 페이지만 다시 보는 것인지
   const [toast, setToast] = useState("");
@@ -136,10 +137,12 @@ export function OfficeApp() {
       <summary className="row"><b>{tx("처음 해볼 일")}</b><span className="spacer" /><span className="pill">{doneN}/{missions.length}</span></summary>
       <div className="progress"><i style={{ width: `${(doneN / missions.length) * 100}%` }} /></div>
       {missions.map((m) => (
-        <button key={m.t} className={`mission ${m.done ? "done" : ""}`} onClick={m.go}>
-          <span className="ck">{m.done ? <Icon name="check" size={13} /> : null}</span>
-          <span style={{ display: "grid", textAlign: "left" }}><b>{m.t}</b><small className="muted">{m.d}</small></span>
-        </button>
+        <div key={m.t} className="missionrow">
+          <button className={`mission ${m.done ? "done" : ""}`} onClick={m.go}>
+            <span className="ck">{m.done ? <Icon name="check" size={13} /> : null}</span><b>{m.t}</b>
+          </button>
+          <Tip>{m.d}</Tip>
+        </div>
       ))}
     </details>
   );
@@ -182,10 +185,10 @@ export function OfficeApp() {
 
       {tab === "chat" && (
         <div className="chatpage">
-          <LeadChat st={st} lead={lead} onCall={() => setCall(true)} onMember={setMember} toast={say} sug={sug}
+          <LeadChat st={st} lead={lead} onCall={() => setCall(lead.id)} onMember={setMember} toast={say} sug={sug}
             onRoad={() => goTab("road")} onAction={(k) => setOpen(k)} onApprovals={() => goTab("work")} />
           <aside className="teamside" aria-label={tx("우리 팀")}>
-            {!aiReady && <button className="cbanner ai" onClick={() => setOpen("ai")}><Icon name="spark" /><span><b>{tx("AI를 연결해 주세요")}</b><small>{tx("지금은 체험 모드예요 · 무료 키로 1분이면 끝나요")}</small></span><Icon name="chevron" size={18} /></button>}
+            {!aiReady && <button className="cbanner ai" onClick={() => setOpen("ai")}><Icon name="spark" /><span><b>{tx("AI를 연결해 주세요")}</b><small>{tx("무료 · 1분")}</small></span><Icon name="chevron" size={18} /></button>}
             {st.meeting && <button className="cbanner" onClick={() => setRoom(st.meeting!.id)}><Icon name="users" /><span><b>{tx("회의 중 · {0}", [st.meeting.topic])}</b><small>{tx("눌러서 회의실 들어가기")}</small></span><Icon name="chevron" size={18} /></button>}
             {sug.data && <StepsCard compact data={sug.data} reload={sug.load} toast={say} onRoad={() => goTab("road")} />}
             <div className="row"><h3 style={{ margin: 0 }}>{tx("우리 팀")}</h3><span className="spacer" /><button className="btn plain small" onClick={() => setOpen("team")}>{tx("관리")}</button></div>
@@ -229,7 +232,7 @@ export function OfficeApp() {
       {tab === "road" && <RoadmapTab sug={sug} toast={say} onStarted={() => goTab("chat")} />}
       {tab === "calendar" && <CalendarTab st={st} toast={say} onMember={setMember} onRoutines={() => setOpen("routines")} />}
       {tab === "work" && <WorkTab st={st} toast={say} onMember={setMember} onRecipes={() => setOpen("recipes")} />}
-      {tab === "results" && <LibraryTab toast={say} />}
+      {tab === "results" && <LibraryTab onWiki={() => setOpen("wiki")} toast={say} />}
 
       {!tour && !open && !call && !room && !member && !full && <UsageCard done={st.tasks.filter((t) => t.status === "done").length} toast={say} />}
       {toast && <div className="toast" role="status">{toast}</div>}
@@ -258,6 +261,7 @@ export function OfficeApp() {
               <button onClick={() => setOpen("memory")}><span><Icon name="memory" /></span>{tx("팀의 기억")}</button>
               <button onClick={() => setOpen("files")}><span><Icon name="file" /></span>{tx("참고 파일")}</button>
               <button onClick={() => setOpen("ai")}><span><Icon name="spark" /></span>{tx("AI 연결")}</button>
+              <button onClick={() => setOpen("wiki")}><span><Icon name="book" /></span>{tx("LLM 위키")}</button>
               <button onClick={() => setOpen("plugins")}><span><Icon name="plug" /></span>{tx("플러그인")}</button>
               <button onClick={() => setOpen("mail")}><span><Icon name="mail" /></span>{tx("내 이메일")}</button>
               <button onClick={() => setOpen("connect")}><span><Icon name="link" /></span>{tx("외부 앱 연동")}</button>
@@ -276,19 +280,20 @@ export function OfficeApp() {
         </div>
       )}
 
-      {call && <CallScreen bot={lead} boss={boss} onClose={() => setCall(false)} />}
+      {call && <CallScreen key={call} bot={st.bots.find((b) => b.id === call) ?? lead} boss={boss} onClose={() => setCall(null)} />}
       {open === "team" && <TeamDrawer st={st} onClose={() => setOpen(null)} onMember={(id) => { setOpen(null); setMember(id); }} onHire={() => setOpen("hire")} onSafety={() => setOpen("safety")} toast={say} />}
-      {member && <MemberSheet key={member} id={member} st={st} onClose={() => setMember(null)} toast={say} onChat={() => { setMember(null); goTab("chat"); }} />}
+      {member && <MemberSheet key={member} id={member} st={st} onClose={() => setMember(null)} toast={say} onChat={() => { setMember(null); goTab("chat"); }} onCall={() => { setCall(member); setMember(null); }} />}
       {open === "recipes" && <RecipesModal st={st} onClose={() => setOpen(null)} onDone={(m) => { say(m); goTab("chat"); }} />}
       {open === "meeting" && <MeetingModal st={st} onClose={() => setOpen(null)} onStarted={(id) => { setOpen(null); setRoom(id); say(tx("팀원들이 회의실로 모이고 있어요")); }} />}
       {open === "routines" && <RoutinesModal st={st} onClose={() => setOpen(null)} toast={say} />}
       {open === "lang" && <LangDrawer onClose={() => setOpen(null)} toast={say} aiCount={st.stats.ai} mock={!!st.mock} />}
       {(open === "me" || open === "safety") && <SettingsModal start={open} onClose={() => setOpen(null)} toast={say} />}
       {open === "memory" && <MemoryDrawer onClose={() => setOpen(null)} toast={say} />}
-      {open === "files" && <Drawer title={tx("참고 파일")} onClose={() => setOpen(null)}>
-        <FileList toast={say} hint={tx("올린 파일은 팀이 일할 때마다 모두 참고해요. 팀장과 대화할 때 클립 버튼으로 이번 일에 특히 볼 파일을 고를 수 있어요.")} />
+      {open === "files" && <Drawer title={tx("참고 파일")} onClose={() => setOpen(null)} tip={tx("올린 파일은 팀이 일할 때마다 모두 참고해요. 팀장과 대화할 때 클립 버튼으로 이번 일에 특히 볼 파일을 고를 수 있어요.")}>
+        <FileList toast={say} />
       </Drawer>}
-      {open === "plugins" && <PluginsDrawer onClose={() => setOpen(null)} toast={say} />}
+      {open === "wiki" && <WikiDrawer onClose={() => setOpen(null)} toast={say} onAddress={() => setOpen("address")} />}
+      {(open === "plugins" || open === "address") && <PluginsDrawer key={open} start={open === "address" ? "custom" : undefined} onWiki={() => setOpen("wiki")} onClose={() => setOpen(null)} toast={say} />}
       {open === "mail" && <MailDrawer onClose={() => setOpen(null)} toast={say} />}
       {open === "connect" && <ConnectDrawer onClose={() => setOpen(null)} toast={say} />}
       {open === "ai" && <AIConnect onClose={() => setOpen(null)} toast={say} onChanged={() => refresh()} />}

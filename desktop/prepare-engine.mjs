@@ -29,7 +29,7 @@ const all = process.argv.slice(2);
 for (const t of all.length ? all : [`${process.platform}-${process.arch}`]) {
   const [os, cpu] = t.split("-"), to = join(here, "build", `engine-${t}`);
   rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
-  for (const f of ["package.json", "package-lock.json", "engine.mjs", "NODE-LICENSE"]) cpSync(join(src, f), join(to, f));
+  for (const f of ["package.json", "package-lock.json", "engine.mjs", "ears.cjs", "NODE-LICENSE"]) cpSync(join(src, f), join(to, f));
   await nodeProgram(t, to);
   // 리눅스: Node 가 쓰는 libatomic 이 없는 컴퓨터가 많아서 함께 넣는다 (local-ai.cjs 가 이 폴더를 알려 준다)
   if (os === "linux") {
@@ -45,6 +45,11 @@ for (const t of all.length ? all : [`${process.platform}-${process.arch}`]) {
   rmSync(join(to, "node_modules", "node-llama-cpp", "llama", "gitRelease.bundle"), { force: true });
   // 소스에서 새로 만들 때만 쓰는 도구도 뺀다
   for (const m of ["cmake-js", "tar"]) rmSync(join(to, "node_modules", m), { recursive: true, force: true });
+  // 말 알아듣기(whisper): 만드는 데만 쓰는 소스와 그래픽카드 전용 묶음은 빼고, 이 컴퓨터용 하나만 남긴다
+  const ear = join(to, "node_modules", "@fugood");
+  for (const f of readdirSync(ear)) if (f !== "whisper.node" && f !== `node-whisper-${os}-${cpu}`) rmSync(join(ear, f), { recursive: true, force: true });
+  for (const f of ["src", "scripts", "CMakeLists.txt"]) rmSync(join(ear, "whisper.node", f), { recursive: true, force: true });
+  if (!existsSync(join(ear, `node-whisper-${os}-${cpu}`))) throw new Error(`No speech engine for ${t}`);
   rmSync(join(to, "node_modules", ".bin"), { recursive: true, force: true });
   rmSync(join(to, "package-lock.json"), { force: true });
   if (!readdirSync(bin).length || !existsSync(join(to, "node_modules", "node-llama-cpp", "dist", "index.js"))) throw new Error(`No engine for ${t}`);

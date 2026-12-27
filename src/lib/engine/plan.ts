@@ -124,7 +124,7 @@ export async function retryTasks(db: PoolClient, tenantId: string, id: string) {
   const g = await groupOf(db, id);
   const ids = g.filter((t) => ["failed", "cancelled"].includes(t.status)).map((t) => t.id);
   if (!ids.length) return 0;
-  await db.query(`UPDATE tasks SET status = 'queued', dispatched = true, round_trips = 0, start_at = NULL, resume_at = NULL, restarted_at = now(), updated_at = now(),
+  await db.query(`UPDATE tasks SET status = 'queued', dispatched = true, round_trips = 0, worked_seconds = 0, start_at = NULL, resume_at = NULL, restarted_at = now(), updated_at = now(),
       plan_state = CASE WHEN plan_state = 'proposed' THEN 'accepted' ELSE plan_state END WHERE id = ANY($1::uuid[])`, [ids]);
   const ready = (await db.query<{ id: string }>(`SELECT t.id FROM tasks t LEFT JOIN tasks d ON d.id = t.depends_on WHERE t.id = ANY($1::uuid[])
       AND (d.id IS NULL OR d.status = 'done') AND NOT EXISTS (SELECT 1 FROM tasks a WHERE a.id = ANY(t.after_ids) AND a.status <> 'done')`, [ids])).rows;

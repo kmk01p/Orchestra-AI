@@ -9,8 +9,9 @@ import { Icon } from "../Icon";
 import { fillBlanks, findBlanks, type MailDraft } from "@/lib/mail-text";
 import { MailDrawer } from "./Connect";
 import { SitePreview } from "./SitePreview";
-import { api, CopyButton, Drawer, go, Markdown, Modal } from "../ui";
-import { BUDGETS, CustomRules } from "../RulesEditor";
+import { api, CopyButton, Drawer, go, Markdown, Modal, Tip } from "../ui";
+import { MIN_TASK_MINUTES, minutesText } from "@/lib/minutes";
+import { BUDGETS, CustomRules, MinutesPick } from "../RulesEditor";
 import { planRecipe, recipesFor } from "@/lib/org/recipes";
 import type { ExportKind } from "@/lib/export-doc";
 import { repeatText } from "@/lib/schedule";
@@ -157,8 +158,8 @@ export function useSendPicker(a: Approval) {
 // ✋ 결재함: 되돌릴 수 없는 일만 여기로 온다
 export function ApprovalsDrawer({ st, boss, onClose, onDone }: { st: OfficeState; boss: string; onClose: () => void; onDone: (m: string) => void }) {
   return (
-    <Drawer title={tx("{0}님 결재함", [boss])} onClose={onClose}>
-      <p className="muted" style={{ margin: 0 }}>{tx("배포·결제·외부 발송·퇴사처럼")}{" "}<b>{tx("되돌릴 수 없는 일")}</b>{tx("만 여기로 와요. 어떤 일을 결재받을지는")}{" "}<b>{tx("더 보기 › 비용·안전")}</b>{tx("에서 바꿀 수 있어요.")}</p>
+    <Drawer title={tx("{0}님 결재함", [boss])} onClose={onClose}
+      tip={<>{tx("배포·결제·외부 발송·퇴사처럼")}{" "}<b>{tx("되돌릴 수 없는 일")}</b>{tx("만 여기로 와요. 어떤 일을 결재받을지는")}{" "}<b>{tx("더 보기 › 비용·안전")}</b>{tx("에서 바꿀 수 있어요.")}</>}>
       {st.approvals.length === 0 && <div className="card" style={{ textAlign: "center", padding: 32 }}><div className="cempty-ic"><Icon name="check" size={22} /></div><b>{tx("결재할 일이 없어요")}</b></div>}
       {st.approvals.map((a) => <ApprovalCard key={a.id} a={a} onDone={onDone} />)}
     </Drawer>
@@ -222,8 +223,7 @@ export function RecipesModal({ st, onClose, onDone }: { st: OfficeState; onClose
   const plan = r ? planRecipe(r, st.bots) : [];
   return (
     <Modal wide onClose={onClose}>
-      <h2>{tx("업무 레시피")}</h2>
-      <p className="muted" style={{ margin: 0 }}>{tx("여러 팀원이 순서대로 이어서 하는 일을 한 번에 맡겨요. 앞 팀원의 결과물이 다음 팀원에게 자동으로 넘어가요.")}</p>
+      <h2>{tx("업무 레시피")}<Tip>{tx("여러 팀원이 순서대로 이어서 하는 일을 한 번에 맡겨요. 앞 팀원의 결과물이 다음 팀원에게 자동으로 넘어가요.")}</Tip></h2>
       <div className="recipes">
         {list.map((x) => (
           <button key={x.id} className={`recipe ${pick === x.id ? "on" : ""}`} onClick={() => setPick(x.id)}>
@@ -269,8 +269,7 @@ export function MeetingModal({ st, onClose, onStarted }: { st: OfficeState; onCl
   const toggle = (id: string) => { setPick((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length < 4 ? [...p, id] : p)); if (critic === id) setCritic(null); };
   return (
     <Modal onClose={onClose}>
-      <h2>{tx("팀 회의 열기")}</h2>
-      <p className="muted" style={{ margin: 0 }}>{tx("팀원들이 회의실에 모여 이야기하고, 팀장이 회의록과 후속 할 일을 정리해 대화방으로 보고해요.")}</p>
+      <h2>{tx("팀 회의 열기")}<Tip>{tx("팀원들이 회의실에 모여 이야기하고, 팀장이 회의록과 후속 할 일을 정리해 대화방으로 보고해요.")}</Tip></h2>
       <div className="field">{tx("누가 참석하나요?")}{" "}<small>{tx("2~4명 · 퇴근한 팀원은 불러와요")}</small>
         <div className="chips">{staff.map((b) => <button key={b.id} className={`chip ${pick.includes(b.id) ? "on" : ""}`} disabled={!["idle", "offline", "arriving"].includes(b.activity)} onClick={() => toggle(b.id)}>{b.name} · {b.field}</button>)}</div>
       </div>
@@ -279,11 +278,11 @@ export function MeetingModal({ st, onClose, onStarted }: { st: OfficeState; onCl
         <input className="input" value={topic} maxLength={200} onChange={(e) => setTopic(e.target.value)} placeholder={tx("직접 써도 돼요")} />
       </div>
       <label className="field">{tx("회의 목표")}{" "}<small>{tx("선택 · 예: 할 일 3개 정하기")}</small><input className="input" value={goal} maxLength={300} onChange={(e) => setGoal(e.target.value)} /></label>
-      <div className="field">{tx("한 사람당 몇 번 말할까요?")}{" "}<small>{tx("많을수록 깊지만 AI를 더 써요")}</small>
+      <div className="field"><span className="fl">{tx("한 사람당 몇 번 말할까요?")}<Tip>{tx("많을수록 깊지만 AI를 더 써요")}</Tip></span>
         <div className="chips">{[1, 2, 3].map((n) => <button key={n} className={`chip ${rounds === n ? "on" : ""}`} onClick={() => setRounds(n)}>{n === 1 ? tx("한 번") : tx("{0}번", [n])}</button>)}</div>
       </div>
       {pick.length >= 2 && (
-        <div className="field">{tx("반대 의견 담당")}{" "}<small>{tx("일부러 약점을 짚어 줘요 (선택)")}</small>
+        <div className="field"><span className="fl">{tx("반대 의견 담당")}<Tip>{tx("일부러 약점을 짚어 줘요 (선택)")}</Tip></span>
           <div className="chips">
             <button className={`chip ${!critic ? "on" : ""}`} onClick={() => setCritic(null)}>{tx("없음")}</button>
             {pick.map((id) => <button key={id} className={`chip ${critic === id ? "on" : ""}`} onClick={() => setCritic(id)}>{staff.find((b) => b.id === id)?.name}</button>)}
@@ -390,8 +389,7 @@ export function RoutinesModal({ st, onClose, toast }: { st: OfficeState; onClose
   const act = async (fn: () => Promise<unknown>, ok: string) => { try { await fn(); toast(ok); load(); } catch (e) { toast((e as Error).message); } };
   return (
     <Modal wide onClose={onClose}>
-      <h2>{tx("반복 업무")}</h2>
-      <p className="muted" style={{ margin: 0 }}>{tx("한 번만 정해 두면 시키지 않아도 그때마다 알아서 해요. 대화에서 \"매주 월요일 9시에 주간보고 써줘\"라고 말해도 돼요. 컴퓨터가 꺼져 있었으면 켜진 뒤 바로 해요. (서울 시간 기준)")}</p>
+      <h2>{tx("반복 업무")}<Tip>{tx("한 번만 정해 두면 시키지 않아도 그때마다 알아서 해요. 대화에서 \"매주 월요일 9시에 주간보고 써줘\"라고 말해도 돼요. 컴퓨터가 꺼져 있었으면 켜진 뒤 바로 해요. (서울 시간 기준)")}</Tip></h2>
       {list.map((r) => (
         <div key={r.id} className="routine">
           <div><b>{repeatText({ days: r.days, at: r.at_time, monthDay: r.month_day })}</b><span>“{r.text}”</span>
@@ -431,7 +429,7 @@ export function RoutinesModal({ st, onClose, toast }: { st: OfficeState; onClose
 
 // ⚙️ 내 정보 + 안전 설정 (4가지 경계선)
 type Settings = { owner_profile: { name?: string; role?: string; about?: string }; daily_credit_cap: number | null; approval_kinds: string[]; max_round_trips: number; used_today: number;
-  auto_offduty_minutes: number | null; daily_call_cap: number | null; saver_at_pct: number; calls_today: number; session_token_budget: number; custom_rules: string[] };
+  auto_offduty_minutes: number | null; task_minutes: number | null; daily_call_cap: number | null; saver_at_pct: number; calls_today: number; session_token_budget: number; custom_rules: string[] };
 export function SettingsModal({ onClose, toast, start = "me" }: { onClose: () => void; toast: (m: string) => void; start?: "me" | "safety" }) {
   const [tab, setTab] = useState(start);
   const [s, setS] = useState<Settings | null>(null);
@@ -447,10 +445,9 @@ export function SettingsModal({ onClose, toast, start = "me" }: { onClose: () =>
       </div>
       {tab === "me" ? (
         <form style={{ display: "grid", gap: 12 }} onSubmit={(e) => { e.preventDefault(); save({ owner_profile: me }, tx("저장했어요. 이제 팀이 대표님을 알고 일해요")); }}>
-          <p className="muted" style={{ margin: 0 }}>{tx("나를 소개해 주면 팀이 맥락을 알고 더 알맞게 일해요. (예: 말투, 고객, 하는 일)")}</p>
           <label className="field">{tx("이름")}<input className="input" value={me.name} maxLength={30} onChange={(e) => setMe({ ...me, name: e.target.value })} placeholder={tx("예: 데이비드")} /></label>
           <label className="field">{tx("직함")}<input className="input" value={me.role} maxLength={40} onChange={(e) => setMe({ ...me, role: e.target.value })} placeholder={tx("예: 1인 창업가")} /></label>
-          <label className="field">{tx("나에 대해")}{" "}<small>{tx("500자까지")}</small><textarea className="textarea" value={me.about} maxLength={500} onChange={(e) => setMe({ ...me, about: e.target.value })} placeholder={tx("예: 회의실 예약 앱을 만들고 있어요. 개발은 잘 모르니 쉬운 말로 설명해 주세요.")} /></label>
+          <label className="field"><span className="fl">{tx("나에 대해")}<Tip>{tx("나를 소개해 주면 팀이 맥락을 알고 더 알맞게 일해요. (예: 말투, 고객, 하는 일)")}</Tip></span><textarea className="textarea" value={me.about} maxLength={500} onChange={(e) => setMe({ ...me, about: e.target.value })} placeholder={tx("예: 회의실 예약 앱을 만들고 있어요. 개발은 잘 모르니 쉬운 말로 설명해 주세요.")} /></label>
           <button className="btn yellow">{tx("저장")}</button>
           <DeleteAccount toast={toast} />
         </form>
@@ -459,41 +456,41 @@ export function SettingsModal({ onClose, toast, start = "me" }: { onClose: () =>
           <div className="hrbox">
             <div className="row"><b>{tx("인사팀 비용 관리")}</b><span className="spacer" /><span className="pill">{tx("오늘 AI {0}번{1}", [s.calls_today, s.daily_call_cap ? ` / ${s.daily_call_cap}` : ""])}</span></div>
             {s.daily_call_cap ? <div className="progress"><i style={{ width: `${Math.min(100, (s.calls_today / s.daily_call_cap) * 100)}%` }} /></div> : null}
-            <div className="field">{tx("일이 없으면 자동 퇴근")}{" "}<small>{tx("퇴근한 팀원은 AI를 쓰지 않아요. 일이 생기면 바로 다시 출근해요")}</small>
-              <div className="chips">{[null, 10, 20, 60].map((v) => (
-                <button key={String(v)} className={`chip ${s.auto_offduty_minutes === v ? "on" : ""}`} onClick={() => save({ auto_offduty_minutes: v }, v ? tx("일이 없으면 {0}분 뒤 퇴근해요", [v]) : tx("자동 퇴근을 껐어요"))}>{v ? tx("{0}분 뒤", [v]) : tx("끄기")}</button>
-              ))}</div>
+            <div className="field"><span className="fl">{tx("일이 없으면 자동 퇴근")}<Tip>{tx("쉬는 팀원만 퇴근해요. 일하는 중에는 끊기지 않아요. 퇴근한 팀원은 AI를 쓰지 않고, 일이 생기면 바로 다시 출근해요.")}</Tip></span>
+              <MinutesPick value={s.auto_offduty_minutes} options={[20, 60, 240]} extra={[[null, tx("끄기")]]} min={5} onChange={(v) => save({ auto_offduty_minutes: v }, v ? tx("일이 없으면 {0} 뒤 퇴근해요", [minutesText(v)]) : tx("자동 퇴근을 껐어요"))} />
             </div>
-            <div className="field">{tx("하루 AI 사용 한도")}{" "}<small>{tx("무료 한도를 아끼고, 일이 끝없이 반복되는 것을 막아요")}</small>
+            <div className="field"><span className="fl">{tx("하루 AI 사용 한도")}<Tip>{tx("무료 한도를 아끼고, 일이 끝없이 반복되는 것을 막아요")}</Tip></span>
               <div className="chips">{[100, 300, 1000, null].map((v) => (
                 <button key={String(v)} className={`chip ${s.daily_call_cap === v ? "on" : ""}`} onClick={() => save({ daily_call_cap: v }, v ? tx("하루 {0}번까지 써요", [v]) : tx("하루 한도를 없앴어요"))}>{v ? tx("{0}번", [v]) : tx("제한 없음")}</button>
               ))}</div>
             </div>
-            <div className="field">{tx("알뜰 모드로 바꾸는 시점")}{" "}<small>{tx("한도의 이 비율을 넘으면 가벼운 모델로 일해요")}</small>
+            <div className="field"><span className="fl">{tx("알뜰 모드로 바꾸는 시점")}<Tip>{tx("한도의 이 비율을 넘으면 가벼운 모델로 일해요")}</Tip></span>
               <div className="chips">{[60, 80, 100].map((v) => (
                 <button key={v} className={`chip ${s.saver_at_pct === v ? "on" : ""}`} onClick={() => save({ saver_at_pct: v }, v === 100 ? tx("알뜰 모드를 쓰지 않아요") : tx("한도의 {0}%부터 알뜰 모드", [v]))}>{v === 100 ? tx("안 씀") : `${v}%`}</button>
               ))}</div>
             </div>
           </div>
-          <div className="field">{tx("하루에 쓸 수 있는 코인")}{" "}<small>{tx("서버 키(유료)를 쓸 때만 해당 · 오늘 {0} 코인", [s.used_today.toLocaleString()])}</small>
+          <div className="field"><span className="fl">{tx("하루에 쓸 수 있는 코인")}<Tip>{tx("서버 키(유료)를 쓸 때만 해당 · 오늘 {0} 코인", [s.used_today.toLocaleString()])}</Tip></span>
             <div className="chips">{[null, 300, 1000, 3000].map((v) => (
               <button key={String(v)} className={`chip ${s.daily_credit_cap === v ? "on" : ""}`} onClick={() => save({ daily_credit_cap: v }, v ? tx("하루 {0} 코인까지만 쓸게요", [v.toLocaleString()]) : tx("하루 한도를 없앴어요"))}>{v ? `${v.toLocaleString()}` : tx("제한 없음")}</button>
             ))}</div>
           </div>
-          <div className="field">{tx("꼭 결재받을 일")}{" "}<small>{tx("끄면 검수만 받고 바로 실행해요")}</small>
+          <div className="field"><span className="fl">{tx("꼭 결재받을 일")}<Tip>{tx("끄면 검수만 받고 바로 실행해요")} {tx("팀원 내보내기는 항상 결재를 받아요.")}</Tip></span>
             <div className="chips">{APPROVAL_KIND_LIST.map((k) => {
               const on = s.approval_kinds.includes(k);
               return <button key={k} className={`chip ${on ? "on" : ""}`} onClick={() => save({ approval_kinds: on ? s.approval_kinds.filter((x) => x !== k) : [...s.approval_kinds, k] }, on ? tx("{0}: 결재 없이 진행", [APPROVAL_LABEL[k]]) : tx("{0}: 결재받기", [APPROVAL_LABEL[k]]))}>{APPROVAL_LABEL[k]}</button>;
             })}</div>
-            <small className="muted">{tx("팀원 내보내기는 항상 결재를 받아요.")}</small>
           </div>
-          <div className="field">{tx("고치기 최대 횟수")}{" "}<small>{tx("검수에서 계속 떨어지면 여기서 멈춰요")}</small>
+          <div className="field"><span className="fl">{tx("작업 하나의 최대 시간")}<Tip>{tx("일한 시간만 세고, 넘으면 멈추고 알려 드려요. 영상 만들기처럼 오래 걸리는 플러그인도 이 시간까지 기다려요(제한 없음이면 4시간). 팀원마다 다르게 하려면 팀원 › 프로필에서 정해요.")}</Tip></span>
+            <MinutesPick value={s.task_minutes} options={[60, 240, 480]} extra={[[null, tx("제한 없음")]]} min={MIN_TASK_MINUTES} onChange={(v) => save({ task_minutes: v }, v ? tx("작업 하나에 {0}까지 써요", [minutesText(v)]) : tx("작업 시간 제한을 없앴어요"))} />
+          </div>
+          <div className="field"><span className="fl">{tx("고치기 최대 횟수")}<Tip>{tx("검수에서 계속 떨어지면 여기서 멈춰요")}</Tip></span>
             <div className="chips">{[1, 2, 3, 5].map((n) => <button key={n} className={`chip ${s.max_round_trips === n ? "on" : ""}`} onClick={() => save({ max_round_trips: n }, tx("고치기는 {0}번까지", [n]))}>{tx("{0}번", [n])}</button>)}</div>
           </div>
-          <div className="field">{tx("작업 하나에 쓸 AI 양")}{" "}<small>{tx("많을수록 긴 일을 끝까지 하지만 무료 한도를 빨리 써요")}</small>
+          <div className="field"><span className="fl">{tx("작업 하나에 쓸 AI 양")}<Tip>{tx("많을수록 긴 일을 끝까지 하지만 무료 한도를 빨리 써요")}</Tip></span>
             <div className="chips">{BUDGETS.map((x) => <button key={x.v} className={`chip ${s.session_token_budget === x.v ? "on" : ""}`} onClick={() => save({ session_token_budget: x.v }, tx("작업 하나에 쓸 AI 양: {0}", [x.label]))}>{x.label}</button>)}</div>
           </div>
-          <div className="field">{tx("우리 팀만의 규칙")}{" "}<small>{tx("한 줄씩 적으면 모든 팀원이 일할 때마다 지켜요")}</small>
+          <div className="field"><span className="fl">{tx("우리 팀만의 규칙")}<Tip>{tx("한 줄씩 적으면 모든 팀원이 일할 때마다 지켜요")}</Tip></span>
             <CustomRules value={s.custom_rules ?? []} onChange={(custom_rules) => save({ custom_rules }, tx("규칙을 저장했어요. 다음 일부터 지켜요."))} />
           </div>
           <UsageSetting toast={toast} />

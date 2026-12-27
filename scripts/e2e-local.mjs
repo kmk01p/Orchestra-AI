@@ -12,13 +12,13 @@ const t = (name, cond, extra = "") => { cond ? ok++ : bad++; console.log(`${cond
 const pc = (x) => recommend({ ram: 16 * GB, cores: 8, disk: 300e9, gpu: null, vram: 0, shared: false, ...x });
 const mac = (g, x = {}) => pc({ ram: g * GB, gpu: "metal", shared: true, ...x });
 for (const [name, r, want] of [
-  ["맥 8GB → 4B", mac(8), "qwen3.5-4b"], ["맥 16GB → 9B", mac(16), "qwen3.5-9b"], ["맥 24GB → 9B", mac(24), "qwen3.5-9b"], ["맥 32GB → 26B", mac(32), "gemma-4-26b"], ["맥 48GB → 35B", mac(48), "qwen3.6-35b"],
+  ["맥 8GB → 4B", mac(8), "qwen3.5-4b"], ["맥 16GB → 9B Q6", mac(16), "qwen3.5-9b-q6"], ["맥 24GB → 9B Q8", mac(24), "qwen3.5-9b-q8"], ["맥 32GB → 26B", mac(32), "gemma-4-26b"], ["맥 48GB → 35B", mac(48), "qwen3.6-35b"], ["맥 64GB → 35B Q8", mac(64), "qwen3.6-35b-q8"],
   ["윈도우 16GB, 그래픽카드 없음 → 4B", pc({}), "qwen3.5-4b"], ["윈도우 64GB, 그래픽카드 없음 → 4B", pc({ ram: 64 * GB }), "qwen3.5-4b"], ["윈도우 + 그래픽카드 8GB → 9B", pc({ gpu: "vulkan", vram: 8 * GB }), "qwen3.5-9b"], ["윈도우 + 그래픽카드 24GB → 26B", pc({ ram: 32 * GB, gpu: "vulkan", vram: 24 * GB }), "gemma-4-26b"],
-  ["메모리를 함께 쓰는 내장 그래픽은 그래픽카드로 치지 않는다", pc({ gpu: "vulkan", vram: 8 * GB, shared: true }), "qwen3.5-4b"], ["코어가 적은 컴퓨터 → 2B", pc({ ram: 8 * GB, cores: 2 }), "qwen3.5-2b"], ["메모리 2GB → 추천 없음", pc({ ram: 2 * GB }), null],
+  ["메모리를 함께 쓰는 내장 그래픽은 그래픽카드로 치지 않는다", pc({ gpu: "vulkan", vram: 8 * GB, shared: true }), "qwen3.5-4b"], ["코어가 적은 컴퓨터 → 2B", pc({ ram: 8 * GB, cores: 2 }), "qwen3.5-2b-q6"], ["메모리 2GB → 추천 없음", pc({ ram: 2 * GB }), null],
 ]) t(name, r.pick === want, r);
 t("저장 공간이 모자라면 들어가는 것을 고르고 까닭을 알린다", mac(32, { disk: 9e9 }).pick === "qwen3.5-9b" && mac(32, { disk: 9e9 }).why === "smaller");
 t("저장 공간이 없으면 받지 않게 한다", mac(16, { disk: 1e9 }).pick === null && mac(16, { disk: 1e9 }).why === "disk");
-t("모델 정보가 모두 채워져 있다", MODELS.every((m) => /^[0-9a-f]{64}$/.test(m.sha256) && /^[0-9a-f]{40}$/.test(m.rev) && m.size > 1e9) && contextOf(8 * GB) === 8192);
+t("모델 정보가 모두 채워져 있다", MODELS.every((m) => /^[0-9a-f]{64}$/.test(m.sha256) && [4, 6, 8].includes(m.bits) && /^[0-9a-f]{40}$/.test(m.rev) && m.size > 1e9) && contextOf(8 * GB) === 8192);
 
 if (BASE) {
   const api = async (path, method = "GET", body) => { const r = await fetch(BASE + path, { method, headers: body ? { "content-type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(`${path} ${j.error ?? r.status}`); return j; };

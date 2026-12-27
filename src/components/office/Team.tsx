@@ -6,9 +6,11 @@ import { josa } from "@/lib/ko";
 import { useEffect, useState } from "react";
 import { Avatar } from "../Avatar";
 import { Icon } from "../Icon";
-import { api, Drawer, Modal } from "../ui";
+import { api, Drawer, Modal, Tip } from "../ui";
 import { DocViewer } from "./Drawers";
 import { TierPicker } from "../Tier";
+import { MinutesPick } from "../RulesEditor";
+import { MIN_TASK_MINUTES, minutesText } from "@/lib/minutes";
 import { LookEditor } from "./LookEditor";
 import { TemplateTab } from "./TemplateTab";
 import { Terminal } from "./Terminal";
@@ -24,9 +26,8 @@ function nowDoing(st: OfficeState, b: StateBot): string {
   if (t) return `${t.title} · ${stepState(t).label}`;
   const r = st.tasks.find((x) => x.status === "in_review" && x.reviewer === b.name);
   if (r) return tx("{0}의 \"{1}\" 검수 중", [r.owner, r.title]);
-  if (b.activity === "offline") return tx("퇴근 · 일을 맡기면 바로 출근해요");
   if (b.activity === "meeting") return tx("회의 중");
-  return b.mission || tx("대기 중");
+  return ""; // 쉬는 팀원은 이름과 분야만 (하는 일은 눌러서 본다)
 }
 
 /** 조직도: 대표 → 팀장 → 팀원 (넓은 화면에서는 대화 옆, 휴대폰은 '팀' 창) */
@@ -38,7 +39,7 @@ export function TeamList({ st, onMember, compact }: { st: OfficeState; onMember:
       {lead && (
         <button className="orow lead" onClick={() => onMember(lead.id)}>
           <span className="oface"><Avatar n={lead.avatar} /><i className={`dot ${lead.activity}`} /></span>
-          <span className="otext"><b>{lead.name}<small>{LEAD_WORD(st)}</small></b><small className="muted">{tx("일을 받아서 팀원에게 나눠요")}</small></span>
+          <span className="otext"><b>{lead.name}<small>{LEAD_WORD(st)}</small></b></span>
         </button>
       )}
       <div className="obranch">
@@ -49,7 +50,7 @@ export function TeamList({ st, onMember, compact }: { st: OfficeState; onMember:
               <span className="oface"><Avatar n={b.avatar} /><i className={`dot ${b.activity}`} /></span>
               <span className="otext">
                 <b>{b.name}<small>{b.field ?? b.title}{b.employment === "contract" ? tx(" · 계약") : ""}</small></b>
-                <small className="muted ellip">{nowDoing(st, b)}</small>
+                {nowDoing(st, b) && <small className="muted ellip">{nowDoing(st, b)}</small>}
               </span>
               {!compact && <span className={`pill ${s.cls}`}>{s.t}</span>}
             </button>
@@ -62,7 +63,7 @@ export function TeamList({ st, onMember, compact }: { st: OfficeState; onMember:
 
 type Detail = {
   bot: { id: string; name: string; title: string; mission: string; model_tier: string; role: string; field: string | null; avatar: number; activity: string;
-    employment: string; contract_project: string | null; contract_until: string | null; soul_md: string; soul_extra?: string;
+    employment: string; contract_project: string | null; contract_until: string | null; soul_md: string; soul_extra?: string; task_minutes: number | null; team_minutes: number | null;
     doc_template?: string | null; template_file_id?: string | null; template_file_name?: string | null };
   sessions: { id: string; label: string; purpose: string; status: string; model: string; tokens_used: number; token_budget: number; created_at: string;
     events: { type: string; content: string; at: string }[] }[];
@@ -71,7 +72,7 @@ type Detail = {
 };
 
 /** 팀원(또는 팀장) 한 명 보기: 하는 일 · 결과물 · 프로필 고치기 · 내보내기 */
-export function MemberSheet({ id, st, onClose, toast, onChat }: { id: string; st: OfficeState; onClose: () => void; toast: (m: string) => void; onChat: () => void }) {
+export function MemberSheet({ id, st, onClose, toast, onChat, onCall }: { id: string; st: OfficeState; onClose: () => void; toast: (m: string) => void; onChat: () => void; onCall: () => void }) {
   const [tab, setTab] = useState<"work" | "out" | "term" | "form" | "soul" | "profile">("work");
   const [rev, setRev] = useState(0);
   const [d, setD] = useState<Detail | null>(null);
@@ -87,7 +88,7 @@ export function MemberSheet({ id, st, onClose, toast, onChat }: { id: string; st
   const isLead = d.bot.role === "lead";
   const s = live ? statusOf(live) : ACTIVITY_LABEL.idle;
   return (
-    <Drawer onClose={onClose} title={
+    <Drawer onClose={onClose} tip={isLead ? undefined : tx("{0}에게 직접 말하지 않아도 돼요. 팀장에게 말하면 알맞은 일을 {1}에게 맡겨요.", [d.bot.name, d.bot.name])} title={
       <span className="row" style={{ flexWrap: "nowrap", gap: 12 }}>
         <span style={{ width: 44, flex: "none" }}><Avatar n={d.bot.avatar} /></span>
         <span style={{ display: "grid", gap: 2 }}>
@@ -95,9 +96,10 @@ export function MemberSheet({ id, st, onClose, toast, onChat }: { id: string; st
           <span><span className={`pill ${s.cls}`}>{s.t}</span> <small className="muted" style={{ fontSize: 13, fontWeight: 500 }}>{tx("완료 {0} · 작업 중 {1}", [d.stats.done, d.stats.open])}</small></span>
         </span>
       </span>}>
-      {isLead
-        ? <button className="btn yellow" onClick={onChat}><Icon name="chat" size={17} />{tx("{0}에게 일 맡기기", [d.bot.name])}</button>
-        : <div className="notice">{tx("{0}에게 직접 말하지 않아도 돼요. 팀장에게 말하면 알맞은 일을 {1}에게 맡겨요.", [d.bot.name, d.bot.name])}</div>}
+      {d.bot.role !== "hr" && <div className="row">
+        {isLead && <button className="btn yellow" onClick={onChat}><Icon name="chat" size={17} />{tx("{0}에게 일 맡기기", [d.bot.name])}</button>}
+        <button className="btn ghost" onClick={onCall}><Icon name="video" size={17} />{tx("화상통화")}</button>
+      </div>}
       <div className="seg" role="tablist">
         {([["work", isLead ? tx("나눠 준 일") : tx("하는 일")], ["out", tx("결과물")], ...(isCodeField(d.bot.field) && !isLead ? [["term", tx("터미널")] as const] : []), ...(isLead ? [] : [["form", tx("양식")] as const]), ["soul", tx("설명서")], ["profile", tx("프로필")]] as const).map(([k, t]) =>
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{t}</button>)}
@@ -165,8 +167,7 @@ function Soul({ d, toast }: { d: Detail; toast: (m: string) => void }) {
   return (
     <div className="stack">
       <div className="card stack">
-        <b>{tx("덧붙일 지시")}</b>
-        <small className="muted">{tx("말투, 꼭 지킬 것, 하지 말 것을 적어 주세요. 공통 규칙(검수·결재·반복 제한)은 바꿀 수 없어요.")}</small>
+        <b className="fl">{tx("덧붙일 지시")}<Tip>{tx("말투, 꼭 지킬 것, 하지 말 것을 적어 주세요. 공통 규칙(검수·결재·반복 제한)은 바꿀 수 없어요.")}</Tip></b>
         <textarea className="input" rows={4} maxLength={1500} value={extra} onChange={(e) => setExtra(e.target.value)}
           placeholder={d.bot.role === "lead" ? tx("예: 보고는 항상 세 줄 요약으로 해 주세요") : tx("예: 코드는 주석을 한국어로 달아 주세요")} />
         <div className="row"><button className="btn" disabled={busy || !changed} onClick={save}>{tx("저장")}</button><span className="spacer" />
@@ -199,15 +200,15 @@ const FIELDS = trDeep(["개발", "디자인", "마케팅", "리서치", "검수"
 const UNI_FIELDS = trDeep(["강의", "실습", "상담", "행정", "채점", "연구"]);
 
 function Profile({ d, toast, onGone, members }: { d: Detail; toast: (m: string) => void; onGone: () => void; members: number }) {
-  const [f, setF] = useState({ name: d.bot.name, field: d.bot.field ?? "", mission: d.bot.mission ?? "", model_tier: d.bot.model_tier });
+  const [f, setF] = useState({ name: d.bot.name, field: d.bot.field ?? "", mission: d.bot.mission ?? "", model_tier: d.bot.model_tier, task_minutes: d.bot.task_minutes ?? null });
   const [sure, setSure] = useState(false);
   const [busy, setBusy] = useState(false);
   const isLead = d.bot.role === "lead";
-  const changed = f.name !== d.bot.name || f.field !== (d.bot.field ?? "") || f.mission !== (d.bot.mission ?? "") || f.model_tier !== d.bot.model_tier;
+  const changed = f.name !== d.bot.name || f.field !== (d.bot.field ?? "") || f.mission !== (d.bot.mission ?? "") || f.model_tier !== d.bot.model_tier || f.task_minutes !== (d.bot.task_minutes ?? null);
   async function save() {
     setBusy(true);
     try {
-      await api(`/api/bots/${d.bot.id}`, "PATCH", { name: f.name.trim(), ...(isLead ? {} : { field: f.field.trim() }), mission: f.mission.trim() || undefined, model_tier: f.model_tier });
+      await api(`/api/bots/${d.bot.id}`, "PATCH", { name: f.name.trim(), ...(isLead ? {} : { field: f.field.trim(), task_minutes: f.task_minutes }), mission: f.mission.trim() || undefined, model_tier: f.model_tier });
       toast(tx("저장했어요. 팀 설명서도 새로 만들었어요."));
     } catch (e) { toast((e as Error).message); } finally { setBusy(false); }
   }
@@ -223,9 +224,14 @@ function Profile({ d, toast, onGone, members }: { d: Detail; toast: (m: string) 
           </label>
         )}
         <label className="field">{isLead ? tx("팀 목표") : tx("하는 일")}<textarea className="textarea" rows={2} value={f.mission} maxLength={200} onChange={(e) => setF({ ...f, mission: e.target.value })} /></label>
-        <div className="field">{tx("AI 종류")}{" "}<small>{tx("무거울수록 똑똑하지만 무료 한도를 빨리 써요")}</small>
+        <div className="field"><span className="fl">{tx("AI 종류")}<Tip>{tx("무거울수록 똑똑하지만 무료 한도를 빨리 써요")}</Tip></span>
           <TierPicker value={f.model_tier} field={f.field} role={f.mission} onChange={(t) => setF({ ...f, model_tier: t })} />
         </div>
+        {!isLead && (
+          <div className="field"><span className="fl">{tx("작업 하나의 최대 시간")}<Tip>{tx("이 팀원만 다르게 정해요. 영상처럼 오래 걸리는 일을 맡는 팀원은 넉넉하게 잡아 주세요.")}</Tip></span>
+            <MinutesPick value={f.task_minutes} options={[60, 240, 480]} extra={[[null, tx("팀 설정대로 ({0})", [d.bot.team_minutes ? minutesText(d.bot.team_minutes) : tx("제한 없음")])], [0, tx("제한 없음")]]} min={MIN_TASK_MINUTES} onChange={(task_minutes) => setF({ ...f, task_minutes })} />
+          </div>
+        )}
         <button className="btn" disabled={busy || !changed || !f.name.trim()}>{tx("저장")}</button>
       </form>
       {!isLead && (
@@ -266,7 +272,8 @@ export function TeamDrawer({ st, onClose, onMember, onHire, onSafety, toast }: {
       <TeamList st={st} onMember={onMember} />
       <button className="btn ghost" onClick={onHire} disabled={team.length >= 8}><Icon name="plus" size={17} />{team.length >= 8 ? tx("팀원은 8명까지예요") : tx("팀원 채용하기")}</button>
       <div className="hrbox">
-        <div className="row"><span className="fic sm"><Icon name="shield" size={18} /></span><b>{tx("인사팀 아틀라스 · 비용 관리")}</b></div>
+        <div className="row"><span className="fic sm"><Icon name="shield" size={18} /></span><b>{tx("인사팀 아틀라스 · 비용 관리")}</b>
+          {hr && <Tip>{tx("{0}퇴근한 팀원은 AI를 쓰지 않아요. 일이 생기면 팀장이 바로 다시 불러요.", [hr.offMinutes ? tx("일이 없는 팀원은 {0} 뒤 자동으로 퇴근해요. ", [minutesText(hr.offMinutes)]) : tx("자동 퇴근이 꺼져 있어요. ")])}</Tip>}</div>
         {!hr ? <span className="muted">{tx("불러오는 중…")}</span> : (
           <>
             <div className="row" style={{ justifyContent: "space-between" }}>
@@ -274,9 +281,6 @@ export function TeamDrawer({ st, onClose, onMember, onHire, onSafety, toast }: {
               <span className={`pill ${hr.capped ? "bad" : hr.saver ? "warn" : "ok"}`}>{hr.capped ? tx("오늘 한도 도착") : hr.saver ? tx("알뜰 모드") : tx("여유 있어요")}</span>
             </div>
             {hr.cap ? <div className="progress"><i style={{ width: `${Math.min(100, hr.pct)}%` }} /></div> : null}
-            <small className="muted">
-              {tx("{0}퇴근한 팀원은 AI를 쓰지 않아요. 일이 생기면 팀장이 바로 다시 불러요.", [hr.offMinutes ? tx("일이 없는 팀원은 {0}분 뒤 자동으로 퇴근해요. ", [hr.offMinutes]) : tx("자동 퇴근이 꺼져 있어요. ")])}
-            </small>
             {hr.people.filter((p) => p.calls > 0).length > 0 && (
               <div className="usage">
                 {hr.people.filter((p) => p.calls > 0).sort((a, b) => b.calls - a.calls).slice(0, 6).map((p) => (
@@ -306,8 +310,7 @@ export function HireModal({ kind, onClose, onDone }: { kind: Kind; onClose: () =
   const [busy, setBusy] = useState(false);
   return (
     <Modal onClose={onClose}>
-      <h2>{tx("팀원 채용")}</h2>
-      <p className="muted" style={{ margin: 0 }}>{tx("새 팀원은 팀장 밑으로 들어와요. 바로 출근하고, 팀장이 알맞은 일을 맡겨요.")}</p>
+      <h2>{tx("팀원 채용")}<Tip>{tx("새 팀원은 팀장 밑으로 들어와요. 바로 출근하고, 팀장이 알맞은 일을 맡겨요.")}</Tip></h2>
       <div className="chips">{PRESETS.map((r) => <button key={r.field} className={`chip ${f.field === r.field ? "on" : ""}`} onClick={() => setF({ ...f, ...r, name: f.name || r.name })}>{r.field}</button>)}</div>
       <div className="row" style={{ flexWrap: "wrap" }}>
         <label className="field" style={{ flex: 1, minWidth: 120 }}>{tx("이름")}<input className="input" value={f.name} maxLength={20} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>

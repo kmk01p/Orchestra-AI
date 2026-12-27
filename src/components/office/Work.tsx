@@ -3,7 +3,7 @@ import { tx } from "@/lib/i18n";
 import { useState } from "react";
 import { Avatar } from "../Avatar";
 import { Icon } from "../Icon";
-import { api } from "../ui";
+import { api, Tip } from "../ui";
 import { ApprovalCard, DocViewer } from "./Drawers";
 import { TaskActions, TaskSheet } from "./TaskSheet";
 import { dday, stepState, timeAgo, type OfficeState, type Task } from "./types";
@@ -53,8 +53,7 @@ export function WorkTab({ st, toast, onMember, onRecipes }: { st: OfficeState; t
       <div className="stack">
           {(waiting.length > 0 || loose.length > 0) && (
             <section className="wsec">
-              <h3><Icon name="stamp" size={17} />{tx("결재 기다림")}{" "}<span>{st.approvals.length}</span></h3>
-              <p className="muted small">{tx("되돌릴 수 없는 일(배포·외부 발송·결제·내보내기)만 여기로 와요.")}</p>
+              <h3><Icon name="stamp" size={17} />{tx("결재 기다림")}{" "}<span>{st.approvals.length}</span><Tip>{tx("되돌릴 수 없는 일(배포·외부 발송·결제·내보내기)만 여기로 와요.")}</Tip></h3>
               {st.approvals.map((a) => <ApprovalCard key={a.id} a={a} onDone={toast} />)}
             </section>
           )}
@@ -64,8 +63,7 @@ export function WorkTab({ st, toast, onMember, onRecipes }: { st: OfficeState; t
           </section>
           {ready.length > 0 && (
             <section className="wsec">
-              <h3><Icon name="play" size={17} />{tx("시작 대기")}{" "}<span>{ready.length}</span></h3>
-              <p className="muted small">{tx("회의에서 정한 후속 일이에요. 시작을 누르면 팀원이 바로 일해요.")}</p>
+              <h3><Icon name="play" size={17} />{tx("시작 대기")}{" "}<span>{ready.length}</span><Tip>{tx("회의에서 정한 후속 일이에요. 시작을 누르면 팀원이 바로 일해요.")}</Tip></h3>
               {ready.map((t) => row(t, (
                 <span className="row" style={{ gap: 4 }}>
                   <button className="btn yellow tiny" disabled={busy === t.id} onClick={() => act(t.id, () => api(`/api/tasks/${t.id}`, "POST"), tx("\"{0}\" 시작했어요", [t.title]))}>{tx("시작")}</button>

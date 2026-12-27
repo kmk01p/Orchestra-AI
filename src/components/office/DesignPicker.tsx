@@ -1,7 +1,7 @@
 "use client";
 import { tx } from "@/lib/i18n";
 import { useState } from "react";
-import { api, CloseX } from "../ui";
+import { api, CloseX, Tip } from "../ui";
 import { css, OFFICES, type OfficeTheme } from "./themes";
 
 /** 오피스 디자인 고르기: 누르면 바로 바뀐다. 프로젝트마다 다르게 고를 수 있다 */
@@ -11,9 +11,8 @@ export function DesignPicker({ now, onClose, onPicked, toast }: { now: string; o
   return (
     <div className="scrim" onClick={onClose}>
       <div className="drawer" role="dialog" aria-label={tx("오피스 디자인")} onClick={(e) => e.stopPropagation()}>
-        <div className="dhead"><b>{tx("오피스 디자인")}</b><span className="spacer" /><CloseX onClose={onClose} /></div>
+        <div className="dhead"><b>{tx("오피스 디자인")}</b><Tip>{tx("누르면 바로 바뀌어요. 프로젝트마다 다르게 꾸밀 수 있어요.")}</Tip><span className="spacer" /><CloseX onClose={onClose} /></div>
         <div className="dbody">
-          <small className="muted">{tx("누르면 바로 바뀌어요. 프로젝트마다 다르게 꾸밀 수 있어요.")}</small>
           <div className="dsgrid">{OFFICES.map((t) => <button type="button" key={t.id} className={`dscard ${cur === t.id ? "on" : ""}`} aria-pressed={cur === t.id} onClick={() => pick(t)}><Mini t={t} /><b>{t.name}</b><small>{t.desc}</small></button>)}</div>
         </div>
       </div>

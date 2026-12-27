@@ -31,8 +31,8 @@ export function MemoryDrawer({ onClose, toast }: { onClose: () => void; toast: (
   const act = async (fn: () => Promise<unknown>, msg: string) => { try { await fn(); toast(msg); await load(); } catch (x) { toast((x as Error).message); } };
 
   return (
-    <Drawer title={tx("팀의 기억")} onClose={onClose}>
-      <p className="muted" style={{ margin: 0 }}>{tx("팀장과 팀원이 일할 때 여기서")}{" "}<b>{tx("관련 있는 것만")}</b>{" "}{tx("골라 읽어요. 팀장에게 “기억해 줘: …”라고 말해도 저장돼요. 끝난 일과 결재 결정은 자동으로 쌓여요.")}</p>
+    <Drawer title={tx("팀의 기억")} onClose={onClose}
+      tip={<>{tx("팀장과 팀원이 일할 때 여기서")}{" "}<b>{tx("관련 있는 것만")}</b>{" "}{tx("골라 읽어요. 팀장에게 “기억해 줘: …”라고 말해도 저장돼요. 끝난 일과 결재 결정은 자동으로 쌓여요.")}</>}>
       <form className="card stack" onSubmit={add}>
         <div className="chips">{(["preference", "fact", "decision", "note"] as Kind[]).map((k) =>
           <button type="button" key={k} className={`chip small ${kind === k ? "on" : ""}`} onClick={() => setKind(k)}>{KIND[k]}</button>)}</div>

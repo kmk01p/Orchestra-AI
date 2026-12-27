@@ -1,6 +1,6 @@
 // 오케스트라 실행파일 (맥·윈도우)
 // 앱을 켜면: 내 컴퓨터 안에서만 도는 서버(화면 + 일하는 엔진 + 내장 DB)를 켜고, 창에 띄운다. 로그인도 도커도 필요 없다.
-const { app, BrowserWindow, Menu, dialog, shell, utilityProcess, session } = require("electron");
+const { app, BrowserWindow, Menu, dialog, shell, utilityProcess, session, systemPreferences } = require("electron");
 const { randomBytes } = require("node:crypto");
 const { existsSync, mkdirSync, readFileSync, writeFileSync, createWriteStream } = require("node:fs");
 const { join } = require("node:path");
@@ -87,8 +87,13 @@ function guard(web) {
   const outside = (u) => { if (/^(https?|mailto):/i.test(u)) shell.openExternal(u); };
   web.setWindowOpenHandler(({ url }) => { if (url === "about:blank" || inside(url)) return { action: "allow" }; outside(url); return { action: "deny" }; });
   web.on("will-navigate", (e, url) => { if (!inside(url)) { e.preventDefault(); outside(url); } });
-  // 마이크(팀장과 통화)만 허락한다
-  session.defaultSession.setPermissionRequestHandler((wc, p, cb) => cb((p === "media" || p === "clipboard-sanitized-write" || p === "fullscreen") && inside(wc.getURL())));
+  // 마이크와 카메라(팀원과 통화)만 허락한다. 맥에서는 시스템에도 물어본다
+  session.defaultSession.setPermissionRequestHandler(async (wc, p, cb, d) => {
+    if (!inside(wc.getURL()) || !["media", "clipboard-sanitized-write", "fullscreen"].includes(p)) return cb(false);
+    if (p !== "media" || process.platform !== "darwin") return cb(true);
+    const ok = await Promise.all((d.mediaTypes ?? []).map((t) => systemPreferences.askForMediaAccess(t === "video" ? "camera" : "microphone").catch(() => false)));
+    cb(ok.every(Boolean));
+  });
 }
 
 function menu() {

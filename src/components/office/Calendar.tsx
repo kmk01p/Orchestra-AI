@@ -3,7 +3,7 @@ import { tx } from "@/lib/i18n";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { dayKey, fromKst, kst, repeatText, when } from "@/lib/schedule";
 import { Icon } from "../Icon";
-import { api, Drawer } from "../ui";
+import { api, Drawer, Tip } from "../ui";
 import { TaskSheet } from "./TaskSheet";
 import { DAY_NAMES, dday, timeAgo, type OfficeState } from "./types";
 
@@ -99,8 +99,8 @@ export function CalendarTab({ st, toast, onMember, onRoutines }: { st: OfficeSta
             {d === null ? <p className="muted small">{tx("불러오는 중…")}</p> : list.length === 0 ? <p className="muted small">{tx("이 날은 일정이 없어요.")}</p> : list.map(line)}
           </section>
           <section className="wsec">
-            <h3><Icon name="clock" size={17} />{tx("다가오는 기한")} <span>{soon.length}</span></h3>
-            {soon.length === 0 ? <p className="muted small">{tx("기한이 있는 일이 없어요. 대화에서 \"금요일까지 보고서 써줘\"처럼 말하면 여기에 들어와요.")}</p>
+            <h3><Icon name="clock" size={17} />{tx("다가오는 기한")} <span>{soon.length}</span><Tip>{tx("대화에서 \"금요일까지 보고서 써줘\"처럼 말하면 여기에 들어와요.")}</Tip></h3>
+            {soon.length === 0 ? <p className="muted small">{tx("기한이 있는 일이 없어요.")}</p>
               : soon.map((t) => { const x = dday(t.due_at!); return (
                 <button key={t.id} className="agrow" onClick={() => setOpen({ key: t.id, at: t.due_at!, kind: "due", title: t.title, sub: "", cls: "", task: { id: t.id } as CTask })}>
                   <span className={`pill ${x.cls}`}>{x.label}</span><span className="wtext"><b>{t.title}</b><small className="muted">{when(t.due_at!)} · {t.owner}</small></span><Icon name="chevron" size={16} />
@@ -138,7 +138,7 @@ function AddEvent({ day, onClose, onDone }: { day: string; onClose: () => void; 
   const [f, setF] = useState({ title: "", date: day, time: "10:00", all: false, minutes: 60, note: "" });
   const [err, setErr] = useState("");
   return (
-    <Drawer title={tx("일정 추가")} onClose={onClose}>
+    <Drawer title={tx("일정 추가")} onClose={onClose} tip={tx("팀에게 시킬 일이면 대화에서 \"금요일까지 ○○ 해줘\"라고 말해 주세요. 기한까지 알아서 해요.")}>
       <form style={{ display: "grid", gap: 12 }} onSubmit={async (e) => {
         e.preventDefault();
         try {
@@ -153,7 +153,6 @@ function AddEvent({ day, onClose, onDone }: { day: string; onClose: () => void; 
         <label className="field">{tx("메모")}<textarea className="textarea" value={f.note} maxLength={1000} onChange={(e) => setF({ ...f, note: e.target.value })} /></label>
         {err && <p className="error" style={{ margin: 0 }}>{err}</p>}
         <button className="btn yellow" disabled={!f.title.trim() || !f.date}>{tx("넣기")}</button>
-        <p className="muted small">{tx("팀에게 시킬 일이면 대화에서 \"금요일까지 ○○ 해줘\"라고 말해 주세요. 기한까지 알아서 해요.")}</p>
       </form>
     </Drawer>
   );

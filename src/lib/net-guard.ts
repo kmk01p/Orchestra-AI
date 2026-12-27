@@ -1,4 +1,5 @@
 import { lookup } from "node:dns/promises";
+import { Agent, fetch as undiciFetch } from "undici";
 import { privateIp } from "./web-text";
 import { HttpError } from "./http";
 import { isLocal } from "./mode";
@@ -18,11 +19,20 @@ export function checkUrl(raw: string): string {
 }
 
 /** 주소를 부르기 직전에 한 번 더 확인하는 fetch (이름은 바깥 주소인데 안쪽을 가리키는 것까지 막는다) */
-export async function guardedFetch(input: string | URL, init?: RequestInit): Promise<Response> {
+export const guardedFetch = async (input: string | URL, init?: RequestInit): Promise<Response> => fetch(await safeUrl(input), init);
+
+/** 답이 몇 시간 뒤에 오는 도구용: 기본 fetch는 5분 동안 조용하면 끊어서, 끊지 않는 것을 쓴다 (기다리는 시간은 부른 쪽이 정한다) */
+let quiet: Agent | null = null;
+export async function longFetch(input: string | URL, init?: RequestInit): Promise<Response> {
+  quiet ??= new Agent({ headersTimeout: 0, bodyTimeout: 0 });
+  return (await undiciFetch(await safeUrl(input), { ...(init as object), dispatcher: quiet })) as unknown as Response;
+}
+
+async function safeUrl(input: string | URL): Promise<URL> {
   const url = new URL(checkUrl(String(input)));
   if (!privateUrlsAllowed()) {
     const at = await lookup(url.hostname.replace(/^\[|\]$/g, ""), { all: true });
     if (at.some((a) => privateIp(a.address))) throw new HttpError(400, "이 서버에서는 내부 주소를 쓸 수 없어요.");
   }
-  return fetch(url, init);
+  return url;
 }

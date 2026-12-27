@@ -3,5 +3,5 @@
   "private": true,
   "description": "The part of the desktop app that runs an AI model on this computer",
   "type": "module",
-  "dependencies": { "node-llama-cpp": "3.22.5" }
+  "dependencies": { "@fugood/whisper.node": "1.2.0-rc.3", "node-llama-cpp": "3.22.5" }
 }

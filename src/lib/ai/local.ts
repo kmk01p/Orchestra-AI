@@ -14,7 +14,7 @@ export type LocalState = {
 };
 export type LocalSpecs = {
   spec: { ram: number; cores: number; disk: number; chip: string; os: string; arch: string; gpu: string | null; vram: number; shared: boolean; gpuName: string | null };
-  list: { id: string; name: string; size: number; level: "good" | "slow" | "no"; disk: boolean }[]; pick: string | null; why: "memory" | "disk" | "smaller" | "apple" | "gpu" | "cpu";
+  list: { id: string; base: string; bits: number; name: string; size: number; level: "good" | "slow" | "no"; disk: boolean }[]; pick: string | null; why: "memory" | "disk" | "smaller" | "apple" | "gpu" | "cpu";
 };
 type Port = { postMessage: (m: unknown) => void; on: (e: "message", f: (m: { data: unknown }) => void) => void };
 type Reply = { localed?: string; data?: unknown; error?: string; localState?: LocalState };

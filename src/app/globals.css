@@ -400,28 +400,50 @@ pre.soul { white-space: pre-wrap; font-size: 13px; background: var(--soft); padd
   .obar .org b { font-size: 16px; }
 }
 
-/* ───────── 📞 전화 화면 ───────── */
-.call { position: fixed; inset: 0; z-index: 95; background: linear-gradient(#1b1b1b, #33332d); color: #fff; display: grid; justify-items: center; align-content: center; gap: 14px; padding: 24px; text-align: center; }
-.call h2 { color: #fff; margin: 0; font-size: 30px; }
+/* ───────── 🎥 화상통화 ───────── */
+.call { position: fixed; inset: 0; z-index: 95; background: radial-gradient(120% 80% at 50% 0%, #1b2554 0%, #0f1115 70%); color: #fff; display: grid; justify-items: center; align-content: center; gap: 12px; padding: 56px 20px 20px; text-align: center; overflow-y: auto; }
 .call-top { position: absolute; top: 16px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 20px; font-weight: 700; }
-.muted-w { color: rgba(255,255,255,.6); }
-.call-face { width: 150px; height: 150px; border-radius: 99px; background: #fff; display: grid; place-items: center; overflow: hidden; }
-.call-face svg { width: 120px; height: 140px; margin-top: 18px; }
-.call-face.talk { animation: callring 1.1s infinite; }
-.call-face.hear { animation: callhear 1.1s infinite; }
-@keyframes callring { 0% { box-shadow: 0 0 0 0 rgba(255,230,0,.75); } 100% { box-shadow: 0 0 0 30px rgba(255,230,0,0); } }
-@keyframes callhear { 0% { box-shadow: 0 0 0 0 rgba(116,192,252,.75); } 100% { box-shadow: 0 0 0 30px rgba(116,192,252,0); } }
-.call-status { margin: 0; color: rgba(255,255,255,.85); font-size: 17px; }
-.call-cap { min-height: 84px; width: 100%; max-width: 560px; display: grid; gap: 4px; align-content: center; background: rgba(255,255,255,.08); border-radius: 16px; padding: 12px 16px; font-size: 17px; }
-.call-cap small { color: var(--acc); font-weight: 700; }
-.call-btns { display: flex; gap: 32px; margin-top: 6px; }
-.call-mic, .call-end { width: 78px; height: 78px; border-radius: 99px; border: 0; font-size: 30px; cursor: pointer; }
-.call-mic { background: #fff; }
-.call-mic.on { background: var(--acc); }
-.call-mic:disabled { opacity: .5; }
-.call-end { background: #e03131; }
+.call-live { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.call-live i { width: 9px; height: 9px; border-radius: 99px; background: #ff5a4f; }
+.muted-w { color: rgba(255,255,255,.66); }
+.call-stage { position: relative; width: min(760px, 100%); height: min(50vh, 430px); min-height: 230px; border-radius: 22px; overflow: hidden; background: linear-gradient(#dfe7f7 0 68%, #b9c4da 68%); outline: 3px solid transparent; transition: outline-color .2s; }
+.call-stage.talk { outline-color: #4d7cff; }
+.call-stage.hear { outline-color: #63d297; }
+.call-room i { position: absolute; top: 12%; width: 20%; height: 34%; border-radius: 8px; background: linear-gradient(#a9c8f5, #e6f0ff); border: 6px solid #fff; }
+.call-room i:nth-child(1) { left: 6%; } .call-room i:nth-child(2) { left: 40%; } .call-room i:nth-child(3) { right: 6%; }
+.call-bot { position: absolute; left: 50%; bottom: -9%; height: 100%; aspect-ratio: 60 / 72; transform: translateX(-50%); }
+.call-bot svg { width: 100%; height: 100%; display: block; animation: callbreath 4.5s ease-in-out infinite; transform-origin: 50% 100%; }
+.talk .call-bot svg { animation-duration: 1.7s; }
+.av-mouth { transform-box: fill-box; transform-origin: 50% 40%; animation: avtalk .34s ease-in-out infinite alternate; }
+.av-eyes { transform-box: fill-box; transform-origin: center; animation: avblink 4.2s infinite; }
+@keyframes avtalk { 0% { transform: scale(.9, .25); } 45% { transform: scale(1, 1.1); } 100% { transform: scale(.8, .55); } }
+@keyframes avblink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+@keyframes callbreath { 50% { transform: scale(1.012, 1.018); } }
+.call-name { position: absolute; left: 12px; bottom: 12px; display: grid; justify-items: start; background: rgba(15,17,21,.78); border-radius: 12px; padding: 7px 12px; text-align: left; max-width: 58%; }
+.call-name b { font-size: 16px; } .call-name small { font-size: 13px; color: rgba(255,255,255,.85); }
+.call-me { position: absolute; right: 12px; bottom: 12px; width: 27%; max-width: 190px; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #1c2130; box-shadow: 0 6px 20px rgba(0,0,0,.3); display: grid; place-items: center; color: rgba(255,255,255,.75); font-size: 13px; }
+.call-me span { display: grid; justify-items: center; gap: 2px; }
+.call-me video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.call-cap { min-height: 66px; max-height: 22vh; overflow-y: auto; width: 100%; max-width: 760px; display: grid; gap: 2px; align-content: center; background: rgba(255,255,255,.08); border-radius: 16px; padding: 10px 16px; font-size: 17px; }
+.call-cap small { color: #9db4ff; font-weight: 700; }
+.call-wave { display: inline-flex; justify-content: center; align-items: center; gap: 5px; height: 30px; }
+.call-wave i { width: 5px; border-radius: 9px; background: #63d297; height: calc(6px + var(--v) * 22px); transition: height .1s; }
+.call-wave i:nth-child(even) { height: calc(6px + var(--v) * 13px); }
+.call-note { margin: 0; color: #ffd479; font-size: 14px; max-width: 640px; }
+.call-ear { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; font-size: 14px; max-width: 760px; }
+.call-ear progress { width: 220px; }
+.call-btns { display: flex; gap: 18px; }
+.call-mic, .call-end { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 99px; border: 0; cursor: pointer; color: #fff; }
+.call-mic { background: rgba(255,255,255,.16); }
+.call-mic:hover { background: rgba(255,255,255,.26); }
+.call-mic.on { background: #fff; color: var(--ink); }
+.call-mic:disabled { opacity: .45; }
+.call-end { background: #d92d20; }
+.call-end svg { transform: rotate(135deg); }
 .call-type { display: flex; gap: 8px; width: 100%; max-width: 560px; }
-@media (prefers-reduced-motion: reduce) { .call-face.talk, .call-face.hear { animation: none; } }
+.call-foot { font-size: 12.5px; }
+@media (max-width: 560px) { .call-stage { height: 46vh; } .call-me { width: 34%; } .call-name { max-width: 60%; } .call-btns { gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .call-bot svg, .av-mouth, .av-eyes { animation: none; } }
 
 /* ───────── 🤖 AI 연결 ───────── */
 .aiwhy { display: grid; gap: 6px; background: var(--acc-soft); border: 0; }
@@ -545,14 +567,6 @@ body { background: #fbfbfc; }
 .tips3 div span { display: grid; gap: 2px; color: var(--muted); font-size: 14px; }
 .tips3 b { font-size: 15px; color: var(--ink); }
 
-/* 전화 화면: 어두운 잉크 + 코발트 */
-.call { background: radial-gradient(120% 80% at 50% 0%, #1b2554 0%, #0f1115 70%); }
-.call-mic, .call-end { display: grid; place-items: center; width: 72px; height: 72px; }
-.call-mic { color: var(--ink); }
-.call-mic.on { background: var(--acc); color: #fff; }
-.call-end { background: #d92d20; color: #fff; }
-.call-cap small { color: #9db4ff; }
-@keyframes callring { 0% { box-shadow: 0 0 0 0 rgba(77,124,255,.7); } 100% { box-shadow: 0 0 0 30px rgba(77,124,255,0); } }
 
 /* AI 연결 */
 .aipanel { display: grid; gap: 14px; }
@@ -1187,6 +1201,9 @@ details.plan dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:
 .locallist > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px solid var(--line); }
 .locallist > div > span:first-child { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; }
 .locallist small { width: 100%; }
+.locallist > div { padding: 8px 0; }
+.bits { gap: 6px; }
+.bits .chip { min-height: 34px; padding: 4px 12px; font-size: 13px; }
 .localbanner { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
 .localbanner > span { display: grid; flex: 1 1 220px; }
 .localbanner > svg { color: var(--acc); flex: none; }
@@ -1197,3 +1214,27 @@ details.plan dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:
 .usagecard .row { justify-content: flex-end; flex-wrap: nowrap; }
 .usagecard .row b { min-width: 0; }
 .usagecard .link { justify-self: start; min-height: 32px; }
+
+/* ── 1.1 ⓘ 설명: 이름만 보이고, 긴 설명은 올리거나 누르면 보인다 ── */
+.tipbtn { position: relative; flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -2px 0 -2px 4px; padding: 0; border: 0; border-radius: 99px; background: transparent; color: #8a92a1; cursor: help; vertical-align: middle; }
+.tipbtn::after { content: ""; position: absolute; inset: -9px; } /* 손가락으로 누르기 쉽게 넓힌다 */
+.tipbtn:hover, .tipbtn.on { color: var(--acc); }
+.tippop { position: fixed; z-index: 1000; width: max-content; max-width: min(320px, calc(100vw - 16px)); padding: 10px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 400; line-height: 1.55; text-align: left; white-space: normal; box-shadow: 0 8px 28px rgba(16,24,40,.24); }
+.fl { display: flex; align-items: center; } .fl .tipbtn { margin-block: 0; }
+.missionrow { display: flex; align-items: center; background: #fff; border-radius: 12px; padding-right: 10px; } .missionrow .mission { flex: 1; text-align: left; }
+.sgbody > p.small { margin: 0; }
+.durcustom { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-weight: 400; } .durcustom .input { width: 96px; min-height: 44px; } .durcustom .select { width: auto; min-height: 44px; }
+.aiopt > .ic:last-child, .aiopt > svg:last-child { margin-left: auto; }
+/* 결과물 표: 낱말 가운데서 줄이 바뀌지 않게, 좁은 화면에서는 표만 옆으로 민다 */
+.md th, .md td { word-break: keep-all; overflow-wrap: break-word; vertical-align: top; }
+@media (max-width: 640px) { .md table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } .md th, .md td { min-width: 76px; } .md th:first-child, .md td:first-child { min-width: 28px; } }
+
+/* LLM 위키 */
+.wikihead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.wikilist { display: grid; gap: 2px; }
+.wikilist button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border: 0; border-radius: 10px; background: none; text-align: left; cursor: pointer; color: var(--ink); }
+.wikilist button:hover { background: var(--acc-soft); }
+.wikilist button svg { flex: none; color: var(--muted); }
+.wikilist span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wikilist .more { color: var(--acc); font-weight: 600; }
+@media (max-width: 560px) { .wikihead > span:nth-child(2) { flex-basis: calc(100% - 60px) !important; } }

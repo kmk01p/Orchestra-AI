@@ -77,7 +77,7 @@ function AutoDemo() {
       const uni = st.tenant?.kind === "university";
       if (kind === "task" || kind === "relay") {
         const text = kind === "task"
-          ? (uni ? tx("파이썬 1주차 강의안 만들고 수료증 발급해줘") : tx("회의실 중복 예약 버그 고치고 배포해줘"))
+          ? (uni ? tx("파이썬 1주차 강의안 만들고 수료증 발급해줘") : tx("신상품 소개 웹페이지 만들고 배포해줘"))
           : (uni ? tx("학생 설문 정리하고 다음 주 공지문 써줘") : tx("경쟁사 조사하고 홍보 문구 써줘"));
         await post(`/api/bots/${lead.id}/messages`, { text });
         location.hash = "";

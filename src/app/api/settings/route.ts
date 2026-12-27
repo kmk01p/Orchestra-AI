@@ -16,10 +16,10 @@ export async function GET() {
     const s = await requireTenant();
     return withTenant(s.tenantId, async (db) => {
       const t = (await db.query(`SELECT owner_profile, language FROM tenants`)).rows[0];
-      const r = (await db.query(`SELECT daily_credit_cap, approval_kinds, max_round_trips, auto_offduty_minutes, daily_call_cap, saver_at_pct, session_token_budget, custom_rules FROM org_rules WHERE is_active`)).rows[0] ?? {};
+      const r = (await db.query(`SELECT daily_credit_cap, approval_kinds, max_round_trips, auto_offduty_minutes, task_minutes, daily_call_cap, saver_at_pct, session_token_budget, custom_rules FROM org_rules WHERE is_active`)).rows[0] ?? {};
       const u = (await db.query(`SELECT credits, calls FROM usage_today`)).rows[0] ?? { credits: 0, calls: 0 };
       return { owner_profile: t.owner_profile, language: t.language, daily_credit_cap: r.daily_credit_cap ?? null, approval_kinds: r.approval_kinds ?? [], max_round_trips: r.max_round_trips ?? 3,
-        auto_offduty_minutes: r.auto_offduty_minutes ?? null, daily_call_cap: r.daily_call_cap ?? null, saver_at_pct: r.saver_at_pct ?? 80, session_token_budget: r.session_token_budget ?? 60000, custom_rules: r.custom_rules ?? [],
+        auto_offduty_minutes: r.auto_offduty_minutes ?? null, task_minutes: r.task_minutes ?? null, daily_call_cap: r.daily_call_cap ?? null, saver_at_pct: r.saver_at_pct ?? 80, session_token_budget: r.session_token_budget ?? 60000, custom_rules: r.custom_rules ?? [],
         used_today: u.credits, calls_today: u.calls };
     });
   });
@@ -33,7 +33,8 @@ const Body = z.object({
   max_round_trips: RulesSchema.shape.max_round_trips.optional(),
   session_token_budget: RulesSchema.shape.session_token_budget.optional(),
   custom_rules: RulesSchema.shape.custom_rules.optional(),
-  auto_offduty_minutes: z.number().int().min(5).max(480).nullable().optional(),
+  auto_offduty_minutes: RulesSchema.shape.auto_offduty_minutes.optional(),
+  task_minutes: RulesSchema.shape.task_minutes.optional(),
   daily_call_cap: z.number().int().min(10).max(100000).nullable().optional(),
   saver_at_pct: z.number().int().min(10).max(100).optional(),
   language: z.string().max(10).refine(isLang, "모르는 언어예요.").optional(),
@@ -53,6 +54,7 @@ export async function PATCH(req: Request) {
       if (b.custom_rules) await db.query(`UPDATE org_rules SET custom_rules = $1 WHERE is_active`, [b.custom_rules]);
       if (b.max_round_trips || b.session_token_budget) await refreshSouls(db); // 팀 설명서에 적힌 숫자도 맞춘다
       if (b.auto_offduty_minutes !== undefined) await db.query(`UPDATE org_rules SET auto_offduty_minutes = $1 WHERE is_active`, [b.auto_offduty_minutes]);
+      if (b.task_minutes !== undefined) await db.query(`UPDATE org_rules SET task_minutes = $1 WHERE is_active`, [b.task_minutes]);
       if (b.daily_call_cap !== undefined) await db.query(`UPDATE org_rules SET daily_call_cap = $1 WHERE is_active`, [b.daily_call_cap]);
       if (b.language) {
         const from = (await db.query<{ language: string }>(`SELECT language FROM tenants`)).rows[0]?.language ?? defaultLang();

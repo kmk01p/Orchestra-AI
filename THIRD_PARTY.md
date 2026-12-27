@@ -378,12 +378,14 @@ SOFTWARE.
 # Third-party programs in the desktop app (AI on this computer)
 
 - node-llama-cpp 3.22.5 (MIT, Copyright (c) 2023 Gilad S.) with llama.cpp (MIT, Copyright (c) 2023-2026 The ggml authors). Their license files ship in the app under `engine/node_modules`.
+- @fugood/whisper.node 1.2.0-rc.3 (MIT, Copyright (c) Jhen-Jie Hong) with whisper.cpp (MIT, Copyright (c) 2023-2026 The ggml authors), used for speech recognition on calls.
 - Node.js 26.15.1 (MIT and others). The full text ships in the app as `engine/NODE-LICENSE`.
 - Linux app only: libatomic from GCC (GPL-3.0 with the GCC Runtime Library Exception), shipped unmodified as `engine/lib/libatomic.so.1`.
 
 # AI models the app can download (not included in the app)
 
-All are Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , in the GGUF files made by Unsloth on Hugging Face.
+The AI models are Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0 , in the GGUF files made by Unsloth on Hugging Face.
 
 - Qwen3.5 2B, 4B, 9B and Qwen3.6 35B A3B: Alibaba Cloud (Qwen team)
 - Gemma 4 26B A4B: Google
+- Whisper small (speech recognition, MIT, Copyright (c) 2022 OpenAI), in the file made by the whisper.cpp project on Hugging Face

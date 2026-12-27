@@ -7,7 +7,7 @@ import { KIND_ICON } from "../projects/Projects";
 import { AREAS, INDUSTRIES } from "@/lib/org/areas";
 import { KIND_IDS, KINDS } from "@/lib/org/kinds";
 import { Logo } from "../TopNav";
-import { api, go, hasQuery } from "../ui";
+import { api, go, hasQuery, Tip } from "../ui";
 import { AIConnectPanel } from "../office/AIConnect";
 import { FileList } from "../Files";
 import { Icon } from "../Icon";
@@ -150,8 +150,7 @@ export function Wizard() {
         {s.stage === -1 && (
           <section className="aistep">
             <div>
-              <h1>{tx("먼저, 팀이 쓸 AI를 연결해요")}</h1>
-              <p className="sub">{tx("무료 키 하나면 충분해요. 연결한 AI로 아틀라스가 팀을 설계하고, 팀장과 팀원들이 일해요.")}</p>
+              <h1>{tx("먼저, 팀이 쓸 AI를 연결해요")}<Tip>{tx("무료 키 하나면 충분해요. 연결한 AI로 아틀라스가 팀을 설계하고, 팀장과 팀원들이 일해요.")}</Tip></h1>
             </div>
             <AIConnectPanel toast={setNote} onChanged={setAiCount} />
             {note && <div className="notice">{note}</div>}
@@ -165,8 +164,7 @@ export function Wizard() {
         {s.stage === 0 && (
           <section style={{ display: "grid", gap: 22 }}>
             <div>
-              <h1>{tx("누구를 위한 일인가요?")}</h1>
-              <p className="sub">{tx("하나를 골라 주세요. 종류에 맞는 팀과 예시를 준비해 드려요.")}</p>
+              <h1>{tx("누구를 위한 일인가요?")}<Tip>{tx("하나를 골라 주세요. 종류에 맞는 팀과 예시를 준비해 드려요.")}</Tip></h1>
               <div className="kinds" role="radiogroup" aria-label={tx("프로젝트 종류")}>
                 {KIND_IDS.map((k) => (
                   <button type="button" role="radio" aria-checked={s.kind === k} key={k} className={`kind ${s.kind === k ? "on" : ""}`} onClick={() => set({ kind: k, field: "", scope: undefined })}>
@@ -250,7 +248,7 @@ function Interview({ s, busy, err, onAnswer, onPreset, onBack, onTeam }: { s: Sa
     <section style={{ display: "grid", gap: 18 }}>
       <div>
         <h1>{tx("아틀라스의 질문에 답해 주세요")}</h1>
-        <p className="sub">{s.org ? tx("질문이 끝났어요. 추천 팀을 확인해 보세요.") : tx("버튼을 누르기만 하면 돼요. 필요한 것만 물어봐요 (많아야 6개). 잘 모르면 추천을 고르세요.")}</p>
+        <p className="sub">{s.org ? tx("질문이 끝났어요. 추천 팀을 확인해 보세요.") : tx("잘 모르면 추천을 고르세요. 많아야 6개예요.")}</p>
         <div className="progress" aria-label={tx("질문 진행")}><i style={{ width: `${s.org ? 100 : Math.min(100, (s.asked / 6) * 100)}%` }} /></div>
       </div>
       <div className="atlas-chat">
@@ -267,7 +265,7 @@ function Interview({ s, busy, err, onAnswer, onPreset, onBack, onTeam }: { s: Sa
       )}
       {!busy && !s.org && (
         <div style={{ display: "grid", gap: 12, maxWidth: 760 }}>
-          {s.why && <p className="muted" style={{ margin: 0 }}>{tx("왜 묻나요?")} {s.why}</p>}
+          {s.why && <p className="muted fl" style={{ margin: 0 }}>{tx("왜 묻나요?")}<Tip>{s.why}</Tip></p>}
           {s.choices.length > 0 && <div className="chips">
             {s.choices.map((c, i) => <button key={c} className="chip" style={{ fontSize: 17 }} onClick={() => onAnswer(c)}>{c}{i === s.pick && <span className="rec">{tx("추천")}</span>}</button>)}
             <button className="chip unsure" style={{ fontSize: 17 }} onClick={() => onAnswer((s.pick ?? -1) >= 0 && s.choices[s.pick!] ? tx("잘 모르겠어요. 추천대로 할게요: {0}", [s.choices[s.pick!]]) : tx("잘 모르겠어요. 알아서 정해 주세요."))}>{tx("잘 모르겠어요")}</button>
@@ -364,7 +362,7 @@ function TeamEditor({ org, words, onChange, onBack, onNext }: { org: Org; words:
     <section style={{ display: "grid", gap: 18 }}>
       <div>
         <h1>{tx("{0} 1명, {1} {2}명을 추천했어요", [words.lead, words.member, org.members.length])}</h1>
-        <p className="sub">{tx("이름·분야·하는 일을 눌러서 고칠 수 있어요. {0}님은 {1}에게만 말하면 돼요.", [words.boss, words.lead])}</p>
+        <p className="sub">{tx("눌러서 고칠 수 있어요.")}<Tip>{tx("이름·분야·하는 일을 눌러서 고칠 수 있어요. {0}님은 {1}에게만 말하면 돼요.", [words.boss, words.lead])}</Tip></p>
       </div>
       <label className="field" style={{ maxWidth: 420 }}>{tx("프로젝트 이름")}
         <input className="input" value={org.org_name} maxLength={40} onChange={(e) => onChange({ ...org, org_name: e.target.value })} />
@@ -380,7 +378,7 @@ function TeamEditor({ org, words, onChange, onBack, onNext }: { org: Org; words:
       </div>
 
       <div className="mlist">
-        <div className="row"><b>{tx("{0} {1}명", [words.member, org.members.length])}</b><small className="muted">{tx("{0} 분야를 보고 일을 나눠 줘요", [josa(words.lead, "이/가")])}</small></div>
+        <div className="row"><b>{tx("{0} {1}명", [words.member, org.members.length])}</b><Tip>{tx("{0} 분야를 보고 일을 나눠 줘요", [josa(words.lead, "이/가")])}</Tip></div>
         <TierMap people={org.members.map((m, i) => ({ name: m.name, field: m.field, tier: m.model_tier, avatar: AVATARS[i % AVATARS.length] }))} />
         <div className="mcards">
         {org.members.map((m, i) => (

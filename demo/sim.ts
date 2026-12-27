@@ -8,7 +8,7 @@ import { tx } from "@/lib/i18n";
  */
 import { trOrg } from "@/lib/org/translate";
 import { extractText } from "@/lib/file-text";
-import { mockCode, mockDeliverable, mockFromTemplate, mockHandoff, mockMeetingLine, mockMeetingSummary, mockReview, mockTriage } from "@/lib/engine/mock";
+import { mockCall, mockCode, mockDeliverable, mockFromTemplate, mockHandoff, mockMeetingLine, mockMeetingSummary, mockReview, mockRun, mockTriage } from "@/lib/engine/mock";
 import { firstLine, guessKind, rememberRequest, textScore, type MemoryKind, type MemorySource } from "@/lib/memory-text";
 import { isCodeField, parseCode, resultMd, type SandboxResult } from "@/lib/sandbox";
 import { RECIPES, planRecipe } from "@/lib/org/recipes";
@@ -31,7 +31,7 @@ type Role = "lead" | "member" | "hr";
 type Bot = {
   id: string; name: string; title: string; mission: string; model_tier: Tier; is_system: boolean; role: Role; field: string | null; parent_id: string | null;
   avatar: number; desk: number; activity: Act; activity_label: string | null; activity_target: string | null; employment: string;
-  contract_project: string | null; contract_until: string | null; status: string; soul_md: string; soul_extra: string; calls: number;
+  contract_project: string | null; contract_until: string | null; status: string; soul_md: string; soul_extra: string; calls: number; task_minutes?: number | null;
   doc_template?: string | null; template_file_id?: string | null;
 };
 type Sess = { id: string; task_id: string; manager_bot_id: string; member_id: null; label: string; purpose: string; status: string;
@@ -75,7 +75,7 @@ const fresh = () => ({
   profile: {} as { name?: string; role?: string; about?: string },
   files: [] as RefF[],
   ai: [] as { id: string; provider: string; name: string; key_hint: string; models: Record<string, string[]>; enabled: boolean; free: boolean; last_error: string | null; last_ok_at: string | null; base_url: string | null }[],
-  rules: { auto_offduty_minutes: 20 as number | null, daily_call_cap: 300 as number | null, saver_at_pct: 80,
+  rules: { auto_offduty_minutes: 20 as number | null, task_minutes: null as number | null, daily_call_cap: 300 as number | null, saver_at_pct: 80,
     daily_credit_cap: null as number | null, approval_kinds: ["code_merge", "production_deploy", "external_email", "payment", "certificate_issue"], max_round_trips: 3, session_token_budget: 60000, custom_rules: [] as string[] },
 });
 let S = fresh();
@@ -137,14 +137,7 @@ function recall(query: string, k = 6, touch = false): Mem[] {
 const memQuery = (t: Task) => `${t.title} ${t.brief.split("\n")[0].replace(/^목표:\s*/, "")}`;
 
 /** 체험판 샌드박스: 진짜 앱은 Docker 1회용 컨테이너에서 실행한다. 체험판은 같은 코드의 실행 결과를 예시로 보여 준다 */
-function demoRun(md: string, version: number): SandboxResult {
-  const booking = md.includes("file:src/booking.js");
-  if (version > 1) return { exit_code: 0, timed_out: false, duration_ms: 240, stdout: booking ? "테스트 4개 모두 통과" : "테스트 2개 모두 통과", stderr: "", files: [] };
-  return { exit_code: 1, timed_out: false, duration_ms: 230, stdout: "", files: [],
-    stderr: booking
-      ? "AssertionError [ERR_ASSERTION]: 길이가 0인 예약은 막아야 해요\n\ntrue !== false\n\n    at Object.<anonymous> (/work/test.js:7:8)"
-      : "TypeError: Cannot read properties of undefined (reading 'trim')\n    at cleanName (/work/src/check.js:3:12)" };
-}
+const demoRun = (task: { title: string; brief: string }, version: number): SandboxResult => ({ ...mockRun(task, version), timed_out: false, duration_ms: 240, files: [] });
 
 // ───────── 팀 확정 (src/lib/org/apply.ts) ─────────
 function mk(p: Partial<Bot> & { name: string; role: Role }): Bot {
@@ -415,7 +408,7 @@ async function workerRun(taskId: string) {
     setAct(owner.id, "working", tx("샌드박스에서 코드 실행 중"));
     ev(tx("1회용 샌드박스에서 코드 실행 중 (인터넷 없음)"));
     await wait(1800);
-    run = demoRun(body, version);
+    run = demoRun(task, version);
     body += resultMd(parsed.command, run) + `\n> ${tx("체험판이라 실제 컨테이너 대신 같은 코드의 실행 결과를 예시로 보여 줘요. 진짜 앱은 Docker 1회용 컨테이너에서 실제로 돌려요.")}\n`;
     ev(tx("샌드박스 실행: {0} · {1}초", [run.exit_code === 0 ? tx("통과") : tx("실패({0})", [run.exit_code]), (run.duration_ms / 1000).toFixed(1)]), "sandbox");
   }
@@ -485,7 +478,7 @@ async function reviewRun(taskId: string, delivId: string, authorSession: string)
     later(2, () => workerRun(task.id));
     return;
   }
-  const checker = reviewer ? `${josa(reviewer.name, "이/가")} 확인했어요` : "확인을 마쳤어요";
+  const checker = reviewer ? tx("{0} 확인했어요", [josa(reviewer.name, "이/가")]) : tx("확인을 마쳤어요");
   if (task.approval_kind) {
     S.approvals.push({ id: uid(), kind: task.approval_kind, summary: task.approval_summary ?? task.title, created_at: now(), task_id: task.id,
       requested_by: l?.id ?? owner.id, status: "pending", decision_note: null,
@@ -660,7 +653,7 @@ type Body = Record<string, unknown>;
 function route(method: string, path: string, q: URLSearchParams, b: Body): unknown {
   const m = (re: RegExp) => path.match(re);
   let r: RegExpMatchArray | null;
-  if (path === "/api/health") return { ok: true, db: true, stuck_jobs: 0, version: "1.0.0-demo", sandbox: "demo" };
+  if (path === "/api/health") return { ok: true, db: true, stuck_jobs: 0, version: "1.0.1-demo", sandbox: "demo" };
   // 계정 (체험판: 이 브라우저 안에서만)
   if (path === "/api/auth/signup") {
     if (!/^\S+@\S+\.\S+$/.test(String(b.email ?? ""))) throw new HttpErr(400, "입력한 내용을 다시 확인해 주세요.");
@@ -857,7 +850,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
   }
   if (path === "/api/settings") {
     if (method === "GET") return { owner_profile: S.profile, ...S.rules, used_today: S.usedToday, calls_today: S.callsToday };
-    for (const k of ["auto_offduty_minutes", "daily_call_cap", "saver_at_pct"] as const) if (b[k] !== undefined) (S.rules as Record<string, unknown>)[k] = b[k];
+    for (const k of ["auto_offduty_minutes", "task_minutes", "daily_call_cap", "saver_at_pct"] as const) if (b[k] !== undefined) (S.rules as Record<string, unknown>)[k] = b[k];
     if (b.office_design) S.design = String(b.office_design);
     if (b.owner_profile) S.profile = b.owner_profile as typeof S.profile;
     if (b.daily_credit_cap !== undefined) S.rules.daily_credit_cap = b.daily_credit_cap as number | null;
@@ -1004,6 +997,24 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     else later(0, () => managerHandle({ text: String(b.text), ask: ask?.request, topic }));
     return { ok: true };
   }
+  if ((r = m(/^\/api\/bots\/([^/]+)\/call$/)) && method === "POST") {
+    const x = bot(r[1]); if (!x || x.role === "lead") throw new HttpErr(404, "팀원을 찾을 수 없어요.");
+    const mine = S.tasks.filter((t) => t.owner_bot_id === x.id && t.status !== "cancelled").reverse().slice(0, 4);
+    const a = mockCall(x, mine.map((t) => ({ title: t.title, status: t.status, text: S.delivs.filter((d) => d.task_id === t.id).at(-1)?.content ?? "" })), String(b.text));
+    const l = lead();
+    if (a.task && l) { const ask = tx("{0} 님과 통화하면서 부탁한 일이에요: {1}", [x.name, a.task]); say(l.id, ask, "user"); later(0, () => managerHandle({ text: ask })); }
+    return { say: a.say, passed: !!a.task };
+  }
+  // 위키: 체험판에서는 끝난 일이 글로 쌓이는 모습만 보여 준다
+  if (path === "/api/wiki") {
+    if (method !== "GET") throw new HttpErr(400, "체험판에서는 자료를 정리하지 않아요. 진짜 앱에서 해 보세요.");
+    const last = (id: string) => S.delivs.filter((d) => d.task_id === id).at(-1), ended = S.tasks.filter((t) => t.status === "done" && last(t.id)), at = q.get("path");
+    if (at) { const t = ended.find((x) => x.id === at); if (!t) throw new HttpErr(404, "글을 찾을 수 없어요."); return { path: `wiki/queries/${t.title}.md`, text: last(t.id)!.content }; }
+    const find = q.get("q")?.toLowerCase();
+    if (find) return { hits: ended.filter((t) => `${t.title} ${last(t.id)!.content}`.toLowerCase().includes(find)).map((t) => ({ path: t.id, title: t.title })) };
+    return { local: false, wikis: [{ id: "demo", name: tx("우리 팀 위키"), path: tx("체험판: 끝난 일이 여기에 글로 쌓여요"), autosave: true, readonly: false, enabled: true, shaped: true, sources: 0, fresh: 0, ingest: null, error: null, pages: ended.map((t) => ({ path: t.id, title: t.title, kind: "queries" })) }] };
+  }
+  if (path === "/api/voice") return { available: false, state: null };
   if ((r = m(/^\/api\/bots\/([^/]+)\/terminal$/))) {
     const x = bot(r[1]); if (!x) throw new HttpErr(404, "팀원을 찾을 수 없어요.");
     const mine = new Set(S.tasks.filter((t) => t.owner_bot_id === x.id).map((t) => t.id));
@@ -1031,6 +1042,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
       if (b.field && x.role === "member") { x.field = String(b.field); x.title = tx("{0} 담당", [String(b.field)]); }
       if (b.mission) x.mission = String(b.mission);
       if (b.model_tier) x.model_tier = b.model_tier as Tier;
+      if (b.task_minutes !== undefined) x.task_minutes = b.task_minutes as number | null;
       if (typeof b.avatar === "number" && b.avatar >= 0) x.avatar = b.avatar;
       if (typeof b.soul_extra === "string") { if (b.soul_extra.length > 1500) throw new HttpErr(400, "덧붙일 지시는 1500자까지예요."); x.soul_extra = b.soul_extra.trim(); }
       if (b.doc_template !== undefined) { const t = b.doc_template == null ? "" : String(b.doc_template); if (t.length > 8000) throw new HttpErr(400, "입력한 내용을 다시 확인해 주세요."); x.doc_template = t.trim() || null; }
@@ -1044,7 +1056,7 @@ function route(method: string, path: string, q: URLSearchParams, b: Body): unkno
     }
     const own = S.tasks.filter((t) => t.owner_bot_id === x.id);
     return {
-      bot: { ...x, hired_at: now(), template_file_name: S.files.find((f) => f.id === x.template_file_id)?.name ?? null },
+      bot: { ...x, hired_at: now(), task_minutes: x.task_minutes ?? null, team_minutes: S.rules.task_minutes, template_file_name: S.files.find((f) => f.id === x.template_file_id)?.name ?? null },
       sessions: S.sessions.filter((s) => s.manager_bot_id === x.id).slice(-15).reverse(),
       deliverables: S.delivs.filter((d) => S.tasks.find((t) => t.id === d.task_id)?.owner_bot_id === x.id).map((d) => ({ ...d, task_status: S.tasks.find((t) => t.id === d.task_id)?.status })),
       stats: { done: own.filter((t) => t.status === "done").length, open: own.filter((t) => !["done", "failed", "cancelled"].includes(t.status)).length },

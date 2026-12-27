@@ -1,4 +1,4 @@
-# 오케스트라: 팀장 한 명에게 말하면 AI 팀이 일해요 (v1.0.0)
+# 오케스트라: 팀장 한 명에게 말하면 AI 팀이 일해요 (v1.0.1)
 
 [English](README.md) · 한국어
 
@@ -18,20 +18,20 @@
 
 | 컴퓨터 | 파일 |
 |---|---|
-| Windows 10 / 11 | [Orchestra-1.0.0-win-x64.exe](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-win-x64.exe) |
-| 애플 칩 Mac (M1 이상) | [Orchestra-1.0.0-mac-arm64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-mac-arm64.zip) |
-| 인텔 칩 Mac | [Orchestra-1.0.0-mac-x64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-mac-x64.zip) |
-| 리눅스: 우분투 22.04 이상, 민트, 데비안 (인텔·AMD 64비트) | [Orchestra-1.0.0-linux-x64.deb](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-linux-x64.deb) |
-| 그 밖의 리눅스 (인텔·AMD 64비트) | [Orchestra-1.0.0-linux-x64.AppImage](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/Orchestra-1.0.0-linux-x64.AppImage) |
+| Windows 10 / 11 | [Orchestra-1.0.1-win-x64.exe](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.1/Orchestra-1.0.1-win-x64.exe) |
+| 애플 칩 Mac (M1 이상) | [Orchestra-1.0.1-mac-arm64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.1/Orchestra-1.0.1-mac-arm64.zip) |
+| 인텔 칩 Mac | [Orchestra-1.0.1-mac-x64.zip](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.1/Orchestra-1.0.1-mac-x64.zip) |
+| 리눅스: 우분투 22.04 이상, 민트, 데비안 (인텔·AMD 64비트) | [Orchestra-1.0.1-linux-x64.deb](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.1/Orchestra-1.0.1-linux-x64.deb) |
+| 그 밖의 리눅스 (인텔·AMD 64비트) | [Orchestra-1.0.1-linux-x64.AppImage](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.1/Orchestra-1.0.1-linux-x64.AppImage) |
 
 아직 공식 서명과 공증을 받기 전이라 Windows나 macOS 경고가 표시될 수 있어요.
 
 - Windows: SmartScreen 창이 나오면 **추가 정보**, **실행**을 차례로 누르세요.
 - Mac: 막히면 **시스템 설정 › 개인정보 보호 및 보안**에서 **그래도 열기**를 누르세요.
-- 리눅스 `.deb`: 소프트웨어 설치 프로그램으로 열거나, 받은 폴더에서 `sudo apt install ./Orchestra-1.0.0-linux-x64.deb`를 실행하고 앱 메뉴에서 Orchestra를 여세요.
+- 리눅스 `.deb`: 소프트웨어 설치 프로그램으로 열거나, 받은 폴더에서 `sudo apt install ./Orchestra-1.0.1-linux-x64.deb`를 실행하고 앱 메뉴에서 Orchestra를 여세요.
 - 리눅스 `.AppImage`: 파일을 오른쪽 클릭해 **속성**에서 **프로그램으로 실행**을 허용한 뒤 두 번 누르세요.
 
-**받은 파일이 원본인지 확인하기:** 설치 파일은 [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.0)에, 확인값(SHA-256)은 [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/SHA256SUMS.txt)에 있어요. Mac 터미널에서는 `shasum -a 256 <파일>`, 리눅스에서는 `sha256sum <파일>`, Windows PowerShell에서는 `Get-FileHash <파일>`을 실행하세요. 값이 같으면(대소문자는 상관없어요) 우리가 올린 파일 그대로예요. 다르면 열지 마세요.
+**받은 파일이 원본인지 확인하기:** 설치 파일은 [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.1)에, 확인값(SHA-256)은 [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.1/SHA256SUMS.txt)에 있어요. Mac 터미널에서는 `shasum -a 256 <파일>`, 리눅스에서는 `sha256sum <파일>`, Windows PowerShell에서는 `Get-FileHash <파일>`을 실행하세요. 값이 같으면(대소문자는 상관없어요) 우리가 올린 파일 그대로예요. 다르면 열지 마세요.
 
 ## 주요 기능
 | 기능 | 하는 일 |
@@ -41,12 +41,15 @@
 | **답글로 이어 말하기** | 팀장의 말이나 보고에 답글을 달면 그 주제만 모아서 계속 이야기해요. 쓰던 글은 다른 화면에 갔다 와도 남아 있어요 |
 | **먼저 제안하기** | 팀장이 매주 계획을 세우고 하루에 한 번 점검해요. 일이 끝나면 다음 일을 제안하고, 부탁이 애매하면 되물어요 |
 | **점검과 목표 숫자** | 허가·계약처럼 빠뜨리기 쉬운 것을 챙기고, 목표보다 뒤처진 숫자가 있으면 따라잡는 일을 제안해요 |
+| **작업 시간 정하기** | 작업 하나를 몇 시간까지 할지 10분부터 24시간까지 직접 정하거나 제한을 없애요. 영상처럼 오래 걸리는 일을 맡은 팀원만 따로 늘릴 수도 있어요 (마이그레이션 030) |
 | **실행 화면** | 팀이 만든 홈페이지·쇼핑몰·앱 화면을 코드가 아니라 실제로 도는 화면으로 보고 눌러 봐요. 리액트·Next.js도 따로 설치하지 않고 바로 떠요 |
 | **결과물 보관함** | 보고서·표·글·코드를 한곳에서 찾고, 별표하고, 한꺼번에 받아요 |
 | **넓은 선택지** | 분야 150여 개와 맡을 범위(A부터 Z까지) 고르기, 목록에 없으면 직접 적기 |
-| **내 컴퓨터 AI** | 실행파일판에서 메모리·칩·남은 공간을 살펴 맞는 모델을 추천하고 버튼으로 받아요 (1.3GB~22GB, 멈춤·이어받기). 키 없이 일하고, 다른 AI가 무료 한도에 걸리면 이어받아요 (`desktop/local-ai.cjs`, `desktop/engine/`, `src/lib/ai/local.ts`) |
+| **내 컴퓨터 AI** | 실행파일판에서 메모리·칩·남은 공간을 살펴 맞는 모델과 정밀도(Q4·Q6·Q8)를 추천하고 버튼으로 받아요 (멈춤·이어받기). 키 없이 일하고, 다른 AI가 무료 한도에 걸리면 이어받아요 (`desktop/local-ai.cjs`, `desktop/engine/`, `src/lib/ai/local.ts`) |
 | **아무 AI나** | 300곳 넘는 목록에서 찾거나, 키만 붙여 넣거나, 주소를 적어 여러 개를 연결해요 (마이그레이션 025) |
-| **플러그인** | MCP 서버(노션, 감마, 캔바 등)와 위키 폴더(LLM 위키, 옵시디언). 만들기·바꾸기는 결재를 받아요 |
+| **화상통화** | 팀장이나 팀원의 아바타와 얼굴을 보며 말로 이야기해요. 설치판에서는 음성 인식(Whisper, 190MB)이 내 컴퓨터 안에서 돌아 목소리가 밖으로 나가지 않아요. 내 카메라 화면은 어디로도 보내지 않아요. 통화로 부탁한 일은 팀장에게 전해져요 (`Call.tsx`, `src/lib/engine/call.ts`, `desktop/ears.cjs`) |
+| **LLM 위키** | 팀이 일하기 전에 위키를 읽고, 끝난 일을 새 글로 남겨요. 새로 만들거나, 자료를 넣어 서로 연결된 글로 정리하거나, [LLM Wiki](https://github.com/nashsu/llm_wiki)·옵시디언 폴더와 앱(MCP)을 연결해요. 있던 글은 고치거나 지우지 않아요 (`src/lib/plugins/folder.ts`, `src/lib/engine/wiki.ts`) |
+| **플러그인** | MCP 서버(노션, 감마, 캔바 등)와 글 폴더. 만들기·바꾸기는 결재를 받아요 |
 | **오피스 디자인** | 10가지. 프로젝트마다 다르게 고를 수 있어요 |
 
 검사: `node scripts/fake-ai.mjs` 를 켜 두고 `node scripts/e2e-v22.mjs http://localhost:3210 http://localhost:4555/v1` (62개)

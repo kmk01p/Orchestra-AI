@@ -16,7 +16,7 @@ const STATE = (s: string) => s === "done" ? { t: tx("완료"), c: "ok" } : s ===
  * 결과물 보관함: 팀이 만든 것을 모두 한곳에. 일마다 가장 새 결과물 하나씩 보인다.
  * 종류로 거르고, 제목과 내용에서 찾고, 별표로 모아 두고, 한꺼번에 내려받는다.
  */
-export function LibraryTab({ toast }: { toast: (m: string) => void }) {
+export function LibraryTab({ toast, onWiki }: { toast: (m: string) => void; onWiki: () => void }) {
   const [items, setItems] = useState<LibItem[] | null>(null);
   const [q, setQ] = useState(""), [kind, setKind] = useState<LibKind | "all" | "star">("all");
   const [by, setBy] = useState<"new" | "request">("new");
@@ -54,6 +54,7 @@ export function LibraryTab({ toast }: { toast: (m: string) => void }) {
     <div className="worktab libtab">
       <div className="whead">
         <h1>{tx("결과물")}</h1><span className="spacer" />
+        <button className="btn ghost small" onClick={onWiki}><Icon name="book" size={15} />{tx("LLM 위키")}</button>
         <button className="btn ghost small" disabled={!!zip || !shown.length} onClick={download}>{zip ? <span className="spin" aria-hidden /> : <Icon name="download" size={15} />}{zip ? tx("모으는 중 {0}", [zip]) : tx("{0}개 한꺼번에 받기", [shown.length])}</button>
       </div>
       <div className="libbar">

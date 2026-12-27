@@ -1,6 +1,8 @@
 "use client";
 import { tx } from "@/lib/i18n";
 import { useEffect, useState, type ReactNode } from "react";
+import { Tip } from "./Tip";
+export { Tip } from "./Tip";
 import { copyText } from "@/lib/copy";
 import { Icon } from "./Icon";
 
@@ -39,7 +41,7 @@ export function CloseX({ onClose }: { onClose: () => void }) {
   return <button type="button" className="iconbtn mclose" onClick={onClose} aria-label={tx("닫기")} title={tx("닫기")}><Icon name="close" /></button>;
 }
 
-export function Drawer({ title, onClose, children, wide }: { title: ReactNode; onClose: () => void; children: ReactNode; wide?: boolean }) {
+export function Drawer({ title, tip, onClose, children, wide }: { title: ReactNode; tip?: ReactNode; onClose: () => void; children: ReactNode; wide?: boolean }) {
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     addEventListener("keydown", k);
@@ -48,7 +50,7 @@ export function Drawer({ title, onClose, children, wide }: { title: ReactNode; o
   return (
     <div className="scrim" onClick={onClose}>
       <aside className={`drawer ${wide ? "wide" : ""}`} role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
-        <div className="dhead"><h2 style={{ fontSize: 20 }}>{title}</h2><span className="spacer" /><button className="iconbtn" onClick={onClose} aria-label={tx("닫기")}><Icon name="close" /></button></div>
+        <div className="dhead"><h2 style={{ fontSize: 20 }}>{title}</h2>{tip && <Tip>{tip}</Tip>}<span className="spacer" /><button className="iconbtn" onClick={onClose} aria-label={tx("닫기")}><Icon name="close" /></button></div>
         <div className="dbody">{children}</div>
       </aside>
     </div>
@@ -57,7 +59,8 @@ export function Drawer({ title, onClose, children, wide }: { title: ReactNode; o
 
 // 아주 작은 마크다운 보기 (제목, 목록, 표, 코드, 인용, 굵게). 모든 글자는 먼저 이스케이프해서 안전하게.
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-const inline = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+const inline = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\[([^\]]+)\]\((#wiki=[^)\s]+)\)/g, '<a href="$2">$1</a>'); // 위키 안의 글끼리만 링크로 만든다 (Wiki.tsx)
 export function mdToHtml(md: string) {
   const out: string[] = [];
   const lines = md.replace(/\r/g, "").split("\n");
@@ -80,11 +83,16 @@ export function mdToHtml(md: string) {
     } else if (/^\s*([-*]|\d+\.) /.test(l)) {
       const ordered = /^\s*\d+\./.test(l);
       const items: string[] = [];
-      for (; i < lines.length && /^\s*([-*]|\d+\.) /.test(lines[i]); i++) items.push(`<li>${inline(lines[i].replace(/^\s*([-*]|\d+\.) /, ""))}</li>`);
+      for (; i < lines.length && /^\s*([-*]|\d+\.) /.test(lines[i]); i++) items.push(`<li>${inline(lines[i].replace(/^\s*([-*]|\d+\.) /, "").replace(/^\[ \] /, "☐ ").replace(/^\[x\] /i, "☑ "))}</li>`);
       i--;
       out.push(ordered ? `<ol>${items.join("")}</ol>` : `<ul>${items.join("")}</ul>`);
-    } else if (l.startsWith("> ")) {
-      out.push(`<blockquote>${inline(l.slice(2))}</blockquote>`);
+    } else if (/^>( |$)/.test(l)) {
+      const buf: string[] = [];
+      for (; i < lines.length && /^>( |$)/.test(lines[i]); i++) buf.push(inline(lines[i].slice(2)));
+      i--;
+      out.push(`<blockquote>${buf.join("<br>")}</blockquote>`);
+    } else if (/^-{3,}$/.test(l)) {
+      out.push("<hr>");
     } else if (l.trim()) {
       out.push(`<p>${inline(l)}</p>`);
     }

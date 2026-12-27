@@ -13,13 +13,14 @@ const one = async (tenantId: string, id: string) => {
   if (!r) throw new HttpError(404, "플러그인을 찾을 수 없어요.");
   return r;
 };
-const Body = z.object({ enabled: z.boolean().optional(), write_mode: z.enum(["off", "ask", "auto"]).optional() });
+const Body = z.object({ enabled: z.boolean().optional(), write_mode: z.enum(["off", "ask", "auto"]).optional(), autosave: z.boolean().optional() });
 
 // 켜기·끄기, 만들기·바꾸기를 어떻게 할지 (안 함 · 결재 · 바로)
 export async function PATCH(req: Request, { params }: P) {
   return handle(async () => {
     const s = await requireTenant(), r = await one(s.tenantId, (await params).id), b = await body(req, Body);
-    await withTenant(s.tenantId, (db) => db.query(`UPDATE plugins SET enabled = COALESCE($2, enabled), write_mode = COALESCE($3, write_mode) WHERE id = $1`, [r.id, b.enabled ?? null, b.write_mode ?? null]));
+    await withTenant(s.tenantId, (db) => db.query(`UPDATE plugins SET enabled = COALESCE($2, enabled), write_mode = COALESCE($3, write_mode),
+      config = CASE WHEN $4::boolean IS NULL OR kind <> 'folder' THEN config ELSE config || jsonb_build_object('autosave', $4::boolean) END WHERE id = $1`, [r.id, b.enabled ?? null, b.write_mode ?? null, b.autosave ?? null]));
     return { ok: true };
   });
 }

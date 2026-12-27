@@ -23,8 +23,8 @@ export function MailDrawer({ onClose, onDone, toast }: { onClose: () => void; on
   const { list, load } = useIntegrations();
   const it = list?.find((x) => x.kind === "email");
   return (
-    <Drawer title={tx("내 이메일 연결하기")} onClose={onClose}>
-      <p className="muted" style={{ margin: 0 }}>{tx("팀이 쓴 메일을 내 주소로 보낼 수 있게 해요. 메일은")}{" "}<b>{tx("대표님이 결재한 것만")}</b>{tx(" 나가요. 받은 메일은 읽지 않아요.")}</p>
+    <Drawer title={tx("내 이메일 연결하기")} onClose={onClose}
+      tip={<>{tx("팀이 쓴 메일을 내 주소로 보낼 수 있게 해요. 메일은")}{" "}<b>{tx("대표님이 결재한 것만")}</b>{tx(" 나가요. 받은 메일은 읽지 않아요.")}</>}>
       {list === null ? <p className="muted">{tx("불러오는 중…")}</p>
         : it ? <Service kind="email" icon="mail" name={tx("메일")} desc={tx("결재가 난 메일을 실제로 보내기, 나에게 알림")} it={it} open={false} setOpen={() => {}} reload={load} toast={toast}>{null}</Service>
         : <div className="card stack conn"><MailForm done={() => { load(); onDone?.(); }} toast={toast} /></div>}
@@ -38,8 +38,8 @@ export function ConnectDrawer({ onClose, toast }: { onClose: () => void; toast: 
   const [open, setOpen] = useState<string | null>(null);
   const get = (k: Integ["kind"]) => list?.find((x) => x.kind === k);
   return (
-    <Drawer title={tx("외부 앱 연동")} onClose={onClose}>
-      <p className="muted" style={{ margin: 0 }}>{tx("팀원이 인터넷에서 찾아보고, 결과물을 슬랙·메일·카카오톡으로 보내고, 팀 일정을 내 캘린더에서 볼 수 있어요. 바깥으로 보내는 일은 늘")}{" "}<b>{tx("대표님 결재 뒤에만")}</b>{tx(" 해요. 연결 정보는 잠가서 저장해요.")}</p>
+    <Drawer title={tx("외부 앱 연동")} onClose={onClose}
+      tip={<>{tx("팀원이 인터넷에서 찾아보고, 결과물을 슬랙·메일·카카오톡으로 보내고, 팀 일정을 내 캘린더에서 볼 수 있어요. 바깥으로 보내는 일은 늘")}{" "}<b>{tx("대표님 결재 뒤에만")}</b>{tx(" 해요. 연결 정보는 잠가서 저장해요.")}</>}>
       {list === null ? <p className="muted">{tx("불러오는 중…")}</p> : (
         <>
           <WebCard toast={toast} />

@@ -3,7 +3,7 @@ import { tx } from "@/lib/i18n";
 import { amount, weekPick } from "@/lib/road";
 import { useState } from "react";
 import { Icon } from "../Icon";
-import { api } from "../ui";
+import { api, Tip } from "../ui";
 import { Know, startAll, Step, type Metric, type Suggestions, type useSuggestions } from "./Suggest";
 
 type Toast = (m: string) => void;
@@ -49,13 +49,13 @@ export function RoadmapTab({ sug, toast, onStarted }: { sug: ReturnType<typeof u
         <section className="card rdweek">
           <div className="row"><h2>{tx("이번 주에는 이걸 하세요")}</h2><span className="spacer" />{doing.length > 0 && <span className="pill acc">{tx("하는 중 {0}", [doing.length])}</span>}</div>
           {week.length ? <>
-            <ul className="rdpicks">{week.map((s, i) => <li key={s.id}><i>{i + 1}</i><span><b>{s.title}</b>{s.why && <small>{s.why}</small>}</span></li>)}</ul>
+            <ul className="rdpicks">{week.map((s, i) => <li key={s.id}><i>{i + 1}</i><span className="fl"><b>{s.title}</b>{s.why && <Tip>{s.why}</Tip>}</span></li>)}</ul>
             <div className="row" style={{ gap: 8 }}>
               <button className="btn yellow" disabled={busy} onClick={() => act(() => startAll(week.map((s) => s.id)), tx("맡겼어요. 팀장이 바로 시작해요."), onStarted)}><Icon name="play" size={15} />{week.length > 1 ? tx("{0}가지 모두 시작하기", [week.length]) : tx("시작하기")}</button>
               <button className="btn ghost" disabled={busy || data.pending} onClick={() => ask({ week: true }, tx("팀장이 이번 주 계획을 세워서 대화방에 올려요"))}>{tx("팀장에게 이번 주 계획 받기")}</button>
             </div>
           </> : <p className="muted">{doing.length ? tx("맡긴 일을 하는 중이에요. 끝나면 다음 일을 제안할게요.") : tx("순서표의 일을 모두 끝냈어요. [새로 제안받기]를 누르면 다음 단계를 찾아볼게요.")}</p>}
-          <label className="row small muted rdauto"><input type="checkbox" checked={data.auto} onChange={(e) => ask({ auto: e.target.checked }, tx("저장했어요"))} />{tx("팀장이 매주 계획을 세우고, 하루에 한 번 점검해서 먼저 제안하기")}</label>
+          <label className="row small muted rdauto"><input type="checkbox" checked={data.auto} onChange={(e) => ask({ auto: e.target.checked }, tx("저장했어요"))} />{tx("팀장이 먼저 제안하기")}<Tip>{tx("팀장이 매주 계획을 세우고, 하루에 한 번 점검해서 먼저 제안해요.")}</Tip></label>
         </section>
       )}
 
@@ -83,8 +83,7 @@ function Checks({ data, act, busy, onStarted }: { data: Suggestions; act: Act; b
   const set = (id: string, state: string, ok: string) => act(() => api(`/api/checks/${id}`, "PATCH", { state }), ok);
   return (
     <section className="card rdchecks">
-      <div className="row"><h2>{tx("빠뜨리기 쉬운 것")}</h2><span className="spacer" /><span className="muted small">{tx("{0}/{1} 챙김", [done, data.checks.length])}</span></div>
-      <p className="muted small">{data.due.length ? tx("지금 챙겨 두면 좋은 것이 {0}가지 있어요. 이미 했으면 눌러서 표시해 주세요.", [data.due.length]) : tx("지금 단계에서 챙길 것은 다 챙겼어요.")}</p>
+      <div className="row"><h2 className="fl">{tx("빠뜨리기 쉬운 것")}<Tip>{data.due.length ? tx("지금 챙겨 두면 좋은 것이 {0}가지 있어요. 이미 했으면 눌러서 표시해 주세요.", [data.due.length]) : tx("지금 단계에서 챙길 것은 다 챙겼어요.")}</Tip></h2><span className="spacer" /><span className="muted small">{tx("{0}/{1} 챙김", [done, data.checks.length])}</span></div>
       <ul className="rdlist">{list.map((c) => (
         <li key={c.id} className={c.state}>
           <button type="button" className="rdbox" role="checkbox" aria-checked={c.state === "done"} aria-label={c.title} disabled={busy} onClick={() => set(c.id, c.state === "open" ? "done" : "open", c.state === "open" ? tx("챙긴 것으로 표시했어요") : tx("다시 챙길 것으로 돌렸어요"))}>{c.state === "done" && <Icon name="check" size={14} />}</button>

@@ -13,7 +13,7 @@ const AVATARS = [0, 2, 4, 6, 7, 8, 9, 10, 1, 3, 5];
  */
 export async function applyOrg(db: PoolClient, tenantId: string, plan: Org, rules?: Rules) {
   const v = await db.query<{ v: number }>("SELECT COALESCE(MAX(version), 0) + 1 AS v FROM org_rules");
-  const prev = (await db.query("SELECT max_round_trips, session_token_budget, approval_kinds, daily_credit_cap, auto_offduty_minutes, daily_call_cap, saver_at_pct, custom_rules FROM org_rules WHERE is_active")).rows[0];
+  const prev = (await db.query("SELECT max_round_trips, session_token_budget, approval_kinds, daily_credit_cap, auto_offduty_minutes, task_minutes, daily_call_cap, saver_at_pct, custom_rules FROM org_rules WHERE is_active")).rows[0];
   // 이번에 고른 규칙 → 없으면 전에 쓰던 규칙 → 기본값
   const R: Rules = { ...DEFAULT_RULES, ...(prev ?? {}), ...(rules ?? {}) };
   const org = { ...plan, rounds: R.max_round_trips, budget: R.session_token_budget };
@@ -22,8 +22,8 @@ export async function applyOrg(db: PoolClient, tenantId: string, plan: Org, rule
     `INSERT INTO org_rules (tenant_id, version, rules_md, max_round_trips, session_token_budget, mission, self_approve, escalate)
      VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
     [tenantId, v.rows[0].v, rulesMd(org), R.max_round_trips, R.session_token_budget, org.mission, org.self_approve, org.escalate_to_human]);
-  await db.query(`UPDATE org_rules SET approval_kinds = $1, auto_offduty_minutes = $2, daily_call_cap = $3, custom_rules = $4, daily_credit_cap = $5, saver_at_pct = $6 WHERE is_active`,
-    [R.approval_kinds, R.auto_offduty_minutes, R.daily_call_cap, R.custom_rules, prev?.daily_credit_cap ?? null, prev?.saver_at_pct ?? 80]);
+  await db.query(`UPDATE org_rules SET approval_kinds = $1, auto_offduty_minutes = $2, daily_call_cap = $3, custom_rules = $4, daily_credit_cap = $5, saver_at_pct = $6, task_minutes = $7 WHERE is_active`,
+    [R.approval_kinds, R.auto_offduty_minutes, R.daily_call_cap, R.custom_rules, prev?.daily_credit_cap ?? null, prev?.saver_at_pct ?? 80, R.task_minutes]);
   await db.query("UPDATE tenants SET name = $1", [org.org_name]);
 
   // 기존 봇은 모두 정리 후 새로 채용 (팀 다시 만들기 대비)

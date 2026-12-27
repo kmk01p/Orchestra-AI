@@ -25,7 +25,8 @@ function Suit({ jacket, tie, badge }: { jacket: string; tie: string | null; badg
   );
 }
 
-export function Avatar({ n = 0, system = false, worker = false }: { n?: number; system?: boolean; worker?: boolean }) {
+/** talk: 화상통화에서 입을 움직인다 (true=말하는 중, false=듣는 중). 비우면 평소의 멈춘 그림 */
+export function Avatar({ n = 0, system = false, worker = false, talk }: { n?: number; system?: boolean; worker?: boolean; talk?: boolean }) {
   const photo = isPhoto(n);
   const l = photo ? defaultLook(-n) : decodeLook(n);
   const jacket = system ? "#1b1f2a" : SHIRTS[l.shirt];
@@ -55,9 +56,9 @@ export function Avatar({ n = 0, system = false, worker = false }: { n?: number; 
       <path d="M18.8 24 Q18.8 12.5 30 12.5 Q41.2 12.5 41.2 24 Q41.2 33 36.4 37.4 Q30 42 23.6 37.4 Q18.8 33 18.8 24 Z" fill={skin} />
       {l.style < 3 && <path d={HAIR_PATHS[l.style]} fill={hair} />}
       <path d="M23 24.2 Q25.2 22.9 27.2 24 M32.8 24 Q34.8 22.9 37 24.2" stroke={l.style === 3 ? LINE : shade(hair, 0.8)} strokeWidth="1.2" fill="none" strokeLinecap="round" />
-      <ellipse cx="25.3" cy="27.6" rx="1.35" ry="1.65" fill={LINE} /><ellipse cx="34.7" cy="27.6" rx="1.35" ry="1.65" fill={LINE} />
+      <g className={talk === undefined ? undefined : "av-eyes"}><ellipse cx="25.3" cy="27.6" rx="1.35" ry="1.65" fill={LINE} /><ellipse cx="34.7" cy="27.6" rx="1.35" ry="1.65" fill={LINE} /></g>
       <path d="M30 28.6 L29.2 31.2 H30.6" stroke={shade(skin, 0.75)} strokeWidth="1" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M26.8 34.3 Q30 36.7 33.2 34.3" stroke="#8c4a3c" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      {talk ? <ellipse className="av-mouth" cx="30" cy="34.9" rx="3" ry="2" fill="#7a2f28" /> : <path d="M26.8 34.3 Q30 36.7 33.2 34.3" stroke="#8c4a3c" strokeWidth="1.4" fill="none" strokeLinecap="round" />}
       {l.extra === 1 && <g fill="rgba(255,255,255,.25)" stroke={LINE} strokeWidth="1.2"><rect x="21.2" y="24.9" width="7.6" height="5.6" rx="2" /><rect x="31.2" y="24.9" width="7.6" height="5.6" rx="2" /><path d="M28.8 27 H31.2 M21.2 26.6 L18.8 26 M38.8 26.6 L41.2 26" /></g>}
       {headset && <><path d="M17.8 26 Q17.2 9 30 9 Q42.8 9 42.2 26" stroke={LINE} strokeWidth="1.9" fill="none" /><rect x="15.4" y="24" width="4.6" height="8" rx="2.2" fill={LINE} /><rect x="40" y="24" width="4.6" height="8" rx="2.2" fill={LINE} /><path d="M17.8 32 Q18.4 37.4 25 37.2" stroke={LINE} strokeWidth="1.3" fill="none" strokeLinecap="round" /></>}
     </svg>

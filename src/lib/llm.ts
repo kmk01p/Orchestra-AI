@@ -102,7 +102,7 @@ export async function chooseModel(db: PoolClient, asked: ModelTier, helper = fal
     if (mine) {
       knowLimit(LOCAL_ID, mine.model, mine.room);
       const r: Route = { via: "oai", conn: LOCAL_ID, provider: "local", key: "", base: null, model: mine.model, slot: "", paid: false, label: tx("내 컴퓨터") };
-      // 팀원이 하는 쉬운 일은 내 컴퓨터가 먼저 (무료 한도 아끼기). 나머지는 맨 마지막
+      // 팀원이 하는 쉬운 일(찾기·정리·1차로 거르기)은 내 컴퓨터가 먼저 (무료 한도 아끼기). 계획·코드·검수·고치기는 다른 AI가 먼저 하고, 내 컴퓨터는 맨 마지막
       if (helper && tier0 === "light" && mine.fast) routes.unshift(r); else routes.push(r);
     }
     if (!routes.length) throw new HttpError(409, "연결한 AI에서 쓸 수 있는 모델을 찾지 못했어요. AI 연결 화면에서 다시 연결해 주세요.");
@@ -161,6 +161,8 @@ type CallOpts = {
   /** 끊긴 글을 몇 번까지 이어서 쓸지 (기본 MORE_PARTS), 이어 쓸 때 앞부분 대신 보여 줄 요약 */
   parts?: number;
   soFar?: (text: string) => string;
+  /** 어려운 고비라 가벼운 일이라도 내 컴퓨터보다 다른 AI가 먼저 */
+  upper?: boolean;
 };
 export type Ref = { title: string; text: string; to?: "system" | "user" };
 
@@ -216,7 +218,7 @@ type Need = { input: number; minOut: number; rotate?: boolean; only?: "free" | "
  * - 들어갈 무료 AI가 없으면 돈 드는 키로 넘어가기 전에 TooBig으로 알려 '나눠서 하기'를 먼저 한다
  */
 async function tryRoutes<T>(o: CallOpts, need: Need, run: (r: Route, maxOut: number) => Promise<T>): Promise<T> {
-  let { routes } = await chooseModel(o.db, o.tier, o.source === "worker");
+  let { routes } = await chooseModel(o.db, o.tier, o.source === "worker" && !o.upper);
   const hasPaid = routes.some(costs);
   // 유료 키와 내 컴퓨터 AI만 있으면 '무료 AI가 있다'고 보지 않는다 (어려운 일을 작은 모델에 떠넘기지 않게)
   const hasFree = routes.some((r) => r.via === "oai" && !costs(r) && !(hasPaid && isLocal(r)));
@@ -396,7 +398,8 @@ export async function callJSON<S extends z.ZodType>(o: CallOpts & { schema: S })
       ...x.messages,
     ];
     let tokens = 0;
-    for (let attempt = 0; attempt < 2; attempt++) {
+    // 틀린 까닭을 그대로 돌려주고 고치게 한다. 내 컴퓨터 AI는 공짜이고 작아서 한 번 더 기회를 준다. 그래도 안 되면 다음 AI로 넘어간다
+    for (let attempt = 0; attempt < (r.provider === "local" ? 3 : 2); attempt++) {
       const res = r.provider === "local" ? await localChat(msgs, Math.min(maxOut, 2000), { schema: JSON.parse(schema), urgent: x.source === "atlas" })
         : await chat(r.provider, r.key, r.model, msgs, maxOut, { json: true, customBase: r.base });
       tokens += (await meter(x.db, x.source, labelOf(r), res.usage, x.workerSessionId ?? null, true)).tokens;

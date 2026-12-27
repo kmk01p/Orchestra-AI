@@ -5,6 +5,7 @@ import { body, handle, HttpError } from "@/lib/http";
 import { refreshSouls } from "@/lib/org/apply";
 import { tx } from "@/lib/i18n";
 import { MAX_LOOK } from "@/lib/avatar-look";
+import { MAX_MINUTES, MIN_TASK_MINUTES } from "@/lib/minutes";
 import { TEMPLATE_MAX } from "@/lib/doc-templates";
 
 type P = { params: Promise<{ id: string }> };
@@ -17,7 +18,7 @@ export async function GET(_: Request, { params }: P) {
     if (!z.uuid().safeParse(id).success) throw new HttpError(404, "팀원을 찾을 수 없어요.");
     return withTenant(s.tenantId, async (db) => {
       const bot = (await db.query(`SELECT id, name, title, mission, model_tier, role, field, avatar, activity, activity_label, employment,
-                                          contract_project, contract_until::text, soul_md, soul_extra, hired_at, doc_template, template_file_id,
+                                          contract_project, contract_until::text, soul_md, soul_extra, hired_at, task_minutes, (SELECT task_minutes FROM org_rules WHERE is_active) AS team_minutes, doc_template, template_file_id,
                                           (SELECT name FROM tenant_files f WHERE f.id = template_file_id) AS template_file_name FROM manager_bots WHERE id = $1`, [id])).rows[0];
       if (!bot) throw new HttpError(404, "팀원을 찾을 수 없어요.");
       const sessions = (await db.query(
@@ -41,6 +42,8 @@ const Patch = z.object({
   mission: z.string().trim().min(1).max(200).optional(),
   model_tier: z.enum(["reasoning", "coding", "light"]).optional(),
   soul_extra: z.string().max(1500).optional(),
+  // 작업 시간 제한(분): null = 팀 설정대로, 0 = 제한 없음
+  task_minutes: z.union([z.literal(0), z.number().int().min(MIN_TASK_MINUTES).max(MAX_MINUTES)]).nullable().optional(),
   // 모습 (0~ : 기본·고른 모습). 사진은 /photo 로 올린다
   avatar: z.number().int().min(0).max(MAX_LOOK).optional(),
   // 문서 양식: 글로 쓰거나 올린 파일 하나를 고른다 (null = 없애기)
@@ -67,6 +70,7 @@ export async function PATCH(req: Request, { params }: P) {
       await db.query(`UPDATE manager_bots SET name = $2, field = $3, title = $4, mission = $5, model_tier = $6, soul_extra = $7 WHERE id = $1`,
         [id, b.name ?? bot.name, field, bot.role === "member" ? tx("{0} 담당", [field]) : bot.title, b.mission ?? bot.mission, b.model_tier ?? bot.model_tier,
          b.soul_extra !== undefined ? b.soul_extra.trim() : bot.soul_extra]);
+      if (b.task_minutes !== undefined) await db.query(`UPDATE manager_bots SET task_minutes = $2 WHERE id = $1`, [id, b.task_minutes]);
       if (b.avatar !== undefined) {
         // 모습을 고르면 올렸던 사진은 지운다
         await db.query(`UPDATE manager_bots SET avatar = $2 WHERE id = $1`, [id, b.avatar]);

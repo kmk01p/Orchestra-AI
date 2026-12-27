@@ -4,7 +4,7 @@ import type { AskExtra, SuggestionRow } from "@/lib/guide-text";
 import type { CheckRow, MetricRow, RoadStage } from "@/lib/road";
 import { useCallback, useEffect, useState } from "react";
 import { Icon } from "../Icon";
-import { api } from "../ui";
+import { api, Tip } from "../ui";
 
 export type Metric = MetricRow & { state: "none" | "ok" | "hit" | "behind"; expect: number | null; stale: boolean };
 export type Suggestions = { items: SuggestionRow[]; stages: RoadStage[]; checks: CheckRow[]; due: CheckRow[]; metrics: Metric[]; today: string; know: string[]; sources: { title: string; url: string }[]; auto: boolean; pending: boolean };
@@ -32,16 +32,16 @@ export function Step({ s, n, open, onOpen, onChanged, toast }: { s: SuggestionRo
     <div className={`sgstep ${s.state} ${open ? "open" : ""}`}>
       <button type="button" className="sghead" aria-expanded={open} onClick={onOpen}>
         <i>{s.state === "done" ? <Icon name="check" size={13} /> : n}</i>
-        <span><b>{s.title}</b>{s.why && <small>{s.why}</small>}</span>
+        <span><b>{s.title}</b></span>
         {s.state === "doing" ? <span className="pill acc">{tx("하는 중")}</span> : s.state === "done" ? <span className="pill ok">{tx("끝남")}</span> : <Icon name="chevron" size={16} />}
       </button>
       {open && (
         <div className="sgbody">
+          {s.why && <p className="muted small">{s.why}</p>}
           <textarea className="input" rows={Math.min(9, text.split("\n").length + 2)} value={text} maxLength={4000} onChange={(e) => setText(e.target.value)} aria-label={tx("맡길 내용")} readOnly={s.state === "doing"} />
           {s.state !== "doing" && <div className="row" style={{ gap: 6 }}>
             <button type="button" className="btn yellow small" disabled={busy || !text.trim()} onClick={() => act(() => start(s.id, text.trim() === s.request ? undefined : text.trim()), tx("맡겼어요. 팀장이 바로 시작해요."))}><Icon name="play" size={14} />{s.state === "done" ? tx("다시 맡기기") : tx("이대로 맡기기")}</button>
             {s.state === "open" && <button type="button" className="btn plain small" disabled={busy} onClick={() => act(() => api(`/api/suggestions/${s.id}`, "DELETE"), tx("목록에서 뺐어요"))}>{tx("필요 없어요")}</button>}
-            <small className="muted">{tx("내용은 고쳐 써도 돼요")}</small>
           </div>}
         </div>
       )}
@@ -95,7 +95,7 @@ export function AskCard({ ask, done, onSend }: { ask: AskExtra; done: boolean; o
     <div className="tcard askcard">
       {ask.questions.map((q, i) => (
         <div key={q.q} className="askq">
-          <b>{i + 1}. {q.q}</b>{q.why && <small className="muted">{q.why}</small>}
+          <b className="fl">{i + 1}. {q.q}{q.why && <Tip>{q.why}</Tip>}</b>
           <div className="chips">{q.c.map((c, k) => <button type="button" key={c} aria-pressed={a[i] === c} className={`chip ${a[i] === c ? "on" : ""}`} onClick={() => setA({ ...a, [i]: a[i] === c ? "" : c })}>{c}{k === q.pick && <span className="rec">{tx("추천")}</span>}</button>)}</div>
           <input className="input" value={q.c.includes(a[i] ?? "") ? "" : a[i] ?? ""} maxLength={500} onChange={(e) => setA({ ...a, [i]: e.target.value })} placeholder={tx("직접 쓰기 (선택)")} aria-label={q.q} />
         </div>

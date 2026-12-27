@@ -11,8 +11,9 @@ import { auth, Client, SSEClientTransport, StreamableHTTPClientTransport, Unauth
 import { sealKey, openKey } from "../ai/providers";
 import { HttpError } from "../http";
 import { tx } from "../i18n";
+import { minutesText } from "../minutes";
 import { isLocal } from "../mode";
-import { guardedFetch } from "../net-guard";
+import { guardedFetch, longFetch } from "../net-guard";
 import { folderCall, FOLDER_TOOLS } from "./folder";
 import { toolKind, type PluginKind, type PluginRow, type PluginTool } from "./types";
 
@@ -44,7 +45,8 @@ function oauth(t: Target, state = "", onUrl?: (u: string) => void): OAuthClientP
 }
 
 const LIMIT = 25_000;
-async function open(t: Target): Promise<Client> {
+async function open(t: Target, long = false): Promise<Client> {
+  const viaFetch = (long ? longFetch : guardedFetch) as typeof fetch;
   const make = () => new Client({ name: "orchestra", version: VERSION }, { capabilities: {} });
   if (t.kind === "local") {
     if (!isLocal()) throw new HttpError(400, "내 컴퓨터 프로그램은 혼자 쓰는 설치형에서만 연결할 수 있어요.");
@@ -59,24 +61,27 @@ async function open(t: Target): Promise<Client> {
   const url = new URL(t.config.url!);
   const authProvider = t.secret.tokens ? oauth(t) : t.secret.token ? { token: async () => t.secret.token! } : undefined;
   const connect = async (tr: Transport) => { const c = make(); try { await c.connect(tr, { timeout: LIMIT }); return c; } catch (e) { await c.close().catch(() => {}); throw e; } };
-  try { return await connect(new StreamableHTTPClientTransport(url, { authProvider, fetch: guardedFetch as typeof fetch })); }
+  try { return await connect(new StreamableHTTPClientTransport(url, { authProvider, fetch: viaFetch })); }
   catch (e) {
     if (needLogin(e) || !/\b(400|404|405|406)\b/.test(String((e as Error).message))) throw e;
-    return connect(new SSEClientTransport(url, { authProvider, fetch: guardedFetch as typeof fetch })); // 예전 방식만 되는 곳
+    return connect(new SSEClientTransport(url, { authProvider, fetch: viaFetch })); // 예전 방식만 되는 곳
   }
 }
 export const needLogin = (e: unknown) => UnauthorizedError.isInstance?.(e) || e instanceof UnauthorizedError || /\b401\b|unauthorized/i.test(String((e as Error)?.message));
 
 /** 연결해서 일을 시키고 꼭 닫는다 */
-export async function withPlugin<T>(t: Target, fn: (call: (tool: string, args: Record<string, unknown>) => Promise<string>, list: () => Promise<PluginTool[]>) => Promise<T>): Promise<T> {
+export async function withPlugin<T>(t: Target, fn: (call: (tool: string, args: Record<string, unknown>) => Promise<string>, list: () => Promise<PluginTool[]>) => Promise<T>, waitMs = 90_000): Promise<T> {
   if (t.kind === "folder") {
     if (!isLocal()) throw new HttpError(400, "내 컴퓨터 폴더는 혼자 쓰는 설치형에서만 연결할 수 있어요.");
     return fn((n, a) => folderCall(t.config.path!, n, a), async () => FOLDER_TOOLS);
   }
-  const c = await open(t);
+  const c = await open(t, waitMs > 90_000);
   try {
     return await fn(async (name, args) => {
-      const r = await c.callTool({ name, arguments: args }, { timeout: 90_000 });
+      const r = await c.callTool({ name, arguments: args }, { timeout: waitMs }).catch((e) => {
+        if (waitMs > 90_000 && /timed? ?out/i.test(String((e as Error).message))) throw new HttpError(504, tx("정한 시간({0}) 안에 끝나지 않았어요. 더 보기 › 비용·안전에서 작업 시간을 늘릴 수 있어요.", [minutesText(Math.max(1, Math.round(waitMs / 60_000)))]));
+        throw e;
+      });
       const text = resultText(r as Parameters<typeof resultText>[0]);
       if ((r as { isError?: boolean }).isError) throw new Error(text.slice(0, 400) || tx("도구가 오류를 돌려줬어요."));
       return text;

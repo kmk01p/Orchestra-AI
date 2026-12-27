@@ -4,7 +4,7 @@ import { DOC_TEMPLATES, TEMPLATE_MAX } from "@/lib/doc-templates";
 import { ACCEPT } from "@/lib/file-limits";
 import { useRef, useState } from "react";
 import { Icon } from "../Icon";
-import { api, Markdown } from "../ui";
+import { api, Markdown, Tip } from "../ui";
 import { uploadFile, useFiles } from "../Files";
 
 type Bot = { id: string; name: string; doc_template?: string | null; template_file_id?: string | null; template_file_name?: string | null };
@@ -27,7 +27,7 @@ export function TemplateTab({ bot, toast, onSaved }: { bot: Bot; toast: (m: stri
   };
   return (
     <div className="stack">
-      <div className="notice">{tx("양식을 정해 두면 {0}이(가) 보고서·회의록 같은 결과물을 이 틀의 순서·항목·표 모양대로 써요. 받은 결과물은 워드·한글·PPT·엑셀 파일로 내려받을 수 있어요.", [bot.name])}</div>
+      <div className="fl"><b>{tx("문서 양식")}</b><Tip>{tx("양식을 정해 두면 {0}이(가) 보고서·회의록 같은 결과물을 이 틀의 순서·항목·표 모양대로 써요. 받은 결과물은 워드·한글·PPT·엑셀 파일로 내려받을 수 있어요.", [bot.name])}</Tip></div>
       {has && (
         <div className="card row">
           <Icon name="check" size={16} />
@@ -41,13 +41,12 @@ export function TemplateTab({ bot, toast, onSaved }: { bot: Bot; toast: (m: stri
       </div>
       {mode === "text" ? (
         <div className="card stack">
-          <b>{tx("기본 양식에서 시작하기")}</b>
+          <b className="fl">{tx("기본 양식에서 시작하기")}<Tip>{tx("고른 뒤 마음대로 고쳐도 돼요. 괄호 안 글은 팀원이 이번 일 내용으로 채워요. # 은 큰 제목, | 로 표를 만들어요.")}</Tip></b>
           <div className="chips">
             {DOC_TEMPLATES.map((t) => (
               <button key={t.id} className={`chip ${text === t.body ? "on" : ""}`} title={t.desc} onClick={() => setText(t.body)}>{t.name}</button>
             ))}
           </div>
-          <small className="muted">{tx("고른 뒤 마음대로 고쳐도 돼요. 괄호 안 글은 팀원이 이번 일 내용으로 채워요. # 은 큰 제목, | 로 표를 만들어요.")}</small>
           <textarea className="input" rows={12} maxLength={TEMPLATE_MAX} value={text} onChange={(e) => setText(e.target.value)} placeholder={tx("예: # 제목\n## 1. 요약\n## 2. 내용\n## 3. 다음 할 일")} style={{ fontFamily: "ui-monospace, Menlo, monospace", fontSize: 14 }} />
           <div className="row">
             <small className="muted">{text.length.toLocaleString()} / {TEMPLATE_MAX.toLocaleString()}</small>
@@ -60,8 +59,7 @@ export function TemplateTab({ bot, toast, onSaved }: { bot: Bot; toast: (m: stri
         </div>
       ) : (
         <div className="card stack">
-          <b>{tx("회사에서 쓰던 양식 파일 고르기")}</b>
-          <small className="muted">{tx("워드·한글·PDF 양식을 올리면 글자와 순서를 읽어서 따라 써요. (글꼴·색 같은 꾸밈은 따라 하지 않아요)")}</small>
+          <b className="fl">{tx("회사에서 쓰던 양식 파일 고르기")}<Tip>{tx("워드·한글·PDF 양식을 올리면 글자와 순서를 읽어서 따라 써요. (글꼴·색 같은 꾸밈은 따라 하지 않아요)")} {tx("올린 파일은 참고 파일 목록에도 들어가요.")}</Tip></b>
           {files === null ? <p className="muted">{tx("불러오는 중…")}</p> : readable.length === 0 ? <p className="muted" style={{ margin: 0 }}>{tx("아직 읽을 수 있는 파일이 없어요. 아래에서 올려 주세요.")}</p> : (
             <div className="stack" style={{ gap: 6 }}>
               {readable.map((f) => (
@@ -85,7 +83,6 @@ export function TemplateTab({ bot, toast, onSaved }: { bot: Bot; toast: (m: stri
             <button className="btn yellow small" disabled={busy || !fileId || fileId === bot.template_file_id}
               onClick={() => save({ doc_template: null, template_file_id: fileId }, tx("양식을 저장했어요. 다음 결과물부터 이 양식대로 써요."))}>{tx("이 파일을 양식으로")}</button>
           </div>
-          <small className="muted">{tx("올린 파일은 참고 파일 목록에도 들어가요.")}</small>
         </div>
       )}
     </div>

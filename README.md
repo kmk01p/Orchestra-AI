@@ -1,4 +1,4 @@
-# Orchestra: talk to one team lead, and an AI team does the work (v1.0.0)
+# Orchestra: talk to one team lead, and an AI team does the work (v1.0.1)
 
 English · [한국어](README.ko.md)
 
@@ -18,17 +18,17 @@ No sign-up, no Docker. Your projects stay on your computer. Text you ask the tea
 
 | Computer | File | First start |
 |---|---|---|
-| Mac with Apple chip (M1 or later) | `Orchestra-1.0.0-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
-| Mac with Intel chip | `Orchestra-1.0.0-mac-x64.zip` | Same as above |
-| Windows 10 / 11 | `Orchestra-1.0.0-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
-| Linux: Ubuntu 22.04 or later, Mint, Debian (64-bit Intel/AMD) | `Orchestra-1.0.0-linux-x64.deb` | Open it with the software installer, or run `sudo apt install ./Orchestra-1.0.0-linux-x64.deb` in the download folder. Then open Orchestra from the app menu |
-| Other Linux (64-bit Intel/AMD) | `Orchestra-1.0.0-linux-x64.AppImage` | Right-click › Properties › allow running as a program, then double-click |
+| Mac with Apple chip (M1 or later) | `Orchestra-1.0.1-mac-arm64.zip` | Unzip, move Orchestra to Applications, open it. If macOS blocks it: System Settings › Privacy & Security › **Open Anyway** |
+| Mac with Intel chip | `Orchestra-1.0.1-mac-x64.zip` | Same as above |
+| Windows 10 / 11 | `Orchestra-1.0.1-win-x64.exe` | Open it. If SmartScreen appears: **More info › Run anyway** |
+| Linux: Ubuntu 22.04 or later, Mint, Debian (64-bit Intel/AMD) | `Orchestra-1.0.1-linux-x64.deb` | Open it with the software installer, or run `sudo apt install ./Orchestra-1.0.1-linux-x64.deb` in the download folder. Then open Orchestra from the app menu |
+| Other Linux (64-bit Intel/AMD) | `Orchestra-1.0.1-linux-x64.AppImage` | Right-click › Properties › allow running as a program, then double-click |
 
 The app is not officially signed or notarized yet, so Windows or macOS may show a warning.
 
 The Linux builds were tested on virtual Ubuntu 22.04 and 24.04, not yet on a real Linux PC or on Debian, Mint or Fedora.
 
-**Check your file:** installers are on [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.0), with their SHA-256 checksums in [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.0/SHA256SUMS.txt). Run `shasum -a 256 <file>` on Mac, `sha256sum <file>` on Linux or `Get-FileHash <file>` in Windows PowerShell. If the value matches (capital letters don't matter), it is the file we uploaded. If not, don't open it.
+**Check your file:** installers are on [GitHub Releases](https://github.com/kmk01p/Orchestra-AI/releases/tag/v1.0.1), with their SHA-256 checksums in [SHA256SUMS.txt](https://github.com/kmk01p/Orchestra-AI/releases/download/v1.0.1/SHA256SUMS.txt). Run `shasum -a 256 <file>` on Mac, `sha256sum <file>` on Linux or `Get-FileHash <file>` in Windows PowerShell. If the value matches (capital letters don't matter), it is the file we uploaded. If not, don't open it.
 
 Data folder: Mac `~/Library/Application Support/Orchestra`, Windows `%APPDATA%\Orchestra`, Linux `~/.config/Orchestra`. Keep `data/secret.key` together with your data: it unlocks your saved AI keys.
 
@@ -45,11 +45,14 @@ Use `docker-compose.prod.yml`. It turns on accounts (`AUTH_MODE=accounts`). See 
 - **Projects**: make as many as you like. Click one to see its team, progress and results, then keep working, start over or delete it.
 - **Six kinds**: Company, School, Team project, Creator studio, Group or event, Personal. Pick from over 150 fields or type your own, then choose how much the team covers, from A to Z.
 - **A lead that leads**: 47 researched guides (online shop, alternative school, international development and more) give each project a roadmap by stage, a checklist of things people forget, and numbers to watch. The lead plans each week, suggests the next step and asks when a request is unclear.
+- **Time limits you set**: decide how long one task may take, from 10 minutes to 24 hours or no limit, for the whole team or for one member who does slow work such as video.
 - **Live screens**: when the team makes a website, shop or app screen, you see it running and can click through it, not just read the code. React and Next.js screens work too, with nothing to install. It runs in a sealed box with no access to your data.
 - **Results library**: every report, table, text and code file in one place, with search, stars and bulk download.
-- **AI on your computer** (desktop app): five free models from 1.3 GB to 22 GB, picked to fit your machine. Pause and resume the download, switch or delete any time. It helps with light work and takes over when your other AIs hit their free limits. Work it does never leaves your computer.
+- **Video call with an agent**: call the lead or any member and talk face to face with their avatar, which speaks and listens. In the desktop app, speech recognition (Whisper, a 190 MB download) runs on your computer, so your voice stays there. Your camera picture is never sent anywhere. What you ask for on a call goes to the lead as normal work.
+- **LLM Wiki**: the team reads your wiki before working and saves finished work to it. Create a new one, add PDFs or notes and let the team turn them into linked pages, or connect a folder made by [LLM Wiki](https://github.com/nashsu/llm_wiki) or Obsidian. You can also connect the LLM Wiki app itself over MCP. Existing text is never changed or deleted.
+- **AI on your computer** (desktop app): five free models, each in three precisions (Q4, Q6, Q8), picked to fit your machine. Pause and resume the download, switch or delete any time. It helps with light work and takes over when your other AIs hit their free limits. Work it does never leaves your computer.
 - **Any AI**: pick from 300+ providers, paste a key, or type any OpenAI-compatible address. Several at once.
-- **Plugins**: connect MCP servers (Notion, Gamma, Canva and more) or a folder of notes (LLM wiki, Obsidian). Creating or changing anything outside needs your approval.
+- **Plugins**: connect MCP servers (Notion, Gamma, Canva and more) or a folder of notes. Creating or changing anything outside needs your approval.
 - **Tutorial**: the first time you open a project, a short tour shows every page. The **?** button plays it again.
 - **Office**: a 3D office where you see who is doing what. Zoom, drag, or go full screen. Ten designs to choose from.
 - **Long documents** up to 300 pages, with a plan and a deadline before the work starts.
@@ -84,6 +87,8 @@ node scripts/e2e-v21.mjs http://localhost:3000      # local mode and projects
 node scripts/e2e-preview.mjs http://localhost:3210 http://localhost:4555/v1   # live screens of web results (needs Playwright and scripts/fake-ai.mjs)
 node scripts/e2e-local.mjs                          # which local model fits which computer (add addresses to test the running desktop app, see the file)
 node scripts/e2e-v22.mjs http://localhost:3210 http://localhost:4555/v1   # roadmap, library, any AI, plugins (needs scripts/fake-ai.mjs)
+node scripts/e2e-wiki.mjs http://localhost:3210 http://localhost:4555/v1   # LLM Wiki and calls with members (needs scripts/fake-ai.mjs)
+npx tsx scripts/check-tools.mts                      # checks on tool arguments and code, no AI needed
 ```
 
 The other test suites and the design notes are in [README.ko.md](README.ko.md).
